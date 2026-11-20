@@ -145,6 +145,11 @@ Boots the Workbench disk with the Extras disk in DF1:, starts
 `LoadWB`. It checks that WBPattern ends cleanly and that the Workbench
 reads the backdrop prefs it wrote.
 
+A second boot adds a generated disk of IFF pictures in DF2: and picks one
+through the file requester: it types the drawer, double-clicks into it,
+drags the scroller to the end of the list, clicks the last picture, OK and
+Use. The Workbench then has to show that picture as its backdrop.
+
 ## Translator tests
 
 ```sh
