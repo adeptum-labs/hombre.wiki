@@ -1,0 +1,103 @@
+# Compatibility and status
+
+Hombre is in early development, and it already does real work: it boots a
+stock AmigaOS 3.1 Workbench disk, runs its commands and puts its programs
+on a Workbench desktop.
+
+This page lists what runs today and where the project goes next.
+
+## What runs today
+
+### Programs from the AmigaOS 3.1 disks
+
+| Program | From | Notes |
+|---|---|---|
+| Clock | Workbench disk, `Utilities/Clock` | The analogue clock, started from its icon or from the shell. Shows the PC's time and date. |
+| Calculator | Extras disk, `Tools/Calculator` | Started from its icon. Buttons and display work. |
+| LoadWB | Workbench disk, `C:` | Starts the Hombre Workbench desktop. |
+| Version | Workbench disk, `C:` | Runs at every boot. |
+| Dir, List, Type, Info, Assign, Date, Which, Avail, Status | Workbench disk, `C:` | The read-only commands. `Date` reads the PC's real-time clock. |
+| Copy, MakeDir, Rename, Delete, Protect, Filenote, SetDate | Workbench disk, `C:` | On `RAM:`. |
+| Wait, Break | Workbench disk, `C:` | With `Run` and several shells. |
+
+The entries from the Workbench disk are covered by boot checks that run
+against a real Workbench 3.1 disk, so they keep working as Hombre grows.
+
+Other programs may well run. If a program needs a library call that Hombre
+does not have yet, Hombre stops that program, names the call in its log and
+returns to the shell. The [probe script](Developer-Notes#the-probe-script)
+shows this at a glance.
+
+### The Workbench desktop
+
+- Disk icons for DF0: to DF3: and the Ram Disk.
+- Drawer windows with icons, sliders and scroll arrows.
+- Icon drag and drop, within a window and between drawers and disks.
+- Snapshot and Unsnapshot for icons, Snapshot for windows.
+- Clean Up, Select Contents, Open Parent, Close, Redraw All, Update All.
+- Backdrop on and off.
+- The About requester.
+- Programs started from their icons.
+- Application windows, icons and menu items registered by programs.
+
+### HombreShell
+
+- All sixteen Workbench 3.1 shell builtins.
+- Commands from `C:` and the `Path`.
+- Local and global variables, with `ENV:` and `ENVARC:`.
+- History, line editing and 1024 lines of scrollback.
+- Several shell windows, background commands and `Ctrl+C`.
+
+See [HombreShell](HombreShell).
+
+### The system
+
+| Area | Today |
+|---|---|
+| Processor | x86-64, 64-bit kernel, UEFI boot. |
+| 68k translator | The 68000 instruction set, translated block by block to x86-64. |
+| Memory for Amiga programs | 16 MB. |
+| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility and version, plus timer.device. |
+| Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |
+| Multitasking | Preemptive, with 4 ms time slices. Signals, message ports, semaphores and devices work across tasks. |
+| Disk images | ADF and DMS (uncompressed, SIMPLE and HEAVY2 tracks). |
+| File systems | OFS and FFS, read-only. A writable Ram Disk. |
+| Drives | DF0: to DF3:, and RAM:. |
+| Screen | 640x400 in 256 colours. |
+| Windows | Drag, live resize, depth, close, menus, requesters, shaded chrome. |
+| Gadgets | Intuition boolean gadgets, and GadTools buttons, text and number displays. |
+| Input | USB keyboard and USB mouse with wheel, on an xHCI controller. Swedish keyboard layout. |
+| Clock | Time and date from the PC's real-time clock. |
+| Where it runs | QEMU with KVM. |
+
+## What comes next
+
+Hombre's goals set the direction. These are the areas it grows into from
+here:
+
+- **More programs.** Every library call that is added lets more Amiga
+  software run.
+- **More of the Workbench.** The remaining Workbench 3.1 menu items are
+  already in the menus, ghosted, waiting to be filled in: Execute Command,
+  New Drawer, Rename, Information, Delete, Leave Out and the others.
+- **More GadTools.** Buttons, text and number gadgets work. The other
+  gadget kinds already show their frames and are the natural next step.
+- **More of the 680x0 family.** The translator covers the 68000 today. The
+  goal is classic Amiga 680x0 applications in general.
+- **PowerPC programs.** Planned: a PowerPC translator beside the 68k one,
+  so PPC Amiga and MorphOS programs run the way 68k programs do today.
+  Hombre itself stays an x86-64 operating system.
+- **MorphOS interfaces.** Compatibility with the MorphOS programming
+  interfaces is a goal next to AmigaOS compatibility.
+- **Real machines.** Booting on real x86-64 PCs is a goal. Disk images
+  reach Hombre through a virtual disk today, which is why QEMU is the place
+  to run it for now.
+- **Native software.** Amiga programs and native x86-64 programs side by
+  side, on the same libraries.
+
+## Found something?
+
+Try your favourite program and see how far it gets. The
+[Developer notes](Developer-Notes) explain how to probe a command and how
+to log every library call it makes. The source is in the
+[project repository](https://github.com/adeptum-labs/hombre).

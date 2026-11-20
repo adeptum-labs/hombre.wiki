@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 470" width="840" height="470" role="img" aria-labelledby="t d">
+  <title id="t">Floppy images in DF0: to DF3:</title>
+  <desc id="d">Disk image files on the host, given as DISK, DISK1, DISK2 and DISK3, appear as the floppy drives DF0: to DF3:. The Ram Disk is the writable volume.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .titled { font-size: 14px; font-weight: 700; fill: #4A4F57; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; }
+  .chip { font-size: 12.5px; font-weight: 600; fill: #2F5DA6; }
+  .label { font-size: 12px; font-weight: 600; fill: #2F5DA6; }
+  .labelr { font-size: 12px; font-weight: 600; fill: #9A3330; }
+  .num { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+  .tag { font-size: 10px; font-weight: 700; fill: #8E949D; letter-spacing: 1px; }
+  .ghost { font-size: 14px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="knob" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F2F4F7"/><stop offset="1" stop-color="#B8BEC7"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="468" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">Your Amiga disks, in four drives</text>
+  <text x="32" y="70" class="sub">Point Hombre at ADF or DMS files. They show up as DF0: to DF3:.</text>
+  <text x="32" y="112" class="band">DISK IMAGES ON YOUR PC</text>
+  <text x="330" y="112" class="band">FLOPPY DRIVES</text>
+  <text x="586" y="112" class="band">ON THE WORKBENCH</text>
+  <rect x="32" y="128" width="232" height="52" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="150" class="mono">DISK=</text>
+  <text x="46" y="169" class="body">Workbench.dms</text>
+  <g transform="translate(214,137) scale(0.78)"><path d="M3,0 H37 L44,7 V41 a3,3 0 0 1 -3,3 H3 a3,3 0 0 1 -3,-3 V3 a3,3 0 0 1 3,-3 Z" fill="#2F5DA6"/><rect x="10" y="0" width="22" height="14" rx="1.5" fill="#D7DBE1"/><rect x="23" y="2.5" width="5.5" height="9" rx="1" fill="#2F5DA6"/><rect x="6" y="22" width="32" height="22" rx="2" fill="#F2F4F7"/><rect x="10" y="28" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="33" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="38" width="16" height="2" fill="#B8BEC7"/></g>
+  <rect x="333" y="133" width="190" height="52" rx="8" fill="#2A2D33" opacity="0.13"/>
+  <rect x="330" y="128" width="190" height="52" rx="8" fill="url(#grey)" stroke="#8E949D" stroke-width="1.2"/>
+  <rect x="398" y="148" width="108" height="9" rx="2" fill="#2A2D33"/>
+  <rect x="404" y="150" width="96" height="5" rx="1" fill="#2F5DA6"/>
+  <circle cx="406" cy="168" r="3.2" fill="#6D9BE0"/>
+  <rect x="486" y="164" width="20" height="8" rx="2" fill="#8E949D"/>
+  <text x="344" y="152" class="titled">DF0:</text>
+  <text x="344" y="169" class="small">boot disk</text>
+  <path d="M269,154 H324" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <path d="M525,154 H580" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <rect x="586" y="128" width="222" height="52" rx="10" fill="#FFFFFF" stroke="#6D9BE0" stroke-width="1.2"/>
+  <g transform="translate(598,137) scale(0.78)"><path d="M3,0 H37 L44,7 V41 a3,3 0 0 1 -3,3 H3 a3,3 0 0 1 -3,-3 V3 a3,3 0 0 1 3,-3 Z" fill="#2F5DA6"/><rect x="10" y="0" width="22" height="14" rx="1.5" fill="#D7DBE1"/><rect x="23" y="2.5" width="5.5" height="9" rx="1" fill="#2F5DA6"/><rect x="6" y="22" width="32" height="22" rx="2" fill="#F2F4F7"/><rect x="10" y="28" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="33" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="38" width="16" height="2" fill="#B8BEC7"/></g>
+  <text x="644" y="151" class="titled">Workbench3.1</text>
+  <text x="644" y="169" class="small">read-only</text>
+  <rect x="32" y="194" width="232" height="52" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="216" class="mono">DISK1=</text>
+  <text x="46" y="235" class="body">Extras.dms</text>
+  <g transform="translate(214,203) scale(0.78)"><path d="M3,0 H37 L44,7 V41 a3,3 0 0 1 -3,3 H3 a3,3 0 0 1 -3,-3 V3 a3,3 0 0 1 3,-3 Z" fill="#2F5DA6"/><rect x="10" y="0" width="22" height="14" rx="1.5" fill="#D7DBE1"/><rect x="23" y="2.5" width="5.5" height="9" rx="1" fill="#2F5DA6"/><rect x="6" y="22" width="32" height="22" rx="2" fill="#F2F4F7"/><rect x="10" y="28" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="33" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="38" width="16" height="2" fill="#B8BEC7"/></g>
+  <rect x="333" y="199" width="190" height="52" rx="8" fill="#2A2D33" opacity="0.13"/>
+  <rect x="330" y="194" width="190" height="52" rx="8" fill="url(#grey)" stroke="#8E949D" stroke-width="1.2"/>
+  <rect x="398" y="214" width="108" height="9" rx="2" fill="#2A2D33"/>
+  <rect x="404" y="216" width="96" height="5" rx="1" fill="#2F5DA6"/>
+  <circle cx="406" cy="234" r="3.2" fill="#6D9BE0"/>
+  <rect x="486" y="230" width="20" height="8" rx="2" fill="#8E949D"/>
+  <text x="344" y="218" class="titled">DF1:</text>
+  <path d="M269,220 H324" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <path d="M525,220 H580" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <rect x="586" y="194" width="222" height="52" rx="10" fill="#FFFFFF" stroke="#6D9BE0" stroke-width="1.2"/>
+  <g transform="translate(598,203) scale(0.78)"><path d="M3,0 H37 L44,7 V41 a3,3 0 0 1 -3,3 H3 a3,3 0 0 1 -3,-3 V3 a3,3 0 0 1 3,-3 Z" fill="#2F5DA6"/><rect x="10" y="0" width="22" height="14" rx="1.5" fill="#D7DBE1"/><rect x="23" y="2.5" width="5.5" height="9" rx="1" fill="#2F5DA6"/><rect x="6" y="22" width="32" height="22" rx="2" fill="#F2F4F7"/><rect x="10" y="28" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="33" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="38" width="16" height="2" fill="#B8BEC7"/></g>
+  <text x="644" y="217" class="titled">Extras3.1</text>
+  <text x="644" y="235" class="small">read-only</text>
+  <rect x="32" y="260" width="232" height="52" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="282" class="mono">DISK2=</text>
+  <text x="46" y="301" class="body">Storage.adf</text>
+  <g transform="translate(214,269) scale(0.78)"><path d="M3,0 H37 L44,7 V41 a3,3 0 0 1 -3,3 H3 a3,3 0 0 1 -3,-3 V3 a3,3 0 0 1 3,-3 Z" fill="#2F5DA6"/><rect x="10" y="0" width="22" height="14" rx="1.5" fill="#D7DBE1"/><rect x="23" y="2.5" width="5.5" height="9" rx="1" fill="#2F5DA6"/><rect x="6" y="22" width="32" height="22" rx="2" fill="#F2F4F7"/><rect x="10" y="28" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="33" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="38" width="16" height="2" fill="#B8BEC7"/></g>
+  <rect x="333" y="265" width="190" height="52" rx="8" fill="#2A2D33" opacity="0.13"/>
+  <rect x="330" y="260" width="190" height="52" rx="8" fill="url(#grey)" stroke="#8E949D" stroke-width="1.2"/>
+  <rect x="398" y="280" width="108" height="9" rx="2" fill="#2A2D33"/>
+  <rect x="404" y="282" width="96" height="5" rx="1" fill="#2F5DA6"/>
+  <circle cx="406" cy="300" r="3.2" fill="#6D9BE0"/>
+  <rect x="486" y="296" width="20" height="8" rx="2" fill="#8E949D"/>
+  <text x="344" y="284" class="titled">DF2:</text>
+  <path d="M269,286 H324" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <path d="M525,286 H580" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <rect x="586" y="260" width="222" height="52" rx="10" fill="#FFFFFF" stroke="#6D9BE0" stroke-width="1.2"/>
+  <g transform="translate(598,269) scale(0.78)"><path d="M3,0 H37 L44,7 V41 a3,3 0 0 1 -3,3 H3 a3,3 0 0 1 -3,-3 V3 a3,3 0 0 1 3,-3 Z" fill="#2F5DA6"/><rect x="10" y="0" width="22" height="14" rx="1.5" fill="#D7DBE1"/><rect x="23" y="2.5" width="5.5" height="9" rx="1" fill="#2F5DA6"/><rect x="6" y="22" width="32" height="22" rx="2" fill="#F2F4F7"/><rect x="10" y="28" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="33" width="24" height="2" fill="#B8BEC7"/><rect x="10" y="38" width="16" height="2" fill="#B8BEC7"/></g>
+  <text x="644" y="283" class="titled">Storage3.1</text>
+  <text x="644" y="301" class="small">read-only</text>
+  <rect x="32" y="326" width="232" height="52" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="46" y="348" class="mono">DISK3=</text>
+  <text x="46" y="367" class="small">(empty)</text>
+  <rect x="333" y="331" width="190" height="52" rx="8" fill="#2A2D33" opacity="0.13"/>
+  <rect x="330" y="326" width="190" height="52" rx="8" fill="url(#grey)" stroke="#8E949D" stroke-width="1.2"/>
+  <rect x="398" y="346" width="108" height="9" rx="2" fill="#2A2D33"/>
+  <circle cx="406" cy="366" r="3.2" fill="#8E949D"/>
+  <rect x="486" y="362" width="20" height="8" rx="2" fill="#8E949D"/>
+  <text x="344" y="350" class="titled">DF3:</text>
+  <text x="344" y="367" class="small">no disk</text>
+  <rect x="586" y="326" width="222" height="52" rx="10" fill="#EAF1FB" stroke="#2F5DA6" stroke-width="1.2"/>
+  <rect x="598" y="337" width="34" height="30" rx="4" fill="#FFFFFF" stroke="#2F5DA6" stroke-width="1.2"/>
+  <rect x="603" y="342" width="14" height="6" fill="#2F5DA6"/>
+  <rect x="603" y="352" width="24" height="2" fill="#6D9BE0"/>
+  <rect x="603" y="357" width="24" height="2" fill="#6D9BE0"/>
+  <rect x="603" y="362" width="16" height="2" fill="#6D9BE0"/>
+  <text x="644" y="349" class="titled">Ram Disk  (RAM:)</text>
+  <text x="644" y="367" class="small">always there, read and write</text>
+  <rect x="32" y="398" width="776" height="44" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="425" class="mono">make run DISK="Workbench.dms" DISK1="Extras.dms" DISK2="Storage.adf"</text>
+</svg>

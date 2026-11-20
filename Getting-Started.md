@@ -1,0 +1,167 @@
+# Getting started
+
+You build Hombre from source and boot it in QEMU. One command builds
+everything and starts the machine.
+
+```sh
+git clone https://github.com/adeptum-labs/hombre.git
+cd hombre
+make run DISK="path/to/Workbench.dms" DISK1="path/to/Extras.dms"
+```
+
+## What you need
+
+A Linux PC with KVM, and these tools:
+
+| Tool | Used for |
+|---|---|
+| clang 14 or newer | Builds the UEFI loader. |
+| g++ 12 or newer | Builds the kernel and the host tests. |
+| GNU binutils with the i386pep target | Links the loader. |
+| `binutils-m68k-linux-gnu` | Assembles the 68000 programs of the test disk, for `make run`, `make check` and `make test`. |
+| GNU make | Runs the build. |
+| mtools and sgdisk | Build the boot disk image. |
+| QEMU with KVM, and OVMF at `/usr/share/OVMF` | Run Hombre. |
+| `socat` | Only for `make check` and the probe script, which type on the USB keyboard. |
+| `xdms` and `unadf` | Only for `make test-dms`. |
+
+On Debian or Ubuntu the packages are:
+
+```sh
+sudo apt install clang g++ binutils binutils-m68k-linux-gnu make \
+    mtools gdisk qemu-system-x86 ovmf socat
+```
+
+## Your Workbench disks
+
+Hombre ships no AmigaOS files. You bring your own, legally owned AmigaOS
+disks as floppy images:
+
+- **ADF**, a raw image of a floppy, or
+- **DMS**, a DiskMasher archive. Hombre unpacks it by itself.
+
+The AmigaOS 3.1 **Workbench** disk is the one to start with. Add **Extras**
+for Calculator and the other tools. Ways to get the images:
+
+- Image the original floppies you own.
+- Buy a licensed AmigaOS 3.1 package that includes the Workbench disks as
+  ADF files, such as Cloanto's Amiga Forever Plus Edition.
+
+No Kickstart ROM is needed. Hombre has its own native system libraries.
+
+No disks at hand? Run `make run` without `DISK=`. Hombre then boots a small
+test disk that the build generates, with a few test programs on it.
+
+## Build
+
+```sh
+make
+```
+
+This builds the UEFI loader, the kernel and the bootable disk image
+`build/hombre.img`.
+
+## Boot
+
+```sh
+make run DISK="path/to/Workbench.dms"
+```
+
+- `DISK=` is the floppy in **DF0:**, the boot disk. The file may be a DMS
+  archive or a raw ADF image, and its path may contain spaces.
+- `DISK1=`, `DISK2=` and `DISK3=` put disks in **DF1:** to **DF3:**. A drive
+  without a disk is empty.
+- The disks stay in their drives until the machine stops.
+
+```sh
+make run DISK="Workbench.dms" DISK1="Extras.dms"
+```
+
+![Floppy images in DF0: to DF3:](images/floppy-drives.svg)
+
+A QEMU window opens with the 256-colour **Hombre Workbench** screen and a
+HombreShell window. The shell shows what the disk's `C:Version` prints and
+then a prompt such as `1.Workbench3.1:>`.
+
+The terminal you started `make run` from shows the kernel's own messages.
+It is wired to the machine's serial port.
+
+## First steps
+
+### In the shell
+
+Type at the prompt and press Enter:
+
+```
+version
+dir
+info
+list c:
+type s:startup-sequence
+```
+
+![HombreShell running commands](images/shell.png)
+
+Write something to the Ram Disk:
+
+```
+makedir ram:work
+copy s:startup-sequence ram:work
+list ram:work
+```
+
+The [HombreShell](HombreShell) page lists every builtin, command and key.
+
+### On the Workbench
+
+```
+loadwb
+```
+
+The disk icons appear on the right. Then:
+
+1. Double-click the **Workbench3.1** disk icon, then the **Utilities**
+   drawer, then **Clock**.
+2. Double-click the **Extras3.1** disk icon, then **Tools**, then
+   **Calculator**.
+3. Hold the right mouse button to see the menus. Try
+   **Workbench > Backdrop** and **Workbench > About...**.
+4. Drag a window by its title bar. Resize it with the gadget in its
+   bottom-right corner.
+
+![Calculator started from the Extras disk](images/calculator.png)
+
+Click inside the QEMU window to give it the mouse. QEMU shows the key
+combination that releases the mouse in its title bar.
+
+To stop the machine, close the QEMU window.
+
+## Good to know
+
+- **The keyboard layout is Swedish.** Letters and digits are where you
+  expect them. On a keyboard with another layout, some characters sit on
+  other keys. For a US keyboard:
+
+  | To type | Press the key labelled |
+  |---|---|
+  | `:` | Shift + `.` |
+  | `/` | Shift + `7` |
+  | `-` | `/` |
+  | `*` | Shift + `\` |
+  | `?` | Shift + `-` |
+  | `(` and `)` | Shift + `8` and Shift + `9` |
+
+- **Floppies are read-only.** Your disk images are never changed. Use
+  `RAM:` for anything you want to write. It lives in memory and is empty
+  again after a restart.
+- **Hombre needs a USB keyboard on an xHCI controller.** `make run` sets
+  this up. Without them the window says why and the boot ends.
+- **The shell opens full screen.** Shrink it with the size gadget if you
+  want to move it. When the Workbench starts, the shell moves to the lower
+  part of the screen by itself, so the disk icons and drawers are in view.
+
+## Next
+
+- [Feature tour](Feature-Tour): what to try.
+- [Compatibility and status](Compatibility-and-Status): what runs today.
+- [Developer notes](Developer-Notes): tests, boot checks and tracing.

@@ -1,0 +1,252 @@
+# Developer notes
+
+Hombre is built to be tested. Most of its code runs on the host under
+sanitizers, the 68k translator is checked against an independent test
+suite, and headless boot checks drive the whole system through its
+keyboard and mouse.
+
+## Source layout
+
+| Directory | Contents |
+|---|---|
+| `loader/` | The UEFI loader, `BOOTX64.EFI`. |
+| `kernel/` | The kernel, `KERNEL.ELF`: memory, interrupts, the APIC timer, task switching, PCI, virtio-blk, xHCI, the real-time clock and the display. |
+| `common/` | Code shared by the kernel and the host tests: the 68k decoder and translator, the hunk loader, the DMS unpacker, the Amiga and RAM file systems, the shell. |
+| `common/libs/` | The native AmigaOS libraries: exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, version and timer.device, and the window chrome. |
+| `tests/` | The host unit tests, one program per `test_*.cpp`. |
+| `tools/` | Build and check scripts, the test disk builder and its 68000 programs, `adftool` and `elf2hunk`. |
+
+The shared sources are built twice: once for the kernel and once for the
+host, where every test program and host tool links them. That is what lets
+the libraries and the translator run under the address sanitizer.
+
+## Make targets
+
+| Target | What it does |
+|---|---|
+| `make` | Builds the loader, the kernel and the bootable disk image `build/hombre.img`. |
+| `make run` | Boots the image in QEMU with KVM. See [Getting started](Getting-Started). |
+| `make test` | Builds and runs the host unit tests. |
+| `make check` | Boots the image headless and verifies the serial output. |
+| `make check-workbench DISK=...` | Boots a real Workbench 3.1 disk and verifies it. |
+| `make test-m68k M68K_TESTS_DIR=...` | Runs the SingleStepTests/680x0 suite through the translator. |
+| `make test-dms DMS_DIR=...` | Compares Hombre's DMS unpacker with `xdms`. |
+| `make clean` | Removes `build/`. |
+
+### make run
+
+`make run` boots the image in QEMU with KVM.
+
+- Kernel messages appear on the terminal, which is wired to the serial
+  port COM1. The QEMU window shows the Workbench screen. The kernel's own
+  messages stay on the serial port.
+- The kernel gets a virtio-blk disk: the generated test disk by default,
+  or the file given as `DISK=`. The file may be a DMS archive or a raw ADF
+  image, and its path may contain spaces.
+- That disk is DF0:, the boot disk. `DISK1=`, `DISK2=` and `DISK3=` put
+  disks in DF1: to DF3:. A drive without one is empty, and the disks stay
+  in their drives until the machine stops.
+- The QEMU window's keyboard is a USB keyboard on an xHCI controller, with
+  the Swedish layout. A USB mouse sits on the same controller.
+- The serial port logs `usb:` and `shell:` lines, with each submitted line
+  as `shell: line: <text>`.
+
+## Host unit tests
+
+```sh
+make test
+```
+
+Builds and runs the host unit tests under the address and undefined
+behaviour sanitizers. There are more than fifty test programs. They cover
+the translator, the libraries, the file systems, the DMS unpacker, the
+shell, and the pure logic of the kernel drivers.
+
+`make test` builds the test disk as well, so it needs
+`binutils-m68k-linux-gnu` too.
+
+## Boot checks
+
+```sh
+make check
+```
+
+Boots the image headless and verifies the messages on the serial port.
+Each boot must show every expected marker.
+
+The main boot attaches the generated test disk. It verifies the volume, the
+root directory and the startup sequence read from it, and what its
+`C:Version` prints when the kernel runs it. A second boot puts the test
+disk in DF0: and DF1: with the other drives empty.
+
+Further boots type at the shell and move the mouse:
+
+- commands, an unknown command and the Swedish letters å, ä and ö;
+- the builtins, command history and line editing;
+- mouse events, and dragging and resizing a window;
+- preemptive tasks, signals and a task that faults;
+- timer.device and `Delay`;
+- `Run` with a background command, and `NewShell`;
+- `LoadWB`, the Workbench and a program started from its icon;
+- shell scrollback with the keyboard and the mouse wheel.
+
+The check also boots the hard cases:
+
+- a drive filled with zero bytes;
+- a test disk with a corrupt track;
+- a machine without a disk;
+- a boot with the kernel missing;
+- a boot without a framebuffer;
+- kernels that trigger a page fault, a double fault, an unexpected
+  interrupt and a task stack overflow onto its guard page, on purpose.
+
+`make check` needs `socat` for the boots that type on the USB keyboard.
+
+### The test disk
+
+The build generates a small Amiga floppy for these checks: an OFS volume
+named `HombreTest`, packed as a DMS archive. Its programs are 68000
+assembly from `tools/m68k/`: a `Version`, a test library, `mousetest`,
+`tasktest`, `timertest`, a `LoadWB` and a Workbench-started `wbtest`.
+
+On the test disk, `mousetest` opens a window and prints the mouse and
+window events it receives. It is a handy first program to try with
+`make run`.
+
+### Checking a real Workbench disk
+
+```sh
+make check-workbench DISK="path/to/Workbench.dms"
+```
+
+Boots a real Workbench 3.1 boot disk and verifies its volume, root
+directory and startup sequence, and that the disk's own `C:Version` runs
+and returns 0. More boots type commands at the shell:
+
+- the read-only commands and the builtins;
+- a session that makes, copies, renames, protects, lists and deletes files
+  on `RAM:` and sets an environment variable;
+- a second shell with `Status` and `Break`;
+- `Utilities/Clock` started in the background;
+- `LoadWB`, then Clock started by double-clicking through the Workbench3.1
+  disk and its Utilities drawer.
+
+`DISK=` is required, and the markers fit the 3.1 Workbench disk only.
+
+## Translator tests
+
+```sh
+make test-m68k M68K_TESTS_DIR=<directory>
+```
+
+Runs the 68000 cases of the
+[SingleStepTests/680x0](https://github.com/SingleStepTests/680x0) suite
+through the 68000 translator and compares the registers and memory each
+case leaves. The suite is not part of the repository: check it out
+elsewhere and give its directory. `M68K_FILES=<glob>` picks some of its
+files, for example `M68K_FILES=ADD*`.
+
+## DMS tests
+
+```sh
+make test-dms DMS_DIR=<directory>
+```
+
+Unpacks every DMS archive below the directory with both `xdms` and the
+project's own unpacker and compares the disk images and what `unadf` reads
+from them. It needs `xdms` and `unadf`.
+
+## The probe script
+
+`tools/probe_commands.sh` answers one question fast: what happens when I
+run this command?
+
+```sh
+tools/probe_commands.sh [--disk1 <disk>] <disk> "<command line>"...
+```
+
+It boots `build/hombre.img` headless once per command line, types the line
+at the shell prompt and prints what became of it: the library calls the
+program was missing, its console output and how the run ended.
+
+```sh
+tools/probe_commands.sh Workbench.dms "dir" "list c:" "utilities/clock"
+```
+
+- `<disk>` is DF0:, the boot disk. `--disk1` puts a second disk in DF1:.
+- `PROBE_SCREENSHOT=<file.ppm>` saves the screen after each line.
+- `PROBE_MOUSE="<commands>"` sends QEMU monitor commands, separated by
+  `;`, to the USB mouse once the command has started. For example
+  `"mouse_move 10 10;mouse_button 1;mouse_button 0"`.
+- Each boot runs on a private copy of the image, so a running `make run`
+  does not get in the way.
+- A boot ends when the command's end shows on the serial console, or after
+  30 seconds.
+
+The script needs `socat`.
+
+## Tracing
+
+Two build flags make the kernel talk. Change them only after `make clean`.
+
+```sh
+make clean && make KCXXEXTRA=-DHOMBRE_TRACE_NATIVES
+```
+
+logs every library call on the serial console.
+
+```sh
+make clean && make KCXXEXTRA=-DHOMBRE_M68K_TRACE
+```
+
+logs every translated 68000 block, with its address and first opcode
+words.
+
+A library call that Hombre does not have yet logs a line such as
+`gadtools: unimplemented LVO -<n>` and ends the program. That line is the
+to-do list for making a new program run.
+
+## Host tools
+
+- `adftool` (`build/tools/adftool`) is a host front end for the kernel's
+  disk image code. It unpacks a DMS archive to an ADF, shows the volume
+  name and file system, lists a directory and prints a file.
+- `elf2hunk` turns a 68000 ELF file into an Amiga hunk file. The build
+  uses it for the programs of the test disk.
+- `mkdisk` builds the test disk.
+
+## The boot sequence in detail
+
+The [How it works](How-It-Works) page has the short version. This is what
+happens step by step:
+
+1. The UEFI loader, `BOOTX64.EFI`, loads `KERNEL.ELF` from the boot disk.
+2. It builds page tables, with all memory mapped in the higher half, and
+   passes the kernel a `BootInfo` structure holding the memory map, the
+   framebuffer and the ACPI RSDP.
+3. The kernel reports on serial port COM1 and installs its own GDT, TSS
+   and IDT. A CPU exception prints a register dump on the serial port. The
+   kernel then drops the loader's identity mapping, sets up per-CPU data
+   for the boot processor and draws the `Hombre` banner on the framebuffer.
+4. It masks the legacy PICs and starts a 1000 Hz local APIC timer,
+   calibrated against the TSC. Waits halt the processor until the next
+   interrupt instead of spinning.
+5. The kernel scans the PCI bus and drives a virtio-blk disk by polling.
+   It unpacks a DMS archive natively (no compression, SIMPLE and HEAVY2),
+   mounts the OFS or FFS volume read-only and prints the volume name, the
+   root directory and `S:Startup-Sequence` on the serial port. Without a
+   disk, or with a disk it cannot read, it logs why and carries on.
+6. The kernel runs `C:Version` from the boot disk as translated 68000
+   code. A hunk loader loads it, a 68000 JIT translates it block by block
+   into x86-64 code in a write-xor-execute code region, and native exec,
+   utility and dos libraries, written in C++ under `common/libs/`, answer
+   its library calls. A library the program opens from the disk's `LIBS:`
+   loads and runs as 68000 code too. The program's output and its return
+   code appear on the serial port.
+7. The HombreShell takes over. exec runs tasks preemptively: each gets its
+   own kernel stack with a guard page, and tasks are switched at the end
+   of each 4 ms time slice, between translated blocks, outside Forbid and
+   Disable, and while a task waits. Signals, message ports, semaphores,
+   devices and timer.device work across tasks, `Delay` sleeps, and dos
+   keeps a context per process, so `Run` and each `NewShell` window run
+   their commands side by side.
