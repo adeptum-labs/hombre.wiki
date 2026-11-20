@@ -43,10 +43,10 @@ Hombre itself stays an x86-64 operating system.
    brings up multitasking, the USB keyboard and mouse, and the disk.
 4. **The floppy in DF0:** is unpacked if it is a DMS archive, and its Amiga
    volume is mounted.
-5. **The 68k translator** runs `C:Version` from the floppy. This is the
-   first Amiga program of every boot.
-6. **The desktop** is ready: HombreShell opens with a prompt, and `LoadWB`
-   brings up the Workbench.
+5. **The Startup-Sequence** runs in HombreShell, as on an Amiga: its
+   Amiga programs, `C:Version` first, run through the 68k translator.
+6. **The desktop** is ready: the Startup-Sequence's `LoadWB` brings up the
+   Workbench, and `EndCLI` closes the shell.
 
 If something is missing, Hombre says so. Without a disk, or with a disk it
 cannot read, it logs the reason and carries on.

@@ -76,8 +76,8 @@ Boots the image headless and verifies the messages on the serial port.
 Each boot must show every expected marker.
 
 The main boot attaches the generated test disk. It verifies the volume, the
-root directory and the startup sequence read from it, and what its
-`C:Version` prints when the kernel runs it. A second boot puts the test
+root directory and the startup sequence read from it, and that the shell
+runs that `S:Startup-Sequence`, whose `C:Version` prints its version. A second boot puts the test
 disk in DF0: and DF1: with the other drives empty.
 
 Further boots type at the shell and move the mouse:
@@ -120,9 +120,12 @@ window events it receives. It is a handy first program to try with
 make check-workbench DISK="path/to/Workbench.dms"
 ```
 
-Boots a real Workbench 3.1 boot disk and verifies its volume, root
-directory and startup sequence, and that the disk's own `C:Version` runs
-and returns 0. More boots type commands at the shell:
+Boots a real Workbench 3.1 boot disk and verifies its volume and root
+directory, and that its `S:Startup-Sequence` runs through: the assigns,
+`AddDataTypes`, `IPrefs`, `LoadWB` and finally `EndCLI`, which closes the
+boot shell. More boots skip the Startup-Sequence with
+`tools/boot_check.sh --no-startup`, which types Ctrl+D as soon as the
+keyboard is ready, and type commands at the shell:
 
 - the read-only commands and the builtins;
 - a session that makes, copies, renames, protects, lists and deletes files
@@ -253,7 +256,8 @@ happens step by step:
    mounts the OFS or FFS volume read-only and prints the volume name, the
    root directory and `S:Startup-Sequence` on the serial port. Without a
    disk, or with a disk it cannot read, it logs why and carries on.
-6. The kernel runs `C:Version` from the boot disk as translated 68000
+6. The boot shell runs the disk's `S:Startup-Sequence`, or `C:Version`
+   when there is none. Its commands run as translated 68000
    code. A hunk loader loads it, a 68000 JIT translates it block by block
    into x86-64 code in a write-xor-execute code region, and native exec,
    utility and dos libraries, written in C++ under `common/libs/`, answer

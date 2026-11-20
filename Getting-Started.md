@@ -79,9 +79,13 @@ make run DISK="Workbench.dms" DISK1="Extras.dms"
 
 ![Floppy images in DF0: to DF3:](images/floppy-drives.svg)
 
-A QEMU window opens with the 256-colour **Hombre Workbench** screen and a
-HombreShell window. The shell shows what the disk's `C:Version` prints and
-then a prompt such as `1.Workbench3.1:>`.
+A QEMU window opens with the 256-colour **Hombre Workbench** screen. The
+HombreShell window runs the disk's `S:Startup-Sequence`, as an Amiga does.
+The Workbench 3.1 disk's ends with `LoadWB` and `EndCLI`, so you land on
+the Workbench and the shell closes.
+
+To get the shell instead, press **Ctrl+D** while Hombre boots. That stops
+the Startup-Sequence and leaves a prompt such as `1.Workbench3.1:>`.
 
 The terminal you started `make run` from shows the kernel's own messages.
 It is wired to the machine's serial port.

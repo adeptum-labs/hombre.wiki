@@ -1,8 +1,8 @@
 # HombreShell
 
 HombreShell is Hombre's native shell. It opens at boot on the Hombre
-Workbench screen, shows what the boot disk's `C:Version` prints and gives
-you a prompt:
+Workbench screen and runs the boot disk's `S:Startup-Sequence`. When that
+ends without `EndCLI`, or Ctrl+D stops it, you get a prompt:
 
 ```
 1.Workbench3.1:>
@@ -21,6 +21,23 @@ line is its arguments.
 - Any other word is looked up in `C:` and in the directories on your
   `Path`, and runs as an Amiga program. `version` runs `C:Version`.
 - An unknown word prints `Unknown command <word>`.
+- `$name` is replaced by the variable's value, and a command in backquotes
+  by what it prints.
+- `>file`, `>>file` and `<file` send a command's output to a file, add it
+  to one, or read its input from one. `>NIL:` throws the output away.
+
+## Scripts
+
+`Execute <script>` runs a script one line at a time, as the
+`S:Startup-Sequence` runs at boot. Scripts can use:
+
+- `;` comments;
+- `IF`, `ELSE` and `ENDIF`, with `EXISTS`, `NOT`, `WARN`, `ERROR`, `FAIL`,
+  and `EQ`, `GT` or `GE`, which compare numbers with `VAL`;
+- `SKIP` and `LAB`, and `QUIT`.
+
+A script stops when a command's return code reaches the fail level, or when
+you press Ctrl+D.
 - A command whose return code reaches the fail level prints
   `<word> failed returncode <n>`. `Failat` sets the fail level.
 
@@ -100,7 +117,8 @@ memacs
   active.
 - `Ctrl+C` breaks only the command of the active window.
 - `Run`, `Status` and `Break` work across shells.
-- `EndCLI` closes a `NewShell` window. The boot shell refuses it and stays.
+- `EndCLI` closes the shell's window. In the boot shell it leaves the
+  Workbench and the other windows running.
 
 ## Keys
 
