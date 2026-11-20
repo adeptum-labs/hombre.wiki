@@ -29,6 +29,7 @@ the libraries and the translator run under the address sanitizer.
 | `make test` | Builds and runs the host unit tests. |
 | `make check` | Boots the image headless and verifies the serial output. |
 | `make check-workbench DISK=...` | Boots a real Workbench 3.1 disk and verifies it. |
+| `make check-wbpattern DISK=... DISK1=...` | Runs WBPattern from the Extras disk and checks the Workbench backdrop. |
 | `make test-m68k M68K_TESTS_DIR=...` | Runs the SingleStepTests/680x0 suite through the translator. |
 | `make test-dms DMS_DIR=...` | Compares Hombre's DMS unpacker with `xdms`. |
 | `make clean` | Removes `build/`. |
@@ -132,6 +133,17 @@ and returns 0. More boots type commands at the shell:
   disk and its Utilities drawer.
 
 `DISK=` is required, and the markers fit the 3.1 Workbench disk only.
+
+### Checking WBPattern
+
+```sh
+make check-wbpattern DISK="path/to/Workbench.dms" DISK1="path/to/Extras.dms"
+```
+
+Boots the Workbench disk with the Extras disk in DF1:, starts
+`Extras3.1:Prefs/WBPattern`, picks a preset and clicks Use, then runs
+`LoadWB`. It checks that WBPattern ends cleanly and that the Workbench
+reads the backdrop prefs it wrote.
 
 ## Translator tests
 
