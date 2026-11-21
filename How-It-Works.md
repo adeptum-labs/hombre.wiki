@@ -20,9 +20,9 @@ From the bottom up:
 - **The Hombre kernel.** A 64-bit kernel that owns the machine: memory,
   the timer, tasks, USB keyboard and mouse, the disk and the screen.
 - **The native AmigaOS libraries.** exec, dos, intuition, graphics, layers,
-  gadtools, icon, workbench, utility, version and timer.device. They offer
-  the interfaces Amiga software expects, and they keep their data in the
-  layout Amiga software expects.
+  gadtools, icon, workbench, utility, keymap, version and timer.device.
+  They offer the interfaces Amiga software expects, and they keep their
+  data in the layout Amiga software expects.
 - **Programs.** Amiga programs run through the 68k translator. Native
   programs, such as HombreShell and the Workbench desktop, call the
   libraries directly.
@@ -39,8 +39,9 @@ Hombre itself stays an x86-64 operating system.
    modern operating system.
 2. **The loader** reads the kernel, prepares memory for 64-bit mode and
    passes on what the firmware knows: the memory map and the screen.
-3. **The kernel** takes over the processor, starts a 1000 Hz timer and
-   brings up multitasking, the USB keyboard and mouse, and the disk.
+3. **The kernel** shows the splash, takes over the processor, starts a
+   1000 Hz timer and brings up multitasking, the USB keyboard and mouse,
+   and the disk. The splash's progress bar fills as it goes.
 4. **The floppy in DF0:** is unpacked if it is a DMS archive, and its Amiga
    volume is mounted.
 5. **The Startup-Sequence** runs in HombreShell, as on an Amiga: its

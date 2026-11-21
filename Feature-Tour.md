@@ -3,15 +3,31 @@
 Everything on this page runs today. The screenshots come from Hombre itself,
 booted with the AmigaOS 3.1 Workbench and Extras disks.
 
+## Booting
+
+Hombre starts with a splash. The bar under the logo fills while the kernel
+brings up memory, the timer, the boot disk and the screen.
+
+![The boot splash with its progress bar](images/splash.png)
+
+Then the Hombre Workbench screen opens and HombreShell runs the boot disk's
+`S:Startup-Sequence`, as an Amiga does. Press **Ctrl+D** while Hombre boots
+to stop the script and keep the shell prompt.
+
 ## The Workbench
 
-Type `loadwb` at the shell, as on an Amiga. The `LoadWB` command on your
-Workbench disk starts Hombre's own Workbench desktop.
+The Startup-Sequence of the Workbench 3.1 disk ends with `LoadWB` and
+`EndCLI`. The `LoadWB` command on your Workbench disk starts Hombre's own
+Workbench desktop, and the boot shell closes. At a shell prompt, type
+`loadwb` yourself.
 
 ![Workbench with the Tools drawer of the Extras disk open](images/workbench-drawers.png)
 
 - **Disks on the desktop.** Every floppy in DF0: to DF3: gets its icon, and
   so does the Ram Disk. A floppy shows the icon stored on it.
+- **Framed icons.** Every icon sits in a raised frame, as on Workbench 3.1.
+  A selected icon turns the frame inside out and shows its second image,
+  or its own image in complemented colours when it has none.
 - **Drawers.** Double-click a disk or a drawer and it opens in its own
   window, with the icons of its `.info` files.
 - **Sliders and arrows.** A drawer window scrolls over its icons with
@@ -86,10 +102,51 @@ run, and their calls into the operating system land in native code.
 Programs run side by side. Hombre multitasks preemptively, so Clock keeps
 ticking while you work in the shell or open drawers.
 
+## Preferences
+
+Three of the Preferences editors in the **Prefs** drawer of the Extras disk
+run today: Palette, WBPattern and Input. Open the drawer and double-click
+one.
+
+### Palette
+
+Palette changes the colours of the Workbench screen. Pick one of the eight
+colours, click in the colour wheel and watch the sample windows at the
+bottom.
+
+![Palette Preferences with two colours changed](images/palette.png)
+
+Click **Use** and the Workbench closes and opens again in the new colours,
+with its drawers where they were. `IPrefs`, which the Startup-Sequence
+starts, stays in the background and applies the palette.
+
+![The Workbench in the new colours](images/palette-applied.png)
+
+The whole system follows the palette, not only the programs: window title
+bars, frames and buttons, sliders and scroll arrows, the menus, and the
+screen title bar with its shading.
+
+### WBPattern
+
+WBPattern gives the Workbench a backdrop. Pick a preset pattern, or choose
+an IFF picture with **Select Picture...**, and click **Test** or **Use**.
+The backdrop changes at once.
+
+![A WBPattern preset as the Workbench backdrop](images/wbpattern.png)
+
+### Input
+
+Input opens with the built-in American keymap in its list. Its
+Double-Click Delay sets the double-click time that Intuition's
+`DoubleClick` goes by.
+
+![Input Preferences](images/input.png)
+
 ## HombreShell
 
-HombreShell is Hombre's native shell. It opens at boot with a prompt that
-shows the CLI number and the current directory, as the AmigaDOS Shell does.
+HombreShell is Hombre's native shell. It opens at boot and runs the
+Startup-Sequence. Its prompt shows the CLI number and the current
+directory, as the AmigaDOS Shell does.
 
 ![HombreShell running Version, Date, Info, Avail and Dir](images/shell.png)
 
@@ -97,6 +154,7 @@ shows the CLI number and the current directory, as the AmigaDOS Shell does.
   `Failat`, `Set`, `Get`, `UnSet`, `SetEnv`, `GetEnv`, `UnSetEnv`, `Run`,
   `NewShell` and `EndCLI`.
 - Commands from `C:` and from the directories on your `Path`.
+- AmigaDOS scripts with `Execute`, and redirection with `>`, `>>` and `<`.
 - A history of the last 16 lines, with full line editing.
 - 1024 lines of scrollback, with a proportional scroll bar, the mouse wheel
   and the keyboard.
@@ -132,10 +190,19 @@ Hombre keeps the Amiga window layout and gives it a modern finish.
 ![Close-up of the Calculator window](images/window-look.png)
 
 - A shaded title bar: blue for the active window, grey for the others.
-- Close and depth buttons shaped like the slider knobs. They turn blue
-  while you hold them.
+- Close and depth buttons shaped like the slider knobs, with the Workbench
+  3.1 symbols on them. They take the title bar's colour while you hold
+  them.
 - Rounded top corners and a soft shadow under every window.
-- Scroll arrows and sliders in the same knob style.
+- Scroll arrows and sliders in the same knob style, in borders 14 pixels
+  wide, with the 3.1 size gadget in the corner.
+- A screen title bar shaded from light to dark.
+- Colours taken from the palette. Change it with
+  [Palette](#palette) and the window look changes with it.
+
+The system images a program gets from Intuition's `sysiclass` match this
+look: the arrows, the depth, zoom, close and size symbols, and the 3.1
+checkmark and radio button.
 
 On a screen with fewer than 256 colours the windows are drawn flat instead.
 

@@ -1,8 +1,8 @@
 # Compatibility and status
 
 Hombre is in early development, and it already does real work: it boots a
-stock AmigaOS 3.1 Workbench disk, runs its commands and puts its programs
-on a Workbench desktop.
+stock AmigaOS 3.1 Workbench disk through its Startup-Sequence, runs its
+commands and puts its programs on a Workbench desktop.
 
 This page lists what runs today and where the project goes next.
 
@@ -14,14 +14,24 @@ This page lists what runs today and where the project goes next.
 |---|---|---|
 | Clock | Workbench disk, `Utilities/Clock` | The analogue clock, started from its icon or from the shell. Shows the PC's time and date. |
 | Calculator | Extras disk, `Tools/Calculator` | Started from its icon. Buttons and display work. |
+| Palette | Extras disk, `Prefs/Palette` | Colours picked with the colour wheel. Use recolours the whole system. |
+| WBPattern | Extras disk, `Prefs/WBPattern` | Preset patterns and IFF pictures. Test and Use show on the backdrop at once. |
+| Input | Extras disk, `Prefs/Input` | Opens with the American keymap. Sets the double-click time. |
+| IPrefs | Workbench disk, `C:` | Started by the Startup-Sequence. Stays in the background and applies the palette. |
 | LoadWB | Workbench disk, `C:` | Starts the Hombre Workbench desktop. |
 | Version | Workbench disk, `C:` | Runs at every boot. |
 | Dir, List, Type, Info, Assign, Date, Which, Avail, Status | Workbench disk, `C:` | The read-only commands. `Date` reads the PC's real-time clock. |
 | Copy, MakeDir, Rename, Delete, Protect, Filenote, SetDate | Workbench disk, `C:` | On `RAM:`. |
 | Wait, Break | Workbench disk, `C:` | With `Run` and several shells. |
 
-The entries from the Workbench disk are covered by boot checks that run
-against a real Workbench 3.1 disk, so they keep working as Hombre grows.
+The entries from the Workbench disk, and WBPattern, are covered by boot
+checks that run against the real 3.1 disks, so they keep working as Hombre
+grows.
+
+The Workbench disk's `S:Startup-Sequence` runs at every boot, through to
+`LoadWB` and `EndCLI`. A command in it that needs a library call Hombre
+does not have yet, such as `SetPatch`, is stopped, and the script carries
+on.
 
 Other programs may well run. If a program needs a library call that Hombre
 does not have yet, Hombre stops that program, names the call in its log and
@@ -31,11 +41,14 @@ shows this at a glance.
 ### The Workbench desktop
 
 - Disk icons for DF0: to DF3: and the Ram Disk.
+- Icons in raised frames, as on Workbench 3.1.
 - Drawer windows with icons, sliders and scroll arrows.
 - Icon drag and drop, within a window and between drawers and disks.
 - Snapshot and Unsnapshot for icons, Snapshot for windows.
 - Clean Up, Select Contents, Open Parent, Close, Redraw All, Update All.
 - Backdrop on and off.
+- Backdrop patterns and pictures from the WBPattern preferences.
+- Closing and reopening with its drawer windows when the palette changes.
 - The About requester.
 - Programs started from their icons.
 - Application windows, icons and menu items registered by programs.
@@ -55,18 +68,22 @@ See [HombreShell](HombreShell).
 | Area | Today |
 |---|---|
 | Processor | x86-64, 64-bit kernel, UEFI boot. |
+| Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 16 MB. |
-| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility and version, plus timer.device. |
+| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap and version, plus timer.device. |
 | Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |
-| Multitasking | Preemptive, with 4 ms time slices. Signals, message ports, semaphores and devices work across tasks. |
+| Multitasking | Preemptive, with 4 ms time slices. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. |
 | Disk images | ADF and DMS (uncompressed, SIMPLE and HEAVY2 tracks). |
-| File systems | OFS and FFS, read-only. A writable Ram Disk. |
+| File systems | OFS and FFS, read-only. A writable Ram Disk. File notification with `StartNotify`. |
 | Drives | DF0: to DF3:, and RAM:. |
 | Screen | 640x400 in 256 colours. |
-| Windows | Drag, live resize, depth, close, menus, requesters, shaded chrome. |
-| Gadgets | Intuition boolean gadgets, and GadTools buttons, text and number displays. |
+| Windows | Drag, live resize, depth, close, menus, requesters, shaded chrome in the colours of the palette. |
+| Gadgets | Intuition boolean, string and proportional gadgets. GadTools buttons, checkboxes, cycle, palette, slider, scroller, list view and string gadgets, and text and number displays. |
+| BOOPSI | rootclass, gadgetclass, imageclass and sysiclass are native. Classes on disk run as 68000 code. Gadget notifications arrive as `IDCMP_IDCMPUPDATE`. |
+| Preferences | `GetPrefs`, `SetPrefs` and `SetIPrefs`. The palette and pens reach the screen, the window chrome and the menus. |
 | Input | USB keyboard and USB mouse with wheel, on an xHCI controller. Swedish keyboard layout. |
+| Keymaps | keymap.library offers programs the built-in American keymap. |
 | Clock | Time and date from the PC's real-time clock. |
 | Where it runs | QEMU with KVM. |
 
@@ -80,8 +97,8 @@ here:
 - **More of the Workbench.** The remaining Workbench 3.1 menu items are
   already in the menus, ghosted, waiting to be filled in: Execute Command,
   New Drawer, Rename, Information, Delete, Leave Out and the others.
-- **More GadTools.** Buttons, text and number gadgets work. The other
-  gadget kinds already show their frames and are the natural next step.
+- **More GadTools.** Most gadget kinds work. The integer and radio button
+  kinds show their frames and are the natural next step.
 - **More of the 680x0 family.** The translator covers the 68000 today. The
   goal is classic Amiga 680x0 applications in general.
 - **PowerPC programs.** Planned: a PowerPC translator beside the 68k one,

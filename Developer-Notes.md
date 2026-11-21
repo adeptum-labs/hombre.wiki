@@ -10,11 +10,12 @@ keyboard and mouse.
 | Directory | Contents |
 |---|---|
 | `loader/` | The UEFI loader, `BOOTX64.EFI`. |
-| `kernel/` | The kernel, `KERNEL.ELF`: memory, interrupts, the APIC timer, task switching, PCI, virtio-blk, xHCI, the real-time clock and the display. |
+| `kernel/` | The kernel, `KERNEL.ELF`: memory, interrupts, the APIC timer, task switching, PCI, virtio-blk, xHCI, the real-time clock, the boot splash and the display. |
 | `common/` | Code shared by the kernel and the host tests: the 68k decoder and translator, the hunk loader, the DMS unpacker, the Amiga and RAM file systems, the shell. |
-| `common/libs/` | The native AmigaOS libraries: exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, version and timer.device, and the window chrome. |
+| `common/libs/` | The native AmigaOS libraries: exec, dos, intuition with BOOPSI and the system images, graphics, layers, gadtools, icon, workbench, utility, keymap, version and timer.device, and the window chrome. |
+| `assets/` | The splash artwork, `splash.jpg`, and the packed image the kernel carries, `splash.rle`. |
 | `tests/` | The host unit tests, one program per `test_*.cpp`. |
-| `tools/` | Build and check scripts, the test disk builder and its 68000 programs, `adftool` and `elf2hunk`. |
+| `tools/` | Build and check scripts, the test disk builder and its 68000 programs, `adftool`, `elf2hunk` and `mksplash.py`. |
 
 The shared sources are built twice: once for the kernel and once for the
 host, where every test program and host tool links them. That is what lets
@@ -34,13 +35,19 @@ the libraries and the translator run under the address sanitizer.
 | `make test-dms DMS_DIR=...` | Compares Hombre's DMS unpacker with `xdms`. |
 | `make clean` | Removes `build/`. |
 
+`make BUILD=<dir>` builds into another directory than `build/`. The boot
+checks and the probe script always read `build/`.
+
 ### make run
 
 `make run` boots the image in QEMU with KVM.
 
 - Kernel messages appear on the terminal, which is wired to the serial
-  port COM1. The QEMU window shows the Workbench screen. The kernel's own
-  messages stay on the serial port.
+  port COM1. The QEMU window shows the splash and then the Workbench
+  screen. The kernel's own messages stay on the serial port.
+- The boot image opens as a snapshot and `make run` keeps firmware
+  variables of its own. The boot checks do the same, so `make check` can
+  run while a `make run` window is open.
 - The kernel gets a virtio-blk disk: the generated test disk by default,
   or the file given as `DISK=`. The file may be a DMS archive or a raw ADF
   image, and its path may contain spaces.
@@ -102,6 +109,12 @@ The check also boots the hard cases:
   interrupt and a task stack overflow onto its guard page, on purpose.
 
 `make check` needs `socat` for the boots that type on the USB keyboard.
+
+Every boot runs `tools/boot_check.sh`. Its `--keys` option types at the
+shell and its `--mouse` option sends QEMU monitor commands, separated by
+`;`, once a marker of your choice shows. A `screendump <file>.ppm` among
+them saves the screen at that moment. The head of the script describes
+every option.
 
 ### The test disk
 
@@ -234,6 +247,12 @@ to-do list for making a new program run.
 - `elf2hunk` turns a 68000 ELF file into an Amiga hunk file. The build
   uses it for the programs of the test disk.
 - `mkdisk` builds the test disk.
+- `tools/mksplash.py` packs the splash artwork, `assets/splash.jpg`, into
+  `assets/splash.rle`: scaled to 1280 pixels across, cut to at most 128
+  colours and stored as a palette and runs of palette indices. The kernel
+  carries that file and draws the blocks of the progress bar itself. The
+  build does not call the script. Run it by hand after changing the
+  artwork. It needs Python with Pillow.
 
 ## The boot sequence in detail
 
@@ -244,10 +263,12 @@ happens step by step:
 2. It builds page tables, with all memory mapped in the higher half, and
    passes the kernel a `BootInfo` structure holding the memory map, the
    framebuffer and the ACPI RSDP.
-3. The kernel reports on serial port COM1 and installs its own GDT, TSS
-   and IDT. A CPU exception prints a register dump on the serial port. The
-   kernel then drops the loader's identity mapping, sets up per-CPU data
-   for the boot processor and draws the `Hombre` banner on the framebuffer.
+3. The kernel draws the splash on the framebuffer, reports on serial port
+   COM1 and installs its own GDT, TSS and IDT. A CPU exception prints a
+   register dump on the serial port. The kernel then drops the loader's
+   identity mapping and sets up per-CPU data for the boot processor. From
+   here on the splash's progress bar fills, step by step, until the Amiga
+   screen takes the framebuffer.
 4. It masks the legacy PICs and starts a 1000 Hz local APIC timer,
    calibrated against the TSC. Waits halt the processor until the next
    interrupt instead of spinning.
@@ -259,9 +280,9 @@ happens step by step:
 6. The boot shell runs the disk's `S:Startup-Sequence`, or `C:Version`
    when there is none. Its commands run as translated 68000
    code. A hunk loader loads it, a 68000 JIT translates it block by block
-   into x86-64 code in a write-xor-execute code region, and native exec,
-   utility and dos libraries, written in C++ under `common/libs/`, answer
-   its library calls. A library the program opens from the disk's `LIBS:`
+   into x86-64 code in a write-xor-execute code region, and the native
+   libraries, written in C++ under `common/libs/`, answer its library
+   calls. A library the program opens from the disk's `LIBS:`
    loads and runs as 68000 code too. The program's output and its return
    code appear on the serial port.
 7. The HombreShell takes over. exec runs tasks preemptively: each gets its

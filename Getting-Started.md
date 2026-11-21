@@ -79,8 +79,9 @@ make run DISK="Workbench.dms" DISK1="Extras.dms"
 
 ![Floppy images in DF0: to DF3:](images/floppy-drives.svg)
 
-A QEMU window opens with the 256-colour **Hombre Workbench** screen. The
-HombreShell window runs the disk's `S:Startup-Sequence`, as an Amiga does.
+A QEMU window opens with the splash, whose bar fills while Hombre starts.
+Then the 256-colour **Hombre Workbench** screen appears. The HombreShell
+window runs the disk's `S:Startup-Sequence`, as an Amiga does.
 The Workbench 3.1 disk's ends with `LoadWB` and `EndCLI`, so you land on
 the Workbench and the shell closes.
 
@@ -118,6 +119,9 @@ The [HombreShell](HombreShell) page lists every builtin, command and key.
 
 ### On the Workbench
 
+The Startup-Sequence brings up the Workbench by itself. If you stopped it
+with Ctrl+D, type:
+
 ```
 loadwb
 ```
@@ -132,6 +136,9 @@ The disk icons appear on the right. Then:
    **Workbench > Backdrop** and **Workbench > About...**.
 4. Drag a window by its title bar. Resize it with the gadget in its
    bottom-right corner.
+5. Open **Prefs** on the Extras3.1 disk and double-click **Palette**. Pick
+   a colour, click in the colour wheel and click **Use**. The Workbench
+   comes back in your colours.
 
 ![Calculator started from the Extras disk](images/calculator.png)
 

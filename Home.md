@@ -1,4 +1,6 @@
-# Hombre
+<p align="center">
+  <img src="images/logo.png" alt="Hombre OS" width="480">
+</p>
 
 **The Amiga experience, on a modern 64-bit PC.**
 
@@ -8,9 +10,9 @@ unmodified Amiga 68000 programs straight from real Amiga floppy images.
 
 ![The Hombre Workbench with drawers open and Clock running](images/workbench.png)
 
-Put a Workbench 3.1 disk in DF0:, type `loadwb` and double-click Clock. That
-is the real Clock from the real disk, running on an operating system written
-from scratch.
+Put a Workbench 3.1 disk in DF0:, let its Startup-Sequence bring up the
+Workbench and double-click Clock. That is the real Clock from the real disk,
+running on an operating system written from scratch.
 
 ## Why Hombre
 
@@ -19,18 +21,21 @@ from scratch.
   program and nothing on the disk.
 - **A native operating system, not an emulated one.** Hombre needs no
   Kickstart ROM. Its exec, dos, intuition, graphics, layers, gadtools, icon,
-  workbench and version libraries are written in C++ and compiled for the
-  PC. Only the Amiga program itself is translated.
+  workbench, utility, keymap and version libraries are written in C++ and
+  compiled for the PC. Only the Amiga program itself is translated.
 - **Real Amiga disks.** Hombre reads ADF and DMS floppy images as they are.
   Up to four of them sit in DF0: to DF3:, next to a writable Ram Disk.
 - **A Workbench you already know.** Open disks and drawers, drag icons,
   scroll with sliders and arrows, snapshot your layout, switch the backdrop
   on and off.
+- **Your own colours and backdrop.** The 3.1 Preferences editors run:
+  Palette recolours the whole system, and WBPattern puts a pattern or a
+  picture behind your icons.
 - **A shell that feels like home.** HombreShell has the Workbench 3.1
   builtins, runs the 3.1 `C:` commands, keeps history and scrollback, and
   opens more shell windows with `NewShell`.
-- **A fresh look.** Blue shaded title bars, rounded knob-style buttons and
-  soft shadows, on a classic 640x400 Workbench screen.
+- **A fresh look.** Shaded title bars, rounded knob-style buttons with the
+  3.1 symbols and soft shadows, on a classic 640x400 Workbench screen.
 - **A modern foundation.** A 64-bit kernel, UEFI boot, preemptive
   multitasking, and USB keyboard and mouse.
 - **Free software.** Hombre is licensed under the GNU General Public
@@ -42,6 +47,8 @@ from scratch.
 |---|---|
 | ![Calculator from the Extras disk](images/calculator.png) | ![HombreShell running Workbench 3.1 commands](images/shell.png) |
 | Calculator from the AmigaOS 3.1 Extras disk | The 3.1 `C:` commands in HombreShell |
+| ![Palette Preferences](images/palette.png) | ![The Workbench in new colours](images/palette-applied.png) |
+| Palette from the Extras disk | The Workbench in the colours it set |
 
 More pictures are in the [Feature tour](Feature-Tour).
 
@@ -64,7 +71,7 @@ today.
 
 | Page | What you find there |
 |---|---|
-| [Feature tour](Feature-Tour) | The Workbench, the shell, Amiga programs, disks and the window look, with screenshots. |
+| [Feature tour](Feature-Tour) | The boot, the Workbench, Amiga programs, Preferences, the shell, disks and the window look, with screenshots. |
 | [Getting started](Getting-Started) | What to install, how to build, and how to boot your Workbench disks. |
 | [How it works](How-It-Works) | The design in four diagrams: the stack, the boot, the translator and the disks. |
 | [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
