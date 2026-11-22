@@ -76,7 +76,7 @@ See [HombreShell](HombreShell).
 | Processor | x86-64, 64-bit kernel, UEFI boot. |
 | Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
-| Memory for Amiga programs | 16 MB. |
+| Memory for Amiga programs | 64 MB chip memory and up to 512 MB fast memory, with 32-bit addresses. |
 | Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap and version, plus timer.device, console.device and audio.device. |
 | Sound | audio.device with four Paula-style channels, played through Intel HD Audio. |
 | Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |

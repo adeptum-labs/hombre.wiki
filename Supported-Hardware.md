@@ -11,7 +11,7 @@ support yet.
 |---|---|---|
 | Processor | x86-64 (64-bit Intel or AMD) | Local APIC timer, x2APIC when present. The TSC is the clock. |
 | Firmware | UEFI | Hombre boots through its own UEFI loader. No BIOS boot. |
-| Memory | 256 MB in QEMU | Amiga programs get 16 MB of their own. |
+| Memory | 1 GB in QEMU | Amiga programs get 64 MB chip and up to 512 MB fast memory. |
 | Display | UEFI framebuffer (GOP) | 32-bit RGBX or BGRX, any resolution. |
 | Keyboard | USB keyboard on an xHCI controller | Boot-protocol HID. |
 | Mouse | USB mouse on an xHCI controller | Boot-protocol HID, with wheel. |
@@ -36,6 +36,17 @@ support yet.
 - The boot image `build/hombre.img` is a GPT disk with an EFI system
   partition. The firmware starts Hombre's loader, which loads the kernel.
 - Secure Boot is not supported: the loader is not signed.
+
+## Memory
+
+- Amiga programs get 64 MB of chip memory ("graphics mem" on the
+  Workbench) and 512 MB of fast memory ("other mem"), with 32-bit
+  addresses as on a 68020 or later Amiga.
+- On a PC with less room, fast memory shrinks in 64 MB steps; 64 MB of
+  chip memory and about 64 MB for the kernel are always needed. With
+  512 MB in QEMU, programs get 320 MB of fast memory.
+- 68000 programs that keep flags in the top byte of a pointer do not run,
+  as on an A1200 or A4000.
 
 ## Display
 
@@ -89,7 +100,7 @@ QEMU with KVM is the supported way to run Hombre:
 |---|---|
 | Machine | `q35` |
 | Processor | `-cpu host,-pdpe1gb` |
-| Memory | `-m 256M` |
+| Memory | `-m 1G` |
 | Firmware | OVMF |
 | Disks | `virtio-blk-pci` |
 | USB | `qemu-xhci` with `usb-kbd` and `usb-mouse` |
