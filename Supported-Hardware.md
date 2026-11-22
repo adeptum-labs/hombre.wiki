@@ -17,7 +17,7 @@ support yet.
 | Mouse | USB mouse on an xHCI controller | Boot-protocol HID, with wheel. |
 | Disks | virtio block devices | One per floppy drive, DF0: to DF3:. |
 | Real-time clock | PC CMOS clock | Time and date at boot. |
-| Sound | Not yet | Intel HD Audio is in the works. |
+| Sound | Intel HD Audio | 48 kHz stereo output on the first codec's output pin. |
 | Network | No | |
 
 ## Processor
@@ -67,6 +67,20 @@ support yet.
   read-only.
 - SATA, NVMe, USB storage and real floppy drives are not supported yet.
 
+## Sound
+
+- Intel High Definition Audio controllers (PCI class 04, subclass 03),
+  as on most PCs since 2004, and QEMU's `ich9-intel-hda`.
+- Hombre drives the first codec it finds. It follows the codec's widgets
+  from an output pin, preferring line out, then speaker, then headphones,
+  to an audio converter, and plays a 48 kHz 16-bit stereo stream.
+- audio.device mixes the four Amiga channels like Paula: channels 0 and
+  3 on the left, 1 and 2 on the right.
+- The controller is polled; no interrupts are used.
+- Codecs with unusual routing may stay silent; this has been tried in
+  QEMU only.
+- Older sound cards (AC97, Sound Blaster) are not supported.
+
 ## Virtual machines
 
 QEMU with KVM is the supported way to run Hombre:
@@ -79,8 +93,11 @@ QEMU with KVM is the supported way to run Hombre:
 | Firmware | OVMF |
 | Disks | `virtio-blk-pci` |
 | USB | `qemu-xhci` with `usb-kbd` and `usb-mouse` |
+| Sound | `ich9-intel-hda` with `hda-output`, through `-audiodev` |
 
-`make run` sets all of this up. `-pdpe1gb` hides 1 GiB pages from the
+`make run` sets all of this up. Its sound goes to PulseAudio or PipeWire;
+`make run AUDIODEV=alsa` (or `sdl`, or `none` for silence) picks another
+QEMU sound backend. `-pdpe1gb` hides 1 GiB pages from the
 guest: with them exposed, KVM fails with an internal error on some hosts.
 
 ## Real machines

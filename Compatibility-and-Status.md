@@ -77,7 +77,8 @@ See [HombreShell](HombreShell).
 | Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 16 MB. |
-| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap and version, plus timer.device and console.device. |
+| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap and version, plus timer.device, console.device and audio.device. |
+| Sound | audio.device with four Paula-style channels, played through Intel HD Audio. |
 | Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |
 | Multitasking | Preemptive, with 4 ms time slices. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. |
 | Disk images | ADF and DMS (uncompressed, SIMPLE and HEAVY2 tracks). |
