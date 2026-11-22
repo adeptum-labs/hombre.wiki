@@ -11,7 +11,11 @@ make run DISK="path/to/Workbench.dms" DISK1="path/to/Extras.dms"
 
 ## What you need
 
-A Linux PC with KVM, and these tools:
+A Linux PC with KVM, and these tools. The
+[Supported hardware](Supported-Hardware) page lists what Hombre itself
+needs from the machine.
+
+The tools:
 
 | Tool | Used for |
 |---|---|
@@ -175,4 +179,5 @@ To stop the machine, close the QEMU window.
 
 - [Feature tour](Feature-Tour): what to try.
 - [Compatibility and status](Compatibility-and-Status): what runs today.
+- [Supported hardware](Supported-Hardware): what Hombre runs on.
 - [Developer notes](Developer-Notes): tests, boot checks and tracing.

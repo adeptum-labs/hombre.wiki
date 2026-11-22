@@ -28,14 +28,17 @@ running on an operating system written from scratch.
 - **A Workbench you already know.** Open disks and drawers, drag icons,
   scroll with sliders and arrows, snapshot your layout, switch the backdrop
   on and off.
-- **Your own colours and backdrop.** The 3.1 Preferences editors run:
-  Palette recolours the whole system, and WBPattern puts a pattern or a
-  picture behind your icons.
+- **Your own colours, fonts and screen.** The 3.1 Preferences editors run:
+  Palette recolours the whole system, WBPattern puts a pattern or a
+  picture behind your icons, Font changes the system fonts, Pointer the
+  mouse pointer, and ScreenMode reopens the Workbench in any PAL or NTSC
+  mode.
 - **A shell that feels like home.** HombreShell has the Workbench 3.1
   builtins, runs the 3.1 `C:` commands, keeps history and scrollback, and
   opens more shell windows with `NewShell`.
 - **A fresh look.** Shaded title bars, rounded knob-style buttons with the
-  3.1 symbols and soft shadows, on a classic 640x400 Workbench screen.
+  3.1 symbols and soft shadows, and antialiased text, on a classic 640x400
+  Workbench screen in 256 colours.
 - **A modern foundation.** A 64-bit kernel, UEFI boot, preemptive
   multitasking, and USB keyboard and mouse.
 - **Free software.** Hombre is licensed under the GNU General Public
@@ -75,6 +78,7 @@ today.
 | [Getting started](Getting-Started) | What to install, how to build, and how to boot your Workbench disks. |
 | [How it works](How-It-Works) | The design in four diagrams: the stack, the boot, the translator and the disks. |
 | [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
+| [Supported hardware](Supported-Hardware) | The processor, firmware, display, input and disks Hombre needs and drives. |
 | [HombreShell](HombreShell) | Builtins, commands, keys, history and scrollback. |
 | [Developer notes](Developer-Notes) | Make targets, tests, boot checks, the probe script and tracing. |
 

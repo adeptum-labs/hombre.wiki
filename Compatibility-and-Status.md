@@ -16,8 +16,14 @@ This page lists what runs today and where the project goes next.
 | Calculator | Extras disk, `Tools/Calculator` | Started from its icon. Buttons and display work. |
 | Palette | Extras disk, `Prefs/Palette` | Colours picked with the colour wheel. Use recolours the whole system. |
 | WBPattern | Extras disk, `Prefs/WBPattern` | Preset patterns and IFF pictures. Test and Use show on the backdrop at once. |
-| Input | Extras disk, `Prefs/Input` | Opens with the American keymap. Sets the double-click time. |
-| IPrefs | Workbench disk, `C:` | Started by the Startup-Sequence. Stays in the background and applies the palette. |
+| Input | Extras disk, `Prefs/Input` | Opens with the American keymap. Sets the double-click time; its double-click test works. |
+| Font | Extras disk, `Prefs/Font` | Sets the Workbench icon font, the system default font and the screen font. |
+| Pointer | Extras disk, `Prefs/Pointer` | Edits the mouse pointer. Test and Use change the real pointer. |
+| ScreenMode | Extras disk, `Prefs/ScreenMode` | Lists the PAL and NTSC modes. Use reopens the Workbench in the chosen mode, size and number of colours. |
+| Overscan | Extras disk, `Prefs/Overscan` | Lists the NTSC and PAL monitors with their sizes. |
+| Locale | Extras disk, `Prefs/Locale` | The world map and time zones. Countries and languages need the Locale disk. |
+| KeyShow | Extras disk, `Tools/KeyShow` | Shows the keymap and the keys as they are pressed. |
+| IPrefs | Workbench disk, `C:` | Started by the Startup-Sequence. Stays in the background and applies the palette, fonts, pointer and screen mode. |
 | LoadWB | Workbench disk, `C:` | Starts the Hombre Workbench desktop. |
 | Version | Workbench disk, `C:` | Runs at every boot. |
 | Dir, List, Type, Info, Assign, Date, Which, Avail, Status | Workbench disk, `C:` | The read-only commands. `Date` reads the PC's real-time clock. |
@@ -71,21 +77,22 @@ See [HombreShell](HombreShell).
 | Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 16 MB. |
-| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap and version, plus timer.device. |
+| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap and version, plus timer.device and console.device. |
 | Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |
 | Multitasking | Preemptive, with 4 ms time slices. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. |
 | Disk images | ADF and DMS (uncompressed, SIMPLE and HEAVY2 tracks). |
 | File systems | OFS and FFS, read-only. A writable Ram Disk. File notification with `StartNotify`. |
 | Drives | DF0: to DF3:, and RAM:. |
-| Screen | 640x400 in 256 colours. |
+| Screens | Every standard PAL and NTSC mode: Low, High and Super-High Res, plain and laced, in up to 256 colours, each scaled to fill the display. The Workbench opens in NTSC High Res Laced, 640x400 in 256 colours, and ScreenMode prefs switches it. HAM and Extra-Half-Brite modes are known but not drawn as such yet. |
+| Fonts | topaz and Hasklig are built in. Hasklig is antialiased on 256-colour screens. Fonts on disk open as well. |
 | Windows | Drag, live resize, depth, close, menus, requesters, shaded chrome in the colours of the palette. |
 | Gadgets | Intuition boolean, string and proportional gadgets. GadTools buttons, checkboxes, cycle, palette, slider, scroller, list view and string gadgets, and text and number displays. |
 | BOOPSI | rootclass, gadgetclass, imageclass and sysiclass are native. Classes on disk run as 68000 code. Gadget notifications arrive as `IDCMP_IDCMPUPDATE`. |
-| Preferences | `GetPrefs`, `SetPrefs` and `SetIPrefs`. The palette and pens reach the screen, the window chrome and the menus. |
+| Preferences | `GetPrefs`, `SetPrefs` and `SetIPrefs`. The palette, pens, fonts, mouse pointer and screen mode IPrefs passes on reach the screen, the window chrome, the menus and the Workbench. |
 | Input | USB keyboard and USB mouse with wheel, on an xHCI controller. Swedish keyboard layout. |
-| Keymaps | keymap.library offers programs the built-in American keymap. |
+| Keymaps | keymap.library and console.device offer programs the built-in American keymap, with its Alt characters and dead keys. Programs get raw and vanilla key events. |
 | Clock | Time and date from the PC's real-time clock. |
-| Where it runs | QEMU with KVM. |
+| Where it runs | QEMU with KVM. See [Supported hardware](Supported-Hardware). |
 
 ## What comes next
 
