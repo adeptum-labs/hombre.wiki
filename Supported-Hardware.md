@@ -12,7 +12,7 @@ support yet.
 | Processor | x86-64 (64-bit Intel or AMD) | Local APIC timer, x2APIC when present. The TSC is the clock. |
 | Firmware | UEFI | Hombre boots through its own UEFI loader. No BIOS boot. |
 | Memory | 1 GB in QEMU | Amiga programs get 64 MB chip and up to 512 MB fast memory. 16 and 24-bit screens live in fast memory; a mode whose screen would take more than a quarter of it is not offered. |
-| Display | UEFI framebuffer (GOP) | 32-bit RGBX or BGRX; Hombre picks the largest monitor-shaped mode at boot. |
+| Display | UEFI framebuffer (GOP) | 32-bit RGBX or BGRX, in the resolution the firmware set up. |
 | Keyboard | USB keyboard on an xHCI controller | Boot-protocol HID. |
 | Mouse | USB mouse on an xHCI controller | Boot-protocol HID, with wheel. |
 | Floppies | virtio block devices | One per floppy drive, DF0: to DF3:. |
@@ -53,9 +53,8 @@ support yet.
 
 - Hombre draws into the framebuffer UEFI sets up through the Graphics
   Output Protocol, in 32-bit RGBX or BGRX pixels.
-- At boot the loader switches the firmware to its largest mode shaped
-  like a monitor, 5:4 to 21:9; square and other odd sizes some firmware
-  lists are passed over. In QEMU that is 2560x1600.
+- Hombre keeps the resolution the firmware set up: 1280x800 in QEMU, and
+  on most PCs the monitor's own.
 - Every Amiga screen mode fills the largest 16:10 area of the framebuffer,
   centred.
 - HOMBRE modes have square pixels: the mode of the framebuffer's size is

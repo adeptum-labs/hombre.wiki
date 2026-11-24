@@ -156,9 +156,10 @@ of them. Each comes in 8-bit (256 colours), 16-bit and 24-bit, as
 
 ![The Workbench in HOMBRE:800x600 24bit](images/hombre-mode.png)
 
-- **Square pixels.** Hombre boots in the largest resolution the monitor
-  offers. A HOMBRE mode of that size is shown pixel for pixel; any other
-  is scaled to fit with its shape kept and black bars beside it.
+- **Square pixels.** Hombre keeps the resolution the firmware set up,
+  1280x800 in QEMU and usually the monitor's own on a PC. A HOMBRE mode of
+  that size is shown pixel for pixel; any other is scaled to fit with its
+  shape kept and black bars beside it.
 - **The whole system in true colour.** Windows, menus, requesters, icons,
   shadows and text draw on 16 and 24-bit screens; antialiased text blends
   real colours there.
