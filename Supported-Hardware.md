@@ -55,6 +55,10 @@ support yet.
   Output Protocol, in 32-bit RGBX or BGRX pixels.
 - Hombre keeps the resolution the firmware set up: 1280x800 in QEMU, and
   on most PCs the monitor's own.
+- On the Bochs VGA adapter of QEMU's standard display and VirtualBox, a
+  HOMBRE screen switches the display to its own size, so QEMU's window
+  follows ScreenMode; Amiga screens switch it back. A size the adapter's
+  video memory cannot hold is scaled into the firmware's resolution.
 - Every Amiga screen mode fills the largest 16:10 area of the framebuffer,
   centred.
 - HOMBRE modes have square pixels: the mode of the framebuffer's size is

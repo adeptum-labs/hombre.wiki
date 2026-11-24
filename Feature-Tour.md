@@ -159,7 +159,8 @@ of them. Each comes in 8-bit (256 colours), 16-bit and 24-bit, as
 - **Square pixels.** Hombre keeps the resolution the firmware set up,
   1280x800 in QEMU and usually the monitor's own on a PC. A HOMBRE mode of
   that size is shown pixel for pixel; any other is scaled to fit with its
-  shape kept and black bars beside it.
+  shape kept and black bars beside it. In QEMU and VirtualBox the display
+  instead takes each HOMBRE screen's own size.
 - **The whole system in true colour.** Windows, menus, requesters, icons,
   shadows and text draw on 16 and 24-bit screens; antialiased text blends
   real colours there.
