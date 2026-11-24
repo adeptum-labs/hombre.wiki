@@ -151,7 +151,7 @@ Beside the Amiga's own modes, ScreenMode lists the modes of the HOMBRE
 monitor: 800x600, 1024x768, 1280x1024, 1600x1200, 1280x720, 1366x768,
 1600x900, 1920x1080, 2560x1440, 3840x2160, 1280x800, 1440x900, 1680x1050,
 1920x1200 and 2560x1600, plus the monitor's own size when it is not one
-of them, each listed once, as `HOMBRE:1920x1080`. The Colors slider
+of them, each listed once with its shape, as `HOMBRE:1920x1080 (16:9)`. The Colors slider
 picks the depth: up to 256 colours gives an 8-bit screen, up to 65536 a
 16-bit one, and more a 24-bit one. CyberGraphX programs ask for a depth
 and get a mode of that format, such as `HOMBRE:1920x1080 24bit`.
