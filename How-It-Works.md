@@ -42,8 +42,10 @@ Hombre itself stays an x86-64 operating system.
 3. **The kernel** shows the splash, takes over the processor, starts a
    1000 Hz timer and brings up multitasking, the USB keyboard and mouse,
    and the disk. The splash's progress bar fills as it goes.
-4. **The floppy in DF0:** is unpacked if it is a DMS archive, and its Amiga
-   volume is mounted.
+4. **The disks** are found: the floppy in DF0: is unpacked if it is a DMS
+   archive and its Amiga volume mounted, and every hard disk's partitions
+   are mounted. The boot volume is the one with the highest boot priority,
+   the floppy counting as 5.
 5. **The Startup-Sequence** runs in HombreShell, as on an Amiga: its
    Amiga programs, `C:Version` first, run through the 68k translator.
 6. **The desktop** is ready: the Startup-Sequence's `LoadWB` brings up the
@@ -106,9 +108,16 @@ its own.
 - QEMU hands each disk image to Hombre as a small disk. The kernel reads
   it, unpacks it if it is a DMS archive and mounts the OFS or FFS volume
   inside.
-- The images are attached read-only. Hombre never changes your disks.
-- The Ram Disk is a volume that lives in memory. It is the place for
-  everything written: `T:`, `ENV:` and your own files.
+- The floppy images are attached read-only. Hombre never changes them.
+- Hard disks come from virtio, SATA or NVMe. The kernel finds the Amiga
+  partitions on each: an RDB at the start of the disk, or inside an MBR or
+  GPT partition. Each partition becomes a drive, DH0: and on, read and
+  written through a block cache shared by the whole disk.
+- The same disks are units of `scsi.device`, through the same cache, so
+  tools such as HDToolBox see them as an Amiga would see a SCSI disk. A
+  unit covers only the part of a disk that belongs to the Amiga.
+- The Ram Disk is a volume that lives in memory, the place for `T:` and
+  `ENV:`.
 - dos gives every volume and drive its AmigaDOS name, so `DF0:`,
   `Workbench3.1:`, `SYS:`, `C:` and `RAM:` work in the shell, on the
   Workbench and inside Amiga programs.

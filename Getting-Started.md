@@ -95,6 +95,45 @@ the Startup-Sequence and leaves a prompt such as `1.Workbench3.1:>`.
 The terminal you started `make run` from shows the kernel's own messages.
 It is wired to the machine's serial port.
 
+## Hard disks
+
+A hard disk image gives you a disk that keeps what you write. Make one with
+`mkhdf`, the build's hard disk tool:
+
+```sh
+make build/tools/mkhdf
+build/tools/mkhdf --size 128 dh0.hdf "path/to/Workbench.dms"
+make run HDF=dh0.hdf
+```
+
+That disk has one bootable partition, DH0:, with a copy of the Workbench
+disk on it, so Hombre boots from the hard disk. Give `mkhdf` more floppies
+for more partitions, DH1: and on.
+
+```sh
+build/tools/mkhdf --size 128 --empty FFS Work work.hdf
+make run DISK="Workbench.dms" HDF=work.hdf
+```
+
+That one is an empty FFS partition named Work, next to the Workbench
+floppy in DF0:.
+
+- `HDF=` is the first hard disk, `HDF1=` to `HDF3=` the others. Each is an
+  RDB-partitioned disk or a bare DOS volume, the formats WinUAE uses as
+  well.
+- Hombre writes to the image file. Add `HDF_SNAPSHOT=1` to keep every write
+  in QEMU and leave the file as it was.
+- `HDF_BUS=ahci` puts the disks on the SATA controller and `HDF_BUS=nvme`
+  on NVMe controllers. `HDF_SECTOR=4096` gives the NVMe disks 4096 byte
+  sectors.
+- With a floppy in DF0: and a bootable partition, the higher boot priority
+  wins. The floppy counts as 5.
+- `build/tools/adftool ls dh0.hdf` and `adftool cat dh0.hdf <file>` read
+  the first partition from the host.
+
+HDToolBox from the Install disk works on these disks. Start it from the
+`HDTools` drawer.
+
 ## First steps
 
 ### In the shell
@@ -166,9 +205,9 @@ To stop the machine, close the QEMU window.
   | `?` | Shift + `-` |
   | `(` and `)` | Shift + `8` and Shift + `9` |
 
-- **Floppies are read-only.** Your disk images are never changed. Use
-  `RAM:` for anything you want to write. It lives in memory and is empty
-  again after a restart.
+- **Floppies are read-only.** Your floppy images are never changed. Write
+  to a [hard disk](#hard-disks) to keep your files, or to `RAM:`, which
+  lives in memory and is empty again after a restart.
 - **Hombre needs a USB keyboard on an xHCI controller.** `make run` sets
   this up. Without them the window says why and the boot ends.
 - **The shell opens full screen.** Shrink it with the size gadget if you

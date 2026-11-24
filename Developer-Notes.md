@@ -10,8 +10,8 @@ keyboard and mouse.
 | Directory | Contents |
 |---|---|
 | `loader/` | The UEFI loader, `BOOTX64.EFI`. |
-| `kernel/` | The kernel, `KERNEL.ELF`: memory, interrupts, the APIC timer, task switching, PCI, virtio-blk, xHCI, the real-time clock, the boot splash and the display. |
-| `common/` | Code shared by the kernel and the host tests: the 68k decoder and translator, the hunk loader, the DMS unpacker, the Amiga and RAM file systems, the shell. |
+| `kernel/` | The kernel, `KERNEL.ELF`: memory, interrupts, the APIC timer, task switching, PCI, virtio-blk, AHCI, NVMe, xHCI, HD Audio, the real-time clock, the boot splash and the display. |
+| `common/` | Code shared by the kernel and the host tests: the 68k decoder and translator, the hunk loader, the DMS unpacker, the RDB and PC partition readers, the block cache, the Amiga file system reader and writer, the RAM file system, the SCSI emulation and the shell. |
 | `common/libs/` | The native AmigaOS libraries: exec, dos, intuition with BOOPSI and the system images, graphics, layers, gadtools, icon, workbench, utility, keymap, version and timer.device, and the window chrome. |
 | `assets/` | The splash artwork, `splash.jpg`, and the packed image the kernel carries, `splash.rle`. |
 | `tests/` | The host unit tests, one program per `test_*.cpp`. |
@@ -54,6 +54,11 @@ checks and the probe script always read `build/`.
 - That disk is DF0:, the boot disk. `DISK1=`, `DISK2=` and `DISK3=` put
   disks in DF1: to DF3:. A drive without one is empty, and the disks stay
   in their drives until the machine stops.
+- `HDF=` and `HDF1=` to `HDF3=` attach hard disk images, written in
+  place; `HDF_SNAPSHOT=1` keeps the writes in QEMU instead. With `HDF=`
+  and no `DISK=`, DF0: stays empty and Hombre boots from the hard disk.
+  `HDF_BUS=ahci` or `HDF_BUS=nvme` moves the disks from virtio to SATA or
+  NVMe, and `HDF_SECTOR=4096` gives the NVMe disks 4096 byte sectors.
 - The QEMU window's keyboard is a USB keyboard on an xHCI controller, with
   the Swedish layout. A USB mouse sits on the same controller.
 - The serial port logs `usb:` and `shell:` lines, with each submitted line
@@ -96,7 +101,12 @@ Further boots type at the shell and move the mouse:
 - timer.device and `Delay`;
 - `Run` with a background command, and `NewShell`;
 - `LoadWB`, the Workbench and a program started from its icon;
-- shell scrollback with the keyboard and the mouse wheel.
+- shell scrollback with the keyboard and the mouse wheel;
+- hard disks: the test disk as a partition of a generated hard disk image
+  beside the floppy, then booting from it alone, writing a file from the
+  shell and reading it back on the host with `adftool`. The same boot runs
+  with the disk on SATA, on NVMe, on NVMe with 4096 byte sectors, and in a
+  GPT partition of a 4096 byte sector NVMe disk.
 
 The check also boots the hard cases:
 
@@ -243,7 +253,13 @@ to-do list for making a new program run.
 
 - `adftool` (`build/tools/adftool`) is a host front end for the kernel's
   disk image code. It unpacks a DMS archive to an ADF, shows the volume
-  name and file system, lists a directory and prints a file.
+  name and file system, lists a directory and prints a file. Given a hard
+  disk image, it reads the first Amiga partition.
+- `mkhdf` (`build/tools/mkhdf`) makes RDB hard disk images. Each floppy it
+  is given becomes a partition holding the floppy's files, the first one
+  bootable. `--empty OFS|FFS <name>` adds an empty partition, `--size <MiB>`
+  grows the last partition to that disk size, and `--gpt4k` puts the disk
+  in a GPT on a disk with 4096 byte sectors.
 - `elf2hunk` turns a 68000 ELF file into an Amiga hunk file. The build
   uses it for the programs of the test disk.
 - `mkdisk` builds the test disk.
@@ -272,11 +288,14 @@ happens step by step:
 4. It masks the legacy PICs and starts a 1000 Hz local APIC timer,
    calibrated against the TSC. Waits halt the processor until the next
    interrupt instead of spinning.
-5. The kernel scans the PCI bus and drives a virtio-blk disk by polling.
-   It unpacks a DMS archive natively (no compression, SIMPLE and HEAVY2),
-   mounts the OFS or FFS volume read-only and prints the volume name, the
-   root directory and `S:Startup-Sequence` on the serial port. Without a
-   disk, or with a disk it cannot read, it logs why and carries on.
+5. The kernel scans the PCI bus and drives the virtio-blk floppies by
+   polling. It unpacks a DMS archive natively (no compression, SIMPLE and
+   HEAVY2), mounts the OFS or FFS volume read-only and prints the volume
+   name, the root directory and `S:Startup-Sequence` on the serial port.
+   Without a disk, or with a disk it cannot read, it logs why and carries
+   on. Then it opens the hard disks on virtio, AHCI and NVMe, reads their
+   MBR, GPT and RDB, mounts each Amiga partition through a block cache and
+   logs every disk, unit and partition as `hd<n>:` lines.
 6. The boot shell runs the disk's `S:Startup-Sequence`, or `C:Version`
    when there is none. Its commands run as translated 68000
    code. A hunk loader loads it, a 68000 JIT translates it block by block

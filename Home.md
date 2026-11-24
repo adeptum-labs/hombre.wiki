@@ -25,6 +25,10 @@ running on an operating system written from scratch.
   compiled for the PC. Only the Amiga program itself is translated.
 - **Real Amiga disks.** Hombre reads ADF and DMS floppy images as they are.
   Up to four of them sit in DF0: to DF3:, next to a writable Ram Disk.
+- **Hard disks you can write to.** RDB-partitioned hard disk images, and
+  Amiga partitions on a PC disk, mount as DH0: and on, on virtio, SATA or
+  NVMe. Save your work, boot from the hard disk, and partition it with
+  HDToolBox from the 3.1 Install disk.
 - **A Workbench you already know.** Open disks and drawers, drag icons,
   scroll with sliders and arrows, snapshot your layout, switch the backdrop
   on and off.
@@ -52,6 +56,8 @@ running on an operating system written from scratch.
 | Calculator from the AmigaOS 3.1 Extras disk | The 3.1 `C:` commands in HombreShell |
 | ![Palette Preferences](images/palette.png) | ![The Workbench in new colours](images/palette-applied.png) |
 | Palette from the Extras disk | The Workbench in the colours it set |
+| ![HDToolBox with the hard disk](images/hdtoolbox.png) | ![Two HombreShell windows](images/two-shells.png) |
+| HDToolBox from the Install disk, with the hard disk | Two shells side by side |
 
 More pictures are in the [Feature tour](Feature-Tour).
 

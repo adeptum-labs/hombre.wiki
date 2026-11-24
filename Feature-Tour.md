@@ -1,7 +1,8 @@
 # Feature tour
 
 Everything on this page runs today. The screenshots come from Hombre itself,
-booted with the AmigaOS 3.1 Workbench and Extras disks.
+booted with the AmigaOS 3.1 Workbench and Extras disks and a hard disk
+image with one empty partition, Work.
 
 ## Booting
 
@@ -24,7 +25,8 @@ Workbench desktop, and the boot shell closes. At a shell prompt, type
 ![Workbench with the Tools drawer of the Extras disk open](images/workbench-drawers.png)
 
 - **Disks on the desktop.** Every floppy in DF0: to DF3: gets its icon, and
-  so does the Ram Disk. A floppy shows the icon stored on it.
+  so does every hard disk partition and the Ram Disk. A disk shows the icon
+  stored on it.
 - **Framed icons.** Every icon sits in a raised frame, as on Workbench 3.1.
   A selected icon turns the frame inside out and shows its second image,
   or its own image in complemented colours when it has none.
@@ -39,7 +41,7 @@ Workbench desktop, and the boot shell closes. At a shell prompt, type
 - **Snapshot.** Snapshot keeps the place of an icon, or the position, size
   and scroll of a drawer window, in the `.info` file. Unsnapshot puts an
   icon back on the grid. Floppies are read-only, so a snapshot sticks for
-  icons and drawers on the Ram Disk.
+  icons and drawers on hard disk partitions and the Ram Disk.
 - **Start programs.** Double-click a program icon and it starts with a
   proper Workbench startup message, as Amiga programs expect.
 - **Move, resize, reorder.** Drag a window by its title bar, resize it live
@@ -79,7 +81,8 @@ a depth button, a size gadget and scroll bars. Pick it again to go back.
 ![The About Workbench requester](images/about-workbench.png)
 
 Requesters are real Intuition requesters. Programs that call
-`EasyRequest` get the same.
+`EasyRequest` get the same, and so do programs that build their own with
+`Request`, such as the help of HDToolBox.
 
 ## Amiga programs
 
@@ -104,9 +107,9 @@ ticking while you work in the shell or open drawers.
 
 ## Preferences
 
-Three of the Preferences editors in the **Prefs** drawer of the Extras disk
-run today: Palette, WBPattern and Input. Open the drawer and double-click
-one.
+The Preferences editors live in the **Prefs** drawer of the Extras disk.
+Palette, WBPattern, Input, Font, Pointer, ScreenMode, Overscan and Locale
+run today. Open the drawer and double-click one.
 
 ### Palette
 
@@ -168,7 +171,7 @@ commands on its own.
 The full list of commands and keys is on the [HombreShell](HombreShell)
 page.
 
-## Disks
+## Floppy disks
 
 ![Floppy images in DF0: to DF3:](images/floppy-drives.svg)
 
@@ -180,8 +183,48 @@ page.
 - **Ram Disk.** `RAM:` is always there and can be written. `Copy`,
   `MakeDir`, `Rename`, `Delete`, `Protect`, `Filenote` and `SetDate` work on
   it. `T:` and `ENV:` live there, as on a real Workbench.
-- **AmigaDOS paths.** `DF0:`, `RAM:`, `SYS:`, `C:`, `LIBS:`, `S:`, volume
-  names such as `Workbench3.1:` and your own assigns all work.
+- **AmigaDOS paths.** `DF0:`, `DH0:`, `RAM:`, `SYS:`, `C:`, `LIBS:`, `S:`,
+  volume names such as `Workbench3.1:` and your own assigns all work.
+
+## Hard disks
+
+Hombre mounts hard disks as an Amiga does: every partition of a Rigid Disk
+Block (RDB) becomes a drive, DH0: and on, with its own icon on the
+Workbench.
+
+- **Hard disk images.** `make run HDF=dh0.hdf` attaches an HDF: an
+  RDB-partitioned disk, or a single bare DOS volume, the formats WinUAE
+  uses as well. `HDF1=` to `HDF3=` add more. `mkhdf` makes a new one, with
+  partitions filled from floppies or empty. See
+  [Getting started](Getting-Started#hard-disks).
+- **PC disks.** On a disk with an MBR, partitions of type 0x30 or 0x76 are
+  searched for an RDB; on a GPT disk, every partition is. Partitions of
+  other systems are never touched.
+- **Read and write.** OFS and FFS partitions with 512 byte blocks can be
+  written: `Copy`, `MakeDir`, `Rename`, `Delete`, Prefs that save to
+  `ENVARC:`, Workbench snapshots and your own programs. Blocks are read as
+  they are needed, through a cache. A new file, directory, name or comment
+  is on the disk when the call that made it returns, and the data of a
+  file when the file is closed.
+- **Boot from the hard disk.** Without a floppy in DF0:, Hombre boots from
+  the bootable partition with the highest boot priority. A floppy in DF0:
+  counts as priority 5, as on an Amiga, so it still wins over a partition
+  of priority 0.
+- **SATA and NVMe.** Besides virtio disks, Hombre drives SATA disks through
+  AHCI and NVMe drives, with 512 or 4096 byte sectors.
+
+### HDToolBox
+
+The disks are units of `scsi.device`, so HDToolBox from the 3.1 Install
+disk finds them. It reads the drive and its partitions and shows its help.
+
+![HDToolBox listing the hard disk](images/hdtoolbox.png)
+
+![The help requester of HDToolBox](images/hdtoolbox-help.png)
+
+HDToolBox may partition a disk that already has an RDB, a disk that is
+still blank, and an MBR partition of an Amiga type. Disks with any other
+data stay out of its reach. New partitions mount after a restart.
 
 ## The window look
 

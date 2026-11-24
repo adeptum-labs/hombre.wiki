@@ -23,11 +23,12 @@ This page lists what runs today and where the project goes next.
 | Overscan | Extras disk, `Prefs/Overscan` | Lists the NTSC and PAL monitors with their sizes. |
 | Locale | Extras disk, `Prefs/Locale` | The world map and time zones. Countries and languages need the Locale disk. |
 | KeyShow | Extras disk, `Tools/KeyShow` | Shows the keymap and the keys as they are pressed. |
+| HDToolBox | Install disk, `HDTools/HDToolBox` | Lists the hard disks through scsi.device, shows their partitions and its help. |
 | IPrefs | Workbench disk, `C:` | Started by the Startup-Sequence. Stays in the background and applies the palette, fonts, pointer and screen mode. |
 | LoadWB | Workbench disk, `C:` | Starts the Hombre Workbench desktop. |
 | Version | Workbench disk, `C:` | Runs at every boot. |
 | Dir, List, Type, Info, Assign, Date, Which, Avail, Status | Workbench disk, `C:` | The read-only commands. `Date` reads the PC's real-time clock. |
-| Copy, MakeDir, Rename, Delete, Protect, Filenote, SetDate | Workbench disk, `C:` | On `RAM:`. |
+| Copy, MakeDir, Rename, Delete, Protect, Filenote, SetDate | Workbench disk, `C:` | On `RAM:` and on hard disk partitions. |
 | Wait, Break | Workbench disk, `C:` | With `Run` and several shells. |
 
 The entries from the Workbench disk, and WBPattern, are covered by boot
@@ -46,7 +47,7 @@ shows this at a glance.
 
 ### The Workbench desktop
 
-- Disk icons for DF0: to DF3: and the Ram Disk.
+- Disk icons for DF0: to DF3:, the hard disk partitions and the Ram Disk.
 - Icons in raised frames, as on Workbench 3.1.
 - Drawer windows with icons, sliders and scroll arrows.
 - Icon drag and drop, within a window and between drawers and disks.
@@ -77,13 +78,15 @@ See [HombreShell](HombreShell).
 | Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 64 MB chip memory and up to 512 MB fast memory, with 32-bit addresses. |
-| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap and version, plus timer.device, console.device and audio.device. |
+| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap and version, plus timer.device, console.device, audio.device and scsi.device. |
 | Sound | audio.device with four Paula-style channels, played through Intel HD Audio. |
 | Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |
 | Multitasking | Preemptive, with 4 ms time slices. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. |
-| Disk images | ADF and DMS (uncompressed, SIMPLE and HEAVY2 tracks). |
-| File systems | OFS and FFS, read-only. A writable Ram Disk. File notification with `StartNotify`. |
-| Drives | DF0: to DF3:, and RAM:. |
+| Disk images | ADF and DMS floppies (uncompressed, SIMPLE and HEAVY2 tracks). Hard disk images (HDF) with an RDB or a bare DOS volume. |
+| Hard disks | Up to eight disks on virtio, SATA (AHCI) or NVMe, with 512 or 4096 byte sectors. Partitions from an RDB on the whole disk, in MBR partitions of type 0x30 or 0x76, or in GPT partitions. |
+| File systems | OFS and FFS. Read-only on floppies; read and written on hard disk partitions with 512 byte blocks. DIRCACHE volumes mount read-only; long-name volumes (`DOS\6` and `DOS\7`) are not read yet. A writable Ram Disk. File notification with `StartNotify`. |
+| Drives | DF0: to DF3:, up to eight hard disk partitions as DH0: and on, and RAM:. The boot volume is the one with the highest boot priority. |
+| Requesters | `EasyRequest`, `AutoRequest` and `Request` with its boolean gadgets. |
 | Screens | Every standard PAL and NTSC mode: Low, High and Super-High Res, plain and laced, in up to 256 colours, each scaled to fill the display. The Workbench opens in NTSC High Res Laced, 640x400 in 256 colours, and ScreenMode prefs switches it. HAM and Extra-Half-Brite modes are known but not drawn as such yet. |
 | Fonts | topaz and Hasklig are built in. Hasklig is antialiased on 256-colour screens. Fonts on disk open as well. |
 | Windows | Drag, live resize, depth, close, menus, requesters, shaded chrome in the colours of the palette. |
@@ -114,9 +117,10 @@ here:
   Hombre itself stays an x86-64 operating system.
 - **MorphOS interfaces.** Compatibility with the MorphOS programming
   interfaces is a goal next to AmigaOS compatibility.
-- **Real machines.** Booting on real x86-64 PCs is a goal. Disk images
-  reach Hombre through a virtual disk today, which is why QEMU is the place
-  to run it for now.
+- **Real machines.** Booting on real x86-64 PCs is a goal. Hombre has
+  drivers for SATA and NVMe disks, tested in QEMU so far.
+- **Writable floppies.** Floppies stay read-only for now. The writer the
+  hard disks use can write them back too.
 - **Native software.** Amiga programs and native x86-64 programs side by
   side, on the same libraries.
 

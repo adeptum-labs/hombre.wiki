@@ -15,7 +15,8 @@ support yet.
 | Display | UEFI framebuffer (GOP) | 32-bit RGBX or BGRX, any resolution. |
 | Keyboard | USB keyboard on an xHCI controller | Boot-protocol HID. |
 | Mouse | USB mouse on an xHCI controller | Boot-protocol HID, with wheel. |
-| Disks | virtio block devices | One per floppy drive, DF0: to DF3:. |
+| Floppies | virtio block devices | One per floppy drive, DF0: to DF3:. |
+| Hard disks | virtio, SATA through AHCI, NVMe | 512 or 4096 byte sectors. Amiga partitions on the whole disk, in an MBR or in a GPT. |
 | Real-time clock | PC CMOS clock | Time and date at boot. |
 | Sound | Intel HD Audio | 48 kHz stereo output on the first codec's output pin. |
 | Network | No | |
@@ -76,7 +77,25 @@ support yet.
   `make run` attaches one per `DISK=`, `DISK1=`, `DISK2=` and `DISK3=`.
 - Hombre reads ADF and DMS images in them, with OFS and FFS file systems,
   read-only.
-- SATA, NVMe, USB storage and real floppy drives are not supported yet.
+- Hard disks reach Hombre in three ways, up to eight disks in all:
+  - virtio block devices, as `make run` attaches `HDF=` to `HDF3=`;
+  - SATA disks on an AHCI controller (PCI class 01, subclass 06). Every
+    port with an ATA disk is used; ATAPI drives and port multipliers are
+    skipped. A disk needs 48-bit addressing;
+  - NVMe drives (PCI class 01, subclass 08), every active namespace.
+- Both 512 and 4096 byte sectors work. Hombre always shows the Amiga 512
+  byte blocks and reads and writes the larger sectors whole.
+- Amiga partitions are found as an Amiga or a PC with AROS or Amithlon
+  finds them: an RDB, or a bare DOS volume, at the start of the whole
+  disk; an RDB inside an MBR partition of type 0x30 or 0x76; an RDB inside
+  a GPT partition.
+- A disk or partition without an Amiga RDB is never written. A disk with
+  a PC partition table shows HDToolBox only its Amiga partitions; a blank
+  disk can be partitioned.
+- The drivers poll; no interrupts are used. They wait for the firmware to
+  hand the SATA controller over, reset links that are down and time out
+  disks that stop answering.
+- USB storage and real floppy drives are not supported yet.
 
 ## Sound
 
@@ -102,7 +121,7 @@ QEMU with KVM is the supported way to run Hombre:
 | Processor | `-cpu host,-pdpe1gb` |
 | Memory | `-m 1G` |
 | Firmware | OVMF |
-| Disks | `virtio-blk-pci` |
+| Disks | `virtio-blk-pci` for floppies; for hard disks `virtio-blk-pci`, the q35 SATA controller or `nvme` |
 | USB | `qemu-xhci` with `usb-kbd` and `usb-mouse` |
 | Sound | `ich9-intel-hda` with `hda-output`, through `-audiodev` |
 
@@ -115,8 +134,10 @@ guest: with them exposed, KVM fails with an internal error on some hosts.
 
 Booting on real x86-64 PCs is a goal, not tested yet. A PC with UEFI, a
 USB keyboard and mouse on an xHCI controller and a GOP framebuffer has
-what Hombre needs to start, but its disks are not reachable yet: Hombre
-has no drivers for SATA, NVMe or USB storage.
+what Hombre needs to start. Its SATA and NVMe disks can hold the Amiga
+partitions Hombre mounts and boots from: an RDB written to the whole disk,
+or into a GPT partition or an MBR partition of type 0x30 or 0x76. The
+drivers have been tested in QEMU only so far.
 
 ## See also
 
