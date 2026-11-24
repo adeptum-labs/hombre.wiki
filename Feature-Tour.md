@@ -145,6 +145,29 @@ Double-Click Delay sets the double-click time that Intuition's
 
 ![Input Preferences](images/input.png)
 
+### HOMBRE screen modes
+
+Beside the Amiga's own modes, ScreenMode lists the modes of the HOMBRE
+monitor: 800x600, 1024x768, 1280x1024, 1600x1200, 1280x720, 1366x768,
+1600x900, 1920x1080, 2560x1440, 3840x2160, 1280x800, 1440x900, 1680x1050,
+1920x1200 and 2560x1600, plus the monitor's own size when it is not one
+of them. Each comes in 8-bit (256 colours), 16-bit and 24-bit, as
+`HOMBRE:1920x1080 24bit` and so on.
+
+![The Workbench in HOMBRE:800x600 24bit](images/hombre-mode.png)
+
+- **Square pixels.** Hombre boots in the largest resolution the monitor
+  offers. A HOMBRE mode of that size is shown pixel for pixel; any other
+  is scaled to fit with its shape kept and black bars beside it.
+- **The whole system in true colour.** Windows, menus, requesters, icons,
+  shadows and text draw on 16 and 24-bit screens; antialiased text blends
+  real colours there.
+- **CyberGraphX programs.** cybergraphics.library finds the modes, locks
+  a screen's bitmap for a program to write into, and moves pixel arrays
+  in RGB, ARGB, RGBA, grey and palette formats.
+
+![A CyberGraphX test program's gradient on a 24-bit screen](images/cgxtest.png)
+
 ## HombreShell
 
 HombreShell is Hombre's native shell. It opens at boot and runs the
