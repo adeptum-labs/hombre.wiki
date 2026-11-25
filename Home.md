@@ -87,6 +87,7 @@ today.
 | [Supported hardware](Supported-Hardware) | The processor, firmware, display, input and disks Hombre needs and drives. |
 | [The kernel](Kernel) | What the kernel does and what data it keeps: boot hand-off, memory, the timer, tasks, devices and faults. |
 | [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs and floppy swaps. |
+| [Resource tracking](Resource-Tracking) | What Hombre gives back when a program ends or is ended. |
 | [HombreShell](HombreShell) | Builtins, commands, keys, history and scrollback. |
 | [Developer notes](Developer-Notes) | Make targets, tests, boot checks, the probe script and tracing. |
 

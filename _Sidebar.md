@@ -11,6 +11,7 @@
 
 - [The kernel](Kernel)
 - [System monitor](System-Monitor)
+- [Resource tracking](Resource-Tracking)
 - [HombreShell](HombreShell)
 - [Developer notes](Developer-Notes)
 

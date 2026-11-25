@@ -102,6 +102,7 @@ See [HombreShell](HombreShell).
 | Keymaps | keymap.library and console.device offer programs the built-in American keymap, with its Alt characters and dead keys. Programs get raw and vanilla key events. |
 | Clock | Time and date from the PC's real-time clock. |
 | System monitor | F12 opens a monitor outside the Amiga system: processor and memory use, tasks with registers, suspend, end and reboot, and floppy swaps in DF0: to DF3:, with mouse or keyboard. Other processor cores are listed but not started. |
+| Resource tracking | A program's files, locks and windows are closed when it ends. Ending it from the system monitor frees its memory too. See [Resource tracking](Resource-Tracking). |
 | Where it runs | QEMU with KVM. See [Supported hardware](Supported-Hardware). |
 
 ## What comes next
@@ -111,8 +112,8 @@ here:
 
 - **More programs.** Every library call that is added lets more Amiga
   software run.
-- **More of the Workbench.** Show, View By and Format Disk are still
-  ghosted, and the Icons menu works on one icon at a time.
+- **More of the Workbench.** View By and Format Disk are still ghosted,
+  and the Icons menu works on one icon at a time.
 - **More GadTools.** Most gadget kinds work. The radio button kind shows
   its frame and is the natural next step.
 - **More of the 680x0 family.** The translator covers the 68000 today. The

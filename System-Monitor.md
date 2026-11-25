@@ -81,8 +81,13 @@ task gets the processor. The monitor still opens, and shows which task it is.
 
 - **Suspend** (`S`) holds a task where it is. **Resume**, the same key, lets
   it go on.
-- **End** (`K`) stops the selected program. The boot shell stays and only its
-  command ends.
+- **End** (`K`) stops the selected program, whatever state it is in, also
+  one a crash has damaged. Its windows close and the memory it took is given
+  back. See [Resource tracking](Resource-Tracking).
+- **End** on a shell stops only the command it runs, a whole script
+  included, and the shell stays. At the prompt it closes the shell, as
+  `EndCLI` does. The close gadget of a shell window does the same, once the
+  running command is done.
 - **Reboot** (`R`) restarts the machine.
 
 Suspend, End and Reboot ask first. Click **OK** or press `Y` to go ahead;
@@ -160,7 +165,9 @@ The monitor uses the system's mouse pointer, the one Pointer Preferences set.
 
 ## Limits
 
-- Ending a task leaves the semaphores it owns locked and its windows open.
+- Ending a task leaves the semaphores it owns locked. Some of what a
+  program takes is [not tracked](Resource-Tracking#what-is-not-tracked).
+- The Workbench cannot be ended while it runs no program code.
 - A program that loops inside the native libraries can be seen, but only
   **Reboot** helps.
 - While a task holds `Forbid`, listing files and swapping disks wait until it

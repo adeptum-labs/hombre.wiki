@@ -62,13 +62,24 @@ items work today:
 | Menu | Items |
 |---|---|
 | Workbench | Backdrop, Execute Command..., Redraw All, Update All, Last Message, About..., Quit |
-| Window | New Drawer, Open Parent, Close, Update, Select Contents, Clean Up, Snapshot (Window, All) |
+| Window | New Drawer, Open Parent, Close, Update, Select Contents, Clean Up, Snapshot (Window, All), Show (Only Icons, All Files) |
 | Icons | Open, Copy, Rename..., Information..., Snapshot, Unsnapshot, Leave Out, Put Away, Delete..., Empty Trash |
 | Tools | ResetWB |
 
-Show, View By and Format Disk are in the menus too and are shown ghosted
-until they are filled in. An item of the Icons menu works on the one
-selected icon.
+View By and Format Disk are in the menus too and are shown ghosted until
+they are filled in. An item of the Icons menu works on the one selected
+icon.
+
+### Show All Files
+
+![The disk window showing all files](images/show-all.png)
+
+**Window > Show > All Files** also shows the files and drawers that have no
+icon of their own, with default icons, in rows across the window. They open,
+drag, copy, rename and delete like any other. **Only Icons** hides them
+again. A drawer opens the way its icon says, or the way the window it came
+from shows, and **Snapshot** keeps the setting. **Snapshot > All** leaves
+these files without icons.
 
 ### Files and drawers
 
@@ -86,11 +97,14 @@ Floppies are read-only, so try these on a hard disk or the Ram Disk.
 
 ### Information
 
-![The Information window of MultiView](images/information.png)
+![The Information window of Clock](images/information.png)
 
-**Information** shows a file's size, blocks and date, and saves its
-protection bits and comment. For the icon it saves the stack, the default
-tool of a project and the tool types.
+**Information** is laid out as on Workbench 3.1: the name and type above the
+icon, blocks, bytes and stack beside it, and the protection bits as check
+boxes. It saves the protection bits and the comment, and for the icon the
+stack, the default tool of a project and the tool types. **Del** and the
+line under the list wake up once a tool type is selected. For a disk it
+shows the blocks, the free space and whether the disk can be written.
 
 ### Backdrop on, backdrop off
 
