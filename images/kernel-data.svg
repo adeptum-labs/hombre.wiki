@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 692" width="840" height="692" role="img" aria-labelledby="t d">
+  <title id="t">The kernel's main data structures</title>
+  <desc id="d">Nine groups of data: the processor tables, memory bookkeeping and time, set at boot; the scheduler, the task stacks and the Amiga memory, written by tasks; the input queues and the monitor, written by the timer interrupt; and the disks.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .titled { font-size: 14px; font-weight: 700; fill: #4A4F57; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .chip { font-size: 12.5px; font-weight: 600; fill: #2F5DA6; }
+  .chipr { font-size: 12.5px; font-weight: 600; fill: #9A3330; }
+  .label { font-size: 12px; font-weight: 600; fill: #2F5DA6; }
+  .labelr { font-size: 12px; font-weight: 600; fill: #9A3330; }
+  .labelg { font-size: 12px; font-weight: 600; fill: #4A4F57; }
+  .num { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+  .tag { font-size: 10px; font-weight: 700; fill: #8E949D; letter-spacing: 1px; }
+  .ghost { font-size: 14px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="knob" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F2F4F7"/><stop offset="1" stop-color="#B8BEC7"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="690" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">What the kernel keeps</text>
+  <text x="32" y="70" class="sub">The main tables and their limits. The colour says who writes them.</text>
+  <rect x="32" y="88" width="96" height="26" rx="13" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
+  <text x="80.0" y="105.5" class="small" text-anchor="middle">set at boot</text>
+  <rect x="138" y="88" width="124" height="26" rx="13" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1"/>
+  <text x="200.0" y="105.5" class="chip" text-anchor="middle">written by tasks</text>
+  <rect x="272" y="88" width="206" height="26" rx="13" fill="#FBECEB" stroke="#E0605A" stroke-width="1"/>
+  <text x="375.0" y="105.5" class="chipr" text-anchor="middle">written by the timer interrupt</text>
+  <text x="32" y="136" class="band">PROCESSOR, MEMORY AND TIME</text>
+  <text x="32" y="308" class="band">TASKS AND PROGRAMS</text>
+  <text x="32" y="480" class="band">DEVICES</text>
+  <rect x="35" y="151" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c1"><rect x="32" y="146" width="246" height="138" rx="10"/></clipPath>
+  <g clip-path="url(#c1)">
+  <rect x="32" y="146" width="246" height="138" fill="#FFFFFF"/>
+  <rect x="32" y="146" width="246" height="28" fill="url(#grey)"/>
+  </g>
+  <rect x="32" y="146" width="246" height="138" rx="10" fill="none" stroke="#8E949D" stroke-width="1.2"/>
+  <circle cx="47" cy="160" r="5.5" fill="url(#knob)" stroke="#8E949D" stroke-width="0.8"/>
+  <text x="60" y="165" class="titled">Processor tables</text>
+  <text x="46" y="198" class="body">GDT: code, data and a TSS</text>
+  <text x="46" y="218" class="body">IDT with 256 gates</text>
+  <text x="46" y="238" class="body">4 interrupt stacks of 32 KiB</text>
+  <text x="46" y="258" class="body">Processor list, up to 64</text>
+  <rect x="300" y="151" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c2"><rect x="297" y="146" width="246" height="138" rx="10"/></clipPath>
+  <g clip-path="url(#c2)">
+  <rect x="297" y="146" width="246" height="138" fill="#FFFFFF"/>
+  <rect x="297" y="146" width="246" height="28" fill="url(#blue)"/>
+  </g>
+  <rect x="297" y="146" width="246" height="138" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.2"/>
+  <circle cx="312" cy="160" r="5.5" fill="url(#knob)" stroke="#2F5DA6" stroke-width="0.8"/>
+  <text x="325" y="165" class="title">Memory</text>
+  <text x="311" y="198" class="body">2 bits for each physical page</text>
+  <text x="311" y="218" class="body">Heap free list</text>
+  <text x="311" y="238" class="body">16 device mappings</text>
+  <text x="311" y="258" class="body">Page tables</text>
+  <rect x="565" y="151" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c3"><rect x="562" y="146" width="246" height="138" rx="10"/></clipPath>
+  <g clip-path="url(#c3)">
+  <rect x="562" y="146" width="246" height="138" fill="#FFFFFF"/>
+  <rect x="562" y="146" width="246" height="28" fill="url(#red)"/>
+  </g>
+  <rect x="562" y="146" width="246" height="138" rx="10" fill="none" stroke="#9A3330" stroke-width="1.2"/>
+  <circle cx="577" cy="160" r="5.5" fill="url(#knob)" stroke="#9A3330" stroke-width="0.8"/>
+  <text x="590" y="165" class="title">Time</text>
+  <text x="576" y="198" class="body">TSC rate, measured once</text>
+  <text x="576" y="218" class="body">Tick count</text>
+  <text x="576" y="238" class="body">Slice over flag</text>
+  <text x="576" y="258" class="body">Load of the last 1000 ticks</text>
+  <rect x="35" y="323" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c4"><rect x="32" y="318" width="246" height="138" rx="10"/></clipPath>
+  <g clip-path="url(#c4)">
+  <rect x="32" y="318" width="246" height="138" fill="#FFFFFF"/>
+  <rect x="32" y="318" width="246" height="28" fill="url(#blue)"/>
+  </g>
+  <rect x="32" y="318" width="246" height="138" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.2"/>
+  <circle cx="47" cy="332" r="5.5" fill="url(#knob)" stroke="#2F5DA6" stroke-width="0.8"/>
+  <text x="60" y="337" class="title">Scheduler and stacks</text>
+  <text x="46" y="370" class="body">32 slots: task, priority, state</text>
+  <text x="46" y="390" class="body">68000 registers of each task</text>
+  <text x="46" y="410" class="body">Saved stack pointer of each</text>
+  <text x="46" y="430" class="body">Sleep deadlines</text>
+  <rect x="300" y="323" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c5"><rect x="297" y="318" width="246" height="138" rx="10"/></clipPath>
+  <g clip-path="url(#c5)">
+  <rect x="297" y="318" width="246" height="138" fill="#FFFFFF"/>
+  <rect x="297" y="318" width="246" height="28" fill="url(#blue)"/>
+  </g>
+  <rect x="297" y="318" width="246" height="138" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.2"/>
+  <circle cx="312" cy="332" r="5.5" fill="url(#knob)" stroke="#2F5DA6" stroke-width="0.8"/>
+  <text x="325" y="337" class="title">Translator</text>
+  <text x="311" y="370" class="body">2 MiB of translated code</text>
+  <text x="311" y="390" class="body">Block table: 8192 entries</text>
+  <text x="311" y="410" class="body">Up to 4094 native calls</text>
+  <text x="311" y="430" class="body">Starts over when full</text>
+  <rect x="565" y="323" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c6"><rect x="562" y="318" width="246" height="138" rx="10"/></clipPath>
+  <g clip-path="url(#c6)">
+  <rect x="562" y="318" width="246" height="138" fill="#FFFFFF"/>
+  <rect x="562" y="318" width="246" height="28" fill="url(#blue)"/>
+  </g>
+  <rect x="562" y="318" width="246" height="138" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.2"/>
+  <circle cx="577" cy="332" r="5.5" fill="url(#knob)" stroke="#2F5DA6" stroke-width="0.8"/>
+  <text x="590" y="337" class="title">Amiga memory</text>
+  <text x="576" y="370" class="body">ExecBase, tasks, ports and</text>
+  <text x="576" y="390" class="body">libraries, as on an Amiga</text>
+  <text x="576" y="410" class="body">Free lists of chip and fast</text>
+  <text x="576" y="430" class="body">Forbid and Disable counts</text>
+  <rect x="35" y="495" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c7"><rect x="32" y="490" width="246" height="138" rx="10"/></clipPath>
+  <g clip-path="url(#c7)">
+  <rect x="32" y="490" width="246" height="138" fill="#FFFFFF"/>
+  <rect x="32" y="490" width="246" height="28" fill="url(#red)"/>
+  </g>
+  <rect x="32" y="490" width="246" height="138" rx="10" fill="none" stroke="#9A3330" stroke-width="1.2"/>
+  <circle cx="47" cy="504" r="5.5" fill="url(#knob)" stroke="#9A3330" stroke-width="0.8"/>
+  <text x="60" y="509" class="title">Input</text>
+  <text x="46" y="542" class="body">Key queue: 16 reports</text>
+  <text x="46" y="562" class="body">Mouse queue: 32 reports</text>
+  <text x="46" y="582" class="body">Then, per shell:</text>
+  <text x="46" y="602" class="body">64 typed bytes</text>
+  <rect x="300" y="495" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c8"><rect x="297" y="490" width="246" height="138" rx="10"/></clipPath>
+  <g clip-path="url(#c8)">
+  <rect x="297" y="490" width="246" height="138" fill="#FFFFFF"/>
+  <rect x="297" y="490" width="246" height="28" fill="url(#blue)"/>
+  </g>
+  <rect x="297" y="490" width="246" height="138" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.2"/>
+  <circle cx="312" cy="504" r="5.5" fill="url(#knob)" stroke="#2F5DA6" stroke-width="0.8"/>
+  <text x="325" y="509" class="title">Disks</text>
+  <text x="311" y="542" class="body">4 floppy volumes, in memory</text>
+  <text x="311" y="562" class="body">8 hard disks, 8 volumes</text>
+  <text x="311" y="582" class="body">8 scsi.device units</text>
+  <text x="311" y="602" class="body">Cache: 4096 sectors a disk</text>
+  <rect x="565" y="495" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c9"><rect x="562" y="490" width="246" height="138" rx="10"/></clipPath>
+  <g clip-path="url(#c9)">
+  <rect x="562" y="490" width="246" height="138" fill="#FFFFFF"/>
+  <rect x="562" y="490" width="246" height="28" fill="url(#red)"/>
+  </g>
+  <rect x="562" y="490" width="246" height="138" rx="10" fill="none" stroke="#9A3330" stroke-width="1.2"/>
+  <circle cx="577" cy="504" r="5.5" fill="url(#knob)" stroke="#9A3330" stroke-width="0.8"/>
+  <text x="590" y="509" class="title">System monitor</text>
+  <text x="576" y="542" class="body">Snapshot of tasks and memory</text>
+  <text x="576" y="562" class="body">Two bitmaps of 640 x 400</text>
+  <text x="576" y="582" class="body">64 log lines, waiting</text>
+  <text x="576" y="602" class="body">One pending request</text>
+  <text x="32" y="664" class="small">The system monitor reads all of this from inside the timer interrupt. It changes nothing but its own data and its requests.</text>
+</svg>

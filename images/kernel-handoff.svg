@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560" role="img" aria-labelledby="t d">
+  <title id="t">The hand-off from the loader to the kernel</title>
+  <desc id="d">The loader reads the kernel, leaves the firmware, builds page tables and writes a BootInfo structure. The kernel receives its address, checks it and replaces the firmware's processor tables with its own.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .titled { font-size: 14px; font-weight: 700; fill: #4A4F57; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .chip { font-size: 12.5px; font-weight: 600; fill: #2F5DA6; }
+  .chipr { font-size: 12.5px; font-weight: 600; fill: #9A3330; }
+  .label { font-size: 12px; font-weight: 600; fill: #2F5DA6; }
+  .labelr { font-size: 12px; font-weight: 600; fill: #9A3330; }
+  .labelg { font-size: 12px; font-weight: 600; fill: #4A4F57; }
+  .num { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+  .tag { font-size: 10px; font-weight: 700; fill: #8E949D; letter-spacing: 1px; }
+  .ghost { font-size: 14px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="knob" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F2F4F7"/><stop offset="1" stop-color="#B8BEC7"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="558" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">From the loader to the kernel</text>
+  <text x="32" y="70" class="sub">The loader leaves the firmware behind and passes on one structure.</text>
+  <rect x="35" y="101" width="216" height="222" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c1"><rect x="32" y="96" width="216" height="222" rx="10"/></clipPath>
+  <g clip-path="url(#c1)">
+  <rect x="32" y="96" width="216" height="222" fill="#FFFFFF"/>
+  <rect x="32" y="96" width="216" height="28" fill="url(#dark)"/>
+  </g>
+  <rect x="32" y="96" width="216" height="222" rx="10" fill="none" stroke="#2A2D33" stroke-width="1.2"/>
+  <circle cx="48" cy="110" r="9" fill="#FFFFFF" opacity="0.28"/>
+  <text x="48" y="114.5" class="num" text-anchor="middle">1</text>
+  <text x="64" y="115" class="title">Loader</text>
+  <text x="46" y="146" class="body">Reads KERNEL.ELF and copies</text>
+  <text x="46" y="164" class="body">it to physical address 1 MiB.</text>
+  <text x="46" y="182" class="body">Finds the framebuffer and</text>
+  <text x="46" y="200" class="body">the ACPI tables.</text>
+  <text x="46" y="218" class="body">Takes the memory map and</text>
+  <text x="46" y="236" class="body">leaves the firmware.</text>
+  <text x="46" y="254" class="body">Builds the page tables.</text>
+  <rect x="46" y="280" width="103" height="26" rx="13" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
+  <text x="97.5" y="297.5" class="small" text-anchor="middle">BOOTX64.EFI</text>
+  <rect x="279" y="101" width="304" height="222" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c2"><rect x="276" y="96" width="304" height="222" rx="10"/></clipPath>
+  <g clip-path="url(#c2)">
+  <rect x="276" y="96" width="304" height="222" fill="#FFFFFF"/>
+  <rect x="276" y="96" width="304" height="28" fill="url(#grey)"/>
+  </g>
+  <rect x="276" y="96" width="304" height="222" rx="10" fill="none" stroke="#8E949D" stroke-width="1.2"/>
+  <circle cx="292" cy="110" r="9" fill="#4A4F57" opacity="0.55"/>
+  <text x="292" y="114.5" class="num" text-anchor="middle">2</text>
+  <text x="308" y="115" class="titled">BootInfo, 80 bytes</text>
+  <text x="290" y="146" class="mono">magic, version</text>
+  <text x="566" y="146" class="small" text-anchor="end">"HOMBRE", 1</text>
+  <path d="M290,153 H566" fill="none" stroke="#E6E8EC" stroke-width="1" stroke-linecap="round"/>
+  <text x="290" y="168" class="mono">regions[]</text>
+  <text x="566" y="168" class="small" text-anchor="end">the memory map</text>
+  <path d="M290,175 H566" fill="none" stroke="#E6E8EC" stroke-width="1" stroke-linecap="round"/>
+  <text x="290" y="190" class="mono">fb</text>
+  <text x="566" y="190" class="small" text-anchor="end">the framebuffer</text>
+  <path d="M290,197 H566" fill="none" stroke="#E6E8EC" stroke-width="1" stroke-linecap="round"/>
+  <text x="290" y="212" class="mono">rsdp_phys</text>
+  <text x="566" y="212" class="small" text-anchor="end">the ACPI tables</text>
+  <path d="M290,219 H566" fill="none" stroke="#E6E8EC" stroke-width="1" stroke-linecap="round"/>
+  <text x="290" y="234" class="mono">direct_map_base</text>
+  <text x="566" y="234" class="small" text-anchor="end">where RAM is mapped</text>
+  <path d="M290,241 H566" fill="none" stroke="#E6E8EC" stroke-width="1" stroke-linecap="round"/>
+  <text x="290" y="256" class="mono">kernel_phys_start</text>
+  <text x="566" y="256" class="small" text-anchor="end">the kernel image</text>
+  <text x="290" y="278" class="mono">kernel_phys_end</text>
+  <rect x="611" y="101" width="200" height="222" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <clipPath id="c3"><rect x="608" y="96" width="200" height="222" rx="10"/></clipPath>
+  <g clip-path="url(#c3)">
+  <rect x="608" y="96" width="200" height="222" fill="#FFFFFF"/>
+  <rect x="608" y="96" width="200" height="28" fill="url(#blue)"/>
+  </g>
+  <rect x="608" y="96" width="200" height="222" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.2"/>
+  <circle cx="624" cy="110" r="9" fill="#FFFFFF" opacity="0.28"/>
+  <text x="624" y="114.5" class="num" text-anchor="middle">3</text>
+  <text x="640" y="115" class="title">Kernel</text>
+  <text x="622" y="146" class="body">Checks the structure.</text>
+  <text x="622" y="164" class="body">Draws the splash.</text>
+  <text x="622" y="182" class="body">Loads its own GDT, TSS</text>
+  <text x="622" y="200" class="body">and IDT.</text>
+  <text x="622" y="218" class="body">Removes the lower half of</text>
+  <text x="622" y="236" class="body">the address space.</text>
+  <rect x="622" y="280" width="100" height="26" rx="13" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1"/>
+  <text x="672.0" y="297.5" class="chip" text-anchor="middle">KERNEL.ELF</text>
+  <path d="M254,207 H268" fill="none" stroke="#4A4F57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M586,207 H600" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <text x="32" y="356" class="band">THE PROCESSOR AT THE JUMP</text>
+  <rect x="32" y="368" width="776" height="44" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="395" class="mono">CR3 = the new page tables</text>
+  <text x="270" y="395" class="mono">RSP = top of a 64 KiB stack</text>
+  <text x="509" y="395" class="mono">RDI = BootInfo</text>
+  <text x="650" y="395" class="mono">interrupts off</text>
+  <path d="M252,380 V400" fill="none" stroke="#D7DBE1" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M491,380 V400" fill="none" stroke="#D7DBE1" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M632,380 V400" fill="none" stroke="#D7DBE1" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="32" y="446" class="band">THE PAGE TABLES THE LOADER BUILT</text>
+  <rect x="32" y="458" width="248" height="74" rx="10" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="46" y="482" class="ghost">Identity map</text>
+  <text x="46" y="501" class="monos">address = physical address</text>
+  <rect x="46" y="509" width="167" height="16" rx="8" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
+  <text x="129.5" y="520.5" class="tag" text-anchor="middle">REMOVED BY THE KERNEL</text>
+  <rect x="296" y="458" width="248" height="74" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="310" y="482" class="titled">Direct map</text>
+  <text x="310" y="501" class="monos">0xFFFF800000000000 + physical</text>
+  <rect x="310" y="509" width="87" height="16" rx="8" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
+  <text x="353.5" y="520.5" class="tag" text-anchor="middle">ALL OF RAM</text>
+  <rect x="560" y="458" width="248" height="74" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="574" y="482" class="titled">Kernel window</text>
+  <text x="574" y="501" class="monos">0xFFFFFFFF80000000 + physical</text>
+  <rect x="574" y="509" width="102" height="16" rx="8" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
+  <text x="625.0" y="520.5" class="tag" text-anchor="middle">FIRST 64 MIB</text>
+</svg>

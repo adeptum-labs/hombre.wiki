@@ -131,5 +131,6 @@ included. The result goes to the PC's framebuffer.
 
 ## Want the details?
 
-The [Developer notes](Developer-Notes) page has the boot sequence step by
-step, the source layout and the test suites.
+The [kernel](Kernel) page says what the kernel does and what data it
+keeps. The [Developer notes](Developer-Notes) page has the boot sequence
+step by step, the source layout and the test suites.

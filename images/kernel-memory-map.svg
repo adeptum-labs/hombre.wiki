@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 640" width="840" height="640" role="img" aria-labelledby="t d">
+  <title id="t">The kernel's memory map</title>
+  <desc id="d">The upper half of the address space holds the direct map of all physical memory, a window for device registers, a window the translated code runs from, the task stacks and the kernel image. The lower half is unmapped. Physical pages go to the kernel heap, the Amiga memory, the code region, the task stacks, the disk images and caches and the drivers.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .titled { font-size: 14px; font-weight: 700; fill: #4A4F57; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .chip { font-size: 12.5px; font-weight: 600; fill: #2F5DA6; }
+  .chipr { font-size: 12.5px; font-weight: 600; fill: #9A3330; }
+  .label { font-size: 12px; font-weight: 600; fill: #2F5DA6; }
+  .labelr { font-size: 12px; font-weight: 600; fill: #9A3330; }
+  .labelg { font-size: 12px; font-weight: 600; fill: #4A4F57; }
+  .num { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+  .tag { font-size: 10px; font-weight: 700; fill: #8E949D; letter-spacing: 1px; }
+  .ghost { font-size: 14px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="knob" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F2F4F7"/><stop offset="1" stop-color="#B8BEC7"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="638" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">Where everything lives</text>
+  <text x="32" y="70" class="sub">One address space, shared by the kernel, the libraries and every program.</text>
+  <text x="32" y="112" class="band">VIRTUAL ADDRESSES</text>
+  <text x="482" y="112" class="band">PHYSICAL PAGES GO TO</text>
+  <rect x="35" y="129" width="404" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="124" width="404" height="62" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="46" y="147" class="label">Kernel window</text>
+  <text x="422" y="147" class="monos" text-anchor="end">0xFFFFFFFF80000000</text>
+  <text x="46" y="169" class="small">The first 64 MiB of RAM. The kernel image is at +1 MiB.</text>
+  <rect x="35" y="209" width="404" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="204" width="404" height="62" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="46" y="227" class="label">Task stacks</text>
+  <text x="422" y="227" class="monos" text-anchor="end">0xFFFFC10000000000</text>
+  <text x="46" y="249" class="small">32 places. 64 KiB each, above an unmapped guard page.</text>
+  <rect x="35" y="279" width="404" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="274" width="404" height="62" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <text x="46" y="297" class="labelr">Translated code</text>
+  <text x="422" y="297" class="monos" text-anchor="end">0xFFFFC08000000000</text>
+  <text x="46" y="319" class="small">2 MiB of x86-64 code. Read-only and executable.</text>
+  <rect x="35" y="349" width="404" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="344" width="404" height="62" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="367" class="labelg">Device registers</text>
+  <text x="422" y="367" class="monos" text-anchor="end">0xFFFFC00000000000</text>
+  <text x="46" y="389" class="small">16 pages of 2 MiB. Uncached, never executable.</text>
+  <rect x="35" y="429" width="404" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="424" width="404" height="62" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="46" y="447" class="label">Direct map</text>
+  <text x="422" y="447" class="monos" text-anchor="end">0xFFFF800000000000</text>
+  <text x="46" y="469" class="small">All physical memory, at this address plus its own.</text>
+  <circle cx="225.0" cy="198" r="1.8" fill="#8E949D"/>
+  <circle cx="234.0" cy="198" r="1.8" fill="#8E949D"/>
+  <circle cx="243.0" cy="198" r="1.8" fill="#8E949D"/>
+  <circle cx="225.0" cy="418" r="1.8" fill="#8E949D"/>
+  <circle cx="234.0" cy="418" r="1.8" fill="#8E949D"/>
+  <circle cx="243.0" cy="418" r="1.8" fill="#8E949D"/>
+  <rect x="32" y="504" width="404" height="62" rx="10" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="46" y="527" class="ghost">Lower half</text>
+  <text x="422" y="527" class="monos" text-anchor="end">0x0000000000000000</text>
+  <text x="46" y="549" class="small">Nothing is mapped. An access here stops the kernel.</text>
+  <rect x="482" y="124" width="326" height="46" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <text x="496" y="144" class="labelr">Amiga memory</text>
+  <text x="496" y="161" class="small">64 MiB chip, up to 512 MiB fast, in one run</text>
+  <rect x="482" y="182" width="326" height="46" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="496" y="202" class="label">Kernel heap</text>
+  <text x="496" y="219" class="small">grows by 2 MiB or more, never shrinks</text>
+  <rect x="482" y="240" width="326" height="46" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <text x="496" y="260" class="labelr">Code region</text>
+  <text x="496" y="277" class="small">2 MiB, also seen at the code window</text>
+  <rect x="482" y="298" width="326" height="46" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="496" y="318" class="label">Task stacks</text>
+  <text x="496" y="335" class="small">16 pages for each started task</text>
+  <rect x="482" y="356" width="326" height="46" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="496" y="376" class="label">Disk images and caches</text>
+  <text x="496" y="393" class="small">floppies whole, about 2 MiB a hard disk</text>
+  <rect x="482" y="414" width="326" height="46" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="496" y="434" class="labelg">Driver buffers</text>
+  <text x="496" y="451" class="small">rings and transfer pages</text>
+  <rect x="482" y="472" width="326" height="46" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="496" y="492" class="labelg">Page tables</text>
+  <text x="496" y="509" class="small">for the three windows</text>
+  <rect x="482" y="530" width="326" height="36" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="496" y="553" class="small">The rest stays free, one bit a page.</text>
+  <path d="M437,455 H456" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M456,147 V495" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M456,147 H475" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <path d="M456,205 H475" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <path d="M456,263 H475" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <path d="M456,321 H475" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <path d="M456,379 H475" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <path d="M456,437 H475" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <path d="M456,495 H475" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <text x="32" y="598" class="small">Every page on the right is read and written through the direct map. The code region and the task stacks</text>
+  <text x="32" y="614" class="small">also appear in a window of their own, with the rights that fit: code may run but not change, stacks may not run.</text>
+</svg>
