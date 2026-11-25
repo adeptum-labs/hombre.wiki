@@ -50,6 +50,7 @@ Hombre notes what a program's own code asks for:
   `CreateIORequest`.
 - Icons from `GetDiskObject`, `GetDiskObjectNew` and `GetDefDiskObject`.
 - `VisualInfo` and menus from gadtools.
+- The arguments `ReadArgs` read, which dos frees itself.
 
 What a library allocates for its own use is never recorded, so ending a
 program cannot take memory from the system. Freeing a block in the usual way
@@ -71,7 +72,7 @@ Even after **End**, a block stays when something else may still use it:
 
 These stay taken after **End**:
 
-- Objects of dos (`AllocDosObject`, `ReadArgs` and the like).
+- Objects of dos from `AllocDosObject` and the like.
 - Bitmaps, rasters and regions of graphics.
 - `AllocRemember`, BOOPSI objects and classes of intuition.
 - Tag lists of utility.library.
