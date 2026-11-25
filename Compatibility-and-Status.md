@@ -52,7 +52,11 @@ shows this at a glance.
 - Drawer windows with icons, sliders and scroll arrows.
 - Icon drag and drop, within a window and between drawers and disks.
 - Snapshot and Unsnapshot for icons, Snapshot for windows.
-- Clean Up, Select Contents, Open Parent, Close, Redraw All, Update All.
+- Clean Up, Select Contents, Open Parent, Close, Update, Redraw All,
+  Update All.
+- New Drawer, Copy, Rename, Delete, Information and Empty Trash.
+- Leave Out and Put Away, kept in each disk's `.backdrop` file.
+- Execute Command, Last Message, ResetWB and Quit.
 - Backdrop on and off.
 - Backdrop patterns and pictures from the WBPattern preferences.
 - Closing and reopening with its drawer windows when the palette changes.
@@ -91,7 +95,7 @@ See [HombreShell](HombreShell).
 | Fonts | topaz and Hasklig are built in. Hasklig is antialiased on 256-colour screens. Fonts on disk open as well. |
 | Windows | Drag, live resize, depth, close, menus, requesters, shaded chrome in the colours of the palette. |
 | Deep bitmaps | Chunky bitmaps in 256 colours, R5G6B5 and ARGB in fast memory, through AllocBitMap and graphics.library's drawing calls, WriteChunkyPixels and the pixel array calls, and cybergraphics.library's locks and pixel arrays. |
-| Gadgets | Intuition boolean, string and proportional gadgets. GadTools buttons, checkboxes, cycle, palette, slider, scroller, list view and string gadgets, and text and number displays. |
+| Gadgets | Intuition boolean, string and proportional gadgets. GadTools buttons, checkboxes, cycle, palette, slider, scroller, list view, string and integer gadgets, and text and number displays. |
 | BOOPSI | rootclass, gadgetclass, imageclass and sysiclass are native. Classes on disk run as 68000 code. Gadget notifications arrive as `IDCMP_IDCMPUPDATE`. |
 | Preferences | `GetPrefs`, `SetPrefs` and `SetIPrefs`. The palette, pens, fonts, mouse pointer and screen mode IPrefs passes on reach the screen, the window chrome, the menus and the Workbench. |
 | Input | USB keyboard and USB mouse with wheel, on an xHCI controller. Swedish keyboard layout. |
@@ -106,11 +110,10 @@ here:
 
 - **More programs.** Every library call that is added lets more Amiga
   software run.
-- **More of the Workbench.** The remaining Workbench 3.1 menu items are
-  already in the menus, ghosted, waiting to be filled in: Execute Command,
-  New Drawer, Rename, Information, Delete, Leave Out and the others.
-- **More GadTools.** Most gadget kinds work. The integer and radio button
-  kinds show their frames and are the natural next step.
+- **More of the Workbench.** Show, View By and Format Disk are still
+  ghosted, and the Icons menu works on one icon at a time.
+- **More GadTools.** Most gadget kinds work. The radio button kind shows
+  its frame and is the natural next step.
 - **More of the 680x0 family.** The translator covers the 68000 today. The
   goal is classic Amiga 680x0 applications in general.
 - **PowerPC programs.** Planned: a PowerPC translator beside the 68k one,

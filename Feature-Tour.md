@@ -61,12 +61,36 @@ items work today:
 
 | Menu | Items |
 |---|---|
-| Workbench | Backdrop, Redraw All, Update All, About... |
-| Window | Open Parent, Close, Select Contents, Clean Up, Snapshot (Window, All) |
-| Icons | Open, Snapshot, Unsnapshot |
+| Workbench | Backdrop, Execute Command..., Redraw All, Update All, Last Message, About..., Quit |
+| Window | New Drawer, Open Parent, Close, Update, Select Contents, Clean Up, Snapshot (Window, All) |
+| Icons | Open, Copy, Rename..., Information..., Snapshot, Unsnapshot, Leave Out, Put Away, Delete..., Empty Trash |
+| Tools | ResetWB |
 
-The remaining 3.1 items are in the menus and are shown ghosted until they
-are filled in.
+Show, View By and Format Disk are in the menus too and are shown ghosted
+until they are filled in. An item of the Icons menu works on the one
+selected icon.
+
+### Files and drawers
+
+- **New Drawer** makes a drawer with its icon in the active window.
+- **Copy** duplicates a file or drawer under a `copy_of_` name.
+- **Rename** and **Delete** take the `.info` file along. Delete asks first,
+  and a drawer goes with everything in it.
+- **Leave Out** keeps an icon on the backdrop, listed in the disk's
+  `.backdrop` file. **Put Away** takes it back.
+- **Empty Trash** deletes what the selected Trashcan holds.
+- **Execute Command** runs a command line in a shell of its own.
+- **Quit** closes the desktop once the programs it started have ended.
+
+Floppies are read-only, so try these on a hard disk or the Ram Disk.
+
+### Information
+
+![The Information window of MultiView](images/information.png)
+
+**Information** shows a file's size, blocks and date, and saves its
+protection bits and comment. For the icon it saves the stack, the default
+tool of a project and the tool types.
 
 ### Backdrop on, backdrop off
 
