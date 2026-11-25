@@ -75,7 +75,9 @@ make run DISK="path/to/Workbench.dms"
   archive or a raw ADF image, and its path may contain spaces.
 - `DISK1=`, `DISK2=` and `DISK3=` put disks in **DF1:** to **DF3:**. A drive
   without a disk is empty.
-- The disks stay in their drives until the machine stops.
+- To swap disks while Hombre runs, put the images on a hard disk and use
+  the [system monitor](Feature-Tour#system-monitor).
+- The machine has four processors; `SMP=` sets another number.
 
 ```sh
 make run DISK="Workbench.dms" DISK1="Extras.dms"
@@ -130,6 +132,15 @@ floppy in DF0:.
   wins. The floppy counts as 5.
 - `build/tools/adftool ls dh0.hdf` and `adftool cat dh0.hdf <file>` read
   the first partition from the host.
+
+`--add <drive>:<path>=<file>` copies a file from the host into the
+partition of that drive, so a floppy image can be inserted from the system
+monitor:
+
+```sh
+build/tools/mkhdf --size 128 --empty FFS Work \
+    --add "DH0:Disks/Extras.dms=path/to/Extras.dms" work.hdf
+```
 
 HDToolBox from the Install disk works on these disks. Start it from the
 `HDTools` drawer.
@@ -210,6 +221,8 @@ To stop the machine, close the QEMU window.
   lives in memory and is empty again after a restart.
 - **Hombre needs a USB keyboard on an xHCI controller.** `make run` sets
   this up. Without them the window says why and the boot ends.
+- **F12 opens the [system monitor](Feature-Tour#system-monitor).** It shows
+  what the machine is doing and stops a program that hangs.
 - **The shell opens full screen.** Shrink it with the size gadget if you
   want to move it. When the Workbench starts, the shell moves to the lower
   part of the screen by itself, so the disk icons and drawers are in view.

@@ -52,8 +52,10 @@ checks and the probe script always read `build/`.
   or the file given as `DISK=`. The file may be a DMS archive or a raw ADF
   image, and its path may contain spaces.
 - That disk is DF0:, the boot disk. `DISK1=`, `DISK2=` and `DISK3=` put
-  disks in DF1: to DF3:. A drive without one is empty, and the disks stay
-  in their drives until the machine stops.
+  disks in DF1: to DF3:. A drive without one is empty. The system monitor,
+  on F12, swaps disks while the machine runs.
+- The machine has four processors; `SMP=` sets another number. A reset from
+  inside, the monitor's Reboot included, boots the machine again.
 - `HDF=` and `HDF1=` to `HDF3=` attach hard disk images, written in
   place; `HDF_SNAPSHOT=1` keeps the writes in QEMU instead. With `HDF=`
   and no `DISK=`, DF0: stays empty and Hombre boots from the hard disk.
@@ -106,7 +108,10 @@ Further boots type at the shell and move the mouse:
   beside the floppy, then booting from it alone, writing a file from the
   shell and reading it back on the host with `adftool`. The same boot runs
   with the disk on SATA, on NVMe, on NVMe with 4096 byte sectors, and in a
-  GPT partition of a 4096 byte sector NVMe disk.
+  GPT partition of a 4096 byte sector NVMe disk;
+- the system monitor: opening it on a machine with four processors, closing
+  it with the mouse, inspecting, suspending and ending a program that loops
+  under `Forbid`, inserting and ejecting a floppy, and rebooting.
 
 The check also boots the hard cases:
 
@@ -123,15 +128,16 @@ The check also boots the hard cases:
 Every boot runs `tools/boot_check.sh`. Its `--keys` option types at the
 shell and its `--mouse` option sends QEMU monitor commands, separated by
 `;`, once a marker of your choice shows. A `screendump <file>.ppm` among
-them saves the screen at that moment. The head of the script describes
-every option.
+them saves the screen at that moment, and `--smp <n>` gives the machine
+more processors. The head of the script describes every option.
 
 ### The test disk
 
 The build generates a small Amiga floppy for these checks: an OFS volume
 named `HombreTest`, packed as a DMS archive. Its programs are 68000
 assembly from `tools/m68k/`: a `Version`, a test library, `mousetest`,
-`tasktest`, `timertest`, a `LoadWB` and a Workbench-started `wbtest`.
+`tasktest`, `timertest`, `spintest`, which loops while holding `Forbid`, a
+`LoadWB` and a Workbench-started `wbtest`.
 
 On the test disk, `mousetest` opens a window and prints the mouse and
 window events it receives. It is a handy first program to try with
@@ -259,7 +265,8 @@ to-do list for making a new program run.
   is given becomes a partition holding the floppy's files, the first one
   bootable. `--empty OFS|FFS <name>` adds an empty partition, `--size <MiB>`
   grows the last partition to that disk size, and `--gpt4k` puts the disk
-  in a GPT on a disk with 4096 byte sectors.
+  in a GPT on a disk with 4096 byte sectors. `--add <drive>:<path>=<file>`
+  copies a host file into a partition, creating the drawers of the path.
 - `elf2hunk` turns a 68000 ELF file into an Amiga hunk file. The build
   uses it for the programs of the test disk.
 - `mkdisk` builds the test disk.
