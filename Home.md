@@ -85,6 +85,7 @@ today.
 | [How it works](How-It-Works) | The design in four diagrams: the stack, the boot, the translator and the disks. |
 | [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
 | [Supported hardware](Supported-Hardware) | The processor, firmware, display, input and disks Hombre needs and drives. |
+| [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs and floppy swaps. |
 | [HombreShell](HombreShell) | Builtins, commands, keys, history and scrollback. |
 | [Developer notes](Developer-Notes) | Make targets, tests, boot checks, the probe script and tracing. |
 

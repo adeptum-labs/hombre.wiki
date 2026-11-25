@@ -76,7 +76,7 @@ make run DISK="path/to/Workbench.dms"
 - `DISK1=`, `DISK2=` and `DISK3=` put disks in **DF1:** to **DF3:**. A drive
   without a disk is empty.
 - To swap disks while Hombre runs, put the images on a hard disk and use
-  the [system monitor](Feature-Tour#system-monitor).
+  the [system monitor](System-Monitor#floppy-disks).
 - The machine has four processors; `SMP=` sets another number.
 
 ```sh
@@ -221,7 +221,7 @@ To stop the machine, close the QEMU window.
   lives in memory and is empty again after a restart.
 - **Hombre needs a USB keyboard on an xHCI controller.** `make run` sets
   this up. Without them the window says why and the boot ends.
-- **F12 opens the [system monitor](Feature-Tour#system-monitor).** It shows
+- **F12 opens the [system monitor](System-Monitor).** It shows
   what the machine is doing and stops a program that hangs.
 - **The shell opens full screen.** Shrink it with the size gadget if you
   want to move it. When the Workbench starts, the shell moves to the lower

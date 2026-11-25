@@ -229,7 +229,7 @@ page.
 - **ADF and DMS.** Give Hombre a raw ADF image or a DMS archive. It unpacks
   DMS by itself. No conversion step is needed.
 - **Four drives.** `DISK=` is DF0:, the boot disk. `DISK1=`, `DISK2=` and
-  `DISK3=` are DF1: to DF3:. The [system monitor](#system-monitor) swaps
+  `DISK3=` are DF1: to DF3:. The [system monitor](System-Monitor) swaps
   disks while Hombre runs.
 - **OFS and FFS.** Both classic Amiga file systems are read.
 - **Ram Disk.** `RAM:` is always there and can be written. `Copy`,
@@ -280,54 +280,16 @@ data stay out of its reach. New partitions mount after a restart.
 
 ## System monitor
 
-Press **F12** at any time to open the system monitor. Press it again, or
-click the close gadget, to leave. The monitor runs in the kernel, outside
-the Amiga system, so it opens even over a program that loops or holds
-`Forbid` or `Disable`. The machine keeps running behind it and the numbers
-update.
+Press **F12** at any time to open the system monitor. It runs in the kernel,
+outside the Amiga system, so it opens even over a program that hangs the
+Amiga side.
 
 ![The system monitor](images/system-monitor.png)
 
-- **CPU.** Every processor core of the machine. Hombre runs on the first
-  one, so only it shows a load; the others are off.
-- **MEM.** Free chip and fast memory of the Amiga programs, the kernel heap,
-  free physical memory and the translated code.
-- **Tasks.** State, priority and share of processor time. **F** and **D**
-  mark a task that holds `Forbid` or `Disable`.
-- **Inspect** shows a task's 68000 and x86-64 registers. **Suspend**,
-  **Resume** and **End** stop a program that hangs, and **Reboot** restarts
-  the machine.
-- **Floppies.** **Insert** puts an `.adf` or `.dms` file from a hard disk
-  partition into DF0: to DF3:, and **Eject** takes a disk out.
-
-The mouse works with the system's own pointer. A click selects a row, and a
-double-click inspects a task, lists the files for a drive, opens a drawer or
-inserts a file. The wheel and the scroll bar scroll the list. Suspend, End,
-Reboot and ejecting DF0: ask before they act.
-
-| Key | What it does |
-|---|---|
-| `F12` | Opens and closes the monitor. |
-| Up, Down | Selects a task, an entry or a drive. |
-| `Tab` | Moves between the tasks and the drives. |
-| `Enter` | Inspects a task, lists files for a drive, opens or inserts. |
-| `S` | Suspends or resumes the task. |
-| `K` | Ends the task. |
-| `E` | Ejects the disk in the selected drive. |
-| `R` | Reboots. |
-| `Y` | Answers a question with yes; any other key is no. |
-| `Backspace` | Goes to the parent drawer. |
-| `Escape` | Goes back, and from the task list closes the monitor. |
-
-What the monitor cannot do:
-
-- **End** stops the running program, and a shell survives its stuck command.
-  Semaphores the task owns stay locked and its windows stay open.
-- A program that loops inside the native libraries can be seen, but only
-  **Reboot** helps.
-- While a task holds `Forbid`, listing files and swapping disks wait until
-  it ends or is suspended.
-- An inserted image is read-only.
+It shows processor and memory use and the tasks, inspects, suspends and ends
+them, reboots the machine and swaps the floppies in DF0: to DF3:. Mouse and
+keyboard both work. The [System monitor](System-Monitor) page has the whole
+story.
 
 ## The window look
 

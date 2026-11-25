@@ -9,6 +9,7 @@
 
 ### Reference
 
+- [System monitor](System-Monitor)
 - [HombreShell](HombreShell)
 - [Developer notes](Developer-Notes)
 
