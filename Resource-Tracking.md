@@ -67,6 +67,10 @@ Even after **End**, a block stays when something else may still use it:
 - A function the program put on a library with `SetFunction`.
 - A file notification still being watched.
 - The icon of an AppIcon the Workbench still shows.
+- The message ports of a commodity, which commodities.library still knows.
+  They signal no task any more.
+
+The input handlers of an ended program are taken out of input.device.
 
 ## What is not tracked
 
