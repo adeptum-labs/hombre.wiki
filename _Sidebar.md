@@ -5,6 +5,7 @@
 - [Getting started](Getting-Started)
 - [How it works](How-It-Works)
 - [Compatibility and status](Compatibility-and-Status)
+- [Library coverage](Library-Coverage)
 - [Supported hardware](Supported-Hardware)
 
 ### Reference

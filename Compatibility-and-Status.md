@@ -43,7 +43,8 @@ on.
 Other programs may well run. If a program needs a library call that Hombre
 does not have yet, Hombre stops that program, names the call in its log and
 returns to the shell. The [probe script](Developer-Notes#the-probe-script)
-shows this at a glance.
+shows this at a glance. [Library coverage](Library-Coverage) lists, library
+by library, the AmigaOS 3.9 functions Hombre has and those it lacks.
 
 ### The Workbench desktop
 

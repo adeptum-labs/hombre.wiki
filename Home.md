@@ -67,6 +67,7 @@ today.
 | [Getting started](Getting-Started) | What to install, how to build, and how to boot your Workbench disks. |
 | [How it works](How-It-Works) | The design in four diagrams: the stack, the boot, the translator and the disks. |
 | [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
+| [Library coverage](Library-Coverage) | How much of each AmigaOS 3.9 library Hombre implements, in percent. |
 | [Supported hardware](Supported-Hardware) | The processor, firmware, display, input and disks Hombre needs and drives. |
 | [The kernel](Kernel) | What the kernel does and what data it keeps: boot hand-off, memory, the timer, tasks, devices and faults. |
 | [Multiple cores](Multiple-Cores) | How Amiga tasks run on all cores, what still runs one at a time and what programs can notice. |
