@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 580" width="840" height="580" role="img" aria-labelledby="t d">
+  <title id="t">Only the highest priority runs</title>
+  <desc id="d">Four cores in three moments. First, programs A, B and C at priority 0 run on three cores; D at priority -1 waits although core 3 is free. Then input.device's task wakes at priority 20: it takes a core and the other cores leave their programs. Last, the input task waits again and A, B and C run once more, while D still waits.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 17px; fill: #4A4F57; }
+  .body { font-size: 17px; }
+  .small { font-size: 15px; fill: #4A4F57; }
+  .core { font-size: 14px; fill: #4A4F57; }
+  .task { font-size: 17px; font-weight: 700; fill: #FFFFFF; }
+  .idle { font-size: 17px; font-weight: 700; fill: #6B717A; }
+  .chip { font-size: 16px; font-weight: 700; fill: #2F5DA6; }
+  .band { font-size: 15px; font-weight: 700; fill: #6B717A; letter-spacing: 1px; }
+  .num { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#EDA94B"/><stop offset="1" stop-color="#B06A12"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+</defs>
+  <rect x="1" y="1" width="838" height="578" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="48" class="h1">Only the highest ready priority runs</text>
+  <text x="32" y="78" class="sub">Priority counts across all cores, not per core. Four cores, three moments.</text>
+
+  <text x="104" y="118" class="core" text-anchor="middle">Core 0</text>
+  <text x="240" y="118" class="core" text-anchor="middle">Core 1</text>
+  <text x="376" y="118" class="core" text-anchor="middle">Core 2</text>
+  <text x="512" y="118" class="core" text-anchor="middle">Core 3</text>
+  <text x="604" y="118" class="core">Waiting to run</text>
+
+  <!-- moment 1 -->
+  <rect x="40" y="128" width="128" height="48" rx="8" fill="url(#blue)"/>
+  <text x="104" y="158" class="task" text-anchor="middle">A · 0</text>
+  <rect x="176" y="128" width="128" height="48" rx="8" fill="url(#blue)"/>
+  <text x="240" y="158" class="task" text-anchor="middle">B · 0</text>
+  <rect x="312" y="128" width="128" height="48" rx="8" fill="url(#blue)"/>
+  <text x="376" y="158" class="task" text-anchor="middle">C · 0</text>
+  <rect x="448" y="128" width="128" height="48" rx="8" fill="url(#grey)"/>
+  <text x="512" y="158" class="idle" text-anchor="middle">idle</text>
+  <rect x="604" y="136" width="84" height="32" rx="16" fill="#FFFFFF" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="646" y="158" class="chip" text-anchor="middle">D · −1</text>
+  <text x="40" y="206" class="body">Core 3 is free, yet D waits: it is below the priority that runs.</text>
+
+  <!-- moment 2 -->
+  <line x1="32" y1="228" x2="808" y2="228" stroke="#D7DBE1" stroke-width="1.2"/>
+  <rect x="40" y="248" width="128" height="48" rx="8" fill="url(#grey)"/>
+  <text x="104" y="278" class="idle" text-anchor="middle">paused</text>
+  <rect x="176" y="248" width="128" height="48" rx="8" fill="url(#grey)"/>
+  <text x="240" y="278" class="idle" text-anchor="middle">paused</text>
+  <rect x="312" y="248" width="128" height="48" rx="8" fill="url(#grey)"/>
+  <text x="376" y="278" class="idle" text-anchor="middle">paused</text>
+  <rect x="448" y="248" width="128" height="48" rx="8" fill="url(#amber)"/>
+  <text x="512" y="278" class="task" text-anchor="middle">input · 20</text>
+  <rect x="604" y="256" width="62" height="32" rx="16" fill="#FFFFFF" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="635" y="278" class="chip" text-anchor="middle">A · 0</text>
+  <rect x="672" y="256" width="62" height="32" rx="16" fill="#FFFFFF" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="703" y="278" class="chip" text-anchor="middle">B · 0</text>
+  <rect x="740" y="256" width="62" height="32" rx="16" fill="#FFFFFF" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="771" y="278" class="chip" text-anchor="middle">C · 0</text>
+  <rect x="604" y="294" width="84" height="32" rx="16" fill="#FFFFFF" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="646" y="316" class="chip" text-anchor="middle">D · −1</text>
+  <text x="40" y="326" class="body">A key is pressed. input.device's task wakes at priority 20</text>
+  <text x="40" y="350" class="body">and takes a core. The other cores leave their programs and pause.</text>
+
+  <!-- moment 3 -->
+  <line x1="32" y1="372" x2="808" y2="372" stroke="#D7DBE1" stroke-width="1.2"/>
+  <rect x="40" y="392" width="128" height="48" rx="8" fill="url(#blue)"/>
+  <text x="104" y="422" class="task" text-anchor="middle">B · 0</text>
+  <rect x="176" y="392" width="128" height="48" rx="8" fill="url(#blue)"/>
+  <text x="240" y="422" class="task" text-anchor="middle">C · 0</text>
+  <rect x="312" y="392" width="128" height="48" rx="8" fill="url(#grey)"/>
+  <text x="376" y="422" class="idle" text-anchor="middle">idle</text>
+  <rect x="448" y="392" width="128" height="48" rx="8" fill="url(#blue)"/>
+  <text x="512" y="422" class="task" text-anchor="middle">A · 0</text>
+  <rect x="604" y="400" width="84" height="32" rx="16" fill="#FFFFFF" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="646" y="422" class="chip" text-anchor="middle">D · −1</text>
+  <text x="40" y="470" class="body">The input task waits again. A, B and C go on, on whichever cores are free.</text>
+
+  <!-- rule -->
+  <rect x="32" y="494" width="776" height="62" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="48" y="520" class="small">The rule: a core takes a task only if no other core runs a higher priority.</text>
+  <text x="48" y="544" class="small">More tasks of the top priority than cores? They take turns, 4 ms each.</text>
+</svg>

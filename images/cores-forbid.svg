@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560" role="img" aria-labelledby="t d">
+  <title id="t">Forbid stops the other cores</title>
+  <desc id="d">A timeline of four cores. The task on core 1 calls Forbid: the other cores finish their current block and stand still, so core 1 runs alone. When that task calls Wait, the others run again. When it wakes, they stand still once more, until it calls Permit.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 17px; fill: #4A4F57; }
+  .lane { font-size: 17px; font-weight: 700; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 16px; font-weight: 700; fill: #9A3330; }
+  .small { font-size: 15px; fill: #4A4F57; }
+  .note { font-size: 15px; font-weight: 700; fill: #4A4F57; }
+  .in { font-size: 15px; font-weight: 700; fill: #6B717A; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="558" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="48" class="h1">Forbid stops every other core</text>
+  <text x="32" y="78" class="sub">The task on core 1 calls Forbid, waits once, then calls Permit.</text>
+
+  <!-- guides -->
+  <line x1="256" y1="112" x2="256" y2="356" stroke="#9A3330" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="436" y1="112" x2="436" y2="356" stroke="#9A3330" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="586" y1="112" x2="586" y2="356" stroke="#9A3330" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="726" y1="112" x2="726" y2="356" stroke="#9A3330" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="256" y="106" class="mono" text-anchor="middle">Forbid</text>
+  <text x="436" y="106" class="mono" text-anchor="middle">Wait</text>
+  <text x="586" y="106" class="mono" text-anchor="middle">woken</text>
+  <text x="726" y="106" class="mono" text-anchor="middle">Permit</text>
+
+  <text x="32" y="145" class="lane">Core 0</text>
+  <text x="32" y="203" class="lane">Core 1</text>
+  <text x="32" y="261" class="lane">Core 2</text>
+  <text x="32" y="319" class="lane">Core 3</text>
+
+  <!-- core 1: the Forbid task -->
+  <rect x="120" y="184" width="130" height="38" fill="url(#blue)"/>
+  <rect x="250" y="184" width="14" height="38" fill="url(#red)"/>
+  <rect x="264" y="184" width="166" height="38" fill="url(#blue)"/>
+  <rect x="430" y="184" width="14" height="38" fill="url(#red)"/>
+  <rect x="444" y="184" width="136" height="38" fill="#FFFFFF" stroke="#8E949D" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="512" y="209" class="in" text-anchor="middle">waits</text>
+  <rect x="580" y="184" width="14" height="38" fill="url(#red)"/>
+  <rect x="594" y="184" width="126" height="38" fill="url(#blue)"/>
+  <rect x="720" y="184" width="14" height="38" fill="url(#red)"/>
+  <rect x="734" y="184" width="74" height="38" fill="url(#blue)"/>
+
+  <!-- cores 0, 2, 3 -->
+  <rect x="120" y="126" width="142" height="38" fill="url(#blue)"/>
+  <rect x="262" y="126" width="182" height="38" fill="url(#grey)"/>
+  <text x="353" y="151" class="in" text-anchor="middle">stands still</text>
+  <rect x="444" y="126" width="146" height="38" fill="url(#blue)"/>
+  <rect x="590" y="126" width="144" height="38" fill="url(#grey)"/>
+  <text x="662" y="151" class="in" text-anchor="middle">stands still</text>
+  <rect x="734" y="126" width="74" height="38" fill="url(#blue)"/>
+
+  <rect x="120" y="242" width="138" height="38" fill="url(#blue)"/>
+  <rect x="258" y="242" width="186" height="38" fill="url(#grey)"/>
+  <rect x="444" y="242" width="144" height="38" fill="url(#blue)"/>
+  <rect x="588" y="242" width="146" height="38" fill="url(#grey)"/>
+  <rect x="734" y="242" width="74" height="38" fill="url(#blue)"/>
+
+  <rect x="120" y="300" width="144" height="38" fill="url(#blue)"/>
+  <rect x="264" y="300" width="180" height="38" fill="url(#grey)"/>
+  <rect x="444" y="300" width="146" height="38" fill="url(#blue)"/>
+  <rect x="590" y="300" width="144" height="38" fill="url(#grey)"/>
+  <rect x="734" y="300" width="74" height="38" fill="url(#blue)"/>
+
+  <path d="M120,370 H806" fill="none" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- phases -->
+  <path d="M264,384 V392 H436 V384" fill="none" stroke="#9A3330" stroke-width="1.5"/>
+  <text x="350" y="414" class="note" text-anchor="middle">core 1 runs alone</text>
+  <path d="M444,384 V392 H586 V384" fill="none" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="515" y="414" class="note" text-anchor="middle">all others run</text>
+  <path d="M594,384 V392 H726 V384" fill="none" stroke="#9A3330" stroke-width="1.5"/>
+  <text x="660" y="414" class="note" text-anchor="middle">alone again</text>
+
+  <!-- legend -->
+  <rect x="32" y="440" width="776" height="96" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <rect x="48" y="458" width="20" height="16" rx="3" fill="url(#blue)"/>
+  <text x="78" y="472" class="small">a task's 68000 code</text>
+  <rect x="300" y="458" width="20" height="16" rx="3" fill="url(#red)"/>
+  <text x="330" y="472" class="small">a call into exec</text>
+  <rect x="520" y="458" width="20" height="16" rx="3" fill="url(#grey)"/>
+  <text x="550" y="472" class="small">finished its block, stands still</text>
+  <text x="48" y="504" class="small">Each core stops at the end of its current block of translated code.</text>
+  <text x="48" y="524" class="small">Disable, and the inline FORBID and DISABLE macros, work the same way.</text>
+</svg>

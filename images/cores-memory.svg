@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560" role="img" aria-labelledby="t d">
+  <title id="t">Shared memory between cores</title>
+  <desc id="d">Left: two cores add one to the same counter with ADDQ. Both read 5, both add one, both write 6, and one count is lost. Right: two cores use TAS on the same byte. TAS reads and sets the byte in one locked step, so only one core finds it clear and the other tries again.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 17px; fill: #4A4F57; }
+  .head { font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+  .col { font-size: 15px; font-weight: 700; fill: #4A4F57; }
+  .step { font-size: 16px; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 16px; }
+  .bad { font-size: 17px; font-weight: 700; fill: #9A3330; }
+  .good { font-size: 17px; font-weight: 700; fill: #2F5DA6; }
+  .small { font-size: 15px; fill: #4A4F57; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <clipPath id="cl"><rect x="32" y="100" width="378" height="320" rx="10"/></clipPath>
+  <clipPath id="cr"><rect x="430" y="100" width="378" height="320" rx="10"/></clipPath>
+</defs>
+  <rect x="1" y="1" width="838" height="558" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="48" class="h1">All cores share the same Amiga memory</text>
+  <text x="32" y="78" class="sub">Two cores change the same memory at the same moment.</text>
+
+  <!-- left: ADDQ -->
+  <g clip-path="url(#cl)">
+    <rect x="32" y="100" width="378" height="320" fill="#FFFFFF"/>
+    <rect x="32" y="100" width="378" height="40" fill="url(#red)"/>
+  </g>
+  <rect x="32" y="100" width="378" height="320" rx="10" fill="none" stroke="#9A3330" stroke-width="1.5"/>
+  <text x="48" y="127" class="head">ADDQ.L #1,counter</text>
+  <text x="130" y="170" class="col" text-anchor="middle">Core 0</text>
+  <text x="310" y="170" class="col" text-anchor="middle">Core 1</text>
+  <rect x="56" y="184" width="148" height="36" rx="6" fill="#F2F4F7" stroke="#B8BEC7"/>
+  <text x="130" y="208" class="step" text-anchor="middle">reads 5</text>
+  <rect x="236" y="184" width="148" height="36" rx="6" fill="#F2F4F7" stroke="#B8BEC7"/>
+  <text x="310" y="208" class="step" text-anchor="middle">reads 5</text>
+  <rect x="56" y="232" width="148" height="36" rx="6" fill="#F2F4F7" stroke="#B8BEC7"/>
+  <text x="130" y="256" class="step" text-anchor="middle">adds 1: 6</text>
+  <rect x="236" y="232" width="148" height="36" rx="6" fill="#F2F4F7" stroke="#B8BEC7"/>
+  <text x="310" y="256" class="step" text-anchor="middle">adds 1: 6</text>
+  <rect x="56" y="280" width="148" height="36" rx="6" fill="#F2F4F7" stroke="#B8BEC7"/>
+  <text x="130" y="304" class="step" text-anchor="middle">writes 6</text>
+  <rect x="236" y="280" width="148" height="36" rx="6" fill="#F2F4F7" stroke="#B8BEC7"/>
+  <text x="310" y="304" class="step" text-anchor="middle">writes 6</text>
+  <text x="221" y="362" class="bad" text-anchor="middle">counter is 6, not 7</text>
+  <text x="221" y="392" class="small" text-anchor="middle">One count is lost.</text>
+
+  <!-- right: TAS -->
+  <g clip-path="url(#cr)">
+    <rect x="430" y="100" width="378" height="320" fill="#FFFFFF"/>
+    <rect x="430" y="100" width="378" height="40" fill="url(#blue)"/>
+  </g>
+  <rect x="430" y="100" width="378" height="320" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="446" y="127" class="head">TAS flag</text>
+  <text x="528" y="170" class="col" text-anchor="middle">Core 0</text>
+  <text x="708" y="170" class="col" text-anchor="middle">Core 1</text>
+  <rect x="454" y="184" width="148" height="84" rx="6" fill="#EAF1FB" stroke="#2F5DA6"/>
+  <text x="528" y="212" class="step" text-anchor="middle">reads 0 and</text>
+  <text x="528" y="236" class="step" text-anchor="middle">sets bit 7,</text>
+  <text x="528" y="260" class="step" text-anchor="middle">in one step</text>
+  <rect x="634" y="232" width="148" height="84" rx="6" fill="#F2F4F7" stroke="#B8BEC7"/>
+  <text x="708" y="260" class="step" text-anchor="middle">reads $80:</text>
+  <text x="708" y="284" class="step" text-anchor="middle">taken, so it</text>
+  <text x="708" y="308" class="step" text-anchor="middle">tries again</text>
+  <text x="619" y="362" class="good" text-anchor="middle">only one core gets it</text>
+  <text x="619" y="392" class="small" text-anchor="middle">No other core can come in between.</text>
+
+  <!-- footer -->
+  <rect x="32" y="440" width="776" height="96" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="48" y="468" class="small">Safe: TAS, semaphores, Forbid and Disable. Aligned words and longs are</text>
+  <text x="48" y="492" class="small">never seen half written. Not safe: ADDQ, SUBQ, OR, AND, BSET, BCLR and the</text>
+  <text x="48" y="516" class="small">rest that read and write memory, and locks made of plain reads and writes.</text>
+</svg>

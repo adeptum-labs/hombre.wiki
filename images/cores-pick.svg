@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 700" width="840" height="700" role="img" aria-labelledby="t d">
+  <title id="t">How a core picks its next task</title>
+  <desc id="d">A core takes the library lock, keeps the ready tasks it may run, drops those below the priority another core runs, and takes the highest priority, the one that waited longest first. If it finds one it runs it and drops the lock; if not it halts until its timer ticks or another core sends it an interrupt.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 17px; fill: #4A4F57; }
+  .body { font-size: 16px; fill: #4A4F57; }
+  .title { font-size: 18px; font-weight: 700; }
+  .titlew { font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+  .label { font-size: 15px; font-weight: 700; fill: #4A4F57; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="698" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="48" class="h1">How a core picks its next task</text>
+  <text x="32" y="78" class="sub">It looks when its task waits, when its 4 ms slice ends,</text>
+  <text x="32" y="102" class="sub">or when another core tells it to.</text>
+
+  <!-- step 1 -->
+  <rect x="32" y="124" width="520" height="72" rx="10" fill="#FFFFFF" stroke="#9A3330" stroke-width="1.5"/>
+  <circle cx="58" cy="148" r="13" fill="url(#red)"/>
+  <text x="58" y="154" class="num" text-anchor="middle">1</text>
+  <text x="82" y="154" class="title">Take the library lock</text>
+  <text x="82" y="180" class="body">One core at a time looks at the tasks.</text>
+  <path d="M292,196 V218" fill="none" stroke="#4A4F57" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- step 2 -->
+  <rect x="32" y="222" width="520" height="96" rx="10" fill="#FFFFFF" stroke="#9A3330" stroke-width="1.5"/>
+  <circle cx="58" cy="246" r="13" fill="url(#red)"/>
+  <text x="58" y="252" class="num" text-anchor="middle">2</text>
+  <text x="82" y="252" class="title">Keep the ready tasks it may run</text>
+  <text x="82" y="278" class="body">Not suspended, not running on another core,</text>
+  <text x="82" y="300" class="body">not new and waiting for the core that made it.</text>
+  <path d="M292,318 V340" fill="none" stroke="#4A4F57" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- step 3 -->
+  <rect x="32" y="344" width="520" height="96" rx="10" fill="#FFFFFF" stroke="#9A3330" stroke-width="1.5"/>
+  <circle cx="58" cy="368" r="13" fill="url(#red)"/>
+  <text x="58" y="374" class="num" text-anchor="middle">3</text>
+  <text x="82" y="374" class="title">Drop those below what other cores run</text>
+  <text x="82" y="400" class="body">If another core runs priority 5, only 5 and up</text>
+  <text x="82" y="422" class="body">are left.</text>
+  <path d="M292,440 V462" fill="none" stroke="#4A4F57" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- step 4 -->
+  <rect x="32" y="466" width="520" height="96" rx="10" fill="#FFFFFF" stroke="#9A3330" stroke-width="1.5"/>
+  <circle cx="58" cy="490" r="13" fill="url(#red)"/>
+  <text x="58" y="496" class="num" text-anchor="middle">4</text>
+  <text x="82" y="496" class="title">Take the highest priority</text>
+  <text x="82" y="522" class="body">Among equals, the one that waited longest. A task</text>
+  <text x="82" y="544" class="body">whose slice ended waits at the back of its queue.</text>
+
+  <!-- found -->
+  <path d="M552,500 H616" fill="none" stroke="#4A4F57" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="560" y="490" class="label">found</text>
+  <rect x="620" y="440" width="188" height="120" rx="10" fill="url(#blue)"/>
+  <text x="636" y="472" class="titlew">Run it</text>
+  <text x="636" y="500" class="num" style="font-weight:400">Drop the lock as its</text>
+  <text x="636" y="522" class="num" style="font-weight:400">68000 code starts.</text>
+
+  <!-- none -->
+  <path d="M480,562 V600 H616" fill="none" stroke="#4A4F57" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="492" y="592" class="label">none</text>
+  <rect x="620" y="576" width="188" height="48" rx="10" fill="url(#grey)"/>
+  <text x="636" y="606" class="title">Halt</text>
+  <text x="32" y="666" class="body">A halted core wakes on its timer tick or on an interrupt from another core.</text>
+</svg>

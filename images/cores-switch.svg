@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 640" width="840" height="640" role="img" aria-labelledby="t d">
+  <title id="t">How one core makes another switch</title>
+  <desc id="d">Task A on core 0 calls Signal and wakes task C at priority 5, and core 0 leaves A for C. Core 1 runs task B at priority 0, so core 0 sets core 1's switch flag and sends it an interrupt. Core 1 sees the flag at the end of its block, puts B back and halts. When C waits again, core 0 goes back to A and wakes core 1, which takes B back.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 17px; fill: #4A4F57; }
+  .body { font-size: 16px; }
+  .lane { font-size: 18px; font-weight: 700; }
+  .in { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+  .ind { font-size: 16px; font-weight: 700; fill: #4A4F57; }
+  .small { font-size: 15px; fill: #4A4F57; }
+  .num { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#EDA94B"/><stop offset="1" stop-color="#B06A12"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="638" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="48" class="h1">How one core makes another switch</text>
+  <text x="32" y="78" class="sub">A flag tells the other core to look again. The interrupt wakes it if it halted.</text>
+
+  <!-- core 0 lane -->
+  <text x="32" y="160" class="lane">Core 0</text>
+  <rect x="130" y="134" width="130" height="42" fill="url(#blue)"/>
+  <text x="195" y="161" class="in" text-anchor="middle">A · 0</text>
+  <rect x="260" y="134" width="50" height="42" fill="url(#red)"/>
+  <rect x="310" y="134" width="300" height="42" fill="url(#amber)"/>
+  <text x="460" y="161" class="in" text-anchor="middle">C · 5</text>
+  <rect x="610" y="134" width="24" height="42" fill="url(#red)"/>
+  <rect x="634" y="134" width="174" height="42" fill="url(#blue)"/>
+  <text x="721" y="161" class="in" text-anchor="middle">A · 0</text>
+
+  <!-- core 1 lane -->
+  <text x="32" y="336" class="lane">Core 1</text>
+  <rect x="130" y="310" width="210" height="42" fill="url(#blue)"/>
+  <text x="200" y="337" class="in" text-anchor="middle">B · 0</text>
+  <rect x="340" y="310" width="24" height="42" fill="url(#red)"/>
+  <rect x="364" y="310" width="276" height="42" fill="url(#grey)"/>
+  <text x="502" y="337" class="ind" text-anchor="middle">halted</text>
+  <rect x="640" y="310" width="24" height="42" fill="url(#red)"/>
+  <rect x="664" y="310" width="144" height="42" fill="url(#blue)"/>
+  <text x="736" y="337" class="in" text-anchor="middle">B · 0</text>
+
+  <!-- step 1 -->
+  <circle cx="285" cy="114" r="12" fill="#2A2D33"/>
+  <text x="285" y="119.5" class="num" text-anchor="middle">1</text>
+  <text x="168" y="119" class="small">Signal(C)</text>
+  <!-- step 2: flag and interrupt -->
+  <path d="M290,176 V304" fill="none" stroke="#9A3330" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowr)"/>
+  <circle cx="251" cy="238" r="12" fill="#2A2D33"/>
+  <text x="251" y="243.5" class="num" text-anchor="middle">2</text>
+  <text x="304" y="236" class="small">switch flag</text>
+  <text x="304" y="256" class="small">and interrupt</text>
+  <!-- step 3: end of block -->
+  <path d="M340,356 V376" fill="none" stroke="#4A4F57" stroke-width="2"/>
+  <circle cx="352" cy="392" r="12" fill="#2A2D33"/>
+  <text x="352" y="397.5" class="num" text-anchor="middle">3</text>
+  <text x="234" y="397" class="small">end of block</text>
+  <!-- step 4: wake -->
+  <path d="M622,176 V304" fill="none" stroke="#9A3330" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowr)"/>
+  <circle cx="622" cy="114" r="12" fill="#2A2D33"/>
+  <text x="622" y="119.5" class="num" text-anchor="middle">4</text>
+  <text x="640" y="119" class="small">Wait()</text>
+  <text x="636" y="246" class="small">interrupt</text>
+
+  <path d="M130,436 H806" fill="none" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="806" y="460" class="small" text-anchor="end">time</text>
+
+  <!-- the steps -->
+  <circle cx="44" cy="486" r="12" fill="#2A2D33"/>
+  <text x="44" y="491.5" class="num" text-anchor="middle">1</text>
+  <text x="66" y="492" class="body">Task A calls Signal() and wakes C, at priority 5. Core 0 leaves A for C.</text>
+  <circle cx="44" cy="520" r="12" fill="#2A2D33"/>
+  <text x="44" y="525.5" class="num" text-anchor="middle">2</text>
+  <text x="66" y="526" class="body">Core 1 runs B, below 5. Core 0 sets core 1's flag and sends an interrupt.</text>
+  <circle cx="44" cy="554" r="12" fill="#2A2D33"/>
+  <text x="44" y="559.5" class="num" text-anchor="middle">3</text>
+  <text x="66" y="560" class="body">Core 1 sees the flag when its block of translated code ends. It takes</text>
+  <text x="66" y="582" class="body">the lock, puts B back and halts: nothing it may run is left.</text>
+  <circle cx="44" cy="610" r="12" fill="#2A2D33"/>
+  <text x="44" y="615.5" class="num" text-anchor="middle">4</text>
+  <text x="66" y="616" class="body">C waits again. Core 0 goes back to A and wakes core 1, which takes B.</text>
+</svg>

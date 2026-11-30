@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" width="840" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Each task's own ExecBase fields</title>
+  <desc id="d">ExecBase is shared by all cores, but ThisTask, IDNestCnt and TDNestCnt are each task's own. Task A on core 0 and task B on core 1 read ThisTask at the same address and each finds itself. A store to TDNestCnt, as the inline FORBID macro makes, is seen and works as Forbid.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 17px; fill: #4A4F57; }
+  .head { font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+  .field { font-size: 16px; }
+  .fieldo { font-size: 16px; font-weight: 700; fill: #8A5410; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 15px; }
+  .res { font-size: 16px; font-weight: 700; fill: #2F5DA6; }
+  .small { font-size: 15px; fill: #4A4F57; }
+  .tag { font-size: 14px; font-weight: 700; fill: #8A5410; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <clipPath id="ce"><rect x="290" y="104" width="260" height="290" rx="10"/></clipPath>
+  <clipPath id="c0"><rect x="32" y="150" width="220" height="150" rx="10"/></clipPath>
+  <clipPath id="c1"><rect x="588" y="150" width="220" height="150" rx="10"/></clipPath>
+</defs>
+  <rect x="1" y="1" width="838" height="538" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="48" class="h1">One ExecBase, a few fields for each task</text>
+  <text x="32" y="78" class="sub">Programs that read ExecBase directly still see their own task.</text>
+
+  <!-- ExecBase -->
+  <g clip-path="url(#ce)">
+    <rect x="290" y="104" width="260" height="290" fill="#FFFFFF"/>
+    <rect x="290" y="104" width="260" height="38" fill="url(#dark)"/>
+  </g>
+  <rect x="290" y="104" width="260" height="290" rx="10" fill="none" stroke="#5B616B" stroke-width="1.5"/>
+  <text x="420" y="129" class="head" text-anchor="middle">ExecBase</text>
+  <text x="306" y="170" class="field">LibNode, version, …</text>
+  <text x="306" y="196" class="field">memory and lists</text>
+  <rect x="300" y="210" width="240" height="104" rx="6" fill="#FCF0DD" stroke="#B06A12" stroke-width="1.5"/>
+  <text x="314" y="236" class="fieldo">ThisTask</text>
+  <text x="314" y="266" class="fieldo">IDNestCnt</text>
+  <text x="314" y="296" class="fieldo">TDNestCnt</text>
+  <text x="530" y="236" class="tag" text-anchor="end">per task</text>
+  <text x="306" y="342" class="field">TaskReady, TaskWait</text>
+  <text x="306" y="368" class="field">and the rest: shared</text>
+
+  <!-- core 0 -->
+  <g clip-path="url(#c0)">
+    <rect x="32" y="150" width="220" height="150" fill="#FFFFFF"/>
+    <rect x="32" y="150" width="220" height="38" fill="url(#blue)"/>
+  </g>
+  <rect x="32" y="150" width="220" height="150" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="48" y="175" class="head">Core 0: task A</text>
+  <text x="48" y="222" class="mono">MOVE.L ThisTask(A6)</text>
+  <text x="48" y="262" class="res">finds task A</text>
+
+  <!-- core 1 -->
+  <g clip-path="url(#c1)">
+    <rect x="588" y="150" width="220" height="150" fill="#FFFFFF"/>
+    <rect x="588" y="150" width="220" height="38" fill="url(#blue)"/>
+  </g>
+  <rect x="588" y="150" width="220" height="150" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="604" y="175" class="head">Core 1: task B</text>
+  <text x="604" y="222" class="mono">MOVE.L ThisTask(A6)</text>
+  <text x="604" y="262" class="res">finds task B</text>
+
+  <path d="M252,231 H294" fill="none" stroke="#2F5DA6" stroke-width="2.5" marker-start="url(#arrowb)"/>
+  <path d="M588,231 H546" fill="none" stroke="#2F5DA6" stroke-width="2.5" marker-start="url(#arrowb)"/>
+
+  <!-- footer -->
+  <rect x="32" y="414" width="776" height="102" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="48" y="444" class="mono">ADDQ.B #1,TDNestCnt(A6)</text>
+  <text x="276" y="444" class="small">is what the inline FORBID macro does.</text>
+  <text x="48" y="472" class="small">Hombre sees the store: the block of translated code ends right after it,</text>
+  <text x="48" y="496" class="small">and the other cores stand still before the next instruction, as for Forbid().</text>
+</svg>
