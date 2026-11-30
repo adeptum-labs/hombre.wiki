@@ -141,7 +141,9 @@ run, and their calls into the operating system land in native code.
   `Info`, `Copy` and `Version`. See [HombreShell](HombreShell).
 
 Programs run side by side. Hombre multitasks preemptively, so Clock keeps
-ticking while you work in the shell or open drawers.
+ticking while you work in the shell or open drawers. On a PC with several
+cores, programs that compute run at the same moment, one on each
+([Multiple cores](Multiple-Cores)).
 
 ## Preferences
 
@@ -300,10 +302,12 @@ Amiga side.
 
 ![The system monitor](images/system-monitor.png)
 
-It shows processor and memory use and the tasks, inspects, suspends and ends
-them, reboots the machine and swaps the floppies in DF0: to DF3:. Mouse and
-keyboard both work. The [System monitor](System-Monitor) page has the whole
-story.
+It shows the load of each core, memory use and the tasks, inspects, suspends
+and ends them, reboots the machine and swaps the floppies in DF0: to DF3:.
+Mouse and keyboard both work. The [System monitor](System-Monitor) page has
+the whole story.
+
+![Three busy tasks on three of four cores](images/system-monitor-cores.png)
 
 ## The window look
 

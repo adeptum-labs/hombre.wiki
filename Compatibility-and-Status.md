@@ -78,7 +78,7 @@ See [HombreShell](HombreShell).
 
 | Area | Today |
 |---|---|
-| Processor | x86-64, 64-bit kernel, UEFI boot. |
+| Processor | x86-64, 64-bit kernel, UEFI boot, up to 32 cores. |
 | Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 64 MB chip memory and up to 512 MB fast memory, with 32-bit addresses. |
@@ -87,6 +87,7 @@ See [HombreShell](HombreShell).
 | Sound | audio.device with four Paula-style channels, played through Intel HD Audio. |
 | Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |
 | Multitasking | Preemptive, with 4 ms time slices. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. |
+| Multiple cores | Tasks of the highest ready priority run side by side, one on each core. The system's own code runs on one core at a time. `Forbid`, `Disable` and the layer, IntuitionBase, public screen, DOS list and bitmap locks exclude other tasks. See [Multiple cores](Multiple-Cores). |
 | Disk images | ADF and DMS floppies (uncompressed, SIMPLE and HEAVY2 tracks). Hard disk images (HDF) with an RDB or a bare DOS volume. |
 | Hard disks | Up to eight disks on virtio, SATA (AHCI) or NVMe, with 512 or 4096 byte sectors. Partitions from an RDB on the whole disk, in MBR partitions of type 0x30 or 0x76, or in GPT partitions. |
 | File systems | OFS and FFS. Read-only on floppies; read and written on hard disk partitions with 512 byte blocks. DIRCACHE volumes mount read-only; long-name volumes (`DOS\6` and `DOS\7`) are not read yet. A writable Ram Disk. File notification with `StartNotify`. |
@@ -102,7 +103,7 @@ See [HombreShell](HombreShell).
 | Input | USB keyboard and USB mouse with wheel, on an xHCI controller. Swedish keyboard layout. |
 | Keymaps | keymap.library and console.device offer programs the built-in American keymap, with its Alt characters and dead keys. Programs get raw and vanilla key events. |
 | Clock | Time and date from the PC's real-time clock. |
-| System monitor | F12 opens a monitor outside the Amiga system: processor and memory use, tasks with registers, suspend, end and reboot, and floppy swaps in DF0: to DF3:, with mouse or keyboard. Other processor cores are listed but not started. |
+| System monitor | F12 opens a monitor outside the Amiga system: the load of each core and memory use, tasks with their core and registers, suspend, end and reboot, a switch to run tasks on one core, and floppy swaps in DF0: to DF3:, with mouse or keyboard. |
 | Resource tracking | A program's files, locks and windows are closed when it ends. Ending it from the system monitor frees its memory too. See [Resource tracking](Resource-Tracking). |
 | Where it runs | QEMU with KVM. See [Supported hardware](Supported-Hardware). |
 

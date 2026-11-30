@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" width="840" height="500" role="img" aria-labelledby="t d">
+  <title id="t">Four cores and the library lock</title>
+  <desc id="d">A timeline of four cores. Their 68000 code runs side by side. Calls into the system take the library lock, so they never overlap, and a core that wants the lock while another holds it waits. After core 1 calls Forbid, the three other cores stand still until it calls Permit.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12px; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="498" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">Programs side by side, the system one at a time</text>
+  <text x="32" y="70" class="sub">Time runs to the right. The lengths are not to scale.</text>
+
+  <text x="32" y="130" class="body">Core 0</text>
+  <text x="32" y="176" class="body">Core 1</text>
+  <text x="32" y="222" class="body">Core 2</text>
+  <text x="32" y="268" class="body">Core 3</text>
+
+  <!-- core 0 -->
+  <rect x="110" y="110" width="120" height="30" fill="url(#blue)"/>
+  <rect x="230" y="110" width="50" height="30" fill="url(#red)"/>
+  <rect x="280" y="110" width="220" height="30" fill="url(#blue)"/>
+  <rect x="500" y="110" width="180" height="30" fill="url(#grey)"/>
+  <rect x="680" y="110" width="128" height="30" fill="url(#blue)"/>
+  <!-- core 1 -->
+  <rect x="110" y="156" width="230" height="30" fill="url(#blue)"/>
+  <rect x="340" y="156" width="46" height="30" fill="url(#red)"/>
+  <rect x="386" y="156" width="104" height="30" fill="url(#blue)"/>
+  <rect x="490" y="156" width="22" height="30" fill="url(#red)"/>
+  <rect x="512" y="156" width="144" height="30" fill="url(#blue)"/>
+  <rect x="656" y="156" width="22" height="30" fill="url(#red)"/>
+  <rect x="678" y="156" width="130" height="30" fill="url(#blue)"/>
+  <text x="501" y="150" class="mono" text-anchor="middle">Forbid</text>
+  <text x="667" y="150" class="mono" text-anchor="middle">Permit</text>
+  <!-- core 2 -->
+  <rect x="110" y="202" width="145" height="30" fill="url(#blue)"/>
+  <rect x="255" y="202" width="25" height="30" fill="url(#grey)"/>
+  <rect x="280" y="202" width="46" height="30" fill="url(#red)"/>
+  <rect x="326" y="202" width="174" height="30" fill="url(#blue)"/>
+  <rect x="500" y="202" width="180" height="30" fill="url(#grey)"/>
+  <rect x="680" y="202" width="128" height="30" fill="url(#blue)"/>
+  <!-- core 3 -->
+  <rect x="110" y="248" width="300" height="30" fill="url(#blue)"/>
+  <rect x="410" y="248" width="46" height="30" fill="url(#red)"/>
+  <rect x="456" y="248" width="44" height="30" fill="url(#blue)"/>
+  <rect x="500" y="248" width="180" height="30" fill="url(#grey)"/>
+  <rect x="680" y="248" width="128" height="30" fill="url(#blue)"/>
+
+  <path d="M110,296 H806" fill="none" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="32" y="330" class="band">WHO HOLDS THE LIBRARY LOCK</text>
+  <rect x="110" y="342" width="698" height="30" rx="4" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <rect x="230" y="342" width="48" height="30" fill="url(#red)"/>
+  <rect x="280" y="342" width="46" height="30" fill="url(#red)"/>
+  <rect x="340" y="342" width="46" height="30" fill="url(#red)"/>
+  <rect x="410" y="342" width="46" height="30" fill="url(#red)"/>
+  <rect x="490" y="342" width="22" height="30" fill="url(#red)"/>
+  <rect x="656" y="342" width="22" height="30" fill="url(#red)"/>
+  <rect x="490" y="338" width="188" height="38" rx="4" fill="none" stroke="#9A3330" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="255" y="362" class="num" text-anchor="middle">0</text>
+  <text x="303" y="362" class="num" text-anchor="middle">2</text>
+  <text x="363" y="362" class="num" text-anchor="middle">1</text>
+  <text x="433" y="362" class="num" text-anchor="middle">3</text>
+  <text x="501" y="362" class="num" text-anchor="middle">1</text>
+  <text x="667" y="362" class="num" text-anchor="middle">1</text>
+  <text x="584" y="394" class="small" text-anchor="middle">core 1 owns it: no other core may take it</text>
+
+  <rect x="32" y="414" width="776" height="62" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <rect x="48" y="428" width="18" height="14" rx="3" fill="url(#blue)"/>
+  <text x="76" y="440" class="body">A program's 68000 code, without the lock</text>
+  <rect x="436" y="428" width="18" height="14" rx="3" fill="url(#red)"/>
+  <text x="464" y="440" class="body">The system's own code, holding the lock</text>
+  <rect x="48" y="452" width="18" height="14" rx="3" fill="url(#grey)"/>
+  <text x="76" y="464" class="body">Standing still: waiting for the lock, or kept out by a Forbid</text>
+</svg>

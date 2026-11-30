@@ -77,7 +77,8 @@ make run DISK="path/to/Workbench.dms"
   without a disk is empty.
 - To swap disks while Hombre runs, put the images on a hard disk and use
   the [system monitor](System-Monitor#floppy-disks).
-- The machine has four processors; `SMP=` sets another number.
+- The machine has four processor cores, and Amiga tasks run on all of them
+  ([Multiple cores](Multiple-Cores)). `SMP=` sets another number.
 
 ```sh
 make run DISK="Workbench.dms" DISK1="Extras.dms"

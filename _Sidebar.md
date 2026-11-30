@@ -10,6 +10,7 @@
 ### Reference
 
 - [The kernel](Kernel)
+- [Multiple cores](Multiple-Cores)
 - [System monitor](System-Monitor)
 - [Resource tracking](Resource-Tracking)
 - [HombreShell](HombreShell)

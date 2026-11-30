@@ -10,7 +10,7 @@ keyboard and mouse.
 | Directory | Contents |
 |---|---|
 | `loader/` | The UEFI loader, `BOOTX64.EFI`. |
-| `kernel/` | The kernel, `KERNEL.ELF`: memory, interrupts, the APIC timer, task switching, PCI, virtio-blk, AHCI, NVMe, xHCI, HD Audio, the real-time clock, the boot splash and the display. |
+| `kernel/` | The kernel, `KERNEL.ELF`: memory, interrupts, the APIC timer, the other cores, task switching, PCI, virtio-blk, AHCI, NVMe, xHCI, HD Audio, the real-time clock, the boot splash and the display. |
 | `common/` | Code shared by the kernel and the host tests: the 68k decoder and translator, the hunk loader, the DMS unpacker, the RDB and PC partition readers, the block cache, the Amiga file system reader and writer, the RAM file system, the SCSI emulation and the shell. |
 | `common/libs/` | The native AmigaOS libraries: exec, dos, intuition with BOOPSI and the system images, graphics, layers, gadtools, icon, workbench, utility, keymap, version and timer.device, and the window chrome. |
 | `assets/` | The splash artwork, `splash.jpg`, and the packed image the kernel carries, `splash.rle`. |
@@ -29,6 +29,8 @@ the libraries and the translator run under the address sanitizer.
 | `make run` | Boots the image in QEMU with KVM. See [Getting started](Getting-Started). |
 | `make test` | Builds and runs the host unit tests. |
 | `make check` | Boots the image headless and verifies the serial output. |
+| `make check-smp` | Boots machines with several cores and verifies that they start. |
+| `make check-mp` | Verifies that tasks run side by side on four cores. |
 | `make check-workbench DISK=...` | Boots a real Workbench 3.1 disk and verifies it. |
 | `make check-wbpattern DISK=... DISK1=...` | Runs WBPattern from the Extras disk and checks the Workbench backdrop. |
 | `make test-m68k M68K_TESTS_DIR=...` | Runs the SingleStepTests/680x0 suite through the translator. |
@@ -54,8 +56,9 @@ checks and the probe script always read `build/`.
 - That disk is DF0:, the boot disk. `DISK1=`, `DISK2=` and `DISK3=` put
   disks in DF1: to DF3:. A drive without one is empty. The system monitor,
   on F12, swaps disks while the machine runs.
-- The machine has four processors; `SMP=` sets another number. A reset from
-  inside, the monitor's Reboot included, boots the machine again.
+- The machine has four processor cores, and tasks run on all of them; `SMP=`
+  sets another number. A reset from inside, the monitor's Reboot included,
+  boots the machine again.
 - `HDF=` and `HDF1=` to `HDF3=` attach hard disk images, written in
   place; `HDF_SNAPSHOT=1` keeps the writes in QEMU instead. With `HDF=`
   and no `DISK=`, DF0: stays empty and Hombre boots from the hard disk.
@@ -131,12 +134,39 @@ shell and its `--mouse` option sends QEMU monitor commands, separated by
 them saves the screen at that moment, and `--smp <n>` gives the machine
 more processors. The head of the script describes every option.
 
+### Several cores
+
+The boot checks give the machine QEMU's one core. `CORES=<n>` gives it more
+in `make check` and in the checks below that boot real disks; a boot that
+names a count of its own keeps it.
+
+```sh
+make check CORES=4
+make check-smp
+make check-mp
+```
+
+`make check-smp` boots without a disk with 1, 2, 4 and 8 cores, and with 8
+places of which 4 cores are enabled. Each boot has to start the enabled
+cores, see their timers tick and see a changed page mapping on all of them.
+A last boot crashes the third of four cores and expects the others to be
+stopped.
+
+`make check-mp` boots the test disk with four cores. Two `mpbusy` commands
+have to see each other count at the same moment, `mpstress` has to keep its
+shared counters exact while the system monitor switches between one core and
+all, and four spinning programs have to move to core 0 and back, also when
+the switch comes while one of them holds `Forbid`. See
+[Multiple cores](Multiple-Cores#how-it-is-built) for the design.
+
 ### The test disk
 
 The build generates a small Amiga floppy for these checks: an OFS volume
 named `HombreTest`, packed as a DMS archive. Its programs are 68000
 assembly from `tools/m68k/`: a `Version`, a test library, `mousetest`,
-`tasktest`, `timertest`, `spintest`, which loops while holding `Forbid`, a
+`tasktest`, `timertest`, `spintest`, which loops while holding `Forbid`
+(with the argument `n` without it, with `t` for eight seconds only),
+`mpbusy` and `mpstress` for [several cores](Multiple-Cores#try-it), a
 `LoadWB` and a Workbench-started `wbtest`.
 
 On the test disk, `mousetest` opens a window and prints the mouse and
@@ -294,7 +324,9 @@ happens step by step:
    screen takes the framebuffer.
 4. It masks the legacy PICs and starts a 1000 Hz local APIC timer,
    calibrated against the TSC. Waits halt the processor until the next
-   interrupt instead of spinning.
+   interrupt instead of spinning. It then starts the other cores the ACPI
+   tables mark enabled, each with a timer of its own, and leaves them
+   halted.
 5. The kernel scans the PCI bus and drives the virtio-blk floppies by
    polling. It unpacks a DMS archive natively (no compression, SIMPLE and
    HEAVY2), mounts the OFS or FFS volume read-only and prints the volume
@@ -311,10 +343,10 @@ happens step by step:
    calls. A library the program opens from the disk's `LIBS:`
    loads and runs as 68000 code too. The program's output and its return
    code appear on the serial port.
-7. The HombreShell takes over. exec runs tasks preemptively: each gets its
-   own kernel stack with a guard page, and tasks are switched at the end
-   of each 4 ms time slice, between translated blocks, outside Forbid and
-   Disable, and while a task waits. Signals, message ports, semaphores,
+7. The HombreShell takes over. exec runs tasks preemptively, on all cores:
+   each gets its own kernel stack with a guard page, and tasks are switched
+   at the end of each 4 ms time slice, between translated blocks, outside
+   Forbid and Disable, and while a task waits. Signals, message ports, semaphores,
    devices and timer.device work across tasks, `Delay` sleeps, and dos
    keeps a context per process, so `Run` and each `NewShell` window run
    their commands side by side.

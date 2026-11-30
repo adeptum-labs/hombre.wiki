@@ -28,7 +28,7 @@ running on an operating system written from scratch.
   and your scripts.
 - **A fresh look.** Shaded windows, soft shadows and antialiased text.
 - **A modern foundation.** A 64-bit kernel with UEFI boot and preemptive
-  multitasking.
+  multitasking on all processor cores.
 - **Free software.** GNU General Public License, version 3 or later.
 
 ## See it in action
@@ -69,6 +69,7 @@ today.
 | [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
 | [Supported hardware](Supported-Hardware) | The processor, firmware, display, input and disks Hombre needs and drives. |
 | [The kernel](Kernel) | What the kernel does and what data it keeps: boot hand-off, memory, the timer, tasks, devices and faults. |
+| [Multiple cores](Multiple-Cores) | How Amiga tasks run on all cores, what still runs one at a time and what programs can notice. |
 | [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs and floppy swaps. |
 | [Resource tracking](Resource-Tracking) | What Hombre gives back when a program ends or is ended. |
 | [HombreShell](HombreShell) | Builtins, commands, keys, history and scrollback. |

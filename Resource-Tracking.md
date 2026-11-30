@@ -11,7 +11,8 @@ the resources back.
 | Windows and screens | Closed | Closed |
 | Timer and sound requests | Dropped with its task; those of a shell command stay | Dropped |
 | Memory and library objects | Left as the program left them | Freed |
-| Semaphores | Left as the program left them | Left locked |
+| The program's own semaphores | Left as the program left them | Left locked |
+| The system's locks, such as `LockLayer`, `LockIBase` and `LockDosList` | Given back | Given back |
 
 A program that ends by itself keeps its memory on purpose: Amiga programs
 leave blocks behind that others go on using. Only **End** in the
@@ -91,4 +92,5 @@ nothing. The record holds 2048 blocks; blocks beyond that are not recorded.
 
 - Memory a program handed to another program privately, such as a message on
   a port that is not public, is freed with the rest.
-- A semaphore the program owned stays owned.
+- A semaphore the program owned stays owned, unless it is one of the
+  [system's locks](Multiple-Cores#the-amigaos-locks).

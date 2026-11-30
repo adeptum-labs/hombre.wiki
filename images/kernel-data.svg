@@ -72,9 +72,9 @@
   <rect x="32" y="146" width="246" height="138" rx="10" fill="none" stroke="#8E949D" stroke-width="1.2"/>
   <circle cx="47" cy="160" r="5.5" fill="url(#knob)" stroke="#8E949D" stroke-width="0.8"/>
   <text x="60" y="165" class="titled">Processor tables</text>
-  <text x="46" y="198" class="body">GDT: code, data and a TSS</text>
-  <text x="46" y="218" class="body">IDT with 256 gates</text>
-  <text x="46" y="238" class="body">4 interrupt stacks of 32 KiB</text>
+  <text x="46" y="198" class="body">A GDT and a TSS for each core</text>
+  <text x="46" y="218" class="body">One IDT with 256 gates</text>
+  <text x="46" y="238" class="body">5 interrupt stacks a core</text>
   <text x="46" y="258" class="body">Processor list, up to 64</text>
   <rect x="300" y="151" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
   <clipPath id="c2"><rect x="297" y="146" width="246" height="138" rx="10"/></clipPath>
@@ -99,8 +99,8 @@
   <circle cx="577" cy="160" r="5.5" fill="url(#knob)" stroke="#9A3330" stroke-width="0.8"/>
   <text x="590" y="165" class="title">Time</text>
   <text x="576" y="198" class="body">TSC rate, measured once</text>
-  <text x="576" y="218" class="body">Tick count</text>
-  <text x="576" y="238" class="body">Slice over flag</text>
+  <text x="576" y="218" class="body">Tick count of each core</text>
+  <text x="576" y="238" class="body">Slice over flag of each core</text>
   <text x="576" y="258" class="body">Load of the last 1000 ticks</text>
   <rect x="35" y="323" width="246" height="138" rx="10" fill="#2A2D33" opacity="0.13"/>
   <clipPath id="c4"><rect x="32" y="318" width="246" height="138" rx="10"/></clipPath>
@@ -111,7 +111,7 @@
   <rect x="32" y="318" width="246" height="138" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.2"/>
   <circle cx="47" cy="332" r="5.5" fill="url(#knob)" stroke="#2F5DA6" stroke-width="0.8"/>
   <text x="60" y="337" class="title">Scheduler and stacks</text>
-  <text x="46" y="370" class="body">32 slots: task, priority, state</text>
+  <text x="46" y="370" class="body">32 slots, a current task a core</text>
   <text x="46" y="390" class="body">68000 registers of each task</text>
   <text x="46" y="410" class="body">Saved stack pointer of each</text>
   <text x="46" y="430" class="body">Sleep deadlines</text>
@@ -179,6 +179,6 @@
   <text x="576" y="542" class="body">Snapshot of tasks and memory</text>
   <text x="576" y="562" class="body">Two bitmaps of 640 x 400</text>
   <text x="576" y="582" class="body">64 log lines, waiting</text>
-  <text x="576" y="602" class="body">One pending request</text>
+  <text x="576" y="602" class="body">Pending requests</text>
   <text x="32" y="664" class="small">The system monitor reads all of this from inside the timer interrupt. It changes nothing but its own data and its requests.</text>
 </svg>

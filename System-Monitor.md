@@ -10,7 +10,9 @@ The monitor runs in the kernel, outside the Amiga system. It makes no Amiga
 library calls for what it shows: it reads the kernel's own structures and
 draws straight onto the display with the kernel's font. That is why it opens
 even over a program that loops or holds `Forbid` or `Disable`. The machine
-keeps running behind it and the numbers update.
+keeps running behind it and the numbers update. With several cores it reads
+while no core is inside the system's own code; if one stays there for half a
+second, the tasks and memory figures stand still until it comes out.
 
 ## Opening and closing
 
@@ -22,9 +24,13 @@ keeps running behind it and the numbers update.
 
 ## What it shows
 
-**CPU** lists every processor core the machine reports, by number. Hombre
-runs on the first one, so that one shows its load and the others are `off`.
-With more cores than fit, the last place says how many more there are.
+**CPU** lists every processor core the machine reports, by number. The ones
+that run tasks show their load, the others are `off`. A core that waits for
+the system's code counts as busy; one that a `Forbid` or `Disable` holds
+still does not. With more than twelve cores the cells are smaller and the
+task list shorter. With more than 32, the last place says how many more
+there are. On a machine with several cores the box also has the
+[switch between one core and all](#cores).
 
 **MEM** shows, left to right and top to bottom:
 
@@ -36,12 +42,14 @@ With more cores than fit, the last place says how many more there are.
 | `free` | Physical memory no one has taken. |
 | `code` | Used and total room for translated 68000 code. |
 
-**Tasks** lists every task with its state, priority and share of processor
-time.
+**Tasks** lists every task with its state, priority, core and share of
+processor time. The `core` column holds the number of the core a task runs
+on, in brackets the one it ran on last, and `-` for a task that has not run
+yet. The share is of one core, so two busy tasks on two cores both read 100.
 
 | State | Meaning |
 |---|---|
-| `run` | Has the processor. |
+| `run` | Has a core. While another task holds `Forbid` or `Disable`, a paused task reads `run` too, at 0.0. |
 | `ready` | Waits for its turn. |
 | `wait` | Waits for a signal, a message or a timer. |
 | `susp` | Suspended from the monitor. |
@@ -52,6 +60,21 @@ Such a row is drawn in the warning colour.
 The row of gadgets at the bottom shows DF0: to DF3: with the volume in each
 drive. The line under them reports what the last disk change did, and the
 time since Hombre started.
+
+## Cores
+
+![Three busy tasks on three of four cores](images/system-monitor-cores.png)
+
+Tasks run on all cores. **One core**, or the `C` key, puts them all on core
+0, and the box then reads `tasks on core 0 only`:
+
+![The same tasks sharing core 0](images/system-monitor-one-core.png)
+
+**All cores**, or `C` again, spreads them. A task that holds `Forbid` or
+`Disable` moves only once it lets go. Hombre starts on all cores at every
+boot, and a machine with one core has no such button.
+[Multiple cores](Multiple-Cores) says what runs side by side and what to
+expect.
 
 ## Tasks
 
@@ -69,13 +92,21 @@ selected task.
   exact instruction.
 - **Native** names the native library call the task is in, here `Wait`.
 - **x86 RIP, RSP and RFLAGS** are the processor's own registers for the task.
+  For a task that runs on another core they are from that core's last timer
+  tick, at most a millisecond old.
 
 ### A program that hangs
 
 This program has taken `Forbid` and loops. The Amiga side is stuck: no other
-task gets the processor. The monitor still opens, and shows which task it is.
+task gets a core, on any core. The monitor still opens, and shows which task
+it is.
 
 ![A looping program that holds Forbid](images/system-monitor-hung.png)
+
+On four cores the same looks like this. The task marked **F** keeps core 2,
+and the others stand still on theirs.
+
+![A task holding Forbid while the others are paused](images/system-monitor-forbid-cores.png)
 
 ### Suspend, resume and end
 
@@ -133,6 +164,7 @@ archive, and hold an AmigaDOS volume. The status line says what went wrong:
 | `insert: mount ...` | No AmigaDOS volume on the disk. |
 | `insert: no memory` | No room to hold the image. |
 | `disk request waiting: Forbid held` | A task holds `Forbid`. Suspend or end it. |
+| `disk request waiting: DOS list locked` | A task holds the DOS list. The change happens once it lets go. |
 
 To get images onto a partition, add them when you make the disk with
 `mkhdf --add <partition>:<path>=<file>`, or copy them inside Hombre. See
@@ -159,17 +191,21 @@ The monitor uses the system's mouse pointer, the one Pointer Preferences set.
 | `K` | Ends the task. |
 | `E` | Ejects the disk in the selected drive. |
 | `R` | Reboots. |
+| `C` | Puts the tasks on one core, or on all. |
 | `Y` | Answers a question with yes; any other key is no. |
 | `Backspace` | Goes to the parent drawer. |
 | `Escape` | Goes back, and from the task list closes the monitor. |
 
 ## Limits
 
-- Ending a task leaves the semaphores it owns locked. Some of what a
-  program takes is [not tracked](Resource-Tracking#what-is-not-tracked).
+- Ending a task leaves the semaphores it owns locked, except the
+  [system's locks](Multiple-Cores#the-amigaos-locks), which are given back.
+  Some of what a program takes is
+  [not tracked](Resource-Tracking#what-is-not-tracked).
 - The Workbench cannot be ended while it runs no program code.
 - A program that loops inside the native libraries can be seen, but only
-  **Reboot** helps.
+  **Reboot** helps. With several cores the picture of tasks and memory stops
+  changing then.
 - While a task holds `Forbid`, listing files and swapping disks wait until it
   ends or is suspended.
 - An inserted image is read-only.

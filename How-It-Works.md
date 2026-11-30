@@ -101,6 +101,11 @@ That is why Clock keeps ticking while you type in the shell, why `Run`
 puts a command in the background, and why each `NewShell` window works on
 its own.
 
+On a PC with several cores, the tasks of the highest ready priority run at
+the same moment, one on each core. Their translated code runs side by side,
+while the native libraries run on one core at a time. `Forbid` and `Disable`
+still stop every other task. See [Multiple cores](Multiple-Cores).
+
 ## Disks and volumes
 
 ![Floppy images in DF0: to DF3:](images/floppy-drives.svg)

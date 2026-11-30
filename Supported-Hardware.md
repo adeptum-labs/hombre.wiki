@@ -9,7 +9,7 @@ support yet.
 
 | Area | Supported | Notes |
 |---|---|---|
-| Processor | x86-64 (64-bit Intel or AMD) | Local APIC timer, x2APIC when present. The TSC is the clock. |
+| Processor | x86-64 (64-bit Intel or AMD), up to 32 cores | Local APIC timer, x2APIC when present. The TSC is the clock. |
 | Firmware | UEFI | Hombre boots through its own UEFI loader. No BIOS boot. |
 | Memory | 1 GB in QEMU | Amiga programs get 64 MB chip and up to 512 MB fast memory. 16 and 24-bit screens live in fast memory; a mode whose screen would take more than a quarter of it is not offered. |
 | Display | UEFI framebuffer (GOP) | 32-bit RGBX or BGRX, in the resolution the firmware set up. |
@@ -24,8 +24,13 @@ support yet.
 ## Processor
 
 - A 64-bit x86 processor. The kernel runs in long mode with 2 MiB pages.
-- The local APIC drives a 1000 Hz timer for multitasking. Hombre uses
-  x2APIC when the processor has it and the classic xAPIC otherwise.
+- The local APIC of each core drives a 1000 Hz timer for multitasking.
+  Hombre uses x2APIC when the processor has it and the classic xAPIC
+  otherwise.
+- Every core the firmware's ACPI tables mark enabled is started, up to 32.
+  Without x2APIC, cores with an APIC number above 254 are left out. Cores
+  cannot be added while Hombre runs. See
+  [Multiple cores](Multiple-Cores#which-cores-start).
 - The time stamp counter (TSC) is Hombre's clock. It is measured against
   the PC's timer chip (PIT) at boot.
 - Amiga programs need no special processor features: their 68000 code is
@@ -128,6 +133,7 @@ QEMU with KVM is the supported way to run Hombre:
 |---|---|
 | Machine | `q35` |
 | Processor | `-cpu host,-pdpe1gb` |
+| Cores | `-smp 4`; `make run SMP=<n>` sets another number |
 | Memory | `-m 1G` |
 | Firmware | OVMF |
 | Disks | `virtio-blk-pci` for floppies; for hard disks `virtio-blk-pci`, the q35 SATA controller or `nvme` |

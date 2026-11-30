@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560" role="img" aria-labelledby="t d">
   <title id="t">What happens on a timer tick</title>
-  <desc id="d">The timer interrupts a thousand times a second. The interrupt counts the tick, fetches USB reports, writes a log line, samples the load and paints the system monitor. It never switches tasks: the running task does that itself between two blocks of translated code, when its slice is over.</desc>
+  <desc id="d">Each core's timer interrupts it a thousand times a second. On core 0 the interrupt counts the tick, fetches USB reports, writes a log line, samples the load and paints the system monitor; on the other cores it counts, samples and ends slices. It never switches tasks: the running task does that itself between two blocks of translated code, when its slice is over.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -54,7 +54,7 @@
   <rect x="1" y="1" width="838" height="558" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="46" class="h1">One tick of the timer</text>
   <text x="32" y="70" class="sub">The interrupt only notes things down. The running task acts on them.</text>
-  <text x="32" y="112" class="band">THE INTERRUPT, 1000 TIMES A SECOND, ON ITS OWN STACK</text>
+  <text x="32" y="112" class="band">CORE 0'S INTERRUPT, 1000 TIMES A SECOND, ON ITS OWN STACK</text>
   <rect x="35" y="129" width="180" height="118" rx="10" fill="#2A2D33" opacity="0.13"/>
   <clipPath id="c1"><rect x="32" y="124" width="180" height="118" rx="10"/></clipPath>
   <g clip-path="url(#c1)">
@@ -180,5 +180,6 @@
   <path d="M105,336 V351" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)" stroke-dasharray="6 4"/>
   <path d="M317,336 V351" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)" stroke-dasharray="6 4"/>
   <text x="32" y="504" class="band">THE RUNNING TASK, BETWEEN TWO BLOCKS OF TRANSLATED CODE</text>
-  <text x="32" y="532" class="small">With no task ready, the processor halts until the next tick. A task that waits gives up the processor at once.</text>
+  <text x="32" y="526" class="small">A core with no task to take halts until an interrupt. A task that waits gives up its core at once.</text>
+  <text x="32" y="544" class="small">The other cores' ticks only count, measure and end slices, and only core 0 polls the devices.</text>
 </svg>
