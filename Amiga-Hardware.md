@@ -10,43 +10,115 @@ model of the hardware, written in C++ in `common/hardware/`.
 
 SysInfo 4.4 finds an ECS Agnus and an ECS Denise through the registers, and
 a 68000 through its trap handler. It reports "CLOCK NOT FOUND" because there
-is no clock chip. The mode it names, "NTSC:Low Res", comes from the screen
-mode names rather than from the chips (see [Limits](#limits)).
+is no clock chip. Its line and frame rates and its E clock come from the
+[video standard](#pal-and-ntsc) the machine runs at: here NTSC, 15.72 kHz,
+60 Hz and 715 909 Hz; after ScreenMode has put the Workbench in a PAL mode,
+15.60 kHz, 50 Hz and 709 379 Hz. Its speed test times itself with a
+vertical blank server.
 
 | Part | What it does today |
 |---|---|
+| [Video timing](#pal-and-ntsc) | PAL or NTSC, after the screen in front: the beam, the frames and lines counted and the E clock. |
 | [Custom chips](#the-custom-chip-registers) | The beam position, the chip identities, idle inputs, and the DMA, interrupt and audio control bits as stored values. |
 | [CIA-A and CIA-B](#the-cias) | Time of day counters that count frames and lines, port A inputs, an interrupt mask. The other registers keep what is written. |
 | [Paula's sound](#the-paula-mixer) | A four-voice mixer behind audio.device, not driven by the registers. |
+| [Vertical blank servers](#vertical-blank-servers) | exec calls the servers of the VERTB chain at the start of every frame. |
 | [Processor exceptions](#processor-exceptions-and-tc_trapcode) | Delivered to the task's `tc_TrapCode` and ended with `RTE`. |
 
 Nothing in the model raises an interrupt, counts a timer or moves data by
-DMA yet. [What is not modelled yet](#what-is-not-modelled-yet) lists the
-rest.
+DMA yet; exec calls the vertical blank servers by itself.
+[What is not modelled yet](#what-is-not-modelled-yet) lists the rest.
 
-## The machine it presents
+## PAL and NTSC
 
-Hombre answers as a PAL Amiga with the ECS chipset. The numbers are in
+Hombre is a PAL or an NTSC machine with the ECS chipset, by turns: the
+standard follows the screen in front. The numbers are in
 `common/hardware/chipset.hpp`:
 
-| | Value |
-|---|---|
-| Lines a frame | 313 |
-| Length of a line | 64 µs |
-| Length of a frame | 313 × 64 = 20 032 µs, 49.92 frames a second |
-| Colour clocks a line | 227 |
-| Agnus identity (VPOSR bits 8 to 14) | `$20` |
-| Denise identity (DENISEID) | `$FC` |
+| | PAL | NTSC |
+|---|---|---|
+| Colour clock | 3 546 895 Hz | 3 579 545 Hz |
+| Colour clocks a line | 227 | 228 and 227 by turns |
+| Lines a frame | 313 | 263 |
+| Length of a line | 64.00 µs | 63.56 µs on average |
+| Length of a frame | 20 031.6 µs, 49.92 a second | 16 715.4 µs, 59.83 a second |
+| Lines a second | 15 625 | 15 734 |
+| E clock | 709 379 Hz | 715 909 Hz |
+| Agnus identity (VPOSR bits 8 to 14) | `$20` | `$30` |
+| Denise identity (DENISEID) | `$FC` | `$FC` |
 
-exec agrees with this: ExecBase holds a `VBlankFrequency` and
-`PowerSupplyFrequency` of 50, an `ex_EClockFrequency` of 709 379, and
-`AttnFlags` of 0, a plain 68000.
+Every frame is a long one, as in a display that is not laced.
+
+### Which standard
+
+The standard changes where the front screen's mode is decided: when a screen
+opens in front, comes to the front or the front one closes.
+
+| The front screen's monitor | The machine |
+|---|---|
+| PAL (`$21000`) | PAL |
+| NTSC (`$11000`) | NTSC |
+| The default monitor (`$00000`) | Keeps the standard it has |
+| HOMBRE, a graphics card's | Keeps the standard it has |
+
+The default monitor is the machine's own, so a screen of it runs at
+whatever the machine is. Hombre starts as an NTSC machine, the standard
+the default monitor's modes are named and sized after. The Workbench opens
+in a mode of the default monitor, so it stays NTSC until ScreenMode picks a
+PAL mode; after that a program's screen of the default monitor, such as
+SysInfo's, runs at PAL too. The names and sizes of the default monitor's
+modes stay NTSC's.
+
+What a program reads to tell the machine follows the standard:
+
+| | PAL | NTSC |
+|---|---|---|
+| ExecBase `VBlankFrequency`, `PowerSupplyFrequency` | 50, 50 | 60, 60 |
+| ExecBase `ex_EClockFrequency`, ReadEClock's rate | 709 379 | 715 909 |
+| GfxBase `DisplayFlags` | `PAL`, `REALLY_PAL` (`$14`) | `NTSC` (`$01`) |
+| GfxBase `NormalDisplayRows`, `NormalDisplayColumns` | 256, 640 | 200, 640 |
+| GfxBase `MicrosPerLine` (µs × 256) | 16 384 | 16 270 |
+| MonitorInfo `TotalRows`, `TotalColorClocks` of the default monitor | 312, 226 | 262, 226 |
+| The colour clock Paula's periods count | 3 546 895 | 3 579 545 |
+
+A MonitorInfo gives the numbers `graphics/monitor.h` documents for the
+standard monitors, 262 or 312 lines of 226 colour clocks, rather than the
+beam's own 263 or 313 lines of 227.
+
+`AttnFlags` stays 0, a plain 68000, whatever the standard.
+
+### Changing without a jump
+
+![The beam position follows the clock](images/hardware-beam.svg)
 
 The time comes from the kernel's clock: microseconds since the boot
 calibrated the processor's time stamp counter, the same clock on every core
-and never going back. Nothing ticks in the background. Each register works
-out its value from the clock at the moment it is read, so the model costs
-nothing while no program looks at it.
+and never going back. Nothing ticks in the background. What has run under
+one standard is kept as an epoch (`VideoTiming` in
+`common/hardware/video_timing.cpp`): the moment it began, and the frames,
+lines and E clock ticks counted until then. Everything is worked out from
+the clock when it is read:
+
+```
+clocks = colour clocks since the epoch began
+lines  = lines begun in those clocks      PAL: clocks / 227
+                                          NTSC: two lines every 455 clocks
+line   = lines mod 313 (PAL) or 263 (NTSC)
+frames = the epoch's frames + lines / lines a frame
+E      = the epoch's E ticks + clocks / 5
+```
+
+A change of standard starts a new epoch at that moment, with a new frame.
+The counts of the old epoch at that moment are the new epoch's start, so
+the CIA time of day counters, the frame count and the E clock go on from
+where they were at the new rate: none jumps and none goes back. The beam
+goes back to line 0, as a frame begins.
+
+The epoch is read from any core without a lock. A sequence count, odd
+while the epoch changes, tells a reader that it read half of a change; it
+reads again. The core that changes the standard reads the clock while the
+count is odd, and every reader takes the time before it reads the epoch,
+so no reader puts a time after a change together with the epoch before it.
 
 ## Where the hardware lives
 
@@ -124,9 +196,10 @@ that:
 
 - The hook is called from any core, without the library lock, and does not
   stop the other cores.
-- Each access reads the clock once. A long read at `$DFF004` gets VPOSR and
-  VHPOSR from the same moment, so the line in the high word always matches
-  the position in the low word.
+- Each access reads the clock and the [video timing](#changing-without-a-jump)
+  once. A long read at `$DFF004` gets VPOSR and VHPOSR from the same moment
+  and the same standard, so the line in the high word always matches the
+  position in the low word.
 - Every register is kept in its own atomic value, read and changed with
   relaxed atomic operations. A set or clear of DMACON, INTENA, INTREQ,
   ADKCON or a CIA's interrupt mask is a single atomic OR or AND, so bits
@@ -150,7 +223,7 @@ read, behave like an unknown register: the read is 0, the write is ignored.
 | Address | Register | Direction | Behaviour |
 |---|---|---|---|
 | `$DFF002` | DMACONR | read | The bits DMACON set, bits 0 to 10. |
-| `$DFF004` | VPOSR | read | `$8000` (long frame), the Agnus identity `$20` in bits 8 to 14, and bit 8 of the line in bit 0. Reads `$A000` on lines 0 to 255 and `$A001` on lines 256 to 312. |
+| `$DFF004` | VPOSR | read | `$8000` (long frame), the Agnus identity in bits 8 to 14, and bit 8 of the line in bit 0. A PAL machine reads `$A000` on lines 0 to 255 and `$A001` on lines 256 to 312; an NTSC one `$B000` and `$B001` up to line 262. |
 | `$DFF006` | VHPOSR | read | Bits 0 to 7 of the line in the high byte, the horizontal position in the low byte. |
 | `$DFF010` | ADKCONR | read | The bits ADKCON set, bits 0 to 14. |
 | `$DFF016` | POTGOR | read | Always `$FF00`: inputs nothing drives. |
@@ -176,28 +249,17 @@ for the next.
 
 ## The beam position
 
-![The beam position follows the clock](images/hardware-beam.svg)
+The beam position is the line and the colour clock in it of the
+[video timing](#changing-without-a-jump), worked out on every read. A
+program that waits for a line, or for the line to change, waits for real
+time to pass, at the speed of a PAL or an NTSC Amiga. That is what keeps
+such loops from running forever.
 
-The beam position is worked out from the clock on every read
-(`beam_at` in `chipset.hpp`):
+The clock counts whole microseconds, so the horizontal position moves in
+steps of 3 or 4 colour clocks. A program that waits for one exact position,
+rather than for a position at or past it, may miss it.
 
-```
-in_frame = now_us mod 20032
-line     = in_frame / 64                 0 to 312
-hpos     = (in_frame mod 64) × 227 / 64  0 to 223
-```
-
-Frame 0 starts when the clock starts, at boot. A program that waits for a
-line, or for the line to change, waits for real time to pass, at the speed
-of a PAL Amiga. That is what keeps such loops from running forever.
-
-The clock counts whole microseconds, so the horizontal position moves in 64
-steps of 3 or 4 colour clocks, and its last value in a line is 223. A
-program that waits for one exact position, rather than for a position at or
-past it, may miss it.
-
-Every frame reports the long frame bit and has 313 lines; there are no
-short frames.
+Every frame reports the long frame bit; there are no short frames.
 
 ## The CIAs
 
@@ -208,7 +270,7 @@ have the same model; the board gives each its rate and its inputs.
 |---|---|---|
 | Base address | `$BFE001`, odd bytes | `$BFD000`, even bytes |
 | Register spacing | `$100` | `$100` |
-| Time of day counts | once a frame, every 20 032 µs | once a line, every 64 µs |
+| Time of day counts | once a frame: 49.92 (PAL) or 59.83 (NTSC) a second | once a line: 15 625 (PAL) or 15 734 (NTSC) a second |
 | Port A inputs pulled high | bits 2 to 7 | bits 0 to 5 |
 
 ### Address decoding
@@ -251,12 +313,13 @@ Every register starts at 0 at boot.
 
 ![The time of day counters](images/hardware-tod-rates.svg)
 
-The counter is 24 bits wide and, like the beam, is worked out from the
-clock when it is read: the number of whole frames (CIA-A) or lines (CIA-B)
-since boot, plus an offset that a write sets. CIA-A counts 49.92 times a
-second and wraps after 3 days, 21 hours and 21 minutes. CIA-B counts 15 625
-times a second and wraps after 17 minutes and 54 seconds. After a wrap each
-counts on from 0.
+The counter is 24 bits wide and, like the beam, is worked out when it is
+read: the frames (CIA-A) or lines (CIA-B) the video timing has counted
+since boot, plus an offset that a write sets. A change of standard changes
+the rate, never the count. On a PAL machine CIA-A wraps after 3 days, 21
+hours and 21 minutes and CIA-B after 17 minutes and 54 seconds; on an NTSC
+one after 3 days, 5 hours and 54 minutes and after 17 minutes and 46
+seconds. After a wrap each counts on from 0.
 
 ![The latch, the stop and the restart](images/hardware-tod-latch.svg)
 
@@ -309,8 +372,9 @@ channels.
   volume when it starts; one without keeps the voice's. `ADCMD_PERVOL`
   changes them at once, or at the end of the cycle with `ADIOF_SYNCCYCLE`.
   The period is at least 124 and the volume at most 64.
-- **Rate.** A voice moves 3 579 545 / (period × 48 000) bytes of its buffer
-  for each output frame, kept as a 16.16 fixed-point step. Each frame takes
+- **Rate.** A voice moves colour clock / (period × 48 000) bytes of its
+  buffer for each output frame, with the colour clock of the standard the
+  machine runs at when the voice takes its period, kept as a 16.16 fixed-point step. Each frame takes
   the byte the voice is on; there is no interpolation. What is left over at
   the end of a buffer carries into the next one, so repeats and queued
   buffers join without a click.
@@ -327,6 +391,34 @@ as the HD Audio controller asks for them. Without a sound card audio.device
 still renders in real time and drops the frames, so programs that wait for
 a sound to end go on. The sample bytes are read from guest memory as they
 play.
+
+## Vertical blank servers
+
+`AddIntServer` and `RemIntServer` keep the server chains of PORTS, COPER,
+VERTB, EXTER and NMI, by priority, as lists in ExecBase's `IntVects`. Only
+the VERTB chain is ever called: nothing raises the others.
+
+- **Once a frame.** A task of exec's, "vertical blank", waits for the start
+  of each frame of the standard the machine runs at and calls every server
+  of the chain in turn, with A1 its `is_Data`, A5 its `is_Code`, A0 `$DFF000`
+  and A6 ExecBase, on a stack of its own. The task starts with the first
+  VERTB server, and sleeps while the chain is empty.
+- **As with interrupts off.** The chain runs under Disable, so no other task
+  runs meanwhile, on any core. A task that holds Disable keeps it out, as it
+  keeps out a real interrupt.
+- **Under Forbid.** Forbid keeps the task out, but not a real interrupt.
+  While a task holds Forbid and not Disable, its own core calls the
+  servers of each new frame when it checks for preemption, at least once a
+  millisecond. A frame's servers run once, by one or the other.
+- **The Z flag.** VERTB servers return with Z set, and every server of the
+  chain is called whatever it returns.
+- **A server that fails.** One that does not return, faults or runs too
+  long is taken off its chain, and the others run on.
+
+SysInfo's speed test counts frames this way, while it holds Forbid.
+
+`WaitTOF` waits for the start of the next frame, and `VBeamPos` gives the
+line the beam is on.
 
 ## Processor exceptions and tc_TrapCode
 
@@ -396,7 +488,9 @@ port A, the time of day counter and ICR keep what is written.
 - **Interrupts.** Neither the custom chips nor the CIAs raise any. INTENA,
   INTREQ and the CIA interrupt masks keep their bits and nothing else; no
   INTREQ bit or ICR bit is ever set by the hardware, and the alarm is never
-  compared.
+  compared. exec calls the [vertical blank servers](#vertical-blank-servers)
+  once a frame by itself; the other server chains and the interrupt
+  handlers are never called.
 - **DMA.** No bitplanes, copper, blitter, sprites, disk or audio DMA.
   DMACON keeps its bits. The registers that would drive them, from the
   blitter's to the colour registers and the Paula audio registers, read 0
@@ -416,9 +510,9 @@ port A, the time of day counter and ICR keep what is written.
   So do audio.device's sample reads.
 - **Read-modify-write.** `TAS`, `BCHG`, `BCLR` and `BSET` on a hardware
   address are a read and a separate write.
-- **Frames.** Every frame is a long PAL frame of 313 lines. There is no
-  interlace, NTSC timing or short frame, and the beam is not tied to what
-  the PC's display shows.
+- **Frames.** Every frame is a long frame of 313 (PAL) or 263 (NTSC) lines.
+  There is no interlace or short frame, BEAMCON0 cannot change the
+  standard, and the beam is not tied to what the PC's display shows.
 - **One state for all programs.** The model is set up once at boot and not
   reset when a program ends.
 
@@ -426,28 +520,33 @@ port A, the time of day counter and ICR keep what is written.
 
 - The horizontal position moves in steps of 3 or 4 colour clocks, as the
   clock counts whole microseconds.
-- The mixer counts periods against a clock of 3 579 545 Hz, while the
-  chipset answers as PAL. A sound whose period was worked out for a PAL
-  Amiga plays about 0.9 % higher than it would there.
-- The default screen modes are named after the NTSC monitor, so a program
-  that prints such a name says NTSC although VPOSR and ExecBase say PAL.
+- The default monitor's modes keep their NTSC names and sizes on a PAL
+  machine, so a program that prints the name of such a mode says NTSC
+  although VPOSR and ExecBase say PAL.
+- A voice that plays when the standard changes keeps the rate it took
+  until it takes its next period.
+- An E clock wait asked for before a change of standard ends when the
+  count it waits for would have come at the old rate.
 
 ## In the source
 
 | File | What is there |
 |---|---|
 | `common/hardware/address_map.hpp` | The hardware range. |
-| `common/hardware/chipset.hpp` | The PAL ECS timing and identities, and the beam position. |
+| `common/hardware/chipset.hpp` | The PAL and NTSC timing and identities, and the lines in a number of colour clocks. |
+| `common/hardware/video_timing.cpp` | The standard the machine runs at, its epochs, and the beam, counts and E clock read from them. |
 | `common/hardware/custom_chips.cpp` | The custom chip registers. |
 | `common/hardware/cia.cpp` | One 8520: time of day, port A, the interrupt mask. |
 | `common/hardware/amiga_hardware.cpp` | The address decoding and the split into words and bytes. |
 | `common/hardware/paula_mixer.hpp` | The four-voice mixer. |
 | `common/hardware/relaxed.hpp` | The relaxed atomic values the registers are kept in. |
 | `common/m68k_jit.cpp` | The access routines and the hook, the exception exits and `RTE`. |
-| `common/libs/exec.cpp` | The chip memory regions and the delivery to `tc_TrapCode`. |
+| `common/libs/exec.cpp` | The chip memory regions, the delivery to `tc_TrapCode`, ExecBase's rates and the vertical blank servers. |
+| `common/libs/intuition.cpp` | Picks the standard after the front screen's mode. |
 | `kernel/m68k_run.cpp` | Connects the model to the translator and the clock. |
 
-The tests are `tests/test_chipset.cpp`, `tests/test_custom_chips.cpp`,
+The tests are `tests/test_chipset.cpp`, `tests/test_video_timing.cpp`,
+`tests/test_custom_chips.cpp`,
 `tests/test_cia.cpp`, `tests/test_amiga_hardware.cpp` and
 `tests/test_paula_mixer.cpp`, with the exception delivery in
 `tests/test_exec.cpp`.

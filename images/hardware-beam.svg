@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 640" width="840" height="640" role="img" aria-labelledby="t d">
   <title id="t">The beam position over time</title>
-  <desc id="d">Top: the line number over three PAL frames of 20032 microseconds. It climbs from 0 to 312 and starts again; from line 256 VPOSR bit 0 is set. Bottom: the horizontal position over one 64 microsecond line, a staircase of 64 steps from 0 to 223 colour clocks, as the clock is read in whole microseconds.</desc>
+  <desc id="d">Top: the line number over three PAL frames of 20032 microseconds. It climbs from 0 to 312 and starts again; from line 256 VPOSR bit 0 is set. An NTSC frame has 263 lines and lasts 16715 microseconds. Bottom: the horizontal position over one PAL line of 227 colour clocks, just under 64 microseconds, a staircase of 64 steps from 0 to 223 or so, as the clock is read in whole microseconds.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -56,7 +56,7 @@
 </defs>
   <rect x="1" y="1" width="838" height="638" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="46" class="h1">The beam position follows the clock</text>
-  <text x="32" y="70" class="sub">Computed from the kernel's microsecond clock: 313 lines of 64 µs, 227 colour clocks a line.</text>
+  <text x="32" y="70" class="sub">PAL, from the kernel's microsecond clock: 313 lines of 227 colour clocks, 64 µs. NTSC: 263 lines of 63.6 µs.</text>
   <text x="32" y="102" class="band">LINE (VPOSR BIT 0 AND VHPOSR HIGH BYTE)</text>
   <line x1="92" y1="302" x2="792" y2="302" stroke="#D7DBE1" stroke-width="1"/>
   <text x="84" y="306" class="axis" text-anchor="end">0</text>

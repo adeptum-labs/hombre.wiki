@@ -115,8 +115,8 @@
   <text x="586" y="462" class="label">HD Audio; without one, dropped</text>
   <rect x="32" y="354" width="494" height="126" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
   <text x="46" y="378" class="band">A VOICE'S STEP</text>
-  <text x="46" y="402" class="mono">bytes per frame = 3 579 545 / (period × 48 000)</text>
-  <text x="46" y="424" class="small">period 124 (the least): 28867 bytes/s, 0.6014 a frame</text>
+  <text x="46" y="402" class="mono">bytes per frame = colour clock / (period × 48 000)</text>
+  <text x="46" y="424" class="small">colour clock: 3 546 895 (PAL) or 3 579 545 (NTSC); period 124 gives 28 867 bytes/s on NTSC</text>
   <text x="46" y="444" class="small">volume 0 to 64; no interpolation: a frame takes the byte it is on</text>
   <text x="46" y="464" class="small">events Started, Cycle, Finished reply to the requests</text>
   <text x="32" y="520" class="small">The mixer reads the sample bytes from guest memory; the Paula registers at $DFF0A0 and up play nothing.</text>

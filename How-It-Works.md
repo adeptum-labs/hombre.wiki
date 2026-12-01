@@ -57,7 +57,7 @@ it needs no patches. Hombre loads no Kickstart ROM.
 
 Some programs read the hardware instead of asking the system. The addresses
 from `$A00000` to `$FFFFFF` are not memory: an access there calls a model of
-a PAL ECS Amiga's chips, written in C++, directly from translated code on
+an ECS Amiga's chips, PAL or NTSC after the screen in front, written in C++, directly from translated code on
 whichever core runs the program. All other memory accesses only pay for the
 range check. [The Amiga hardware](Amiga-Hardware) has the address map, every
 register and what is not modelled yet.
@@ -97,7 +97,9 @@ there, and [The scheduler](Scheduler) which task runs where.
 Hombre opens a 640x400 Workbench screen in 256 colours. Amiga programs draw
 into Amiga-style bitmaps through graphics.library. Intuition gives every
 window its own bitmap and composes the screen from back to front, shadows
-included. The result goes to the PC's framebuffer.
+included. What a program draws straight into the screen's bitmap stays: it
+goes to the window it shows in, which keeps it when it moves. The result
+goes to the PC's framebuffer.
 
 ## Want the details?
 

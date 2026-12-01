@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" width="840" height="600" role="img" aria-labelledby="t d">
   <title id="t">How fast the two time of day counters count</title>
-  <desc id="d">A log-log graph of each counter's value against the time since it was last set. CIA-A counts once a frame, every 20032 microseconds, 49.92 times a second, and its 24 bits wrap after 3 days 21 hours. CIA-B counts once a line, every 64 microseconds, 15625 times a second, and wraps after 17 minutes 54 seconds.</desc>
+  <desc id="d">A log-log graph of each counter's value against the time since it was last set, on a PAL machine. CIA-A counts once a frame, 49.92 times a second (59.83 on an NTSC machine), and its 24 bits wrap after 3 days 21 hours (3 days 6 hours). CIA-B counts once a line, 15625 times a second (15734), and wraps after 17 minutes 54 seconds (17 minutes 46 seconds).</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -56,7 +56,7 @@
 </defs>
   <rect x="1" y="1" width="838" height="598" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="46" class="h1">The time of day counters</text>
-  <text x="32" y="70" class="sub">Count against time since the counter was set. Both axes are logarithmic.</text>
+  <text x="32" y="70" class="sub">Count against time since the counter was set, on a PAL machine. Both axes are logarithmic.</text>
   <line x1="100" y1="488" x2="660" y2="488" stroke="#D7DBE1" stroke-width="1"/>
   <text x="92" y="492" class="axis" text-anchor="end">1</text>
   <line x1="100" y1="437.2" x2="660" y2="437.2" stroke="#D7DBE1" stroke-width="1"/>
@@ -99,18 +99,22 @@
   <circle cx="630.5" cy="120.7" r="5" fill="#9A3330" stroke="#FFFFFF" stroke-width="1.5"/>
   <text x="467.3" y="209.6" class="markb" text-anchor="end">wraps after</text>
   <text x="467.3" y="225.6" class="markb" text-anchor="end">17 min 54 s</text>
+  <text x="467.3" y="241.6" class="markb" text-anchor="end">NTSC: 17 min 46 s</text>
   <text x="622.5" y="209.6" class="markr" text-anchor="end">wraps after</text>
   <text x="622.5" y="225.6" class="markr" text-anchor="end">3 d 21 h 21 min</text>
+  <text x="622.5" y="241.6" class="markr" text-anchor="end">NTSC: 3 d 5 h 54 min</text>
   <text x="215" y="480" class="markr">first count at 20 ms</text>
-  <rect x="680" y="108" width="128" height="150" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <rect x="680" y="108" width="128" height="172" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
   <line x1="692" y1="132" x2="720" y2="132" stroke="#2F5DA6" stroke-width="3"/>
   <text x="728" y="136" class="label">CIA-B</text>
   <text x="692" y="156" class="tiny">a count per line</text>
-  <text x="692" y="172" class="tiny">64 µs: 15 625/s</text>
-  <line x1="692" y1="200" x2="720" y2="200" stroke="#9A3330" stroke-width="3"/>
-  <text x="728" y="204" class="labelr">CIA-A</text>
-  <text x="692" y="224" class="tiny">a count per frame</text>
-  <text x="692" y="240" class="tiny">20 032 µs: 49.92/s</text>
+  <text x="692" y="172" class="tiny">PAL 15 625/s</text>
+  <text x="692" y="188" class="tiny">NTSC 15 734/s</text>
+  <line x1="692" y1="216" x2="720" y2="216" stroke="#9A3330" stroke-width="3"/>
+  <text x="728" y="220" class="labelr">CIA-A</text>
+  <text x="692" y="240" class="tiny">a count per frame</text>
+  <text x="692" y="256" class="tiny">PAL 49.92/s</text>
+  <text x="692" y="272" class="tiny">NTSC 59.83/s</text>
   <text x="32" y="540" class="small">The counts come from the clock, not from ticks: a counter that is never read costs nothing, and</text>
   <text x="32" y="558" class="small">after a wrap it counts on from 0. The steps at the bottom left are CIA-A's first whole frames.</text>
 </svg>
