@@ -73,7 +73,9 @@ How Hombre is built:
 | Page | What you find there |
 |---|---|
 | [How it works](How-It-Works) | The design in three diagrams: the stack, the boot and the translator. |
-| [The kernel](Kernel) | What the kernel does and what data it keeps: boot hand-off, memory, the timer, tasks, devices and faults. |
+| [The kernel](Kernel) | The boot hand-off, memory, faults and the data the kernel keeps. |
+| [Processor and tasks](Kernel-Processor) | Interrupts, time, the other cores and task switching. |
+| [Devices](Kernel-Devices) | Drivers, display, input, disks and the system monitor's place. |
 | [Multiple cores](Multiple-Cores) | How Amiga programs stay correct when tasks run on all cores. |
 | [The scheduler](Scheduler) | Which task runs on which core, commands from `System()`, idle cores and how many tasks there can be. |
 | [Resource tracking](Resource-Tracking) | What Hombre gives back when a program ends or is ended. |

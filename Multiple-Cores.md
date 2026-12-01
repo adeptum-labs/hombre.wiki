@@ -99,7 +99,7 @@ put every task on one core with **One core** in the
 
 - [The scheduler](Scheduler): which task runs on which core, and what idle
   and waiting cores do.
-- [The kernel](Kernel#the-other-cores): which cores start and how the lock
+- [The kernel](Kernel-Processor#the-other-cores): which cores start and how the lock
   is built.
 - [Developer notes](Developer-Notes#several-cores): the test programs and
   boot checks for several cores.

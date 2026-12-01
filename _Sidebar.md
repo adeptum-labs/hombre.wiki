@@ -13,8 +13,10 @@
 
 - [How it works](How-It-Works)
 - [The kernel](Kernel)
-- [Multiple cores](Multiple-Cores)
-- [The scheduler](Scheduler)
+    - [Processor and tasks](Kernel-Processor)
+    - [Devices](Kernel-Devices)
+    - [Multiple cores](Multiple-Cores)
+    - [The scheduler](Scheduler)
 - [Resource tracking](Resource-Tracking)
 - [Developer notes](Developer-Notes)
 

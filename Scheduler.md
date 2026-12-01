@@ -72,5 +72,5 @@ why.
 
 - [Multiple cores](Multiple-Cores): what programs count on and how it is
   kept.
-- [The kernel](Kernel#tasks): stacks, time slices and the timer tick.
+- [The kernel](Kernel-Processor#tasks): stacks, time slices and the timer tick.
 - [System monitor](System-Monitor): the core each task runs on.

@@ -31,7 +31,7 @@ support yet.
   the processor has it and the classic xAPIC otherwise.
 - The time stamp counter (TSC) is Hombre's clock.
 
-[The kernel](Kernel#the-processor) has the details.
+[The kernel](Kernel-Processor) has the details.
 
 ## Firmware and boot
 
