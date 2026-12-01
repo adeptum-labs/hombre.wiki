@@ -82,7 +82,8 @@ commands. Only those functions are counted here.
 | input.device | 1 | 1 | Native. |
 | console.device | 1 | 2 | Native. `CDInputHandler` passes events on unchanged. |
 | ramdrive.device | – | 2 | From disk, in `DEVS:`. |
-| battclock, battmem, card, cia, disk, misc and potgo resources | 0 | 39 | They drive Amiga hardware. Not provided. |
+| battclock.resource | 3 | 3 | Native. A clock that runs with the host's time, set from the PC's clock at boot. |
+| battmem, card, cia, disk, misc and potgo resources | 0 | 36 | They drive Amiga hardware. Not provided. |
 
 ## Classes
 

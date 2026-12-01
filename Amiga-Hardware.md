@@ -9,8 +9,8 @@ model of the hardware, written in C++ in `common/hardware/`.
 ![SysInfo 4.4 on Hombre](images/sysinfo-hardware.png)
 
 SysInfo 4.4 finds an ECS Agnus and an ECS Denise through the registers, and
-a 68000 through its trap handler. It reports "CLOCK NOT FOUND" because there
-is no clock chip. Its line and frame rates and its E clock come from the
+a 68000 through its trap handler. It reports "CLOCK FOUND" because
+battclock.resource gives it a clock, set from the PC's at boot. Its line and frame rates and its E clock come from the
 [video standard](#pal-and-ntsc) the machine runs at: here NTSC, 15.72 kHz,
 60 Hz and 715 909 Hz; after ScreenMode has put the Workbench in a PAL mode,
 15.60 kHz, 50 Hz and 709 379 Hz. Its speed test times itself with a
@@ -504,8 +504,10 @@ port A, the time of day counter and ICR keep what is written.
   not from chip registers.
 - **Serial port, pot ports and keyboard.** SERDATR and POTGOR report idle
   inputs. Nothing is sent or received through SERDAT or CIA-A's SDR.
-- **The clock chip.** The battery-backed clock at `$DC0000` reads 0, so
-  programs find none.
+- **The clock chip.** The battery-backed clock at `$DC0000` reads 0.
+  Programs that go through battclock.resource, as they do on Kickstart 2.0
+  and later, find a clock there; only those that read the chip directly find
+  none.
 - **Gary, Ramsey and other board logic.** Their registers read 0.
 - **Autoconfig.** Nothing answers in the expansion space at `$E80000`, so
   there are no boards to find.
