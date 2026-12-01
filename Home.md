@@ -44,16 +44,13 @@ running on an operating system written from scratch.
 
 More pictures are in the [Feature tour](Feature-Tour).
 
-## The vision
+## Where it is going
 
-- Compatibility with the AmigaOS and MorphOS programming interfaces: exec,
-  dos, intuition, graphics and the rest of the familiar libraries.
-- Unmodified Amiga 680x0 applications running through a built-in 68k CPU
-  translation layer, alongside native software.
-- A modern 64-bit foundation, built for today's hardware.
-- Booting on real x86-64 machines and running under KVM/QEMU.
-- PowerPC programs too. Planned: a PowerPC translator beside the 68k one,
-  so PPC Amiga and MorphOS programs run the way 68k programs do today.
+- Classic Amiga 680x0 applications in general, beyond the 68000.
+- PowerPC programs, through a second translator beside the 68k one.
+- The MorphOS programming interfaces beside those of AmigaOS.
+- Native software alongside Amiga programs, on the same libraries.
+- Booting on real x86-64 machines. Today Hombre runs under KVM/QEMU.
 
 Hombre is in early development and moves fast. The
 [Compatibility and status](Compatibility-and-Status) page says what runs
@@ -65,16 +62,21 @@ today.
 |---|---|
 | [Feature tour](Feature-Tour) | The boot, the Workbench, Amiga programs, Preferences, the shell, disks and the window look, with screenshots. |
 | [Getting started](Getting-Started) | What to install, how to build, and how to boot your Workbench disks. |
-| [How it works](How-It-Works) | The design in four diagrams: the stack, the boot, the translator and the disks. |
+| [HombreShell](HombreShell) | Builtins, commands, keys, history and scrollback. |
+| [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs and floppy swaps. |
 | [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
 | [Library coverage](Library-Coverage) | How much of each AmigaOS 3.9 library Hombre implements, in percent. |
 | [Supported hardware](Supported-Hardware) | The processor, firmware, display, input and disks Hombre needs and drives. |
+
+How Hombre is built:
+
+| Page | What you find there |
+|---|---|
+| [How it works](How-It-Works) | The design in three diagrams: the stack, the boot and the translator. |
 | [The kernel](Kernel) | What the kernel does and what data it keeps: boot hand-off, memory, the timer, tasks, devices and faults. |
-| [Multiple cores](Multiple-Cores) | How Amiga tasks run on all cores, what still runs one at a time and what programs can notice. |
+| [Multiple cores](Multiple-Cores) | How Amiga programs stay correct when tasks run on all cores. |
 | [The scheduler](Scheduler) | Which task runs on which core, commands from `System()`, idle cores and how many tasks there can be. |
-| [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs and floppy swaps. |
 | [Resource tracking](Resource-Tracking) | What Hombre gives back when a program ends or is ended. |
-| [HombreShell](HombreShell) | Builtins, commands, keys, history and scrollback. |
 | [Developer notes](Developer-Notes) | Make targets, tests, boot checks, the probe script and tracing. |
 
 ## The name

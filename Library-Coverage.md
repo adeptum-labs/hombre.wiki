@@ -8,8 +8,7 @@ The figures are for commit `057625a` of 30 November 2026.
 
 ## Summary
 
-Hombre has its own versions of the Kickstart ROM libraries, written in
-C++. These are the libraries it implements natively:
+Hombre implements these Kickstart ROM libraries natively, in C++:
 
 | Library | Implemented | Functions in 3.9 | Coverage |
 |---|---:|---:|---:|
@@ -42,10 +41,10 @@ call in the log. See [Compatibility and status](Compatibility-and-Status).
 ## Libraries from disk
 
 The other AmigaOS 3.9 libraries are not part of the Kickstart ROM. They
-are files in `LIBS:`. Hombre does not write its own versions of them: it
-loads the copy on your disk and runs it as 68000 code, as an Amiga does.
-These libraries are not missing. Whether a program that uses them runs
-depends on the Hombre calls the library itself makes.
+are files in `LIBS:`. Hombre loads the copy on your disk and runs it as
+68000 code, as an Amiga does, so these libraries are not missing. Whether a
+program that uses them runs depends on the Hombre calls the library itself
+makes.
 
 | Library | Functions in 3.9 |
 |---|---:|
@@ -88,8 +87,7 @@ commands. Only those functions are counted here.
 ## Classes
 
 AmigaOS 3.9 also ships BOOPSI classes, most of them the ReAction gadgets
-and images. Each has one function that returns its class, and a few have
-some more. Hombre runs the copies on disk as 68000 code, and they are not
+and images. Hombre runs the copies on disk as 68000 code, and they are not
 counted on this page. picture.datatype is the one 3.9 class Hombre
 provides natively, with its one function, `ObtainEngine`.
 

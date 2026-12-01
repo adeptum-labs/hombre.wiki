@@ -36,10 +36,9 @@ line is its arguments.
   and `EQ`, `GT` or `GE`, which compare numbers with `VAL`;
 - `SKIP` and `LAB`, and `QUIT`.
 
-A script stops when a command's return code reaches the fail level, or when
-you press Ctrl+D.
-- A command whose return code reaches the fail level prints
-  `<word> failed returncode <n>`. `Failat` sets the fail level.
+A script stops when you press Ctrl+D, or when a command's return code
+reaches the fail level. That command prints `<word> failed returncode <n>`.
+`Failat` sets the fail level.
 
 ## Builtins
 
@@ -64,26 +63,14 @@ HombreShell has the internal commands of the Workbench 3.1 Shell:
 
 With a Workbench 3.1 disk in DF0:, these `C:` commands work.
 
-**Looking around**
+| Commands | For |
+|---|---|
+| `Dir`, `List`, `Type`, `Info`, `Assign`, `Date`, `Which`, `Avail`, `Version` | Looking around. `Date` shows the time of the PC's real-time clock. |
+| `Copy`, `MakeDir`, `Rename`, `Delete`, `Protect`, `Filenote`, `SetDate` | Working with files on `RAM:` and on hard disk partitions. |
+| `Status`, `Break`, `Wait` | Processes. `Status` lists the processes of every shell, and `Break` reaches a command in another one. |
+| `LoadWB` | Starting the Workbench. |
 
-`Dir`, `List`, `Type`, `Info`, `Assign`, `Date`, `Which`, `Avail`, `Status`
-and `Version`. `Date` shows the time of the PC's real-time clock.
-
-**Working with files on `RAM:`**
-
-`Copy`, `MakeDir`, `Rename`, `Delete`, `Protect`, `Filenote` and `SetDate`.
-
-**Processes**
-
-`Run`, `Status`, `Break` and `Wait`. They work across shells: `Status`
-lists the processes of every shell, and `Break` reaches a command in
-another one.
-
-**Programs**
-
-`LoadWB` starts the Workbench. `Utilities/Clock` opens its analogue clock
-window on the Workbench screen. Start it in the background to keep your
-prompt:
+Start a program in the background to keep your prompt:
 
 ```
 run utilities/clock
@@ -91,7 +78,8 @@ run utilities/clock
 
 ## Disks and the Ram Disk
 
-- The floppies in DF0: to DF3: are read-only.
+- The floppies in DF0: to DF3: are read-only. Hard disk partitions can be
+  written.
 - `RAM:`, the volume **Ram Disk**, can be written. Its contents live in
   memory and are lost when the machine restarts.
 - At start, `T:` and `ENV:` are assigned to `RAM:T` and `RAM:Env`, and
@@ -116,13 +104,10 @@ memacs
 - The keyboard goes to the active shell window. Click a window to make it
   active.
 - `Ctrl+C` breaks only the command of the active window.
-- `Run`, `Status` and `Break` work across shells.
 - `EndCLI` closes the shell's window. In the boot shell it leaves the
   Workbench and the other windows running.
 - Up to four shell windows are open at once. Commands started with `Run`
   have no such limit: memory decides.
-- A shell that waits at its prompt sleeps until a key comes, so it takes no
-  processor time.
 
 ## Keys
 
@@ -160,13 +145,6 @@ scroll bar in its right border.
 
 ## The keyboard
 
-The keyboard is a USB keyboard with the Swedish layout. Hombre needs the
-USB controller and the keyboard to take input. Without them the shell
-window says why and the boot ends. The
-[Getting started](Getting-Started#good-to-know) page has a table for typing
-`:` and `/` on a US keyboard.
-
-## For developers
-
-The serial port logs `usb:` and `shell:` lines, with each submitted line as
-`shell: line: <text>`. See the [Developer notes](Developer-Notes).
+The keyboard has the Swedish layout.
+[Getting started](Getting-Started#good-to-know) has a table for typing `:`
+and `/` on a US keyboard.

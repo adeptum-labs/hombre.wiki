@@ -3,19 +3,19 @@
 - [Home](Home)
 - [Feature tour](Feature-Tour)
 - [Getting started](Getting-Started)
-- [How it works](How-It-Works)
+- [HombreShell](HombreShell)
+- [System monitor](System-Monitor)
 - [Compatibility and status](Compatibility-and-Status)
 - [Library coverage](Library-Coverage)
 - [Supported hardware](Supported-Hardware)
 
-### Reference
+### Inside
 
+- [How it works](How-It-Works)
 - [The kernel](Kernel)
 - [Multiple cores](Multiple-Cores)
 - [The scheduler](Scheduler)
-- [System monitor](System-Monitor)
 - [Resource tracking](Resource-Tracking)
-- [HombreShell](HombreShell)
 - [Developer notes](Developer-Notes)
 
 ### Project

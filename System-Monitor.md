@@ -6,15 +6,10 @@ Hombre runs.
 
 ![The system monitor with Clock selected](images/system-monitor.png)
 
-The monitor runs in the kernel, outside the Amiga system. It makes no Amiga
-library calls for what it shows: it reads the kernel's own structures and
-draws straight onto the display with the kernel's font. That is why it opens
-even over a program that loops or holds `Forbid` or `Disable`. The machine
-keeps running behind it and the numbers update. With several cores it reads
-while no other core is inside the system's own code. If one stays there for
-half a second, the monitor goes on to show the tasks and their cores, and
-**End** reaches the task that stays; the memory and drive figures stand still
-until it comes out.
+The monitor runs in the kernel, outside the Amiga system, and makes no Amiga
+library calls. That is why it opens even over a program that loops or holds
+`Forbid` or `Disable`. The machine keeps running behind it and the numbers
+update.
 
 ## Opening and closing
 
@@ -27,12 +22,11 @@ until it comes out.
 ## What it shows
 
 **CPU** lists every processor core the machine reports, by number. The ones
-that run tasks show their load, the others are `off`. A core that waits for
-the system's code, that a `Forbid` or `Disable` holds still, or that sleeps
-with nothing to run does not count as busy. With more than twelve cores the
-cells are smaller and the task list shorter. With more than 32, the last place says how many more
-there are. On a machine with several cores the box also has the
-[switch between one core and all](#cores).
+that run tasks show their load, the others are `off`. A core that waits to
+enter the system, that a `Forbid` or `Disable` holds still, or that sleeps
+with nothing to run does not count as busy. With more than 32 cores, the
+last place says how many more there are. On a machine with several cores
+the box also has the [switch between one core and all](#cores).
 
 **MEM** shows, left to right and top to bottom:
 
@@ -45,9 +39,9 @@ there are. On a machine with several cores the box also has the
 | `code` | Used and total room for translated 68000 code. |
 
 **Tasks** lists every task with its state, priority, core and share of
-processor time. The `core` column holds the number of the core a task runs
-on, in brackets the one it ran on last, and `-` for a task that has not run
-yet. The share is of one core, so two busy tasks on two cores both read 100.
+processor time. The `core` column holds the core a task runs on, in
+brackets the one it ran on last, and `-` for a task that has not run yet.
+The share is of one core, so two busy tasks on two cores both read 100.
 
 | State | Meaning |
 |---|---|
@@ -75,8 +69,10 @@ Tasks run on all cores. **One core**, or the `C` key, puts them all on core
 **All cores**, or `C` again, spreads them. A task that holds `Forbid` or
 `Disable` moves only once it lets go. Hombre starts on all cores at every
 boot, and a machine with one core has no such button.
-[Multiple cores](Multiple-Cores) says what runs side by side and what to
-expect.
+
+Use the switch to find out whether a program fails only because tasks run
+side by side. [Multiple cores](Multiple-Cores) says what programs can
+notice there.
 
 ## Tasks
 
@@ -174,14 +170,9 @@ To get images onto a partition, add them when you make the disk with
 
 ## Mouse and keys
 
-The monitor uses the system's mouse pointer, the one Pointer Preferences set.
-
-| Mouse | What it does |
-|---|---|
-| Click | Selects a task, an entry or a drive, or presses a button. |
-| Double-click | Inspects a task, lists the files for a drive, opens a drawer or inserts a file. |
-| Wheel | Scrolls the list. |
-| Scroll bar | Drag the knob, or click beside it to move a page. |
+A click selects a task, an entry or a drive, or presses a button. A
+double-click does what `Enter` does. The wheel scrolls the list; drag the
+knob of the scroll bar, or click beside it to move a page.
 
 | Key | What it does |
 |---|---|
@@ -208,9 +199,13 @@ The monitor uses the system's mouse pointer, the one Pointer Preferences set.
   [not tracked](Resource-Tracking#what-is-not-tracked).
 - The Workbench cannot be ended while it runs no program code.
 - A program that loops inside the native libraries can be seen, but only
-  **Reboot** helps. With several cores the memory figures stop changing then.
+  **Reboot** helps.
+- With several cores the monitor reads while no other core is inside the
+  system. If a core other than core 0 stays there for half a second, the
+  monitor goes on to update the processor load, the tasks and their cores,
+  and **End** reaches the task that stays. The memory and drive figures stand
+  still until it comes out, and **Inspect** does not update.
 - While a task holds `Forbid`, listing files and swapping disks wait until it
   ends or is suspended.
-- An inserted image is read-only.
 - A crash of the kernel itself that stops interrupts takes the monitor with
   it.

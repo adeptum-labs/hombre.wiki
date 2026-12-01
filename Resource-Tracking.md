@@ -12,7 +12,7 @@ the resources back.
 | Timer and sound requests | Dropped with its task; those of a shell command stay | Dropped |
 | Memory and library objects | Left as the program left them | Freed |
 | The program's own semaphores | Left as the program left them | Left locked |
-| The system's locks, such as `LockLayer`, `LockIBase` and `LockDosList` | Given back | Given back |
+| The [system's locks](Multiple-Cores#the-amigaos-locks), such as `LockLayer`, `LockIBase` and `LockDosList` | Given back | Given back |
 
 A program that ends by itself keeps its memory on purpose: Amiga programs
 leave blocks behind that others go on using. Only **End** in the
@@ -73,6 +73,9 @@ Even after **End**, a block stays when something else may still use it:
 
 The input handlers of an ended program are taken out of input.device.
 
+Memory a program handed to another program privately, such as a message on
+a port that is not public, is not kept: it is freed with the rest.
+
 ## What is not tracked
 
 These stay taken after **End**:
@@ -86,12 +89,4 @@ These stay taken after **End**:
   library loaded from disk.
 
 Ending a task a program started, rather than the program itself, frees
-nothing. The record grows as the program allocates. With no memory for a
-record, a block is not recorded.
-
-## Limits
-
-- Memory a program handed to another program privately, such as a message on
-  a port that is not public, is freed with the rest.
-- A semaphore the program owned stays owned, unless it is one of the
-  [system's locks](Multiple-Cores#the-amigaos-locks).
+nothing. With no memory for a record, a block is not recorded.

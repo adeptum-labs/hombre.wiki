@@ -32,8 +32,7 @@ This page lists what runs today and where the project goes next.
 | Wait, Break | Workbench disk, `C:` | With `Run` and several shells. |
 
 The entries from the Workbench disk, and WBPattern, are covered by boot
-checks that run against the real 3.1 disks, so they keep working as Hombre
-grows.
+checks that run against the real 3.1 disks.
 
 The Workbench disk's `S:Startup-Sequence` runs at every boot, through to
 `LoadWB` and `EndCLI`. A command in it that needs a library call Hombre
@@ -46,34 +45,15 @@ returns to the shell. The [probe script](Developer-Notes#the-probe-script)
 shows this at a glance. [Library coverage](Library-Coverage) lists, library
 by library, the AmigaOS 3.9 functions Hombre has and those it lacks.
 
-### The Workbench desktop
+### The Workbench and the shell
 
-- Disk icons for DF0: to DF3:, the hard disk partitions and the Ram Disk.
-- Icons in raised frames, as on Workbench 3.1.
-- Drawer windows with icons, sliders and scroll arrows.
-- Icon drag and drop, within a window and between drawers and disks.
-- Snapshot and Unsnapshot for icons, Snapshot for windows.
-- Clean Up, Select Contents, Open Parent, Close, Update, Redraw All,
-  Update All.
-- New Drawer, Copy, Rename, Delete, Information and Empty Trash.
-- Leave Out and Put Away, kept in each disk's `.backdrop` file.
-- Execute Command, Last Message, ResetWB and Quit.
-- Backdrop on and off.
-- Backdrop patterns and pictures from the WBPattern preferences.
-- Closing and reopening with its drawer windows when the palette changes.
-- The About requester.
-- Programs started from their icons.
-- Application windows, icons and menu items registered by programs.
+The [Feature tour](Feature-Tour#the-workbench) shows the Workbench desktop:
+disk and drawer windows, drag and drop, Snapshot, the menus, Information
+and the backdrop. Programs can also register application windows, icons and
+menu items with it.
 
-### HombreShell
-
-- All sixteen Workbench 3.1 shell builtins.
-- Commands from `C:` and the `Path`.
-- Local and global variables, with `ENV:` and `ENVARC:`.
-- History, line editing and 1024 lines of scrollback.
-- Several shell windows, background commands and `Ctrl+C`.
-
-See [HombreShell](HombreShell).
+[HombreShell](HombreShell) has all sixteen Workbench 3.1 shell builtins,
+variables, scripts, history, scrollback and several windows.
 
 ### The system
 
@@ -88,37 +68,32 @@ See [HombreShell](HombreShell).
 | Sound | audio.device with four Paula-style channels, played through Intel HD Audio. |
 | Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |
 | Multitasking | Preemptive, with 4 ms time slices. As many tasks and DOS processes as memory allows. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. |
-| Multiple cores | Tasks of the highest ready priority run side by side, one on each core, commands started by `System()` included. The system's own code runs on one core at a time. `Forbid`, `Disable` and the layer, IntuitionBase, public screen, DOS list and bitmap locks exclude other tasks. Cores with nothing to run sleep. See [Multiple cores](Multiple-Cores). |
+| Multiple cores | Tasks run side by side, one on each core. `Forbid`, `Disable` and the AmigaOS locks still exclude other tasks, and cores with nothing to run sleep. See [Multiple cores](Multiple-Cores). |
 | Disk images | ADF and DMS floppies (uncompressed, SIMPLE and HEAVY2 tracks). Hard disk images (HDF) with an RDB or a bare DOS volume. |
-| Hard disks | Up to eight disks on virtio, SATA (AHCI) or NVMe, with 512 or 4096 byte sectors. Partitions from an RDB on the whole disk, in MBR partitions of type 0x30 or 0x76, or in GPT partitions. |
+| Hard disks | Up to eight disks on virtio, SATA (AHCI) or NVMe, with Amiga partitions on the whole disk or inside an MBR or a GPT. See [Supported hardware](Supported-Hardware#disks). |
 | File systems | OFS and FFS. Read-only on floppies; read and written on hard disk partitions with 512 byte blocks. DIRCACHE volumes mount read-only; long-name volumes (`DOS\6` and `DOS\7`) are not read yet. A writable Ram Disk. File notification with `StartNotify`. |
 | Drives | DF0: to DF3:, up to eight hard disk partitions as DH0: and on, and RAM:. The boot volume is the one with the highest boot priority. |
 | Requesters | `EasyRequest`, `AutoRequest` and `Request` with its boolean gadgets. |
-| Screens | Every standard PAL and NTSC mode: Low, High and Super-High Res, plain and laced, in up to 256 colours, each scaled to fill the display. The HOMBRE modes: fifteen PC and widescreen sizes from 800x600 to 3840x2160 and the monitor's own, each in 8, 16 and 24-bit with square pixels, the depth picked by ScreenMode's Colors slider. The Workbench opens in NTSC High Res Laced, 640x400 in 256 colours, and ScreenMode prefs switches it to any of them. HAM and Extra-Half-Brite modes are known but not drawn as such yet. |
+| Screens | Every standard PAL and NTSC mode: Low, High and Super-High Res, plain and laced, in up to 256 colours, each scaled to fill the display. The HOMBRE modes: fifteen PC and widescreen sizes from 800x600 to 3840x2160 and the monitor's own, each in 8, 16 and 24-bit with square pixels. The Workbench opens in NTSC High Res Laced, 640x400 in 256 colours, and ScreenMode switches it to any of them. HAM and Extra-Half-Brite modes are known but not drawn as such yet. |
 | Fonts | topaz and Hasklig are built in. Hasklig is antialiased on 256-colour screens. Fonts on disk open as well. |
 | Windows | Drag, live resize, depth, close, menus, requesters, GimmeZeroZero and super bitmap windows, shaded chrome in the colours of the palette. |
 | Deep bitmaps | Chunky bitmaps in 256 colours, R5G6B5 and ARGB in fast memory, through AllocBitMap and graphics.library's drawing calls, WriteChunkyPixels and the pixel array calls, and cybergraphics.library's locks and pixel arrays. |
-| Gadgets | Intuition boolean, string and proportional gadgets. GadTools buttons, checkboxes, cycle, palette, slider, scroller, list view, string and integer gadgets, and text and number displays. |
+| Gadgets | Intuition boolean, string and proportional gadgets. GadTools buttons, checkboxes, radio buttons, cycle, palette, slider, scroller, list view, string and integer gadgets, and text and number displays. |
 | BOOPSI | rootclass, gadgetclass, imageclass and sysiclass are native. Classes on disk run as 68000 code. Gadget notifications arrive as `IDCMP_IDCMPUPDATE`. |
 | Preferences | `GetPrefs`, `SetPrefs` and `SetIPrefs`. The palette, pens, fonts, mouse pointer and screen mode IPrefs passes on reach the screen, the window chrome, the menus and the Workbench. |
-| Input | USB keyboard and USB mouse with wheel, on an xHCI controller. Swedish keyboard layout. |
+| Input | USB keyboard and USB mouse with wheel. Swedish keyboard layout. |
 | Keymaps | keymap.library and console.device offer programs the built-in American keymap, with its Alt characters and dead keys. Programs get raw and vanilla key events. |
 | Clock | Time and date from the PC's real-time clock. |
-| System monitor | F12 opens a monitor outside the Amiga system: the load of each core and memory use, tasks with their core and registers, suspend, end and reboot, a switch to run tasks on one core, and floppy swaps in DF0: to DF3:, with mouse or keyboard. |
+| System monitor | F12 opens a monitor outside the Amiga system: processor and memory use, the tasks, suspend, end and reboot, and floppy swaps. See [System monitor](System-Monitor). |
 | Resource tracking | A program's files, locks and windows are closed when it ends. Ending it from the system monitor frees its memory too. See [Resource tracking](Resource-Tracking). |
 | Where it runs | QEMU with KVM. See [Supported hardware](Supported-Hardware). |
 
 ## What comes next
 
-Hombre's goals set the direction. These are the areas it grows into from
-here:
-
 - **More programs.** Every library call that is added lets more Amiga
   software run.
 - **More of the Workbench.** View By and Format Disk are still ghosted,
   and the Icons menu works on one icon at a time.
-- **More GadTools.** Most gadget kinds work. The radio button kind shows
-  its frame and is the natural next step.
 - **More of the 680x0 family.** The translator covers the 68000 today. The
   goal is classic Amiga 680x0 applications in general.
 - **PowerPC programs.** Planned: a PowerPC translator beside the 68k one,
@@ -126,8 +101,8 @@ here:
   Hombre itself stays an x86-64 operating system.
 - **MorphOS interfaces.** Compatibility with the MorphOS programming
   interfaces is a goal next to AmigaOS compatibility.
-- **Real machines.** Booting on real x86-64 PCs is a goal. Hombre has
-  drivers for SATA and NVMe disks, tested in QEMU so far.
+- **Real machines.** Booting on real x86-64 PCs is a goal. The drivers
+  have been tested in QEMU only.
 - **Writable floppies.** Floppies stay read-only for now. The writer the
   hard disks use can write them back too.
 - **Native software.** Amiga programs and native x86-64 programs side by

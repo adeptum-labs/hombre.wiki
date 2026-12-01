@@ -148,9 +148,9 @@
   <rect x="428" y="474" width="90" height="26" rx="13" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
   <text x="473.0" y="491.5" class="small" text-anchor="middle">USB input</text>
   <rect x="526" y="474" width="120" height="26" rx="13" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
-  <text x="586.0" y="491.5" class="small" text-anchor="middle">floppy images</text>
+  <text x="586.0" y="491.5" class="small" text-anchor="middle">disks</text>
   <rect x="654" y="474" width="151" height="26" rx="13" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
-  <text x="729.5" y="491.5" class="small" text-anchor="middle">256-colour screen</text>
+  <text x="729.5" y="491.5" class="small" text-anchor="middle">screen and sound</text>
   <path d="M479.0,523 V534" fill="none" stroke="#4A4F57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <text x="32" y="564" class="band">HARDWARE</text>
   <rect x="153" y="545" width="658" height="38" rx="10" fill="#2A2D33" opacity="0.13"/>

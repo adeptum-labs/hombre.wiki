@@ -4,18 +4,15 @@ You build Hombre from source and boot it in QEMU. One command builds
 everything and starts the machine.
 
 ```sh
-git clone https://github.com/adeptum-labs/hombre.git
+git clone --recurse-submodules https://github.com/adeptum-labs/hombre.git
 cd hombre
 make run DISK="path/to/Workbench.dms" DISK1="path/to/Extras.dms"
 ```
 
 ## What you need
 
-A Linux PC with KVM, and these tools. The
-[Supported hardware](Supported-Hardware) page lists what Hombre itself
-needs from the machine.
-
-The tools:
+A Linux PC with KVM, and these tools. [Supported hardware](Supported-Hardware)
+lists what Hombre itself needs from the machine.
 
 | Tool | Used for |
 |---|---|
@@ -26,7 +23,9 @@ The tools:
 | GNU make | Runs the build. |
 | mtools and sgdisk | Build the boot disk image. |
 | QEMU with KVM, and OVMF at `/usr/share/OVMF` | Run Hombre. |
+| The Wuffs submodule | Decodes PNG and JPEG pictures. `git submodule update --init` fetches it into an existing clone. |
 | `socat` | Only for `make check` and the probe script, which type on the USB keyboard. |
+| Python 3 | Only for `make test`. |
 | `xdms` and `unadf` | Only for `make test-dms`. |
 
 On Debian or Ubuntu the packages are:
@@ -51,34 +50,12 @@ for Calculator and the other tools. Ways to get the images:
 - Buy a licensed AmigaOS 3.1 package that includes the Workbench disks as
   ADF files, such as Cloanto's Amiga Forever Plus Edition.
 
-No Kickstart ROM is needed. Hombre has its own native system libraries.
+No Kickstart ROM is needed.
 
 No disks at hand? Run `make run` without `DISK=`. Hombre then boots a small
 test disk that the build generates, with a few test programs on it.
 
-## Build
-
-```sh
-make
-```
-
-This builds the UEFI loader, the kernel and the bootable disk image
-`build/hombre.img`.
-
 ## Boot
-
-```sh
-make run DISK="path/to/Workbench.dms"
-```
-
-- `DISK=` is the floppy in **DF0:**, the boot disk. The file may be a DMS
-  archive or a raw ADF image, and its path may contain spaces.
-- `DISK1=`, `DISK2=` and `DISK3=` put disks in **DF1:** to **DF3:**. A drive
-  without a disk is empty.
-- To swap disks while Hombre runs, put the images on a hard disk and use
-  the [system monitor](System-Monitor#floppy-disks).
-- The machine has four processor cores, and Amiga tasks run on all of them
-  ([Multiple cores](Multiple-Cores)). `SMP=` sets another number.
 
 ```sh
 make run DISK="Workbench.dms" DISK1="Extras.dms"
@@ -86,11 +63,20 @@ make run DISK="Workbench.dms" DISK1="Extras.dms"
 
 ![Floppy images in DF0: to DF3:](images/floppy-drives.svg)
 
+- `DISK=` is the floppy in **DF0:**, the boot disk, and `DISK1=`, `DISK2=`
+  and `DISK3=` are **DF1:** to **DF3:**. A path may contain spaces.
+- To swap disks while Hombre runs, put the images on a hard disk and use
+  the [system monitor](System-Monitor#floppy-disks).
+- The machine has four processor cores, and Amiga tasks run on all of them
+  ([Multiple cores](Multiple-Cores)). `SMP=` sets another number.
+- `make` alone builds the boot image, `build/hombre.img`, without starting
+  it.
+
 A QEMU window opens with the splash, whose bar fills while Hombre starts.
-Then the 256-colour **Hombre Workbench** screen appears. The HombreShell
-window runs the disk's `S:Startup-Sequence`, as an Amiga does.
-The Workbench 3.1 disk's ends with `LoadWB` and `EndCLI`, so you land on
-the Workbench and the shell closes.
+Then the **Hombre Workbench** screen appears, and the HombreShell window
+runs the disk's `S:Startup-Sequence`, as an Amiga does. The Workbench 3.1
+disk's ends with `LoadWB` and `EndCLI`, so you land on the Workbench and
+the shell closes.
 
 To get the shell instead, press **Ctrl+D** while Hombre boots. That stops
 the Startup-Sequence and leaves a prompt such as `1.Workbench3.1:>`.
@@ -110,8 +96,9 @@ make run HDF=dh0.hdf
 ```
 
 That disk has one bootable partition, DH0:, with a copy of the Workbench
-disk on it, so Hombre boots from the hard disk. Give `mkhdf` more floppies
-for more partitions, DH1: and on.
+disk on it. With `HDF=` and no `DISK=`, DF0: stays empty and Hombre boots
+from the hard disk. Give `mkhdf` more floppies for more partitions, DH1:
+and on.
 
 ```sh
 build/tools/mkhdf --size 128 --empty FFS Work work.hdf
@@ -175,13 +162,7 @@ The [HombreShell](HombreShell) page lists every builtin, command and key.
 ### On the Workbench
 
 The Startup-Sequence brings up the Workbench by itself. If you stopped it
-with Ctrl+D, type:
-
-```
-loadwb
-```
-
-The disk icons appear on the right. Then:
+with Ctrl+D, type `loadwb`. The disk icons appear on the right. Then:
 
 1. Double-click the **Workbench3.1** disk icon, then the **Utilities**
    drawer, then **Clock**.
@@ -195,12 +176,9 @@ The disk icons appear on the right. Then:
    a colour, click in the colour wheel and click **Use**. The Workbench
    comes back in your colours.
 
-![Calculator started from the Extras disk](images/calculator.png)
-
 Click inside the QEMU window to give it the mouse. QEMU shows the key
-combination that releases the mouse in its title bar.
-
-To stop the machine, close the QEMU window.
+combination that releases the mouse in its title bar. To stop the machine,
+close the QEMU window.
 
 ## Good to know
 
@@ -220,13 +198,10 @@ To stop the machine, close the QEMU window.
 - **Floppies are read-only.** Your floppy images are never changed. Write
   to a [hard disk](#hard-disks) to keep your files, or to `RAM:`, which
   lives in memory and is empty again after a restart.
-- **Hombre needs a USB keyboard on an xHCI controller.** `make run` sets
-  this up. Without them the window says why and the boot ends.
-- **F12 opens the [system monitor](System-Monitor).** It shows
-  what the machine is doing and stops a program that hangs.
-- **An idle Hombre is light on your PC.** Cores with nothing to run sleep,
-  so extra cores add little to what an idle machine costs. See
-  [The scheduler](Scheduler#what-an-idle-machine-costs).
+- **F12 opens the [system monitor](System-Monitor).** It shows what the
+  machine is doing and stops a program that hangs.
+- **An idle Hombre is light on your PC.** Cores with nothing to run sleep.
+  See [The scheduler](Scheduler#what-an-idle-machine-costs).
 - **The shell opens full screen.** Shrink it with the size gadget if you
   want to move it. When the Workbench starts, the shell moves to the lower
   part of the screen by itself, so the disk icons and drawers are in view.
@@ -235,5 +210,4 @@ To stop the machine, close the QEMU window.
 
 - [Feature tour](Feature-Tour): what to try.
 - [Compatibility and status](Compatibility-and-Status): what runs today.
-- [Supported hardware](Supported-Hardware): what Hombre runs on.
 - [Developer notes](Developer-Notes): tests, boot checks and tracing.
