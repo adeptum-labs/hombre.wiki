@@ -86,7 +86,8 @@ before its own earlier write reaches the others.
   cores.
 - While a task holds `Forbid`, or a hook or library function runs long, the
   other cores wait, and input and sound can stall. Under `Forbid` no device
-  is polled and no timer request completes.
+  is polled and no timer request completes, unless exec ends the Forbid of
+  a task that [waits under it for its own gadget](Kernel-Processor#tasks).
 - `LockDosList` does not also call `Forbid`, as it does on AmigaOS. A
   program written for AmigaOS 1.3 that walks the DOS list under `Forbid`
   alone is not protected from one that changes it under `LockDosList`.

@@ -104,6 +104,25 @@ stacks, the end of a time slice, the time, and a way to sleep.
   [every other core stands still](Multiple-Cores#forbid-and-disable).
   Neither turns the PC's interrupts off, so the ticks and the system
   monitor keep running.
+- **A Forbid that waits for itself** is ended, which AmigaOS would not do.
+  Under `Forbid` no device is polled, so a program that holds `Forbid` and
+  loops until the user lets go of its gadget never sees the release. Exec
+  ends such a Forbid, as a `Permit` to the end would, only when all of
+  these hold:
+  - The task has held `Forbid` for more than 2 seconds without leaving it.
+    A `Permit` that ends it, a `Wait` or a switch to another task starts
+    the clock again.
+  - A gadget in one of the task's windows is held pressed, such as the
+    knob of a scroller.
+  - A mouse report waits that the poll could not read. Looking takes no
+    report.
+
+  The serial log then shows `exec: Forbid of <task> broken: gadget press
+  waiting for input`, once for each task. A demo or a game that holds
+  `Forbid` on purpose has no gadget pressed and keeps its Forbid. SysInfo
+  4.4 needs the rule: on a fast processor its speed test leaves one
+  `Forbid` more than it gives back, and then waits under it for the knob
+  of its lists to be let go.
 - **Native code,** such as HombreShell or a library call, is not
   interrupted by a switch. It runs until it waits or yields. A command that
   `System()`, `Execute()` or `RunCommand()` runs from a program's own code
