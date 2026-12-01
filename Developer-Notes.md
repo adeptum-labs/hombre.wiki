@@ -189,7 +189,7 @@ and `contend`; `workbench` needs a Workbench disk given with `--workbench`.
 The machine gets the devices of `make run`, and disks are copied, never
 written. It needs `socat`. The head of the script describes each scenario,
 option and column.
-[Multiple cores](Multiple-Cores#what-an-idle-machine-costs) shows figures
+[The scheduler](Scheduler#what-an-idle-machine-costs) shows figures
 from one PC.
 
 ### The test disk

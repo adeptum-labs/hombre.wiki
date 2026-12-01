@@ -13,11 +13,11 @@ page takes each thing they count on and shows how Hombre keeps it working.
 | On one 68000 | On Hombre |
 |---|---|
 | The system's lists are safe. | [One lock](#what-runs-side-by-side) lets one core at a time into the system. |
-| Priority decides who runs. | [The scheduler](#the-scheduler) runs only the highest ready priority, across all cores. |
+| Priority decides who runs. | [The scheduler](Scheduler#priority-decides) runs only the highest ready priority, across all cores. |
 | `Forbid` and `Disable` stop everyone. | [The other cores stand still](#forbid-and-disable) until `Permit` or `Enable`. |
 | `ThisTask` in ExecBase is me. | [Each task sees its own](#execbase). |
 | A lock keeps other tasks out. | [The system takes the same locks](#the-amigaos-locks). |
-| A command I run with `System()` is my code. | [It takes turns as my code does](#commands-from-system). |
+| A command I run with `System()` is my code. | [It takes turns as my code does](Scheduler#commands-from-system). |
 | Only one task runs at a time. | Not kept: tasks of one priority really run at once. [Shared data needs protection](#shared-memory). |
 
 ## What runs side by side
@@ -51,76 +51,12 @@ only the core that holds `Forbid`, and other cores with a turn, may take the
 lock before it. A halted core also looks again at each tick of its timer. The
 system monitor counts the wait as idle.
 
-## Commands from System()
-
-![Commands started by System()](images/cores-system.svg)
-
-`Execute()`, `RunCommand()` and `System()` run a command on the caller's
-task. Called from the program's own code, the command takes turns with
-other tasks and runs without the lock, as its caller does.
-
-Under `Forbid` or `Disable`, or called by a hook, a BOOPSI dispatcher or a
-library's `Open` or `Close`, the command keeps the lock. So does one that a
-plain task, not a DOS process, starts. No time slice ends it then: it runs
-until it ends or waits. `System()` with `SYS_Asynch` starts a process of its
-own, which takes turns like any other.
-
 ## The scheduler
 
-AmigaOS has one running task. Hombre has one for each core, and applies the
-AmigaOS rules to all cores together.
-
-### Priority decides
-
-![Only the highest ready priority runs](images/cores-priority.svg)
-
-A core takes a ready task only when no other core runs a higher priority.
-So the tasks that run together share the highest ready priority, and a lower
-task waits even while a core is free. Tasks of one priority take turns every
-4 milliseconds when there are more of them than cores.
-
-The system's tasks count too: input.device and Intuition's input task run at
-priority 20, the Workbench at 1.
-
-### Picking the next task
-
-![How a core picks its next task](images/cores-pick.svg)
-
-A new task runs first on the core that created it, and after that on any
-core.
-
-### Making another core switch
-
-![How one core makes another switch](images/cores-switch.svg)
-
-A core finishes the block of translated code it is in, a few instructions,
-before it looks at its flag. For that short time a lower task can still run
-beside a higher one.
-
-## Idle cores
-
-![Idle cores sleep](images/cores-idle.svg)
-
-A core with nothing to run halts and leaves the lock alone. Any core but
-core 0 also slows its timer from 1000 ticks a second to 10, until another
-core wakes it with work. Core 0 keeps the fast timer: at each tick it polls
-the keyboard, the mouse and the disks.
-
-A shell that waits at its prompt sleeps until a key arrives. So does a
-program that waits for a line from its console.
-
-### What an idle machine costs
-
-![What Hombre costs the host](images/cores-cost.svg)
-
-Extra cores therefore add little to what an idle machine costs the host.
-For example, on one PC under KVM, the shell at its prompt took 13.3 % of
-one host thread on one core, 14.6 % on four and 14.2 % on eight.
-
-A program that spins under `Forbid`, or inside `System()`, took about 105 %
-on four cores and on eight: one thread for the busy core, while the others
-halt. Other PCs give other figures; the
-[developer notes](Developer-Notes#host-cpu-use) say how to measure yours.
+Each core runs a task of its own, and priority counts across all cores. A
+core with nothing to run halts. [The scheduler](Scheduler) shows how tasks
+are picked and switched, how commands from `System()` take turns, what idle
+cores cost and how many tasks there can be.
 
 ## Forbid and Disable
 
@@ -183,15 +119,6 @@ Two tasks of the same priority really run at the same moment. `TAS`, `BSET`,
 on them work. Other shared data needs a semaphore or `Forbid`. Locks made of
 plain reads and writes, such as Peterson's, are not safe: an x86 core may read
 before its own earlier write reaches the others.
-
-## How many tasks
-
-As on AmigaOS, memory limits the number of tasks and DOS processes. Each
-task takes a stack of 64 KiB from the kernel's memory: what the PC has beyond
-Amiga memory, and at least 64 MiB.
-
-A task there is no room for is refused: `AddTask` returns 0 and the log says
-why. The system monitor lists the first 512 tasks.
 
 ## In the system monitor
 
@@ -275,16 +202,13 @@ core out, even while the owner runs 68000 code without the lock. A core that
 halts for the lock is noted beside it, and whoever drops the lock wakes the
 next one.
 
-All cores share one cache of translated code. A core runs blocks in a chain
-until a call into the system, a block not yet translated, a store to a nest
-count, or a flag from its timer at a slice's end or from another core. With
-several cores it drops the lock for the chain, unless the code has to keep
-it; a single core chains blocks the same way. `test_library_lock`,
-`test_sched`, `test_tick_pace` and `test_exec_cores` check these parts on
-the host.
+All cores share one cache of translated code. With several cores a core drops
+the lock while it runs that code, unless the code has to keep it.
+`test_library_lock` and `test_exec_cores` check these parts on the host.
 
 ## See also
 
+- [The scheduler](Scheduler): which task runs on which core.
 - [The kernel](Kernel): memory, interrupts and tasks as a whole.
 - [System monitor](System-Monitor): what F12 shows and does.
 - [Developer notes](Developer-Notes): make targets and boot checks.

@@ -230,13 +230,13 @@ time, and a way to sleep.
   a time, behind the [library lock](Multiple-Cores#what-runs-side-by-side).
   A command that `System()`, `Execute()` or `RunCommand()` runs from a
   program's own code is not native code: it is preempted like the program.
-  [Multiple cores](Multiple-Cores#commands-from-system) says when it is
+  [The scheduler](Scheduler#commands-from-system) says when it is
   not.
 - **Idle.** A core with no task to take drops the library lock and halts.
   Core 0 halts until its next tick, polls the devices and halts again. Any
   other core slows its timer to 10 Hz and stays halted until another core has
   a task for it and wakes it. A core that waits for the library lock halts as
-  well. See [Multiple cores](Multiple-Cores#idle-cores).
+  well. See [The scheduler](Scheduler#idle-cores).
 
 Each task has three kinds of state:
 
@@ -407,6 +407,7 @@ pages from the page allocator.
 
 - [How it works](How-It-Works) for the design as a whole.
 - [Multiple cores](Multiple-Cores) for how tasks share the cores.
+- [The scheduler](Scheduler) for which task runs where.
 - [System monitor](System-Monitor) for what the kernel shows about itself.
 - [Supported hardware](Supported-Hardware) for the devices in user terms.
 - [Developer notes](Developer-Notes) for the source layout, the boot

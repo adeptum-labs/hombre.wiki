@@ -12,6 +12,7 @@
 
 - [The kernel](Kernel)
 - [Multiple cores](Multiple-Cores)
+- [The scheduler](Scheduler)
 - [System monitor](System-Monitor)
 - [Resource tracking](Resource-Tracking)
 - [HombreShell](HombreShell)
