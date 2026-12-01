@@ -33,12 +33,17 @@ The system's lists are therefore changed by one core at a time, as on a
 single 68000.
 
 A core takes the lock when its task calls into the system, and drops it when
-the task's own code goes on. The lock has no queue: a core that finds it
-taken spins until it is free.
+the task's own code goes on. A core that finds the lock taken tries for 50
+microseconds and then halts until it is woken. Behind another task's
+`Forbid` it halts at once. A core that has waited for a millisecond gets the
+lock before the others; only the core that holds `Forbid` goes ahead of it.
 
 68000 code that the system calls in the middle of its own work keeps the
-lock: hooks, BOOPSI dispatchers, `BeginIO`, a library's `Open` and `Close`,
-and a command run with `System()` without `SYS_Asynch`.
+lock: hooks, BOOPSI dispatchers, `BeginIO`, and a library's `Open` and
+`Close`. A command run with `System()`, `Execute()` or `RunCommand()` does
+not. It takes turns with other tasks and runs without the lock, as its
+caller does. It keeps the lock only where the other cores have to stay out,
+such as under `Forbid` or inside a library's code.
 
 ## The scheduler
 
@@ -71,6 +76,14 @@ core.
 A core finishes the block of translated code it is in, a few instructions,
 before it looks at its flag. For that short time a lower task can still run
 beside a higher one.
+
+## Idle cores
+
+A core with nothing to run halts and leaves the lock alone. Its timer slows
+from 1000 ticks a second to 10 until another core wakes it. A shell that
+waits at its prompt costs nothing either: it sleeps until a key arrives. Core
+0 keeps the fast timer and polls the devices. Extra cores therefore add
+little to what an idle machine costs the host.
 
 ## Forbid and Disable
 
@@ -122,10 +135,11 @@ holds. Calls that only read, such as `ReadPixel`, take none.
 
 ![All cores share the same Amiga memory](images/cores-memory.svg)
 
-Two tasks of the same priority really run at the same moment, so data they
-share needs `TAS`, a semaphore or `Forbid`. Locks made of plain reads and
-writes, such as Peterson's, are not safe: an x86 core may read before its
-own earlier write reaches the others.
+Two tasks of the same priority really run at the same moment. `TAS`, `BSET`,
+`BCLR` and `BCHG` on memory happen in one step, as on a 68000, so locks built
+on them work. Other shared data needs a semaphore or `Forbid`. Locks made of
+plain reads and writes, such as Peterson's, are not safe: an x86 core may read
+before its own earlier write reaches the others.
 
 ## In the system monitor
 
@@ -138,6 +152,10 @@ one it ran on last.
 **One core**, or the `C` key, puts every task on core 0, and **All cores**
 spreads them again. Use it to find out whether a program fails only because
 tasks run side by side. Every boot starts on all cores.
+
+The monitor also works while a core stays inside the system, for example when
+a program calls `Forbid` and then hangs in a command it started. After half a
+second it lists the tasks and their cores, and **End** reaches the stuck one.
 
 ## Which cores start
 
@@ -165,6 +183,7 @@ another number. The test disk has three programs for this:
   several cores the unprotected one reads `unguarded total lost updates`.
 - `run spintest n` loops for good: start a few and watch them spread in the
   monitor. `run spintest t` holds `Forbid` for eight seconds first.
+  `run spintest s` loops in a command started with `System()`.
 
 `make check-smp` and `make check-mp` check all this headless.
 
@@ -179,21 +198,23 @@ another number. The test disk has three programs for this:
 
 ## Known limits
 
-- Under heavy load one core can wait much longer for the library lock than
-  another.
-- A command run with `System()` keeps the lock while it computes. The other
-  cores stop at their next call into the system, and input and sound can
-  stall.
+- A task that holds `Forbid`, or a hook or library function that runs long,
+  keeps the other cores waiting until it is done. Input and sound can stall
+  meanwhile.
+- While a core stays inside the system, the monitor's memory and drive
+  figures are old, and **Inspect** does not update.
 
 ## How it is built
 
 The kernel starts each core with INIT and STARTUP interrupts. A core gets
 its own descriptor tables, interrupt stacks and timer, then enters exec's
-idle loop. Core 0 polls the devices; every core has a timer of its own.
+idle loop. Core 0 polls the devices. Every core has a timer of its own.
 
 The library lock is one word that names the core that holds it and the core
 that owns it. `Forbid` makes its core the owner, which keeps every other
-core out, even while the owner runs 68000 code without the lock.
+core out, even while the owner runs 68000 code without the lock. A core that
+halts for the lock is noted beside it, and whoever drops the lock wakes the
+next one.
 
 All cores share one cache of translated code. A core runs blocks without the
 lock until a call into the system, a block not yet translated, a store to a

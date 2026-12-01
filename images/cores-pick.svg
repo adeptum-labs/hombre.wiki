@@ -81,5 +81,5 @@
   <text x="492" y="592" class="label">none</text>
   <rect x="620" y="576" width="188" height="48" rx="10" fill="url(#grey)"/>
   <text x="636" y="606" class="title">Halt</text>
-  <text x="32" y="666" class="body">A halted core wakes on its timer tick or on an interrupt from another core.</text>
+  <text x="32" y="666" class="body">A halted core sleeps until an interrupt from another core wakes it.</text>
 </svg>

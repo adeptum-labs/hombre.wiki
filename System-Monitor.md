@@ -11,8 +11,10 @@ library calls for what it shows: it reads the kernel's own structures and
 draws straight onto the display with the kernel's font. That is why it opens
 even over a program that loops or holds `Forbid` or `Disable`. The machine
 keeps running behind it and the numbers update. With several cores it reads
-while no core is inside the system's own code; if one stays there for half a
-second, the tasks and memory figures stand still until it comes out.
+while no core is inside the system's own code. If one stays there for half a
+second, the monitor goes on to show the tasks and their cores, and **End**
+reaches the task that stays; the memory and drive figures stand still until it
+comes out.
 
 ## Opening and closing
 
@@ -26,8 +28,8 @@ second, the tasks and memory figures stand still until it comes out.
 
 **CPU** lists every processor core the machine reports, by number. The ones
 that run tasks show their load, the others are `off`. A core that waits for
-the system's code counts as busy; one that a `Forbid` or `Disable` holds
-still does not. With more than twelve cores the cells are smaller and the
+the system's code, or that a `Forbid` or `Disable` holds still, does not
+count as busy. With more than twelve cores the cells are smaller and the
 task list shorter. With more than 32, the last place says how many more
 there are. On a machine with several cores the box also has the
 [switch between one core and all](#cores).

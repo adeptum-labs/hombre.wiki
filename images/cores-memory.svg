@@ -77,7 +77,7 @@
 
   <!-- footer -->
   <rect x="32" y="440" width="776" height="96" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
-  <text x="48" y="468" class="small">Safe: TAS, semaphores, Forbid and Disable. Aligned words and longs are</text>
-  <text x="48" y="492" class="small">never seen half written. Not safe: ADDQ, SUBQ, OR, AND, BSET, BCLR and the</text>
-  <text x="48" y="516" class="small">rest that read and write memory, and locks made of plain reads and writes.</text>
+  <text x="48" y="468" class="small">Safe: TAS, BSET, BCLR, BCHG, semaphores, Forbid and Disable. Aligned</text>
+  <text x="48" y="492" class="small">words and longs are never seen half written. Not safe: ADDQ, SUBQ, OR,</text>
+  <text x="48" y="516" class="small">AND and the like on memory, and locks made of plain reads and writes.</text>
 </svg>

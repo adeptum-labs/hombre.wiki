@@ -94,7 +94,7 @@
   <text x="302" y="236" class="small">holds it</text>
   <!-- core 2 waits -->
   <path d="M560,208 V246" fill="none" stroke="#6B717A" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#arrowg)"/>
-  <text x="548" y="236" class="small" text-anchor="end">waits, spinning</text>
+  <text x="548" y="236" class="small" text-anchor="end">waits, halted</text>
 
   <!-- the system -->
   <g clip-path="url(#cs)">
