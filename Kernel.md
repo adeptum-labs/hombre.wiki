@@ -18,7 +18,7 @@ what it does and what data it keeps.
 | Processors | Every core the firmware enables, up to 32. [Multiple cores](Multiple-Cores) tells how tasks use them. |
 | Interrupts | On each core its local APIC timer at 1000 Hz, and those the cores send one another. A processor exception stops the machine. |
 | Devices | Polled, by core 0. No device raises an interrupt. |
-| Tasks | Up to 32, in slices of 4 ms. A switch happens between two blocks of translated code, never inside one. |
+| Tasks | As many as memory allows, in slices of 4 ms. A switch happens between two blocks of translated code, never inside one. |
 | Log | The serial port COM1 at 115200 baud. |
 
 ## The hand-off from the loader
@@ -106,7 +106,7 @@ yet: the whole kernel window is writable.
 | Device mapper | Addresses for device registers | 2 MiB pages, handed out upwards and never unmapped. A range that is already mapped is used again. 16 pages in all. | The driver does not start. |
 | exec | `AllocMem` for programs and libraries | Free lists inside Amiga memory, as on an Amiga. First fit, fast memory before chip. | `AllocMem` returns 0. |
 | Translator | Room for x86-64 code | The code region fills from the start. | Every block is dropped and translation starts over. |
-| Task stacks | One stack for each task, and one for each core | 64 places of 128 KiB. Each holds 16 mapped pages above one unmapped page; the boot task's holds 30. | The task does not start, or the core runs none. |
+| Task stacks | One stack for each task, and one for each core | A window of 512 GiB in places of 128 KiB. Each holds 16 mapped pages above one unmapped page; the boot task's holds 30. | The task does not start, or the core runs none. |
 
 The page allocator, the kernel heap and the serial port each have a small
 lock, so that any core can use them.
@@ -199,8 +199,10 @@ time, and a way to sleep.
 
 ![What happens on a timer tick](images/kernel-timer-tick.svg)
 
-- **Slots.** The scheduler has 32 slots. Slot 0 is the boot shell, with a
-  stack of 120 KiB in the stack window.
+- **Slots.** The scheduler's table of slots grows as tasks are added, so
+  memory limits the number of tasks. A task there is no memory for is
+  refused. Slot 0 is the boot shell, with a stack of 120 KiB in the stack
+  window.
 - **Stacks.** Every other task gets 64 KiB there. The page below a stack is
   not mapped, so a stack that overflows faults instead of writing over its
   neighbour.
@@ -366,10 +368,10 @@ and Amiga memory are pages from the page allocator.
 | Device mappings | Physical and virtual address of each mapped page | 16 pages of 2 MiB | Drivers as they start. |
 | Clock | The counter's rate and its value at boot | | The boot, once. |
 | Tick count, slice flag | For each core: ticks since its timer started; whether a slice is over | 32 cores | The core's timer interrupt. The task clears the flag. |
-| Load meter | For each core, which of its ticks over a second found it busy, and with which task | 32 cores, 32 tasks | Each core's timer interrupt. |
-| Scheduler | For each slot: task, priority, state, place in the queue, suspended or not, its core. For each core: its task | 32 slots, 32 cores | exec. |
-| Task contexts | 68000 registers and run state of each task, and of each core while it has none | 32 and 32 | exec. |
-| Task stacks | Saved stack pointer and place in the window for each task and core | 64 | exec, through the kernel. |
+| Load meter | For each core, which of its ticks over a second found it busy, and with which task | 32 cores, a record for each task | Each core's timer interrupt. |
+| Scheduler | For each slot: task, priority, state, place in the queue, suspended or not, its core. For each core: its task | A slot for each task, 32 cores | exec. |
+| Task contexts | 68000 registers and run state of each task, and of each core while it has none | One for each task and core | exec. |
+| Task stacks | Saved stack pointer and place in the window for each task and core | One for each task and core | exec, through the kernel. |
 | Translator | Translated blocks by 68000 address; the native calls | 8192 blocks, 4094 calls, 2 MiB of code | The core that holds the library lock. |
 | Amiga memory | ExecBase, lists, tasks, ports, libraries, programs and their data | 64 MiB chip, up to 512 MiB fast | Programs and libraries. |
 | Shells | For each shell: window, typed keys, line editor, redirection | 4 shells, 64 keys each | Tasks. |

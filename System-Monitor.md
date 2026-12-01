@@ -200,14 +200,15 @@ The monitor uses the system's mouse pointer, the one Pointer Preferences set.
 
 ## Limits
 
+- The task list holds 512 tasks. Any further ones are counted but not
+  listed.
 - Ending a task leaves the semaphores it owns locked, except the
   [system's locks](Multiple-Cores#the-amigaos-locks), which are given back.
   Some of what a program takes is
   [not tracked](Resource-Tracking#what-is-not-tracked).
 - The Workbench cannot be ended while it runs no program code.
 - A program that loops inside the native libraries can be seen, but only
-  **Reboot** helps. With several cores the picture of tasks and memory stops
-  changing then.
+  **Reboot** helps. With several cores the memory figures stop changing then.
 - While a task holds `Forbid`, listing files and swapping disks wait until it
   ends or is suspended.
 - An inserted image is read-only.
