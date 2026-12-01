@@ -13,6 +13,7 @@
 
 - [How it works](How-It-Works)
 - [The Amiga hardware](Amiga-Hardware)
+- [Performance](Performance)
 - [The kernel](Kernel)
     - [Processor and tasks](Kernel-Processor)
     - [Devices](Kernel-Devices)

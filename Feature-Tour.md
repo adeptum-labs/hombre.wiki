@@ -312,6 +312,10 @@ instead.
 - The mouse wheel scrolls the shell. Over another window, the program
   receives NewMouse wheel events on the window's IDCMP port.
 - A USB keyboard types at the active shell window.
+- **Left Amiga with M** sends the screen in front to the back, and **left
+  Amiga with N** brings the Workbench screen to the front, as on an Amiga.
+  The left Windows key is the left Amiga key. Intuition takes these keys, so
+  no program sees them.
 
 ## Next
 

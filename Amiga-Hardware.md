@@ -500,9 +500,12 @@ port A, the time of day counter and ICR keep what is written.
 - **The clock chip.** The battery-backed clock at `$DC0000` reads 0, so
   programs find none.
 - **Gary, Ramsey and other board logic.** Their registers read 0.
-- **Autoconfig and ROM.** Nothing answers in the expansion space at
-  `$E80000`, so there are no boards to find, and there is no Kickstart ROM
-  at `$F80000`.
+- **Autoconfig.** Nothing answers in the expansion space at `$E80000`, so
+  there are no boards to find.
+- **The Kickstart ROM.** The 512 KiB at `$F80000` show a ROM header and
+  exec's ID string, so programs that read the system's version from the ROM
+  find 60.0; writes are ignored. The rest of the ROM is empty: the
+  libraries are native code, not a ROM image.
 - **Instruction fetches and native code.** Only data accesses of translated
   68000 code reach the model. Code run from the range, and Hombre's
   libraries given a pointer into it, see the guest memory under the range.
