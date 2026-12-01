@@ -86,7 +86,8 @@ These stay taken after **End**:
   library loaded from disk.
 
 Ending a task a program started, rather than the program itself, frees
-nothing. The record holds 2048 blocks; blocks beyond that are not recorded.
+nothing. The record grows as the program allocates. With no memory for a
+record, a block is not recorded.
 
 ## Limits
 

@@ -94,8 +94,9 @@ libraries.
 ## Multitasking
 
 Hombre's exec runs tasks preemptively. Each task gets a time slice of 4
-milliseconds and its own stack with a guard page. Signals, message ports,
-semaphores, devices and timer.device work across tasks, as on an Amiga.
+milliseconds and its own stack with a guard page. There is no fixed number
+of tasks: memory decides. Signals, message ports, semaphores, devices and
+timer.device work across tasks, as on an Amiga.
 
 That is why Clock keeps ticking while you type in the shell, why `Run`
 puts a command in the background, and why each `NewShell` window works on
@@ -104,7 +105,8 @@ its own.
 On a PC with several cores, the tasks of the highest ready priority run at
 the same moment, one on each core. Their translated code runs side by side,
 while the native libraries run on one core at a time. `Forbid` and `Disable`
-still stop every other task. See [Multiple cores](Multiple-Cores).
+still stop every other task. A core with nothing to run sleeps, so an idle
+machine costs the host little. See [Multiple cores](Multiple-Cores).
 
 ## Disks and volumes
 

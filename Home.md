@@ -70,7 +70,7 @@ today.
 | [Library coverage](Library-Coverage) | How much of each AmigaOS 3.9 library Hombre implements, in percent. |
 | [Supported hardware](Supported-Hardware) | The processor, firmware, display, input and disks Hombre needs and drives. |
 | [The kernel](Kernel) | What the kernel does and what data it keeps: boot hand-off, memory, the timer, tasks, devices and faults. |
-| [Multiple cores](Multiple-Cores) | How Amiga tasks run on all cores, what still runs one at a time and what programs can notice. |
+| [Multiple cores](Multiple-Cores) | How Amiga tasks run on all cores, what still runs one at a time, what idle cores cost and what programs can notice. |
 | [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs and floppy swaps. |
 | [Resource tracking](Resource-Tracking) | What Hombre gives back when a program ends or is ended. |
 | [HombreShell](HombreShell) | Builtins, commands, keys, history and scrollback. |

@@ -11,7 +11,7 @@ support yet.
 |---|---|---|
 | Processor | x86-64 (64-bit Intel or AMD), up to 32 cores | Local APIC timer, x2APIC when present. The TSC is the clock. |
 | Firmware | UEFI | Hombre boots through its own UEFI loader. No BIOS boot. |
-| Memory | 1 GB in QEMU | Amiga programs get 64 MB chip and up to 512 MB fast memory. 16 and 24-bit screens live in fast memory; a mode whose screen would take more than a quarter of it is not offered. |
+| Memory | 1 GB in QEMU | Amiga programs get 64 MB chip and up to 512 MB fast memory. The kernel keeps the rest, at least 64 MB, for its task stacks, translated code and disk buffers. 16 and 24-bit screens live in fast memory; a mode whose screen would take more than a quarter of it is not offered. |
 | Display | UEFI framebuffer (GOP) | 32-bit RGBX or BGRX, in the resolution the firmware set up. |
 | Keyboard | USB keyboard on an xHCI controller | Boot-protocol HID. |
 | Mouse | USB mouse on an xHCI controller | Boot-protocol HID, with wheel. |
@@ -24,9 +24,10 @@ support yet.
 ## Processor
 
 - A 64-bit x86 processor. The kernel runs in long mode with 2 MiB pages.
-- The local APIC of each core drives a 1000 Hz timer for multitasking.
-  Hombre uses x2APIC when the processor has it and the classic xAPIC
-  otherwise.
+- The local APIC of each core drives a 1000 Hz timer for multitasking. A
+  core other than core 0 that has nothing to run halts and slows its timer to
+  10 Hz; core 0 keeps 1000 Hz to poll the devices. Hombre uses x2APIC when
+  the processor has it and the classic xAPIC otherwise.
 - Every core the firmware's ACPI tables mark enabled is started, up to 32.
   Without x2APIC, cores with an APIC number above 254 are left out. Cores
   cannot be added while Hombre runs. See

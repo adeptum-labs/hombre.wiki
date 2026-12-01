@@ -52,7 +52,9 @@ Workbench desktop, and the boot shell closes. At a shell prompt, type
 
 Hold the right mouse button and the menus appear in the screen title bar.
 Release over an item to pick it. This works for every window that has a
-menu strip, the windows of Amiga programs included.
+menu strip, the windows of Amiga programs included. An item that shows a
+key is also picked with the right Amiga key and that key. On a PC keyboard
+the right Windows key is the right Amiga key.
 
 ![The Workbench menu](images/workbench-menu.png)
 

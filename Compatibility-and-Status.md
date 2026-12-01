@@ -87,8 +87,8 @@ See [HombreShell](HombreShell).
 | Input handlers | Programs and commodities see, change and swallow key and mouse events through input.device, so commodity hotkeys work. Key repeat is not made yet. |
 | Sound | audio.device with four Paula-style channels, played through Intel HD Audio. |
 | Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |
-| Multitasking | Preemptive, with 4 ms time slices. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. |
-| Multiple cores | Tasks of the highest ready priority run side by side, one on each core. The system's own code runs on one core at a time. `Forbid`, `Disable` and the layer, IntuitionBase, public screen, DOS list and bitmap locks exclude other tasks. See [Multiple cores](Multiple-Cores). |
+| Multitasking | Preemptive, with 4 ms time slices. As many tasks and DOS processes as memory allows. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. |
+| Multiple cores | Tasks of the highest ready priority run side by side, one on each core, commands started by `System()` included. The system's own code runs on one core at a time. `Forbid`, `Disable` and the layer, IntuitionBase, public screen, DOS list and bitmap locks exclude other tasks. Cores with nothing to run sleep. See [Multiple cores](Multiple-Cores). |
 | Disk images | ADF and DMS floppies (uncompressed, SIMPLE and HEAVY2 tracks). Hard disk images (HDF) with an RDB or a bare DOS volume. |
 | Hard disks | Up to eight disks on virtio, SATA (AHCI) or NVMe, with 512 or 4096 byte sectors. Partitions from an RDB on the whole disk, in MBR partitions of type 0x30 or 0x76, or in GPT partitions. |
 | File systems | OFS and FFS. Read-only on floppies; read and written on hard disk partitions with 512 byte blocks. DIRCACHE volumes mount read-only; long-name volumes (`DOS\6` and `DOS\7`) are not read yet. A writable Ram Disk. File notification with `StartNotify`. |

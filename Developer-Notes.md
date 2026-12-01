@@ -78,7 +78,7 @@ make test
 ```
 
 Builds and runs the host unit tests under the address and undefined
-behaviour sanitizers. There are more than fifty test programs. They cover
+behaviour sanitizers. There are more than a hundred test programs. They cover
 the translator, the libraries, the file systems, the DMS unpacker, the
 shell, and the pure logic of the kernel drivers.
 
@@ -114,9 +114,13 @@ Further boots type at the shell and move the mouse:
   shell and reading it back on the host with `adftool`. The same boot runs
   with the disk on SATA, on NVMe, on NVMe with 4096 byte sectors, and in a
   GPT partition of a 4096 byte sector NVMe disk;
+- a 24-bit screen through cybergraphics.library (`cgxtest`);
+- input handlers that change and swallow keys (`inputtest`);
 - the system monitor: opening it on a machine with four processors, closing
   it with the mouse, inspecting, suspending and ending a program that loops
-  under `Forbid`, inserting and ejecting a floppy, and rebooting.
+  under `Forbid`, ending programs that damaged their task or left a timer
+  request pending (`crashtest`), browsing for, inserting and ejecting a
+  floppy, and rebooting.
 
 The check also boots the hard cases:
 
@@ -163,8 +167,10 @@ shared counters exact while the system monitor switches between one core and
 all, and four spinning programs have to move to core 0 and back, also when
 the switch comes while one of them holds `Forbid`. While a program started
 with `System()` spins, the shell has to run another command, and the monitor
-has to end one that spins so under `Forbid`. `mpstress` runs again on 16 and
-32 cores. See [Multiple cores](Multiple-Cores#how-it-is-built) for the
+has to end one that spins so under `Forbid`. `manytest` starts 48 commands
+at once, on four cores and on one, and the shell has to run another command
+after them. `mpstress` runs again on 16 and 32 cores, and `check-idle`
+follows. See [Multiple cores](Multiple-Cores#how-it-is-built) for the
 design.
 
 `make check-idle` boots 4 and 16 cores, leaves the shell waiting and fails
@@ -177,19 +183,25 @@ tools/measure_cpu.sh build 1,4,8 shell busy forbid
 ```
 
 Boots the image under KVM with each number of cores, brings the machine into
-each scenario and prints how much of a host thread the emulator uses. It
-needs `socat`. The head of the script lists the scenarios and columns.
+each scenario and prints how much of a host thread the emulator uses. The
+scenarios are `shell`, `shells`, `workbench`, `busy`, `forbid`, `system`
+and `contend`; `workbench` needs a Workbench disk given with `--workbench`.
+The machine gets the devices of `make run`, and disks are copied, never
+written. It needs `socat`. The head of the script describes each scenario,
+option and column.
+[Multiple cores](Multiple-Cores#what-an-idle-machine-costs) shows figures
+from one PC.
 
 ### The test disk
 
 The build generates a small Amiga floppy for these checks: an OFS volume
 named `HombreTest`, packed as a DMS archive. Its programs are 68000
 assembly from `tools/m68k/`: a `Version`, a test library, `mousetest`,
-`tasktest`, `timertest`, `spintest`, which loops while holding `Forbid`
-(with the argument `n` without it, with `t` for eight seconds only, with
-`s` in a program started by `System()`, and with `f` or `d` so under
-`Forbid`, `d` after a second's wait),
-`mpbusy` and `mpstress` for [several cores](Multiple-Cores#try-it), a
+`tasktest`, `timertest`, `cgxtest`, `inputtest`, `crashtest`, `spintest`,
+which loops while holding `Forbid` (with the argument `n` without it, with
+`t` for eight seconds only, with `s` in a program started by `System()`,
+and with `f` or `d` so under `Forbid`, `d` after a second's wait), `mpbusy`,
+`mpstress` and `manytest` for [several cores](Multiple-Cores#try-it), a
 `LoadWB` and a Workbench-started `wbtest`.
 
 On the test disk, `mousetest` opens a window and prints the mouse and

@@ -224,6 +224,9 @@ To stop the machine, close the QEMU window.
   this up. Without them the window says why and the boot ends.
 - **F12 opens the [system monitor](System-Monitor).** It shows
   what the machine is doing and stops a program that hangs.
+- **An idle Hombre is light on your PC.** Cores with nothing to run sleep,
+  so extra cores add little to what an idle machine costs. See
+  [Multiple cores](Multiple-Cores#what-an-idle-machine-costs).
 - **The shell opens full screen.** Shrink it with the size gadget if you
   want to move it. When the Workbench starts, the shell moves to the lower
   part of the screen by itself, so the disk icons and drawers are in view.

@@ -16,9 +16,9 @@ what it does and what data it keeps.
 | File | `KERNEL.ELF`, loaded at physical address 1 MiB and linked at `0xFFFFFFFF80100000`. |
 | Privilege | Everything runs in ring 0, in one address space: the kernel, the libraries and the translated programs. |
 | Processors | Every core the firmware enables, up to 32. [Multiple cores](Multiple-Cores) tells how tasks use them. |
-| Interrupts | On each core its local APIC timer at 1000 Hz, and those the cores send one another. A processor exception stops the machine. |
+| Interrupts | On each core its local APIC timer at 1000 Hz, or 10 Hz while a core other than core 0 has nothing to run, and those the cores send one another. A processor exception stops the machine. |
 | Devices | Polled, by core 0. No device raises an interrupt. |
-| Tasks | As many as memory allows, in slices of 4 ms. A switch happens between two blocks of translated code, never inside one. |
+| Tasks | As many as memory allows, each with a stack of 64 KiB, in slices of 4 ms. A switch happens between two blocks of translated code, never inside one. |
 | Log | The serial port COM1 at 115200 baud. |
 
 ## The hand-off from the loader
@@ -117,8 +117,10 @@ Amiga memory is one run of physical pages. A program's address is an
 offset into it.
 
 - Chip memory is the first 64 MiB. Fast memory follows, up to 512 MiB.
-- The kernel keeps 64 MiB for itself. On a PC with less room, fast memory
-  shrinks in steps of 64 MiB, down to none.
+- The kernel keeps the rest of the PC's memory for itself, at least 64 MiB:
+  the translator's code, the task stacks, the disk images and the driver
+  buffers come from it. On a PC with less room, fast memory shrinks in
+  steps of 64 MiB, down to none.
 - The first 64 KiB hold the 68000 vectors, two small stubs and the stack
   exec starts on. Free memory begins at `0x10000`.
 - Translated code checks every access against the size of the run. A
@@ -174,7 +176,9 @@ controllers are moved out of the way and fully masked.
   the clock from going backwards.
 - **The timer** is the local APIC's, in x2APIC mode when the processor has
   it. The kernel measures it against the clock for 10 ms and sets it to
-  1000 interrupts a second, on every core.
+  1000 interrupts a second, on every core. A core other than core 0 that
+  halts with nothing to run slows it to 10 a second, and has the rest of the
+  millisecond it cut short when it goes on.
 - **The date** comes from the PC's CMOS clock, read once at boot. From
   then on the clock above advances it.
 
@@ -199,13 +203,15 @@ time, and a way to sleep.
 
 ![What happens on a timer tick](images/kernel-timer-tick.svg)
 
-- **Slots.** The scheduler's table of slots grows as tasks are added, so
-  memory limits the number of tasks. A task there is no memory for is
-  refused. Slot 0 is the boot shell, with a stack of 120 KiB in the stack
-  window.
+- **Slots.** The scheduler's table of slots grows as tasks are added, up to
+  65536, so memory limits the number of tasks first on most PCs. A task there
+  is no memory for is refused: `AddTask` returns 0. Slot 0 is the boot
+  shell, with a stack of 120 KiB in the stack window.
 - **Stacks.** Every other task gets 64 KiB there. The page below a stack is
   not mapped, so a stack that overflows faults instead of writing over its
-  neighbour.
+  neighbour. With no pages for a stack, the log says
+  `exec: no stack for <name>`; when the tables cannot grow, it says
+  `exec: no memory for another task`.
 - **Order.** The tasks with the highest priority run, one on each core. A
   core takes none of lower priority than one running elsewhere. Tasks of the
   same priority take turns.
@@ -213,8 +219,8 @@ time, and a way to sleep.
   and loads them from the new one. A new task starts in a small entry
   routine that turns interrupts on and calls exec.
 - **Preemption.** The timer interrupt switches nothing. Every fourth tick
-  it sets a flag. The running task looks at the flag before its next block
-  of translated code and gives up the core there.
+  it sets a flag and ends the chain of translated blocks the core runs. The
+  task gives up the core after the block it is in.
 - **Forbid and Disable** are counters in exec. While one is held, the task
   does not look at the flag, and every other core stands still. Neither
   turns the PC's interrupts off, so the ticks and the system monitor keep
@@ -222,8 +228,15 @@ time, and a way to sleep.
 - **Native code,** such as HombreShell or a library call, is not
   interrupted by a switch. It runs until it waits or yields, on one core at
   a time, behind the [library lock](Multiple-Cores#what-runs-side-by-side).
-- **Idle.** A core with no task to take halts until an interrupt, at the
-  latest its next tick. Core 0 polls the devices before it does.
+  A command that `System()`, `Execute()` or `RunCommand()` runs from a
+  program's own code is not native code: it is preempted like the program.
+  [Multiple cores](Multiple-Cores#commands-from-system) says when it is
+  not.
+- **Idle.** A core with no task to take drops the library lock and halts.
+  Core 0 halts until its next tick, polls the devices and halts again. Any
+  other core slows its timer to 10 Hz and stays halted until another core has
+  a task for it and wakes it. A core that waits for the library lock halts as
+  well. See [Multiple cores](Multiple-Cores#idle-cores).
 
 Each task has three kinds of state:
 
@@ -320,8 +333,10 @@ its core.
 - It sees every keyboard and mouse report first. F12 never reaches the
   Amiga side.
 - It reads the scheduler, the allocators and the drives, and changes
-  nothing. With several cores it reads them only while it can take the
-  library lock, and never waits for it.
+  nothing. With several cores it reads them while it can take the library
+  lock, or while core 0 holds it, and never waits for it. When another core
+  has held the lock for half a second, it reads only the tasks and their
+  cores.
 - It paints for at most 250 microseconds a tick, 16 rows at a time, and
   refreshes its numbers every 50 ms.
 - It writes its log lines only when the serial port is between two lines.
@@ -342,6 +357,8 @@ its core.
 | A program calls a library function Hombre does not have | The program ends and the log names the library and the vector. |
 | A command in the foreground of a shell runs more than 2^24 blocks | It ends with `budget exhausted`. Tasks started through exec have no such limit. |
 | A program loops and never waits | It is preempted like any other. If it holds `Forbid`, the system monitor can suspend or end it. |
+| A core does not stop within five seconds when `Forbid` or the translator waits for it | `m68k: no answer from cpu mask 0x...`, and the machine panics with the other cores stopped. |
+| There is no memory for another task | `AddTask` returns 0, and the log says `exec: no stack for <name>` or `exec: no memory for another task`. |
 | The kernel heap is empty | `kernel: out of heap memory`, and the kernel halts. |
 | A virtio disk gives no answer in time | The request fails and the driver resets the device. Later requests to it fail too. |
 
@@ -352,9 +369,10 @@ that cause these faults on purpose.
 
 ![The kernel's main data structures](images/kernel-data.svg)
 
-Almost all of it is a fixed table in the kernel image. The heap, the page
-tables, the task stacks, the disk images and caches, the driver buffers
-and Amiga memory are pages from the page allocator.
+Most of it is a fixed table in the kernel image. The tables that grow with
+the tasks and processes lie on the heap. The heap, the page tables, the task
+stacks, the disk images and caches, the driver buffers and Amiga memory are
+pages from the page allocator.
 
 | Data | Holds | Size or limit | Written by |
 |---|---|---|---|
@@ -362,13 +380,13 @@ and Amiga memory are pages from the page allocator.
 | GDT, TSS, IDT | Segments, the interrupt stacks, 256 gates | 40 and 104 bytes a core, and one IDT of 4096 | The boot, once. |
 | Interrupt stacks | Room for the timer, the other cores' interrupts and three fatal events | 5 of 32 KiB a core | The processor. |
 | Processor list | The APIC number of each core | 64 | The boot, once. |
-| Library lock | The core that holds it and the core that owns it | One word | Every core. |
+| Library lock | The core that holds it and the core that owns it; the cores that halt for it and those that have a turn | Four words | Every core. |
 | Page bitmaps | For each physical page: in use, managed | 64 KiB for each GiB | Whoever takes or frees pages. |
 | Heap | Free list and block headers | Grows by 2 MiB or more | `new` and `delete`. |
 | Device mappings | Physical and virtual address of each mapped page | 16 pages of 2 MiB | Drivers as they start. |
 | Clock | The counter's rate and its value at boot | | The boot, once. |
 | Tick count, slice flag | For each core: ticks since its timer started; whether a slice is over | 32 cores | The core's timer interrupt. The task clears the flag. |
-| Load meter | For each core, which of its ticks over a second found it busy, and with which task | 32 cores, a record for each task | Each core's timer interrupt. |
+| Load meter | For each core, which of its ticks over a second found it busy, and with which task. A core that waits for the library lock or runs on slow ticks counts as idle. | 32 cores, a record for each task | Each core's timer interrupt. |
 | Scheduler | For each slot: task, priority, state, place in the queue, suspended or not, its core. For each core: its task | A slot for each task, 32 cores | exec. |
 | Task contexts | 68000 registers and run state of each task, and of each core while it has none | One for each task and core | exec. |
 | Task stacks | Saved stack pointer and place in the window for each task and core | One for each task and core | exec, through the kernel. |

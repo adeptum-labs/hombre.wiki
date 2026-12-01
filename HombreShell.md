@@ -119,6 +119,10 @@ memacs
 - `Run`, `Status` and `Break` work across shells.
 - `EndCLI` closes the shell's window. In the boot shell it leaves the
   Workbench and the other windows running.
+- Up to four shell windows are open at once. Commands started with `Run`
+  have no such limit: memory decides.
+- A shell that waits at its prompt sleeps until a key comes, so it takes no
+  processor time.
 
 ## Keys
 
