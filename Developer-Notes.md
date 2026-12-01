@@ -28,9 +28,11 @@ the libraries and the translator run under the address sanitizer.
 | `make` | Builds the loader, the kernel and the bootable disk image `build/hombre.img`. |
 | `make run` | Boots the image in QEMU with KVM. See [Getting started](Getting-Started). |
 | `make test` | Builds and runs the host unit tests. |
-| `make check` | Boots the image headless and verifies the serial output. |
+| `make check` | Boots the image headless on four cores and verifies the serial output. |
+| `make check-onecore` | The few boots on one core that `make check` ends with. |
 | `make check-smp` | Boots machines with several cores and verifies that they start. |
-| `make check-mp` | Verifies that tasks run side by side on four cores. |
+| `make check-mp` | Verifies that tasks run side by side on several cores. |
+| `make check-idle` | Verifies that an idle machine seldom takes the system's lock. |
 | `make check-workbench DISK=...` | Boots a real Workbench 3.1 disk and verifies it. |
 | `make check-wbpattern DISK=... DISK1=...` | Runs WBPattern from the Extras disk and checks the Workbench backdrop. |
 | `make test-m68k M68K_TESTS_DIR=...` | Runs the SingleStepTests/680x0 suite through the translator. |
@@ -136,12 +138,15 @@ more processors. The head of the script describes every option.
 
 ### Several cores
 
-The boot checks give the machine QEMU's one core. `CORES=<n>` gives it more
-in `make check` and in the checks below that boot real disks; a boot that
-names a count of its own keeps it.
+`make check` and the checks below that boot real disks give the machine four
+cores, as a PC has several. `CORES=<n>` gives it another number; a boot that
+names a count of its own keeps it. `make check` ends with `check-onecore`,
+which boots one core: the shell runs commands, tasks wake and preempt each
+other, timer requests end, Ctrl+C breaks a wait and the monitor holds and
+ends a spinning command.
 
 ```sh
-make check CORES=4
+make check CORES=1
 make check-smp
 make check-mp
 ```
@@ -156,8 +161,24 @@ stopped.
 have to see each other count at the same moment, `mpstress` has to keep its
 shared counters exact while the system monitor switches between one core and
 all, and four spinning programs have to move to core 0 and back, also when
-the switch comes while one of them holds `Forbid`. See
-[Multiple cores](Multiple-Cores#how-it-is-built) for the design.
+the switch comes while one of them holds `Forbid`. While a program started
+with `System()` spins, the shell has to run another command, and the monitor
+has to end one that spins so under `Forbid`. `mpstress` runs again on 16 and
+32 cores. See [Multiple cores](Multiple-Cores#how-it-is-built) for the
+design.
+
+`make check-idle` boots 4 and 16 cores, leaves the shell waiting and fails
+if the system's lock is taken more than 2500 times a second.
+
+### Host CPU use
+
+```sh
+tools/measure_cpu.sh build 1,4,8 shell busy forbid
+```
+
+Boots the image under KVM with each number of cores, brings the machine into
+each scenario and prints how much of a host thread the emulator uses. It
+needs `socat`. The head of the script lists the scenarios and columns.
 
 ### The test disk
 
@@ -165,7 +186,9 @@ The build generates a small Amiga floppy for these checks: an OFS volume
 named `HombreTest`, packed as a DMS archive. Its programs are 68000
 assembly from `tools/m68k/`: a `Version`, a test library, `mousetest`,
 `tasktest`, `timertest`, `spintest`, which loops while holding `Forbid`
-(with the argument `n` without it, with `t` for eight seconds only),
+(with the argument `n` without it, with `t` for eight seconds only, with
+`s` in a program started by `System()`, and with `f` or `d` so under
+`Forbid`, `d` after a second's wait),
 `mpbusy` and `mpstress` for [several cores](Multiple-Cores#try-it), a
 `LoadWB` and a Workbench-started `wbtest`.
 
