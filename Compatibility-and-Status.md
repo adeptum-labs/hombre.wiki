@@ -101,6 +101,9 @@ variables, scripts, history, scrollback and several windows.
   Hombre itself stays an x86-64 operating system.
 - **MorphOS interfaces.** Compatibility with the MorphOS programming
   interfaces is a goal next to AmigaOS compatibility.
+- **The Amiga hardware.** Planned: the custom chips, the CIAs and
+  expansion boards emulated, so programs that use the hardware directly run
+  too.
 - **Real machines.** Booting on real x86-64 PCs is a goal. The drivers
   have been tested in QEMU only.
 - **Writable floppies.** Floppies stay read-only for now. The writer the
