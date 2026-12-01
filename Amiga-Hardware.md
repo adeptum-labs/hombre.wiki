@@ -66,8 +66,8 @@ whatever the machine is. Hombre starts as an NTSC machine, the standard
 the default monitor's modes are named and sized after. The Workbench opens
 in a mode of the default monitor, so it stays NTSC until ScreenMode picks a
 PAL mode; after that a program's screen of the default monitor, such as
-SysInfo's, runs at PAL too. The names and sizes of the default monitor's
-modes stay NTSC's.
+SysInfo's, runs at PAL too. The names of the default monitor's modes follow
+the standard (`PAL:High Res`), but their sizes stay NTSC's.
 
 What a program reads to tell the machine follows the standard:
 
@@ -520,9 +520,7 @@ port A, the time of day counter and ICR keep what is written.
 
 - The horizontal position moves in steps of 3 or 4 colour clocks, as the
   clock counts whole microseconds.
-- The default monitor's modes keep their NTSC names and sizes on a PAL
-  machine, so a program that prints the name of such a mode says NTSC
-  although VPOSR and ExecBase say PAL.
+- The default monitor's modes keep their NTSC sizes on a PAL machine.
 - A voice that plays when the standard changes keeps the rate it took
   until it takes its next period.
 - An E clock wait asked for before a change of standard ends when the
