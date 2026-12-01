@@ -53,6 +53,18 @@ step by step.
 The program sees a 68000 processor and the AmigaOS libraries it expects, so
 it needs no patches. Hombre loads no Kickstart ROM.
 
+## The Amiga hardware
+
+Some programs read the hardware instead of asking the system. The addresses
+from `$A00000` to `$FFFFFF` are not memory: an access there calls a model of
+the hardware, written in C++ in `common/hardware/`. Translated code calls it
+directly, from whichever core runs the program. All other memory accesses
+only pay for the range check.
+
+Today the beam position and the CIAs' time of day counters follow the PC's
+clock, and Agnus and Denise answer as the chips of a PAL ECS Amiga.
+Addresses without a model read as zero.
+
 ## Multitasking
 
 Hombre's exec runs tasks preemptively, in time slices of 4 milliseconds.

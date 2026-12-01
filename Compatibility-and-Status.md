@@ -63,6 +63,8 @@ variables, scripts, history, scrollback and several windows.
 | Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 64 MB chip memory and up to 512 MB fast memory, with 32-bit addresses. |
+| Amiga hardware | A first part: the beam position, the Agnus and Denise identities, the DMA and interrupt control bits as stored values, and the time of day counters of both CIAs, for a PAL ECS machine. Nothing else acts yet. SysInfo 4.4 runs on it. See [How it works](How-It-Works#the-amiga-hardware). |
+| Processor exceptions | A program's own trap handler, `tc_TrapCode`, gets them and returns with `RTE`. |
 | Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap, version and cybergraphics (version 41), plus timer.device, input.device, console.device, audio.device and scsi.device. |
 | Input handlers | Programs and commodities see, change and swallow key and mouse events through input.device, so commodity hotkeys work. Key repeat is not made yet. |
 | Sound | audio.device with four Paula-style channels, played through Intel HD Audio. |
@@ -101,9 +103,9 @@ variables, scripts, history, scrollback and several windows.
   Hombre itself stays an x86-64 operating system.
 - **MorphOS interfaces.** Compatibility with the MorphOS programming
   interfaces is a goal next to AmigaOS compatibility.
-- **The Amiga hardware.** Planned: the custom chips, the CIAs and
-  expansion boards emulated, so programs that use the hardware directly run
-  too.
+- **More of the Amiga hardware.** Planned: the rest of the custom chips,
+  the CIA timers and expansion boards emulated, so more programs that use
+  the hardware directly run too.
 - **Real machines.** Booting on real x86-64 PCs is a goal. The drivers
   have been tested in QEMU only.
 - **Writable floppies.** Floppies stay read-only for now. The writer the
