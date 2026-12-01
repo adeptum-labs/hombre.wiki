@@ -135,11 +135,18 @@ Inside the range:
 | `$E00000`–`$FFFFFF` | Nothing: reads are 0, writes are ignored. |
 
 Hombre's guest memory is one block: 64 MiB of chip memory from address 0
-and up to 512 MiB of fast memory from `$4000000`. The hardware range lies
-inside the chip memory, so exec builds chip memory as two regions, from
-`$10000` to `$9FFFFF` and from `$1000000` to `$3FFFFFF`, and `AllocMem`
-never returns an address in between. About 58 MiB of the 64 MiB can be
-allocated.
+and up to 512 MiB of fast memory after it. The hardware range lies inside
+the chip area, and is not memory, so the area ends 6 MiB further up, at
+`$45FFFFF`, and fast memory starts at `$4600000`. exec builds chip memory
+as two regions, from `$10000` to `$9FFFFF` and from `$1000000` to
+`$45FFFFF`, and `AllocMem` never returns an address in between. All of the
+64 MiB can be allocated.
+
+Programs that walk ExecBase's memory list keep a table of the first 16 MiB.
+The second chip region lies above that, so it is left out of the list; it
+is still chip memory for `AllocMem`, `AvailMem` and `TypeOfMem`. A program
+that walks the list itself sees the chip memory below the hardware range,
+10 MiB, and the fast memory.
 
 Addresses are 32 bits wide. The range is not repeated higher up: `$FFBFE001`
 is not a CIA, and lies outside guest memory.
