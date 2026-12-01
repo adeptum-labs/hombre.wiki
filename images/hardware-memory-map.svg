@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" width="840" height="600" role="img" aria-labelledby="t d">
+  <title id="t">The Amiga hardware in the guest address space</title>
+  <desc id="d">Guest memory from address 0: 64 KiB Hombre keeps, chip memory up to $9FFFFF, the hardware range from $A00000 to $FFFFFF, chip memory again from $1000000 to $3FFFFFF and fast memory from $4000000. Inside the hardware range the CIAs answer from $A00000 to $BFFFFF and the custom chips from $DFF000 to $DFFFFF; the rest reads as zero.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="598" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">The hardware in the address space</text>
+  <text x="32" y="70" class="sub">6 MiB of addresses answer as chips instead of memory.</text>
+  <text x="32" y="112" class="band">GUEST ADDRESSES</text>
+  <text x="472" y="112" class="band">INSIDE $A00000 TO $FFFFFF</text>
+  <rect x="35" y="129" width="380" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="124" width="380" height="62" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="147" class="labelg">Kept by Hombre</text>
+  <text x="398" y="147" class="monos" text-anchor="end">$00000000</text>
+  <text x="46" y="169" class="small">The first 64 KiB are never given out.</text>
+  <rect x="35" y="207" width="380" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="202" width="380" height="62" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="46" y="225" class="label">Chip memory</text>
+  <text x="398" y="225" class="monos" text-anchor="end">$00010000</text>
+  <text x="46" y="247" class="small">The first chip region, up to $9FFFFF.</text>
+  <rect x="35" y="285" width="380" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="280" width="380" height="62" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <text x="46" y="303" class="labelr">Amiga hardware</text>
+  <text x="398" y="303" class="monos" text-anchor="end">$00A00000</text>
+  <text x="46" y="325" class="small">6 MiB of registers. No memory is given out.</text>
+  <rect x="35" y="363" width="380" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="358" width="380" height="62" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="46" y="381" class="label">Chip memory</text>
+  <text x="398" y="381" class="monos" text-anchor="end">$01000000</text>
+  <text x="46" y="403" class="small">The second chip region, 48 MiB to $3FFFFFF.</text>
+  <rect x="35" y="441" width="380" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="436" width="380" height="62" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="46" y="459" class="label">Fast memory</text>
+  <text x="398" y="459" class="monos" text-anchor="end">$04000000</text>
+  <text x="46" y="481" class="small">Up to 512 MiB, less on a smaller PC.</text>
+  <rect x="475" y="129" width="336" height="76" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="472" y="124" width="336" height="76" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <text x="486" y="147" class="labelr">CIA-A and CIA-B</text>
+  <text x="794" y="147" class="monos" text-anchor="end">$A00000</text>
+  <text x="486" y="168" class="small">CIA-A at $BFE001, CIA-B at $BFD000.</text>
+  <text x="486" y="186" class="small">All 2 MiB decode to them, by bits 13, 12 and 0.</text>
+  <rect x="472" y="214" width="336" height="58" rx="10" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="486" y="237" class="ghost">Reads zero</text>
+  <text x="794" y="237" class="monos" text-anchor="end">$C00000</text>
+  <text x="486" y="258" class="small">Writes are ignored.</text>
+  <rect x="475" y="291" width="336" height="76" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="472" y="286" width="336" height="76" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <text x="486" y="309" class="labelr">Custom chips</text>
+  <text x="794" y="309" class="monos" text-anchor="end">$DFF000</text>
+  <text x="486" y="330" class="small">Agnus, Denise and Paula: 4 KiB.</text>
+  <text x="486" y="348" class="small">The 256 registers repeat every $200.</text>
+  <rect x="472" y="376" width="336" height="76" rx="10" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="486" y="399" class="ghost">Reads zero</text>
+  <text x="794" y="399" class="monos" text-anchor="end">$E00000</text>
+  <text x="486" y="420" class="small">No ROM, no expansion boards,</text>
+  <text x="486" y="438" class="small">no clock chip.</text>
+  <line x1="412" y1="311" x2="440" y2="311" stroke="#9A3330" stroke-width="1.5"/>
+  <line x1="440" y1="162" x2="440" y2="414" stroke="#9A3330" stroke-width="1.5"/>
+  <line x1="440" y1="162" x2="466" y2="162" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
+  <line x1="440" y1="243" x2="466" y2="243" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
+  <line x1="440" y1="324" x2="466" y2="324" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
+  <line x1="440" y1="414" x2="466" y2="414" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
+  <text x="472" y="476" class="small">An access that starts in this range goes to the model.</text>
+  <rect x="32" y="506" width="776" height="72" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="530" class="small">exec builds chip memory as two regions around the hardware, so AllocMem never returns an address</text>
+  <text x="46" y="548" class="small">in it. Of the 64 MiB of chip memory, about 58 MiB can be allocated. Addresses are 32 bits wide: the</text>
+  <text x="46" y="566" class="small">hardware is not repeated higher up, and $FFBFE001 is not a CIA.</text>
+</svg>

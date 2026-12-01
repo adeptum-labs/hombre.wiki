@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" width="840" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Reading and writing a time of day counter</title>
+  <desc id="d">Two timelines on CIA-B. Reading: a read of TODHI at $123456 takes the whole value; TODMID and TODLO report it although the counter runs on, and the read of TODLO releases the latch. Writing: a write of TODHI at line 100 stops the counter at $120064, a write of TODMID changes it to $123464 and leaves it stopped, and a write of TODLO starts it again from $123478.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="518" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">The latch, the stop and the restart</text>
+  <text x="32" y="70" class="sub">CIA-B, which counts lines. The values are those of the tests in tests/test_cia.cpp.</text>
+  <text x="32" y="104" class="band">READING</text>
+  <rect x="60" y="118" width="140" height="30" rx="4" fill="url(#blue)"/>
+  <text x="130" y="138" class="labelw" text-anchor="middle">running</text>
+  <rect x="200" y="118" width="300" height="30" rx="4" fill="url(#grey)"/>
+  <text x="350" y="138" class="labelg" text-anchor="middle">latched at $123456</text>
+  <rect x="500" y="118" width="300" height="30" rx="4" fill="url(#blue)"/>
+  <text x="650" y="138" class="labelw" text-anchor="middle">running</text>
+  <line x1="200" y1="110" x2="200" y2="118" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="200" y1="148" x2="200" y2="164" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="200" y="182" class="markr" text-anchor="middle">read TODHI</text>
+  <text x="200" y="198" class="monos" text-anchor="middle">$12</text>
+  <text x="200" y="214" class="monos" text-anchor="middle">latch takes $123456</text>
+  <line x1="340" y1="110" x2="340" y2="118" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="340" y1="148" x2="340" y2="164" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="340" y="182" class="markr" text-anchor="middle">read TODMID</text>
+  <text x="340" y="198" class="monos" text-anchor="middle">$34</text>
+  <text x="340" y="214" class="monos" text-anchor="middle">16 lines later</text>
+  <line x1="500" y1="110" x2="500" y2="118" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="500" y1="148" x2="500" y2="164" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="500" y="182" class="markr" text-anchor="middle">read TODLO</text>
+  <text x="500" y="198" class="monos" text-anchor="middle">$56</text>
+  <text x="500" y="214" class="monos" text-anchor="middle">releases the latch</text>
+  <line x1="680" y1="110" x2="680" y2="118" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="680" y1="148" x2="680" y2="164" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="680" y="182" class="markr" text-anchor="middle">read TODLO</text>
+  <text x="680" y="198" class="monos" text-anchor="middle">$66</text>
+  <text x="680" y="214" class="monos" text-anchor="middle">live again</text>
+  <text x="32" y="286" class="band">WRITING</text>
+  <rect x="60" y="300" width="140" height="30" rx="4" fill="url(#blue)"/>
+  <text x="130" y="320" class="labelw" text-anchor="middle">running</text>
+  <rect x="200" y="300" width="360" height="30" rx="4" fill="url(#grey)"/>
+  <text x="380" y="320" class="labelg" text-anchor="middle">stopped</text>
+  <rect x="560" y="300" width="240" height="30" rx="4" fill="url(#blue)"/>
+  <text x="680" y="320" class="labelw" text-anchor="middle">running</text>
+  <line x1="200" y1="292" x2="200" y2="300" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="200" y1="330" x2="200" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="200" y="364" class="markr" text-anchor="middle">write TODHI $12</text>
+  <text x="200" y="380" class="monos" text-anchor="middle">line 100: $000064</text>
+  <text x="200" y="396" class="monos" text-anchor="middle">stops at $120064</text>
+  <line x1="380" y1="292" x2="380" y2="300" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="380" y1="330" x2="380" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="380" y="364" class="markr" text-anchor="middle">write TODMID $34</text>
+  <text x="380" y="380" class="monos" text-anchor="middle">line 200</text>
+  <text x="380" y="396" class="monos" text-anchor="middle">now $123464</text>
+  <line x1="560" y1="292" x2="560" y2="300" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="560" y1="330" x2="560" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="560" y="364" class="markr" text-anchor="middle">write TODLO $78</text>
+  <text x="560" y="380" class="monos" text-anchor="middle">line 400</text>
+  <text x="560" y="396" class="monos" text-anchor="middle">runs from $123478</text>
+  <line x1="720" y1="292" x2="720" y2="300" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="720" y1="330" x2="720" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="720" y="364" class="markr" text-anchor="middle">read</text>
+  <text x="720" y="380" class="monos" text-anchor="middle">7 lines on</text>
+  <text x="720" y="396" class="monos" text-anchor="middle">$12347F</text>
+  <text x="32" y="472" class="small">The latch and the stopped value belong to the chip, not to a task. While CRB bit 7 is set, writes go to</text>
+  <text x="32" y="490" class="small">the alarm instead and leave the counter alone; nothing compares the alarm yet.</text>
+</svg>

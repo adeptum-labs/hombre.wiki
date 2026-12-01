@@ -73,6 +73,7 @@ How Hombre is built:
 | Page | What you find there |
 |---|---|
 | [How it works](How-It-Works) | The design in three diagrams: the stack, the boot and the translator. |
+| [The Amiga hardware](Amiga-Hardware) | The chips Amiga programs find: address map, registers, CIAs, sound and processor exceptions. |
 | [The kernel](Kernel) | The boot hand-off, memory, faults and the data the kernel keeps. |
 | [Processor and tasks](Kernel-Processor) | Interrupts, time, the other cores and task switching. |
 | [Devices](Kernel-Devices) | Drivers, display, input, disks and the system monitor's place. |

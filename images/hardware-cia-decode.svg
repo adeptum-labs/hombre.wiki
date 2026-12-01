@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560" role="img" aria-labelledby="t d">
+  <title id="t">How an address selects a CIA register</title>
+  <desc id="d">Bits 23 to 21 equal to 101 put an address in $A00000 to $BFFFFF. Bit 13 clear selects CIA-B and bit 12 clear selects CIA-A. Bits 11 to 8 are the register number. Bit 0 picks the byte lane: an odd address can only reach CIA-A, an even one only CIA-B. The other bits are ignored. Examples: $BFE001 is CIA-A register 0, $BFD800 is CIA-B register 8, $BFF000 reaches neither and reads 0, and a word at $BFC100 reaches both.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="558" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">Decoding a CIA address</text>
+  <text x="32" y="70" class="sub">The bits of $BFE001, CIA-A's port A, and what each one does.</text>
+  <rect x="60" y="132" width="27" height="34" rx="4" fill="url(#dark)"/>
+  <text x="73.5" y="154" class="monow" text-anchor="middle">1</text>
+  <text x="73.5" y="124" class="axis" text-anchor="middle">23</text>
+  <rect x="90" y="132" width="27" height="34" rx="4" fill="url(#dark)"/>
+  <text x="103.5" y="154" class="monow" text-anchor="middle">0</text>
+  <text x="103.5" y="124" class="axis" text-anchor="middle">22</text>
+  <rect x="120" y="132" width="27" height="34" rx="4" fill="url(#dark)"/>
+  <text x="133.5" y="154" class="monow" text-anchor="middle">1</text>
+  <text x="133.5" y="124" class="axis" text-anchor="middle">21</text>
+  <rect x="150" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="163.5" y="154" class="mono" text-anchor="middle">1</text>
+  <text x="163.5" y="124" class="axis" text-anchor="middle">20</text>
+  <rect x="184" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="197.5" y="154" class="mono" text-anchor="middle">1</text>
+  <text x="197.5" y="124" class="axis" text-anchor="middle">19</text>
+  <rect x="214" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="227.5" y="154" class="mono" text-anchor="middle">1</text>
+  <text x="227.5" y="124" class="axis" text-anchor="middle">18</text>
+  <rect x="244" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="257.5" y="154" class="mono" text-anchor="middle">1</text>
+  <text x="257.5" y="124" class="axis" text-anchor="middle">17</text>
+  <rect x="274" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="287.5" y="154" class="mono" text-anchor="middle">1</text>
+  <text x="287.5" y="124" class="axis" text-anchor="middle">16</text>
+  <rect x="308" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="321.5" y="154" class="mono" text-anchor="middle">1</text>
+  <text x="321.5" y="124" class="axis" text-anchor="middle">15</text>
+  <rect x="338" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="351.5" y="154" class="mono" text-anchor="middle">1</text>
+  <text x="351.5" y="124" class="axis" text-anchor="middle">14</text>
+  <rect x="368" y="132" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="381.5" y="154" class="monow" text-anchor="middle">1</text>
+  <text x="381.5" y="124" class="axis" text-anchor="middle">13</text>
+  <rect x="398" y="132" width="27" height="34" rx="4" fill="url(#red)"/>
+  <text x="411.5" y="154" class="monow" text-anchor="middle">0</text>
+  <text x="411.5" y="124" class="axis" text-anchor="middle">12</text>
+  <rect x="432" y="132" width="27" height="34" rx="4" fill="url(#dark)"/>
+  <text x="445.5" y="154" class="monow" text-anchor="middle">0</text>
+  <text x="445.5" y="124" class="axis" text-anchor="middle">11</text>
+  <rect x="462" y="132" width="27" height="34" rx="4" fill="url(#dark)"/>
+  <text x="475.5" y="154" class="monow" text-anchor="middle">0</text>
+  <text x="475.5" y="124" class="axis" text-anchor="middle">10</text>
+  <rect x="492" y="132" width="27" height="34" rx="4" fill="url(#dark)"/>
+  <text x="505.5" y="154" class="monow" text-anchor="middle">0</text>
+  <text x="505.5" y="124" class="axis" text-anchor="middle">9</text>
+  <rect x="522" y="132" width="27" height="34" rx="4" fill="url(#dark)"/>
+  <text x="535.5" y="154" class="monow" text-anchor="middle">0</text>
+  <text x="535.5" y="124" class="axis" text-anchor="middle">8</text>
+  <rect x="556" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="569.5" y="154" class="mono" text-anchor="middle">0</text>
+  <text x="569.5" y="124" class="axis" text-anchor="middle">7</text>
+  <rect x="586" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="599.5" y="154" class="mono" text-anchor="middle">0</text>
+  <text x="599.5" y="124" class="axis" text-anchor="middle">6</text>
+  <rect x="616" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="629.5" y="154" class="mono" text-anchor="middle">0</text>
+  <text x="629.5" y="124" class="axis" text-anchor="middle">5</text>
+  <rect x="646" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="659.5" y="154" class="mono" text-anchor="middle">0</text>
+  <text x="659.5" y="124" class="axis" text-anchor="middle">4</text>
+  <rect x="680" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="693.5" y="154" class="mono" text-anchor="middle">0</text>
+  <text x="693.5" y="124" class="axis" text-anchor="middle">3</text>
+  <rect x="710" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="723.5" y="154" class="mono" text-anchor="middle">0</text>
+  <text x="723.5" y="124" class="axis" text-anchor="middle">2</text>
+  <rect x="740" y="132" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="753.5" y="154" class="mono" text-anchor="middle">0</text>
+  <text x="753.5" y="124" class="axis" text-anchor="middle">1</text>
+  <rect x="770" y="132" width="27" height="34" rx="4" fill="url(#red)"/>
+  <text x="783.5" y="154" class="monow" text-anchor="middle">1</text>
+  <text x="783.5" y="124" class="axis" text-anchor="middle">0</text>
+  <text x="118.5" y="188" class="monos" text-anchor="middle">B</text>
+  <text x="242.5" y="188" class="monos" text-anchor="middle">F</text>
+  <text x="366.5" y="188" class="monos" text-anchor="middle">E</text>
+  <text x="490.5" y="188" class="monos" text-anchor="middle">0</text>
+  <text x="614.5" y="188" class="monos" text-anchor="middle">0</text>
+  <text x="738.5" y="188" class="monos" text-anchor="middle">1</text>
+  <path d="M60,198 v8 H147 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="103.5" y1="206" x2="103.5" y2="216" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="103.5" y="232" class="labelg" text-anchor="middle">101: in the CIA range</text>
+  <text x="103.5" y="248" class="small" text-anchor="middle">$A00000 to $BFFFFF</text>
+  <path d="M368,258 v8 H395 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="381.5" y1="266" x2="381.5" y2="276" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="381.5" y="292" class="label" text-anchor="middle">CIA-B if 0</text>
+  <path d="M398,198 v8 H425 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="411.5" y1="206" x2="411.5" y2="216" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="411.5" y="232" class="labelr" text-anchor="middle">CIA-A if 0</text>
+  <path d="M432,258 v8 H549 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="490.5" y1="266" x2="490.5" y2="276" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="490.5" y="292" class="labelg" text-anchor="middle">register 0 to 15</text>
+  <text x="490.5" y="308" class="small" text-anchor="middle">here 0: PRA</text>
+  <path d="M770,198 v8 H797 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="783.5" y1="206" x2="783.5" y2="216" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="783.5" y="232" class="labelr" text-anchor="middle">lane</text>
+  <text x="783.5" y="248" class="small" text-anchor="middle">odd: CIA-A</text>
+  <path d="M150,198 v8 H365 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="257.5" y1="206" x2="257.5" y2="216" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="257.5" y="232" class="ghost" text-anchor="middle">ignored</text>
+  <path d="M556,198 v8 H767 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="661.5" y1="206" x2="661.5" y2="216" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="661.5" y="232" class="ghost" text-anchor="middle">ignored</text>
+  <text x="32" y="372" class="band">EXAMPLES</text>
+  <rect x="32" y="386" width="776" height="28" rx="6" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="405" class="mono">$BFE001</text>
+  <text x="210" y="405" class="small">odd, bit 12 clear</text>
+  <text x="380" y="405" class="body">CIA-A register 0, PRA</text>
+  <rect x="32" y="418" width="776" height="28" rx="6" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="437" class="mono">$BFD800</text>
+  <text x="210" y="437" class="small">even, bit 13 clear</text>
+  <text x="380" y="437" class="body">CIA-B register 8, TODLO</text>
+  <rect x="32" y="450" width="776" height="28" rx="6" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="469" class="mono">$BFEA01</text>
+  <text x="210" y="469" class="small">odd, bit 12 clear</text>
+  <text x="380" y="469" class="body">CIA-A register 10, TODHI</text>
+  <rect x="32" y="482" width="776" height="28" rx="6" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="501" class="mono">$BFF000</text>
+  <text x="210" y="501" class="small">even, bit 13 set</text>
+  <text x="380" y="501" class="body">neither: reads 0, a write is lost</text>
+  <rect x="32" y="514" width="776" height="28" rx="6" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="533" class="mono">$BFC100 (word)</text>
+  <text x="210" y="533" class="small">both bits clear</text>
+  <text x="380" y="533" class="body">high byte CIA-B, low byte CIA-A, register 1</text>
+</svg>

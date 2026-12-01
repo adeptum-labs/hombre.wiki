@@ -12,6 +12,7 @@
 ### Inside
 
 - [How it works](How-It-Works)
+- [The Amiga hardware](Amiga-Hardware)
 - [The kernel](Kernel)
     - [Processor and tasks](Kernel-Processor)
     - [Devices](Kernel-Devices)

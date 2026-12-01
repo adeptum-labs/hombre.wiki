@@ -63,8 +63,8 @@ variables, scripts, history, scrollback and several windows.
 | Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 64 MB chip memory and up to 512 MB fast memory, with 32-bit addresses. |
-| Amiga hardware | A first part: the beam position, the Agnus and Denise identities, the DMA and interrupt control bits as stored values, and the time of day counters of both CIAs, for a PAL ECS machine. Nothing else acts yet. SysInfo 4.4 runs on it. See [How it works](How-It-Works#the-amiga-hardware). |
-| Processor exceptions | A program's own trap handler, `tc_TrapCode`, gets them and returns with `RTE`. |
+| Amiga hardware | A first part of a PAL ECS machine: the beam position, the chip identities and the time of day counters of both CIAs. No timers, interrupts or DMA yet. SysInfo 4.4 runs on it. See [The Amiga hardware](Amiga-Hardware). |
+| Processor exceptions | A program's own trap handler, `tc_TrapCode`, gets them and returns with `RTE`. See [The Amiga hardware](Amiga-Hardware#processor-exceptions-and-tc_trapcode). |
 | Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap, version and cybergraphics (version 41), plus timer.device, input.device, console.device, audio.device and scsi.device. |
 | Input handlers | Programs and commodities see, change and swallow key and mouse events through input.device, so commodity hotkeys work. Key repeat is not made yet. |
 | Sound | audio.device with four Paula-style channels, played through Intel HD Audio. |
@@ -105,7 +105,8 @@ variables, scripts, history, scrollback and several windows.
   interfaces is a goal next to AmigaOS compatibility.
 - **More of the Amiga hardware.** Planned: the rest of the custom chips,
   the CIA timers and expansion boards emulated, so more programs that use
-  the hardware directly run too.
+  the hardware directly run too. [The Amiga hardware](Amiga-Hardware#what-is-not-modelled-yet)
+  lists what is missing today.
 - **Real machines.** Booting on real x86-64 PCs is a goal. The drivers
   have been tested in QEMU only.
 - **Writable floppies.** Floppies stay read-only for now. The writer the

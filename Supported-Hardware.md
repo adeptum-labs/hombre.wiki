@@ -45,7 +45,7 @@ support yet.
 - Amiga programs get 64 MB of chip memory ("graphics mem" on the
   Workbench) and 512 MB of fast memory ("other mem"), with 32-bit
   addresses as on a 68020 or later Amiga. The 6 MB from `$A00000` to
-  `$FFFFFF` belong to the [Amiga hardware](How-It-Works#the-amiga-hardware),
+  `$FFFFFF` belong to the [Amiga hardware](Amiga-Hardware),
   so 58 MB of the chip memory can be used.
 - The kernel keeps the rest, at least 64 MB, for its task stacks,
   translated code and disk buffers. On a PC with less room, fast memory
