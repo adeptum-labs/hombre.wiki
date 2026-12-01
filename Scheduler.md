@@ -7,10 +7,8 @@ AmigaOS rules to all cores together.
 
 ![Only the highest ready priority runs](images/cores-priority.svg)
 
-A core takes a ready task only when no other core runs a higher priority.
-So the tasks that run together share the highest ready priority, and a lower
-task waits even while a core is free. Tasks of one priority take turns every
-4 milliseconds when there are more of them than cores.
+The tasks that run together share the highest ready priority. A lower task
+waits even while a core is free.
 
 The system's tasks count too: input.device and Intuition's input task run at
 priority 20, the Workbench at 1.
@@ -34,61 +32,45 @@ beside a higher one.
 
 ![Commands started by System()](images/cores-system.svg)
 
-`Execute()`, `RunCommand()` and `System()` run a command on the caller's
-task. Called from the program's own code, the command takes turns with
-other tasks and runs without the lock, as its caller does.
-
-Under `Forbid` or `Disable`, or called by a hook, a BOOPSI dispatcher or a
-library's `Open` or `Close`, the command keeps the lock. So does one that a
-plain task, not a DOS process, starts. No time slice ends it then: it runs
-until it ends or waits. `System()` with `SYS_Asynch` starts a process of its
-own, which takes turns like any other.
+A command started by a plain task, one that is not a DOS process, keeps its
+core as well. `System()` with `SYS_Asynch` starts a process of its own,
+which takes turns like any other.
 
 ## Idle cores
 
 ![Idle cores sleep](images/cores-idle.svg)
 
-A core with nothing to run halts and leaves the lock alone. Any core but
-core 0 also slows its timer from 1000 ticks a second to 10, until another
-core wakes it with work. Core 0 keeps the fast timer: at each tick it polls
-the keyboard, the mouse and the disks.
+A core with nothing to run halts and leaves the
+[library lock](Multiple-Cores#what-runs-side-by-side) alone. A shell that
+waits at its prompt sleeps until a key arrives, and so does a program that
+waits for a line from its console.
 
-A shell that waits at its prompt sleeps until a key arrives. So does a
-program that waits for a line from its console.
+### Waiting for the lock
+
+![A core that waits for the lock halts](images/cores-wait.svg)
+
+A core that waits to enter the system halts too. The system monitor counts
+the wait as idle.
 
 ### What an idle machine costs
 
 ![What Hombre costs the host](images/cores-cost.svg)
 
-Extra cores therefore add little to what an idle machine costs the host.
-For example, on one PC under KVM, the shell at its prompt took 13.3 % of
-one host thread on one core, 14.6 % on four and 14.2 % on eight.
-
-A program that spins under `Forbid`, or inside `System()`, took about 105 %
-on four cores and on eight: one thread for the busy core, while the others
-halt. Other PCs give other figures; the
-[developer notes](Developer-Notes#host-cpu-use) say how to measure yours.
+The [developer notes](Developer-Notes#host-cpu-use) say how to measure your
+own PC.
 
 ## How many tasks
 
 As on AmigaOS, memory limits the number of tasks and DOS processes. Each
-task takes a stack of 64 KiB from the kernel's memory: what the PC has beyond
-Amiga memory, and at least 64 MiB.
+task takes a stack of 64 KiB from the memory the
+[kernel](Kernel#amiga-memory) keeps for itself.
 
 A task there is no room for is refused: `AddTask` returns 0 and the log says
-why. The system monitor lists the first 512 tasks.
-
-## How it is built
-
-A core runs translated blocks in a chain until a call into the system, a
-block not yet translated, a store to a nest count, or a flag from its timer
-at a slice's end or from another core. One core and several chain them the
-same way. `test_sched` and `test_tick_pace` check the scheduler and the
-timer's pace on the host.
+why.
 
 ## See also
 
 - [Multiple cores](Multiple-Cores): what programs count on and how it is
   kept.
-- [The kernel](Kernel): memory, interrupts and tasks as a whole.
+- [The kernel](Kernel#tasks): stacks, time slices and the timer tick.
 - [System monitor](System-Monitor): the core each task runs on.
