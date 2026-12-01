@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560" role="img" aria-labelledby="t d">
+  <title id="t">Commands started by System()</title>
+  <desc id="d">Left: a program's own code calls System(). The command takes turns with other tasks every 4 milliseconds and runs without the library lock, so other cores can enter the system, and the monitor's Suspend and End reach it. Right: System() is called under Forbid or Disable, or by the system itself from a hook, a BOOPSI dispatcher or a library's Open or Close. Then no slice ends the command, which runs until it ends or waits, and it keeps the library lock, so the other cores wait, though the monitor can still end it.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 17px; fill: #4A4F57; }
+  .head { font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+  .when { font-size: 16px; font-weight: 700; fill: #4A4F57; }
+  .step { font-size: 16px; }
+  .inw { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .tick { font-size: 13px; fill: #6B717A; }
+  .small { font-size: 15px; fill: #4A4F57; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <clipPath id="cl"><rect x="32" y="100" width="378" height="330" rx="10"/></clipPath>
+  <clipPath id="cr"><rect x="430" y="100" width="378" height="330" rx="10"/></clipPath>
+</defs>
+  <rect x="1" y="1" width="838" height="558" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="48" class="h1">Commands started by System()</text>
+  <text x="32" y="78" class="sub">Execute(), RunCommand() and System() without SYS_Asynch run a command on the caller's task.</text>
+
+  <!-- left: takes turns -->
+  <g clip-path="url(#cl)">
+    <rect x="32" y="100" width="378" height="330" fill="#FFFFFF"/>
+    <rect x="32" y="100" width="378" height="40" fill="url(#blue)"/>
+  </g>
+  <rect x="32" y="100" width="378" height="330" rx="10" fill="none" stroke="#2F5DA6" stroke-width="1.5"/>
+  <text x="48" y="127" class="head">Takes turns</text>
+  <text x="48" y="168" class="when">Called from the program's own code</text>
+
+  <rect x="56" y="200" width="40" height="34" fill="url(#blue)"/>
+  <rect x="96" y="200" width="12" height="34" fill="url(#red)"/>
+  <rect x="108" y="200" width="216" height="34" fill="url(#blue)"/>
+  <rect x="324" y="200" width="12" height="34" fill="url(#red)"/>
+  <rect x="336" y="200" width="50" height="34" fill="url(#blue)"/>
+  <text x="216" y="222" class="inw" text-anchor="middle">the command</text>
+  <path d="M180,236 v10 M252,236 v10" stroke="#6B717A" stroke-width="2"/>
+  <text x="216" y="264" class="tick" text-anchor="middle">a slice ends every 4 ms</text>
+
+  <text x="56" y="296" class="step">• takes turns with other tasks</text>
+  <text x="56" y="326" class="step">• runs without the library lock</text>
+  <text x="56" y="356" class="step">• other cores go into the system</text>
+  <text x="56" y="386" class="step">• Suspend and End reach it</text>
+
+  <!-- right: kept closed -->
+  <g clip-path="url(#cr)">
+    <rect x="430" y="100" width="378" height="330" fill="#FFFFFF"/>
+    <rect x="430" y="100" width="378" height="40" fill="url(#red)"/>
+  </g>
+  <rect x="430" y="100" width="378" height="330" rx="10" fill="none" stroke="#9A3330" stroke-width="1.5"/>
+  <text x="446" y="127" class="head">Keeps its core</text>
+  <text x="446" y="166" class="when">Under Forbid or Disable,</text>
+  <text x="446" y="188" class="when">or called by the system</text>
+
+  <rect x="454" y="200" width="40" height="34" fill="url(#blue)"/>
+  <rect x="494" y="200" width="12" height="34" fill="url(#red)"/>
+  <rect x="506" y="200" width="216" height="34" fill="url(#red)" opacity="0.8"/>
+  <rect x="722" y="200" width="12" height="34" fill="url(#red)"/>
+  <rect x="734" y="200" width="50" height="34" fill="url(#blue)"/>
+  <text x="614" y="222" class="inw" text-anchor="middle">the command, lock held</text>
+  <text x="614" y="264" class="tick" text-anchor="middle">no slice ends it</text>
+
+  <text x="454" y="296" class="step">• runs until it ends or waits</text>
+  <text x="454" y="326" class="step">• keeps the library lock</text>
+  <text x="454" y="356" class="step">• other cores wait to go into the system</text>
+  <text x="454" y="386" class="step">• the monitor can still end it</text>
+
+  <!-- note -->
+  <rect x="32" y="452" width="776" height="86" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="48" y="486" class="small">Called by the system: from a hook, a BOOPSI dispatcher, or a library's Open or Close.</text>
+  <text x="48" y="512" class="small">Commands that a shell runs, with Run or without, take turns like any program.</text>
+</svg>

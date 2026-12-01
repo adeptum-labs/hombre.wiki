@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" width="840" height="540" role="img" aria-labelledby="t d">
+  <title id="t">What Hombre costs the host</title>
+  <desc id="d">A bar chart of host CPU use, measured on one PC under KVM, in per cent of one host thread. With the shell waiting at its prompt: 13.3 on one core, 14.6 on four, 14.2 on eight. With a program that spins under Forbid or inside System(): about 105 on four cores and on eight.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 17px; fill: #4A4F57; }
+  .group { font-size: 17px; font-weight: 700; }
+  .row { font-size: 16px; fill: #2A2D33; }
+  .val { font-size: 16px; font-weight: 700; fill: #2A2D33; }
+  .axis { font-size: 14px; fill: #6B717A; }
+  .small { font-size: 15px; fill: #4A4F57; }
+  .mark { font-size: 14px; font-weight: 700; fill: #6B717A; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+</defs>
+  <rect x="1" y="1" width="838" height="538" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="48" class="h1">What Hombre costs the host</text>
+  <text x="32" y="78" class="sub">Measured on one PC under KVM, in per cent of one host thread.</text>
+
+  <!-- scale: x = 200 + 4.5 * percent -->
+  <g stroke="#D7DBE1" stroke-width="1">
+    <line x1="200" y1="140" x2="200" y2="252"/>
+    <line x1="200" y1="300" x2="200" y2="390"/>
+    <line x1="312.5" y1="140" x2="312.5" y2="252"/>
+    <line x1="312.5" y1="300" x2="312.5" y2="390"/>
+    <line x1="425" y1="140" x2="425" y2="252"/>
+    <line x1="425" y1="300" x2="425" y2="390"/>
+    <line x1="537.5" y1="140" x2="537.5" y2="252"/>
+    <line x1="537.5" y1="300" x2="537.5" y2="390"/>
+  </g>
+  <line x1="650" y1="104" x2="650" y2="390" stroke="#6B717A" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="650" y="98" class="mark" text-anchor="middle">one host thread</text>
+  <text x="200" y="410" class="axis" text-anchor="middle">0</text>
+  <text x="312.5" y="410" class="axis" text-anchor="middle">25</text>
+  <text x="425" y="410" class="axis" text-anchor="middle">50</text>
+  <text x="537.5" y="410" class="axis" text-anchor="middle">75</text>
+  <text x="650" y="410" class="axis" text-anchor="middle">100 %</text>
+
+  <!-- idle shell -->
+  <text x="32" y="132" class="group">The shell waits at its prompt</text>
+  <text x="48" y="165" class="row">1 core</text>
+  <rect x="200" y="146" width="59.9" height="28" rx="3" fill="url(#blue)"/>
+  <text x="269" y="166" class="val">13.3</text>
+  <text x="48" y="201" class="row">4 cores</text>
+  <rect x="200" y="182" width="65.7" height="28" rx="3" fill="url(#blue)"/>
+  <text x="275" y="202" class="val">14.6</text>
+  <text x="48" y="237" class="row">8 cores</text>
+  <rect x="200" y="218" width="63.9" height="28" rx="3" fill="url(#blue)"/>
+  <text x="273" y="238" class="val">14.2</text>
+
+  <!-- one spinning program -->
+  <text x="32" y="292" class="group">A program spins under Forbid, or inside System()</text>
+  <text x="48" y="325" class="row">4 cores</text>
+  <rect x="200" y="306" width="472.5" height="28" rx="3" fill="url(#red)"/>
+  <text x="682" y="326" class="val">about 105</text>
+  <text x="48" y="361" class="row">8 cores</text>
+  <rect x="200" y="342" width="472.5" height="28" rx="3" fill="url(#red)"/>
+  <text x="682" y="362" class="val">about 105</text>
+
+  <!-- note -->
+  <rect x="32" y="432" width="776" height="86" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="48" y="462" class="small">More cores add little to an idle machine: they sleep. A spinning program</text>
+  <text x="48" y="484" class="small">takes one host thread, and the other cores halt beside it.</text>
+  <text x="48" y="506" class="small">Your PC gives other figures. tools/measure_cpu.sh measures them.</text>
+</svg>

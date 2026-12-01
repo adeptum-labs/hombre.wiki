@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 700" width="840" height="700" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 716" width="840" height="716" role="img" aria-labelledby="t d">
   <title id="t">How a core picks its next task</title>
-  <desc id="d">A core takes the library lock, keeps the ready tasks it may run, drops those below the priority another core runs, and takes the highest priority, the one that waited longest first. If it finds one it runs it and drops the lock; if not it halts until its timer ticks or another core sends it an interrupt.</desc>
+  <desc id="d">A core takes the library lock, keeps the ready tasks it may run, drops those below the priority another core runs, and takes the highest priority, the one that waited longest first. If it finds one it runs it and drops the lock; if not it halts: core 0 until its next tick, any other core, with its timer slowed to 10 ticks a second, until another core sends it an interrupt.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 26px; font-weight: 700; }
@@ -29,7 +29,7 @@
     <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
   </marker>
 </defs>
-  <rect x="1" y="1" width="838" height="698" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="838" height="714" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="48" class="h1">How a core picks its next task</text>
   <text x="32" y="78" class="sub">It looks when its task waits, when its 4 ms slice ends,</text>
   <text x="32" y="102" class="sub">or when another core tells it to.</text>
@@ -81,5 +81,6 @@
   <text x="492" y="592" class="label">none</text>
   <rect x="620" y="576" width="188" height="48" rx="10" fill="url(#grey)"/>
   <text x="636" y="606" class="title">Halt</text>
-  <text x="32" y="666" class="body">A halted core sleeps until an interrupt from another core wakes it.</text>
+  <text x="32" y="666" class="body">Core 0 wakes at its next tick to poll the devices. Any other halted core</text>
+  <text x="32" y="688" class="body">sleeps, its timer slowed to 10 ticks a second, until another core wakes it.</text>
 </svg>
