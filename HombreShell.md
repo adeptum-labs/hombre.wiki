@@ -109,6 +109,83 @@ memacs
 - Up to four shell windows are open at once. Commands started with `Run`
   have no such limit: memory decides.
 
+## Console windows: CON: and RAW:
+
+A program that opens a name such as `CON:0/0/640/200/Title/CLOSE` gets a
+console window of its own on the Workbench screen. The window is not a
+HombreShell: it is a console.device window, as on an Amiga. `RAW:` opens
+the same window, without the line editing.
+
+![More in its own CON: window](images/more-con-window.png)
+
+```
+1.Workbench3.1:> echo >CON:20/30/300/100/Test/WAIT hello
+1.Workbench3.1:> Sort CON:300/250/340/100/Sort/CLOSE RAM:sorted
+1.Workbench3.1:> run SYS:Utilities/More S:Startup-Sequence
+```
+
+- The name is `CON:left/top/width/height/title/options`. Every part may be
+  left out from the right. A size that is left out reaches the edge of the
+  screen.
+- The options are `CLOSE`, `WAIT`, `AUTO`, `BACKDROP`, `NOBORDER`,
+  `NOSIZE`, `NODRAG`, `NODEPTH` and `INACTIVE`. `SCREEN`, `ALT`, `SIMPLE`
+  and `SMART` are read but change nothing. The window always opens on the
+  default screen.
+- `WAIT` keeps the window open at the last Close until you click its close
+  gadget or press `Ctrl+\`.
+- `AUTO` opens the window at the first read or write. Its close gadget
+  closes it, and the next read or write opens it again.
+- A name that does not parse fails with "bad template". `Lock` of a `CON:`
+  or `RAW:` name fails, so commands that lock their file first, such as
+  `Type`, cannot read from one.
+
+### Typing into a CON: window
+
+| Key | Action |
+|---|---|
+| Typing, Backspace, Del | Insert and delete at the cursor. |
+| Left, Right | Move the cursor within the line. |
+| Up, Down | Bring back the last 16 lines entered. |
+| Ctrl+X | Clear the line. |
+| Enter | Hand the line to the program. |
+| `Ctrl+\` | End of file. The close gadget ends the input too. |
+| Ctrl+C to Ctrl+F | Send the break signal to the program that reads the window. |
+
+A `RAW:` window, or a `CON:` window that the program switches with
+`SetMode`, hands every key to the program at once. Cursor and function
+keys arrive as CSI sequences.
+
+### What programs get
+
+- The handle's `fh_Type` is the window's handler port. `Read`, `Write`,
+  `WaitForChar` and `SetMode` work on it. So do packets sent to the port
+  with `DoPkt`, `SendPkt` or `PutMsg`: `ACTION_READ`, `ACTION_WRITE`,
+  `ACTION_WAIT_CHAR`, `ACTION_SCREEN_MODE`, `ACTION_DISK_INFO`,
+  `ACTION_INFO`, `ACTION_CHANGE_SIGNAL` and `ACTION_IS_FILESYSTEM`.
+- `ACTION_DISK_INFO` gives the window in `id_VolumeNode`. It gives the
+  console's `IOStdReq` in `id_InUse`, and its `ConUnit` holds the current
+  cursor, size and modes. More relies on this to size its pages.
+- A program that puts the port in `pr_ConsoleTask` can open `*` to get
+  another handle on the window.
+- The window understands console.device's CSI sequences: cursor movement,
+  erasing, inserting and deleting, scrolling, colours and styles, modes,
+  cursor position and window bounds reports, and raw event reports for
+  keys, the close gadget and new sizes.
+
+### Not supported yet
+
+- `More file` typed in a HombreShell window. The HombreShell is not a CSI
+  console, so More does not page there. `Run More file` and More started
+  from the Workbench open their own CON: window and work.
+- `NewShell CON:...`. NewShell always opens a HombreShell.
+- A program's own console.device window: `CMD_READ` is not served, only
+  the CON: and RAW: windows read keys.
+- Faint text, the bell, and the left and top offsets
+  (`aSLO`, `aSTO`) of the CSI set.
+- A program that is not in a shell sees `Ctrl+C` in a CON: window only at
+  its next read, write or `WaitForChar` on the window.
+- The keys follow the built-in keymap, whatever keymap the program sets.
+
 ## Keys
 
 ### Editing and history

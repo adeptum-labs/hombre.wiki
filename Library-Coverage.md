@@ -82,7 +82,7 @@ commands. Only those functions are counted here.
 |---|---:|---:|---|
 | timer.device | 5 | 5 | Native. |
 | input.device | 1 | 1 | Native. |
-| console.device | 1 | 2 | Native. `CDInputHandler` passes events on unchanged. |
+| console.device | 1 | 2 | Native. `CDInputHandler` passes events on unchanged. Window units draw the CSI set into their window and keep a `ConUnit`. They serve the [CON: and RAW: windows](HombreShell#console-windows-con-and-raw). `CMD_READ` is not served for a program's own window. |
 | ramdrive.device | – | 2 | From disk, in `DEVS:`. |
 | battclock.resource | 3 | 3 | Native. A clock that runs with the host's time, set from the PC's clock at boot. |
 | battmem, card, cia, disk, misc and potgo resources | 0 | 36 | They drive Amiga hardware. Not provided. |
