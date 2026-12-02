@@ -52,7 +52,7 @@ wait on `TaskReady` meanwhile.
 Two things differ from an Amiga. Without `Forbid`, a task that runs on
 another core is on neither task list, and more than one task can be
 `TS_RUN`. And writing to `INTENA` excludes nobody: the
-[custom chips](Amiga-Hardware#the-custom-chip-registers) only keep its bits.
+[custom chips](Amiga-Hardware-Custom-Chips) only keep its bits.
 
 ## The AmigaOS locks
 

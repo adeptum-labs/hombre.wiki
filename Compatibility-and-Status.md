@@ -64,7 +64,7 @@ variables, scripts, history, scrollback and several windows.
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 64 MB chip memory and up to 512 MB fast memory, with 32-bit addresses. |
 | Amiga hardware | A first part of an ECS machine, PAL or NTSC after the screen in front: the beam position, the chip identities and the time of day counters of both CIAs, and vertical blank servers called once a frame. No timers, other interrupts or DMA yet. SysInfo 4.4 runs on it, its speed test included. See [The Amiga hardware](Amiga-Hardware). |
-| Processor exceptions | A program's own trap handler, `tc_TrapCode`, gets them and returns with `RTE`. See [The Amiga hardware](Amiga-Hardware#processor-exceptions-and-tc_trapcode). |
+| Processor exceptions | A program's own trap handler, `tc_TrapCode`, gets them and returns with `RTE`. See [The Amiga hardware](Amiga-Hardware-Exceptions). |
 | Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap, version and cybergraphics (version 41), plus timer.device, input.device, console.device, audio.device and scsi.device. |
 | Input handlers | Programs and commodities see, change and swallow key and mouse events through input.device, so commodity hotkeys work. Key repeat is not made yet. |
 | Sound | audio.device with four Paula-style channels, played through Intel HD Audio. |

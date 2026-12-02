@@ -1,0 +1,70 @@
+# Processor exceptions and tc_TrapCode
+
+How [the Amiga hardware](Amiga-Hardware) delivers a processor exception
+to a task's own trap handler.
+
+![A processor exception, delivered](images/hardware-trap-frame.svg)
+
+Programs that probe the processor, as SysInfo does, install a trap handler
+in their task's `tc_TrapCode` and run an instruction that may fault. Hombre
+calls the handler as exec does on a 68000.
+
+These exceptions go to the handler:
+
+| Vector | Cause | pc stacked |
+|---|---|---|
+| 4 | `ILLEGAL` and opcodes the 68000 does not have | the instruction |
+| 5 | Division by zero | the next instruction |
+| 6 | `CHK` out of bounds | the next instruction |
+| 7 | `TRAPV` with V set | the next instruction |
+| 8 | A privileged instruction in user mode, `RTE` included | the instruction |
+| 11 | A line F opcode | the instruction |
+| 32 to 47 | `TRAP #0` to `TRAP #15` | the next instruction |
+
+Bus errors and address errors never go to the handler: they stop the
+program. Line A opcodes are how 68000 code calls Hombre's libraries, so
+they do not reach it either.
+
+When one of these exceptions happens, exec:
+
+1. Checks that the task has a handler of its own, that A7 is even, and that
+   10 bytes below A7 are guest memory. When A7 lies inside the task's stack,
+   the 10 bytes must lie inside it too, so a handler that faults again stops
+   at the bottom of the stack instead of running down through memory.
+2. Saves A7 in USP when the task was in user mode.
+3. Pushes the frame: the pc as a long, then SR as a word, then the vector
+   number as a long, which ends up at the new A7.
+4. Sets the S bit, clears the T bit, leaves the interrupt mask as it was,
+   and continues at `tc_TrapCode`.
+
+A7 is not banked: there is no separate supervisor stack, and the frame lies
+on the task's own stack. The handler takes the vector number off with
+`ADDQ.L #4,SP` and returns with `RTE`. `RTE` pops SR and then the pc, adds
+6 to A7, and keeps the SR bits a 68000 has (`$A71F`). In user mode it is a
+privilege violation.
+
+A task added without a handler of its own is given exec's in `tc_TrapCode`,
+which ExecBase also holds in `TaskTrapCode`. A program's handler can pass an exception on
+by jumping there with the frame as it found it. exec's handler stops the
+program the way the exception would have without a handler. A task whose
+`tc_TrapCode` is still exec's, or is 0, gets no frame: it is stopped at
+once.
+
+exec's `Supervisor` enters supervisor mode the same way, for the function
+at A5: it replaces the return address on A7 with a frame of the caller's
+SR and that address, sets S, clears T and continues at the function. The
+function ends with `RTE`, which returns to the caller with its SR as it
+was and A7 as after an `RTS`. The registers are the function's result;
+Forbid and Disable stay as they were. Called in user mode, USP holds A7 as
+the caller has it once the call is over; called in supervisor mode, USP is
+left alone. A frame that would go below the task's stack stops the program
+as a privilege violation, and a function at an odd address or outside
+memory stops it at the fetch, as on a 68000. An exception inside the
+function, such as `MOVEC` on a 68000, goes to `tc_TrapCode` as above.
+
+## See also
+
+- [When something goes wrong](Kernel#when-something-goes-wrong) for what
+  stops a program.
+- [The Amiga hardware](Amiga-Hardware) for the parts, what is not
+  modelled yet and the source files.

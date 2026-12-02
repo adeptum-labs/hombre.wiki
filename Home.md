@@ -75,7 +75,15 @@ How Hombre is built:
 |---|---|
 | [How it works](How-It-Works) | The design in three diagrams: the stack, the boot and the translator. |
 | [Performance](Performance) | SysInfo's speed test on Hombre, and how to read its figures. |
-| [The Amiga hardware](Amiga-Hardware) | The chips Amiga programs find: address map, registers, CIAs, sound and processor exceptions. |
+| [The Amiga hardware](Amiga-Hardware) | The chips Amiga programs find, and what is not modelled yet. |
+| [Address map and accesses](Amiga-Hardware-Address-Map) | Where the hardware lies, the path of an access and what reads as zero. |
+| [Video standard and beam](Amiga-Hardware-Video) | PAL and NTSC, how the standard changes, and the beam position. |
+| [Custom chip registers](Amiga-Hardware-Custom-Chips) | Every custom chip register and what it does. |
+| [The copper](Amiga-Hardware-Copper) | A program's copper list and the chip set's display. |
+| [The CIAs](Amiga-Hardware-CIA) | Address decoding, registers, time of day counters, port A and the interrupt mask. |
+| [The Paula mixer](Amiga-Hardware-Paula) | The four-voice mixer behind audio.device. |
+| [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | The VERTB chain, called once a frame. |
+| [Processor exceptions](Amiga-Hardware-Exceptions) | A task's own trap handler, `tc_TrapCode`, and `RTE`. |
 | [The kernel](Kernel) | The boot hand-off, memory, faults and the data the kernel keeps. |
 | [Processor and tasks](Kernel-Processor) | Interrupts, time, the other cores and task switching. |
 | [Devices](Kernel-Devices) | Drivers, display, input, disks and the system monitor's place. |
