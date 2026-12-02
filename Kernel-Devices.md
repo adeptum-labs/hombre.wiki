@@ -16,6 +16,7 @@ A disk is read and written by the core whose task asks.
 | AHCI controller | PCI class | SATA hard disks. The driver takes the controller over from the firmware and resets a link that is down. |
 | NVMe controller | PCI class | NVMe hard disks. |
 | xHCI controller | PCI class, up to four | One USB keyboard and one USB mouse. |
+| i8042 controller | Fixed ports `0x60` and `0x64` | A PS/2 keyboard and mouse. |
 | HD Audio controller | PCI class, the first one | 48 kHz stereo sound, written about 43 ms ahead of what plays. |
 | Bochs display adapter | Device `1234:1111` | Changing the resolution while Hombre runs. |
 | Framebuffer | `BootInfo` | The screen. |
@@ -85,6 +86,30 @@ as it was, and the boot log gives the reason after
   whose program opened that window.
 - A lost keyboard is logged as `usb: keyboard lost`. The boot shell shows
   the line and the kernel halts.
+
+### PS/2
+
+The i8042 driver (`kernel/ps2.cpp`) serves a PC with PS/2 ports, and USB
+keyboards and mice that the BIOS emulates on them. It runs beside the USB
+driver: with both, both feed the same queues.
+
+- Start-up: flush the output buffer, ports off, configuration byte with
+  the interrupts off and the translation on, self-test, port tests, ports
+  on. The keyboard is reset and enabled. The mouse is reset, given its
+  defaults and asked for a wheel (sample rates 200, 100 and 80, then its
+  id: 3 means a wheel and 4-byte packets), then enabled.
+- Every wait is bounded, so a PC with no 8042 logs `ps2: no controller`
+  and the boot goes on.
+- Core 0 polls the controller on its 1 kHz tick, 16 bytes at most, no
+  interrupts. A report the queue has no room for waits for the next tick.
+- The keyboard sends scancode set 1, which becomes the USB report the
+  rest of the system already knows. The key repeat is not the keyboard's:
+  a held key types once, as on USB. The LEDs are not set, as on USB.
+- A mouse packet is 3 or 4 bytes. A first byte without bit 3 is skipped to
+  find the sync again. A packet that moves more than a signed byte holds
+  comes out as several reports.
+- The log shows each stage: `ps2: keyboard ok`, `ps2: mouse id 3`,
+  `ps2: self-test failed (0x..)`, `ps2: no keyboard`, `ps2: no mouse`.
 
 ## Disks
 

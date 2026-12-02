@@ -13,7 +13,7 @@ support yet.
 | Firmware | UEFI. No BIOS boot. |
 | Memory | 64 MB chip and up to 512 MB fast memory for Amiga programs |
 | Display | UEFI framebuffer (GOP), 32-bit RGBX or BGRX |
-| Keyboard and mouse | USB, on an xHCI controller |
+| Keyboard and mouse | USB on an xHCI controller, or PS/2 |
 | Floppies | virtio block devices, one per drive, DF0: to DF3: |
 | Hard disks | virtio, SATA through AHCI, NVMe |
 | Real-time clock | PC CMOS clock |
@@ -80,10 +80,11 @@ support yet.
   mouse supports. The mouse wheel works.
 - Devices must be plugged in directly: devices behind a USB hub are not
   supported yet.
-- PS/2 keyboards and mice, and older USB controllers (UHCI, OHCI, EHCI),
-  are not supported.
-- Without a USB keyboard Hombre cannot take input. It says so on the
-  screen and the boot ends.
+- PS/2 keyboards and mice work through the 8042 controller. On a PC
+  with legacy USB support, the BIOS shows USB keyboards and mice as PS/2.
+- Older USB controllers (UHCI, OHCI, EHCI) are not supported.
+- Without a USB or PS/2 keyboard Hombre cannot take input. It says so on
+  the screen and the boot ends.
 
 ## Disks
 
