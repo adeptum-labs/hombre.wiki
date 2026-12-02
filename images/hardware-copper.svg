@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-labelledby="t d">
+  <title id="t">The copper and the chip set's display</title>
+  <desc id="d">A program's copper list in chip memory, WAITs and MOVEs to COLOR00, is run once a frame by the boot processor's 1 kHz tick, at the first tick past line 20. The run gives the background colour of every line as segments; the lines of the 320 by 200 NTSC window that changed are drawn to the framebuffer, scaled. When COP1LC points back at gb_copinit, or copper DMA is off, the front screen is drawn whole again.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="418" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">The copper and the chip set's display</text>
+  <text x="32" y="70" class="sub">A program's list, run once a frame from the 1 kHz tick, shown in place of the front screen.</text>
+  <rect x="32" y="96" width="300" height="232" rx="10" fill="#FFFFFF" stroke="#BFC3CA" stroke-width="1.5"/>
+  <rect x="32" y="96" width="300" height="30" rx="10" fill="url(#blue)"/>
+  <rect x="32" y="116" width="300" height="10" fill="#2F5DA6"/>
+  <text x="46" y="116" class="title">Copper list at COP1LC, chip memory</text>
+  <text x="48" y="150" class="mono">$0100,$0200</text>
+  <text x="150" y="150" class="small">MOVE BPLCON0: no planes</text>
+  <text x="48" y="172" class="mono">$0180,$0000</text>
+  <text x="150" y="172" class="small">MOVE COLOR00: black</text>
+  <text x="48" y="194" class="mono">$2C07,$FFFE</text>
+  <text x="150" y="194" class="small">WAIT line $2C</text>
+  <text x="48" y="216" class="mono">$0180,$0F00</text>
+  <text x="150" y="216" class="small">MOVE COLOR00: red</text>
+  <text x="48" y="238" class="mono">$2D07,$FFFE</text>
+  <text x="150" y="238" class="small">WAIT line $2D</text>
+  <text x="48" y="260" class="mono">$0180,$0F80</text>
+  <text x="150" y="260" class="small">MOVE COLOR00: orange</text>
+  <text x="48" y="282" class="mono">...</text>
+  <text x="48" y="304" class="mono">$FFFF,$FFFE</text>
+  <text x="150" y="304" class="small">end of the list</text>
+  <rect x="372" y="132" width="168" height="160" rx="10" fill="url(#dark)"/>
+  <text x="388" y="160" class="labelw">Boot processor tick</text>
+  <text x="388" y="186" class="tiny" style="fill:#E6E8EC">1 kHz, under Forbid too</text>
+  <text x="388" y="206" class="tiny" style="fill:#E6E8EC">once a frame,</text>
+  <text x="388" y="226" class="tiny" style="fill:#E6E8EC">past line 20:</text>
+  <text x="388" y="246" class="tiny" style="fill:#E6E8EC">run the list, then</text>
+  <text x="388" y="266" class="tiny" style="fill:#E6E8EC">draw changed lines</text>
+  <line x1="334" y1="212" x2="366" y2="212" stroke="#4A4F57" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="542" y1="212" x2="574" y2="212" stroke="#4A4F57" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="580" y="96" width="228" height="232" rx="10" fill="#FFFFFF" stroke="#BFC3CA" stroke-width="1.5"/>
+  <text x="594" y="118" class="label">Framebuffer</text>
+  <rect x="594" y="130" width="200" height="125" fill="#000000"/>
+  <rect x="594" y="146" width="200" height="2" fill="#FF0000" opacity="0.45"/>
+  <rect x="594" y="148" width="200" height="4" fill="#FF0000"/>
+  <rect x="594" y="152" width="200" height="2" fill="#FF0000" opacity="0.45"/>
+  <rect x="594" y="166" width="200" height="2" fill="#FF8800" opacity="0.45"/>
+  <rect x="594" y="168" width="200" height="4" fill="#FF8800"/>
+  <rect x="594" y="172" width="200" height="2" fill="#FF8800" opacity="0.45"/>
+  <rect x="594" y="186" width="200" height="2" fill="#FFFF00" opacity="0.45"/>
+  <rect x="594" y="188" width="200" height="4" fill="#FFFF00"/>
+  <rect x="594" y="192" width="200" height="2" fill="#FFFF00" opacity="0.45"/>
+  <rect x="594" y="206" width="200" height="2" fill="#00FF00" opacity="0.45"/>
+  <rect x="594" y="208" width="200" height="4" fill="#00FF00"/>
+  <rect x="594" y="212" width="200" height="2" fill="#00FF00" opacity="0.45"/>
+  <rect x="594" y="226" width="200" height="2" fill="#00FFFF" opacity="0.45"/>
+  <rect x="594" y="228" width="200" height="4" fill="#00FFFF"/>
+  <rect x="594" y="232" width="200" height="2" fill="#00FFFF" opacity="0.45"/>
+  <text x="594" y="276" class="small">320 x 200 NTSC, 256 lines PAL,</text>
+  <text x="594" y="294" class="small">from line $2C, COLOR00 only;</text>
+  <text x="594" y="312" class="small">no pointer while shown</text>
+  <rect x="32" y="350" width="776" height="46" rx="10" fill="url(#grey)"/>
+  <text x="48" y="370" class="body">COP1LC back at <tspan class="mono">gb_copinit</tspan>, or COPEN off: the front screen is drawn whole again.</text>
+  <text x="48" y="388" class="small">A program that ends without that, or is ended from the system monitor, gets COP1LC pointed back.</text>
+</svg>

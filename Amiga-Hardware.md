@@ -20,13 +20,14 @@ vertical blank server.
 |---|---|
 | [Video timing](#pal-and-ntsc) | PAL or NTSC, after the screen in front: the beam, the frames and lines counted and the E clock. |
 | [Custom chips](#the-custom-chip-registers) | The beam position, the chip identities, idle inputs, and the DMA, interrupt and audio control bits as stored values. |
-| [CIA-A and CIA-B](#the-cias) | Time of day counters that count frames and lines, port A inputs, an interrupt mask. The other registers keep what is written. |
+| [Copper](#the-copper) | Runs a program's copper list once a frame; its background colours show while the program has the display. |
+| [CIA-A and CIA-B](#the-cias) | Time of day counters that count frames and lines, port A inputs with the left mouse button, an interrupt mask. The other registers keep what is written. |
 | [Paula's sound](#the-paula-mixer) | A four-voice mixer behind audio.device, not driven by the registers. |
 | [Vertical blank servers](#vertical-blank-servers) | exec calls the servers of the VERTB chain at the start of every frame. |
 | [Processor exceptions](#processor-exceptions-and-tc_trapcode) | Delivered to the task's `tc_TrapCode` and ended with `RTE`. |
 
-Nothing in the model raises an interrupt, counts a timer or moves data by
-DMA yet; exec calls the vertical blank servers by itself.
+Nothing in the model raises an interrupt or counts a timer yet, and the
+copper is the only DMA; exec calls the vertical blank servers by itself.
 [What is not modelled yet](#what-is-not-modelled-yet) lists the rest.
 
 ## PAL and NTSC
@@ -237,21 +238,69 @@ read, behave like an unknown register: the read is 0, the write is ignored.
 | `$DFF01C` | INTENAR | read | The bits INTENA set, bits 0 to 14. |
 | `$DFF01E` | INTREQR | read | The bits INTREQ set, bits 0 to 14. |
 | `$DFF07C` | DENISEID | read | Always `$00FC`. |
+| `$DFF02E` | COPCON | write | Kept; bit 1, CDANG, lets the copper write the registers below `$080`. |
+| `$DFF080` to `$DFF086` | COP1LC, COP2LC | write | Kept, a high and a low word each. |
+| `$DFF088`, `$DFF08A` | COPJMP1, COPJMP2 | strobe | A jump when the copper writes them; see [the copper](#the-copper). |
+| `$DFF08E`, `$DFF090` | DIWSTRT, DIWSTOP | write | Kept. |
 | `$DFF096` | DMACON | write | Bit 15 set: bits 0 to 10 of the value are set. Bit 15 clear: they are cleared. |
 | `$DFF09A` | INTENA | write | The same, for bits 0 to 14. |
 | `$DFF09C` | INTREQ | write | The same, for bits 0 to 14. |
 | `$DFF09E` | ADKCON | write | The same, for bits 0 to 14. |
+| `$DFF100` | BPLCON0 | write | Kept. |
+| `$DFF180` to `$DFF1BE` | COLOR00 to COLOR31 | write | Kept, 12 bits each. |
 
-All other registers read as 0 and ignore writes.
+All other registers read as 0 and ignore writes. The write registers read
+as 0 too, as on the chips.
 
 The four control registers only keep their bits. A set followed by a clear
 reads back as it was, which is what programs that save and restore them
-need. Setting a DMA bit starts no DMA, setting an interrupt bit raises no
-interrupt, and the hardware never sets an INTREQ bit itself.
+need. Of the DMA bits only DMAEN and COPEN act, on the
+[copper](#the-copper); setting an interrupt bit raises no interrupt, and
+the hardware never sets an INTREQ bit itself.
 
-The model starts with every register at 0 when Hombre boots, and is not
-reset between programs: bits one program leaves set in DMACON are still set
-for the next.
+The model starts with every register at 0 when Hombre boots. graphics.library
+then points COP1LC at its own copper list, `gb_copinit`, and sets DMAEN,
+BPLEN, COPEN, BLTEN and SPREN, as on an Amiga at the Workbench. The
+registers are not reset between programs: bits one program leaves set in
+DMACON are still set for the next.
+
+## The copper
+
+![The copper and the chip set's display](images/hardware-copper.svg)
+
+A program that takes the display over, as a demo does, points COP1LC at a
+copper list of its own in chip memory and turns copper DMA on. While DMAEN
+and COPEN are set and COP1LC is neither 0 nor the system's list, Hombre
+shows the chip set's display in place of the Intuition screen.
+
+- **Once a frame.** The boot processor's 1 kHz tick runs the whole list
+  once a frame, at the first tick past line 20, after a program that waits
+  for the vertical blank has changed its list. The tick comes under
+  `Forbid()` too.
+- **From COP1LC.** Every frame starts at COP1LC, as the chip restarts there.
+  The copper's own writes to COPJMP1 and COPJMP2 jump; the processor's do
+  nothing that lasts, as they only move the copper within one frame.
+- **The beam.** Each instruction moves the beam on by 4 colour clocks, a
+  WAIT to its place, compared as the chip does: the low 8 bits of the line,
+  bit 7 always, the masks of the others. `$FFFF,$FFFE` ends the list, and a
+  list that loops ends with the frame or after 16 384 instructions.
+- **Registers.** The copper's MOVEs write the registers the processor
+  writes, so the colour a frame ends with starts the next. Below `$080` it
+  needs CDANG, as on an ECS Agnus; a MOVE without it stops the copper for
+  the frame, as does a fetch outside chip memory or from the hardware's
+  addresses.
+- **What shows.** The background colour, COLOR00, of the 200 NTSC or 256
+  PAL lines from line `$2C`, 320 low resolution pixels wide, scaled to the
+  framebuffer. Only the lines that changed since the last frame are drawn.
+  The pointer is hidden.
+- **Back to the screen.** When the program points COP1LC back at
+  `gb_copinit` or turns copper DMA off, the front screen is drawn whole
+  again. A program that ends without doing so, or is ended from the system
+  monitor, gets COP1LC pointed back.
+
+`copperbars` on the test disk is such a program: copper bars on an NTSC
+display until the left mouse button is pressed. `make check-copper` runs it
+on one and four processors.
 
 ## The beam position
 
@@ -350,7 +399,10 @@ Reading and writing work in a set order:
 ### Port A
 
 PRA reads its input bits as high, the idle level of inputs nothing drives:
-bits 2 to 7 on CIA-A and bits 0 to 5 on CIA-B. The other bits, 0 and 1 on
+bits 2 to 7 on CIA-A and bits 0 to 5 on CIA-B. CIA-A's bit 6 is low while
+the left mouse button is held: the boot processor's tick sets it from the
+newest mouse report, USB or PS/2, so a program that polls `$BFE001` under
+`Forbid()` sees the click. The other bits, 0 and 1 on
 CIA-A and 6 and 7 on CIA-B, read back what was last written; nothing acts
 on them. Which bits are inputs is fixed by the board, not by DDRA.
 
@@ -509,11 +561,12 @@ port A, the time of day counter and ICR keep what is written.
   compared. exec calls the [vertical blank servers](#vertical-blank-servers)
   once a frame by itself; the other server chains and the interrupt
   handlers are never called.
-- **DMA.** No bitplanes, copper, blitter, sprites, disk or audio DMA.
-  DMACON keeps its bits. The registers that would drive them, from the
-  blitter's to the colour registers and the Paula audio registers, read 0
-  and ignore writes. The screen is drawn by graphics.library and Intuition,
-  not from chip registers.
+- **DMA.** No bitplanes, blitter, sprites, disk or audio DMA; the
+  [copper](#the-copper) shows the background colour alone. DMACON keeps its
+  bits. The registers that would drive the others, from the blitter's to
+  the bitplane pointers and the Paula audio registers, read 0 and ignore
+  writes. The screen is drawn by graphics.library and Intuition, not from
+  chip registers. Copper interrupts and copper-driven blits are not made.
 - **Serial port, pot ports and keyboard.** SERDATR and POTGOR report idle
   inputs. Nothing is sent or received through SERDAT or CIA-A's SDR.
 - **The clock chip.** The battery-backed clock at `$DC0000` reads 0.
@@ -556,6 +609,7 @@ port A, the time of day counter and ICR keep what is written.
 | `common/hardware/chipset.hpp` | The PAL and NTSC timing and identities, and the lines in a number of colour clocks. |
 | `common/hardware/video_timing.cpp` | The standard the machine runs at, its epochs, and the beam, counts and E clock read from them. |
 | `common/hardware/custom_chips.cpp` | The custom chip registers. |
+| `common/hardware/copper.cpp` | The copper, run a frame at a time, and the lines of the display window. |
 | `common/hardware/cia.cpp` | One 8520: time of day, port A, the interrupt mask. |
 | `common/hardware/amiga_hardware.cpp` | The address decoding and the split into words and bytes. |
 | `common/hardware/paula_mixer.hpp` | The four-voice mixer. |
@@ -563,10 +617,11 @@ port A, the time of day counter and ICR keep what is written.
 | `common/m68k_jit.cpp` | The access routines and the hook, the exception exits and `RTE`. |
 | `common/libs/exec.cpp` | The chip memory regions, the delivery to `tc_TrapCode`, ExecBase's rates and the vertical blank servers. |
 | `common/libs/intuition.cpp` | Picks the standard after the front screen's mode. |
-| `kernel/m68k_run.cpp` | Connects the model to the translator and the clock. |
+| `kernel/m68k_run.cpp` | Connects the model to the translator and the clock; runs the copper and sets the mouse button from the tick. |
+| `kernel/amiga_display.hpp` | Draws the chip set's display in place of the front screen. |
 
 The tests are `tests/test_chipset.cpp`, `tests/test_video_timing.cpp`,
 `tests/test_custom_chips.cpp`,
-`tests/test_cia.cpp`, `tests/test_amiga_hardware.cpp` and
+`tests/test_cia.cpp`, `tests/test_amiga_hardware.cpp`, `tests/test_copper.cpp` and
 `tests/test_paula_mixer.cpp`, with the exception delivery in
 `tests/test_exec.cpp`.
