@@ -16,12 +16,13 @@ The addresses are those of the registers in the first `$200` bytes from
 | `$DFF016` | POTGOR | read | `$FF00`, with bit 10 clear while the right mouse button is down. |
 | `$DFF018` | SERDATR | read | Always `$3800`: an idle serial port. |
 | `$DFF01C` | INTENAR | read | The bits INTENA set, bits 0 to 14. |
-| `$DFF01E` | INTREQR | read | The bits INTREQ set, bits 0 to 14, and bit 5, VERTB, from the start of each frame until INTREQ clears it. |
+| `$DFF01E` | INTREQR | read | The bits INTREQ set, bits 0 to 14, bit 5, VERTB, from the start of each frame until INTREQ clears it, bit 3, PORTS, while CIA-A requests, and bit 13, EXTER, while CIA-B does. |
 | `$DFF07C` | DENISEID | read | Always `$00FC`. |
 | `$DFF02E` | COPCON | write | Kept; bit 1, CDANG, lets the copper write the registers below `$080`. |
 | `$DFF080` to `$DFF086` | COP1LC, COP2LC | write | Kept, a high and a low word each. |
 | `$DFF088`, `$DFF08A` | COPJMP1, COPJMP2 | strobe | A jump when the copper writes them; see [the copper](Amiga-Hardware-Copper). |
 | `$DFF08E`, `$DFF090` | DIWSTRT, DIWSTOP | write | Kept. |
+| `$DFF0A0` to `$DFF0D8` | AUD0 to AUD3 LC, LEN, PER, VOL | write | Drive [Paula's channels](Amiga-Hardware-Paula#the-registers). |
 | `$DFF092`, `$DFF094` | DDFSTRT, DDFSTOP | write | Kept, bits 2 to 7. |
 | `$DFF096` | DMACON | write | Bit 15 set: bits 0 to 10 of the value are set. Bit 15 clear: they are cleared. |
 | `$DFF09A` | INTENA | write | The same, for bits 0 to 14. |
@@ -39,8 +40,11 @@ The addresses are those of the registers in the first `$200` bytes from
   chips.
 - **The four control registers** only keep their bits. A set followed by a
   clear reads back as it was, which is what programs that save and restore
-  them need. Of the DMA bits only DMAEN, COPEN and BPLEN act, on the
-  copper and the bitplanes. Setting an interrupt bit raises no interrupt;
+  them need. Of the DMA bits DMAEN, COPEN, BPLEN and AUD0EN to
+  AUD3EN act, on the copper, the bitplanes and Paula's channels. Only
+  level 6, EXTER, is delivered as an interrupt, to the program that
+  enabled it (see
+  [processor exceptions](Amiga-Hardware-Exceptions#hardware-interrupts));
   the only bit the hardware sets itself is VERTB, for programs that poll
   it.
 - **At boot** the model starts with every register at 0. graphics.library

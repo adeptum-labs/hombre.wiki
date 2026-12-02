@@ -75,6 +75,28 @@ at A5:
 - **Exceptions inside.** An exception inside the function, such as `MOVEC`
   on a 68000, goes to `tc_TrapCode` as above.
 
+## Hardware interrupts
+
+A program that takes the machine over, as a demo does, installs a handler
+at the level 6 autovector, `$78`, enables EXTER and the master bit in
+INTENA and starts a CIA-B timer. Hombre delivers that interrupt, and only
+that level, to the task that last wrote INTENA:
+
+- **When.** Each processor's 1 kHz tick checks whether the task it runs
+  owns INTENA and whether CIA-B requests, or EXTER is set in INTREQ, with
+  EXTER and the master bit enabled. The processor then takes the
+  interrupt before its next block of code. A request lost to a task
+  switch is raised again at the next tick.
+- **Entry.** exec checks the handler at `$78` (non-zero, even, in memory)
+  and the stack, pushes a 68000 frame, the pc as a long and then SR, sets
+  S, clears T, raises the interrupt mask to 6 and continues at the
+  handler, which ends with `RTE`.
+- **Other programs.** The interrupt never reaches another task, and a task
+  that ends gives INTENA's ownership back.
+
+Hombre's own interrupts serve the other levels; VERTB servers are called
+by exec as [vertical blank servers](Amiga-Hardware-Vertical-Blank).
+
 ## See also
 
 - [When something goes wrong](Kernel#when-something-goes-wrong) for what

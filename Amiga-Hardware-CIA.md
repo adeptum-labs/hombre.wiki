@@ -43,15 +43,15 @@ back what was written and does nothing else.
 | 1, PRB | `$BFE101` | `$BFD100` | Kept. |
 | 2, DDRA | `$BFE201` | `$BFD200` | Kept. Does not change which bits of PRA are inputs. |
 | 3, DDRB | `$BFE301` | `$BFD300` | Kept. |
-| 4 to 7, TALO to TBHI | `$BFE401`–`$BFE701` | `$BFD400`–`$BFD700` | Kept. The timers do not count. |
+| 4 to 7, TALO to TBHI | `$BFE401`–`$BFE701` | `$BFD400`–`$BFD700` | [The timers](#the-timers): a write sets the latch, a read the count. |
 | 8, TODLO | `$BFE801` | `$BFD800` | [Time of day](#the-time-of-day-counter), bits 0 to 7. |
 | 9, TODMID | `$BFE901` | `$BFD900` | Time of day, bits 8 to 15. |
 | 10, TODHI | `$BFEA01` | `$BFDA00` | Time of day, bits 16 to 23. |
 | 11 | `$BFEB01` | `$BFDB00` | Kept. |
 | 12, SDR | `$BFEC01` | `$BFDC00` | Kept. |
-| 13, ICR | `$BFED01` | `$BFDD00` | Reads 0. A write sets or clears bits of the [interrupt mask](#the-interrupt-mask). |
-| 14, CRA | `$BFEE01` | `$BFDE00` | Kept. |
-| 15, CRB | `$BFEF01` | `$BFDF00` | Kept. Bit 7 sends time of day writes to the alarm. |
+| 13, ICR | `$BFED01` | `$BFDD00` | A read gives and clears the [sources that happened](#the-interrupt-mask); a write sets or clears mask bits. |
+| 14, CRA | `$BFEE01` | `$BFDE00` | Timer A's start, one-shot and load bits; the others are kept. |
+| 15, CRB | `$BFEF01` | `$BFDF00` | The same for timer B. Bit 7 sends time of day writes to the alarm. |
 
 ## The time of day counter
 
@@ -77,6 +77,17 @@ Reading and writing work in a set order:
 | Write TODMID or TODLO | running | Replaces that byte; the counter goes on from the new value without stopping. |
 | Write any of the three | bit 7 of CRB set | **The alarm.** The write goes to the alarm instead and the counter is left alone. The alarm is kept but never compared, so it raises nothing. |
 
+## The timers
+
+Timers A and B count E clocks down from their latch, worked out from the
+E clock count when they are read rather than ticked. A one-shot timer
+stops at its underflow; a continuous one reloads its latch. Writing the
+high byte loads the latch into a stopped timer, and also starts a
+one-shot one, running or not; CRA's or CRB's load bit loads the latch at
+once. Each underflow sets the timer's
+bit in ICR. Timer B counting timer A's underflows or the CNT pin is not
+modelled.
+
 ## Port A
 
 PRA reads its input bits as high, the idle level of inputs nothing drives.
@@ -91,8 +102,17 @@ program that polls `$BFE001` under `Forbid()` sees the click.
 ## The interrupt mask
 
 A write to ICR with bit 7 set sets the mask bits given in bits 0 to 4; with
-bit 7 clear it clears them. The mask is kept, but nothing reads it: no CIA
-event is ever pending, and ICR reads as 0.
+bit 7 clear it clears them. A read of ICR gives the timer underflows that
+happened, enabled or not, with bit 7 set when an enabled one is among
+them, and clears them.
+
+An enabled source that happened is the chip's interrupt request: CIA-A's
+shows as PORTS and CIA-B's as EXTER in INTREQR. Each chip works its
+accesses out under a lock of its own and leaves behind the E clock count
+from which it requests, so an interrupt is checked without the lock.
+CIA-B's request reaches a program as a level 6 interrupt; see
+[processor exceptions](Amiga-Hardware-Exceptions#hardware-interrupts).
+The alarm is never compared.
 
 ## See also
 

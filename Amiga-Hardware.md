@@ -27,32 +27,30 @@ machine runs at:
 | [Address map and accesses](Amiga-Hardware-Address-Map) | Where the hardware lies, the path of an access, several cores and what reads as zero. |
 | [Video standard and beam](Amiga-Hardware-Video) | PAL or NTSC, after the screen in front, and how the standard changes: the beam position, the frames and lines counted and the E clock. |
 | [The custom chip registers](Amiga-Hardware-Custom-Chips) | Every register and what it does: the beam position, the chip identities, idle inputs, and the DMA, interrupt and audio control bits as stored values. |
-| [The copper](Amiga-Hardware-Copper) | Runs a program's copper list once a frame. Its background colours and low resolution bitplanes, the chip set's display, show while the program has the display. |
-| [The CIAs](Amiga-Hardware-CIA), CIA-A and CIA-B | Address decoding and the registers: time of day counters that count frames and lines, port A inputs with the left mouse button, an interrupt mask. The other registers keep what is written. |
-| [The Paula mixer](Amiga-Hardware-Paula) | Paula's sound: a four-voice mixer behind audio.device, not driven by the registers. |
+| [The copper](Amiga-Hardware-Copper) | Runs a program's copper list with the beam. Its background colours and low and high resolution bitplanes, in the normal or the overscan window, show while the program has the display. |
+| [The CIAs](Amiga-Hardware-CIA), CIA-A and CIA-B | Address decoding and the registers: time of day counters that count frames and lines, timers that count E clocks, port A inputs with the left mouse button, and interrupt requests. The other registers keep what is written. |
+| [The Paula mixer](Amiga-Hardware-Paula) | Paula's sound: a four-voice mixer behind audio.device, and the four channels a program drives through the registers and DMACON. |
 | [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | exec calls the servers of the VERTB chain once a frame, at its start. |
-| [Processor exceptions](Amiga-Hardware-Exceptions) | Delivered to the task's `tc_TrapCode` and ended with `RTE`. |
+| [Processor exceptions](Amiga-Hardware-Exceptions) | Delivered to the task's `tc_TrapCode` and ended with `RTE`; CIA-B's level 6 interrupt delivered to the program that enabled it. |
 
-Nothing in the model raises an interrupt or counts a timer yet, and the
-copper and the bitplanes are the only DMA.
+The copper, the bitplanes, the blitter's area mode and Paula's channels
+are the DMA modelled, and level 6 the only interrupt delivered.
 [What is not modelled yet](#what-is-not-modelled-yet) lists the rest.
 
 ## What is not modelled yet
 
-- **CIA timers.** Timer A and B read back what was written and do not
-  count. CRA and CRB start nothing.
-- **Interrupts.** Neither the custom chips nor the CIAs raise any. INTENA,
-  INTREQ and the CIA interrupt masks keep their bits and nothing else: the
-  hardware sets no INTREQ bit but VERTB, which only shows in INTREQR, and
-  no ICR bit, and the alarm is never compared. exec calls the
+- **CIA timers.** Timer B cannot count timer A's underflows or the CNT
+  pin, and the alarm is never compared.
+- **Interrupts.** Only level 6 reaches a program, from CIA-B or EXTER, at
+  the 1 kHz tick of its processor rather than at the moment of the
+  request. The copper, the blitter, Paula's audio channels and the
+  vertical blank raise none; exec calls the
   [vertical blank servers](Amiga-Hardware-Vertical-Blank) once a frame by
-  itself; the other server chains and the interrupt handlers are never
-  called.
-- **DMA.** No blitter, sprite, disk or audio DMA, and the
-  [copper's](Amiga-Hardware-Copper) display shows low resolution bitplanes
-  only. DMACON keeps its bits. The registers that would drive the others,
-  from the blitter's to the Paula audio registers, read 0 and ignore
-  writes. The screen is drawn by graphics.library and Intuition,
+  itself, and the other server chains are never called.
+- **DMA.** No sprite or disk DMA, the blitter has no fill or line mode,
+  and the [copper's](Amiga-Hardware-Copper) display shows no hold and
+  modify, extra half bright, dual playfield or sprites. Paula's audio
+  interrupts, ADKCON's modulation and AUDxDAT are not modelled. The screen is drawn by graphics.library and Intuition,
   not from chip registers. Copper interrupts and copper-driven blits are
   not made.
 - **Serial port, pot ports and keyboard.** SERDATR reports an idle port
@@ -75,8 +73,8 @@ copper and the bitplanes are the only DMA.
 - **Read-modify-write.** `TAS`, `BCHG`, `BCLR` and `BSET` on a hardware
   address are a read and a separate write.
 - **Frames.** Every frame is a long frame of 313 (PAL) or 263 (NTSC) lines.
-  There is no interlace or short frame, BEAMCON0 cannot change the
-  standard, and the beam is not tied to what the PC's display shows.
+  There is no interlace or short frame, and the beam is not tied to what
+  the PC's display shows.
 - **One state for all programs.** The model is set up once at boot and not
   reset when a program ends.
 
