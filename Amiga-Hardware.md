@@ -273,6 +273,11 @@ copper list of its own in chip memory and turns copper DMA on. While DMAEN
 and COPEN are set and COP1LC is neither 0 nor the system's list, Hombre
 shows the chip set's display in place of the Intuition screen.
 
+![copperbars on an NTSC 320x200 display](images/copperbars-ntsc.png)
+
+`copperbars`, a 68000 demo on the test disk, takes the display over this
+way and gives it back on a left click.
+
 - **Once a frame.** The boot processor's 1 kHz tick runs the whole list
   once a frame, at the first tick past line 20, after a program that waits
   for the vertical blank has changed its list. The tick comes under
