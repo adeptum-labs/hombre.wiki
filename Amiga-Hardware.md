@@ -28,6 +28,7 @@ machine runs at:
 | [Video standard and beam](Amiga-Hardware-Video) | PAL or NTSC, after the screen in front, and how the standard changes: the beam position, the frames and lines counted and the E clock. |
 | [The custom chip registers](Amiga-Hardware-Custom-Chips) | Every register and what it does: the beam position, the chip identities, idle inputs, and the DMA, interrupt and audio control bits as stored values. |
 | [The copper](Amiga-Hardware-Copper) | Runs a program's copper list with the beam. Its background colours and low and high resolution bitplanes, in the normal or the overscan window, show while the program has the display. |
+| [The blitter](Amiga-Hardware-Blitter) | Area mode blits in chip memory, run whole when BLTSIZE is written, with BZERO and the BLIT interrupt request. No area fill or line mode. |
 | [The CIAs](Amiga-Hardware-CIA), CIA-A and CIA-B | Address decoding and the registers: time of day counters that count frames and lines, timers that count E clocks, port A inputs with the left mouse button, and interrupt requests. The other registers keep what is written. |
 | [The Paula mixer](Amiga-Hardware-Paula) | Paula's sound: a four-voice mixer behind audio.device, and the four channels a program drives through the registers and DMACON. |
 | [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | exec calls the servers of the VERTB chain once a frame, at its start. |
@@ -43,16 +44,18 @@ are the DMA modelled, and level 6 the only interrupt delivered.
   pin, and the alarm is never compared.
 - **Interrupts.** Only level 6 reaches a program, from CIA-B or EXTER, at
   the 1 kHz tick of its processor rather than at the moment of the
-  request. The copper, the blitter, Paula's audio channels and the
-  vertical blank raise none; exec calls the
+  request. The copper, the [blitter](Amiga-Hardware-Blitter), Paula's
+  audio channels and the vertical blank interrupt no program; the blitter
+  only sets its request bit. exec calls the
   [vertical blank servers](Amiga-Hardware-Vertical-Blank) once a frame by
   itself, and the other server chains are never called.
-- **DMA.** No sprite or disk DMA, the blitter has no fill or line mode,
-  and the [copper's](Amiga-Hardware-Copper) display shows no hold and
+- **DMA.** No sprite or disk DMA, the
+  [blitter](Amiga-Hardware-Blitter#what-is-missing) has no fill or line
+  mode, and the [copper's](Amiga-Hardware-Copper) display shows no hold and
   modify, extra half bright, dual playfield or sprites. Paula's audio
-  interrupts, ADKCON's modulation and AUDxDAT are not modelled. The screen is drawn by graphics.library and Intuition,
-  not from chip registers. Copper interrupts and copper-driven blits are
-  not made.
+  interrupts, ADKCON's modulation and AUDxDAT are not modelled. The screen
+  is drawn by graphics.library and Intuition, not from chip registers.
+  Copper interrupts are not made.
 - **Serial port, pot ports and keyboard.** SERDATR reports an idle port
   and POTGOR only the right mouse button. Nothing is sent or received through SERDAT or CIA-A's SDR.
 - **The clock chip.** The battery-backed clock at `$DC0000` reads 0.
@@ -98,6 +101,7 @@ are the DMA modelled, and level 6 the only interrupt delivered.
 | `common/hardware/custom_chips.cpp` | The custom chip registers. |
 | `common/hardware/copper.cpp` | The copper, run a frame at a time, and the lines of the display window. |
 | `common/hardware/bitplanes.cpp` | The bitplane fetch of a line and its pixels. |
+| `common/hardware/blitter.cpp` | The blitter's area mode. |
 | `common/hardware/cia.cpp` | One 8520: time of day, port A, the interrupt mask. |
 | `common/hardware/amiga_hardware.cpp` | The address decoding and the split into words and bytes. |
 | `common/hardware/rom_image.cpp` | The ROM header and exec's ID string at `$F80000`. |
@@ -112,5 +116,6 @@ are the DMA modelled, and level 6 the only interrupt delivered.
 The tests are `tests/test_chipset.cpp`, `tests/test_video_timing.cpp`,
 `tests/test_custom_chips.cpp`, `tests/test_cia.cpp`,
 `tests/test_amiga_hardware.cpp`, `tests/test_rom_image.cpp`,
-`tests/test_copper.cpp` and `tests/test_paula_mixer.cpp`, with the
-exception delivery in `tests/test_exec.cpp`.
+`tests/test_copper.cpp`, `tests/test_blitter.cpp` and
+`tests/test_paula_mixer.cpp`, with the exception delivery in
+`tests/test_exec.cpp`.

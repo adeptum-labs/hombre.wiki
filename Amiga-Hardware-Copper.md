@@ -37,6 +37,9 @@ processors.
 - **Registers.** The copper's MOVEs write the registers the processor
   writes, so the colour a frame ends with starts the next. Below `$080` a
   MOVE needs CDANG, as on an ECS Agnus.
+- **Blits.** With CDANG the copper can write the
+  [blitter's](Amiga-Hardware-Blitter) registers, and its write of BLTSIZE
+  runs the blit.
 - **A stop for the frame.** A MOVE below `$080` without CDANG stops the
   copper for the frame, as does a fetch outside chip memory or from the
   hardware's addresses.

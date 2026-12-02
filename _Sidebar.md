@@ -18,6 +18,7 @@
     - [Video standard and beam](Amiga-Hardware-Video)
     - [Custom chip registers](Amiga-Hardware-Custom-Chips)
     - [The copper](Amiga-Hardware-Copper)
+    - [The blitter](Amiga-Hardware-Blitter)
     - [The CIAs](Amiga-Hardware-CIA)
     - [The Paula mixer](Amiga-Hardware-Paula)
     - [Vertical blank servers](Amiga-Hardware-Vertical-Blank)

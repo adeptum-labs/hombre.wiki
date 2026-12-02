@@ -183,9 +183,9 @@ A function counts when it does the work AmigaOS does. A function that only
 returns a fixed value, or does nothing where AmigaOS does something, is
 listed as "present but not counted". A function that has nothing to do on
 Hombre, for a reason the code states, counts: `WaitBlit`, because there is
-no blitter to wait for, `SetChipRev`, `SetMaxPen`, `FindConfigDev`, which
-finds no boards on a PC, and `ExAllEnd`, because `ExAll` keeps no state
-to free. Hombre's intuition gives a GadTools gadget's message its final
+no [blit](Amiga-Hardware-Blitter#start-and-finish) to wait for,
+`SetChipRev`, `SetMaxPen`, `FindConfigDev`, which finds no boards on a PC,
+and `ExAllEnd`, because `ExAll` keeps no state to free. Hombre's intuition gives a GadTools gadget's message its final
 form before the program gets it, so `GT_FilterIMsg` and
 `GT_PostFilterIMsg` return the message as it is, and count.
 

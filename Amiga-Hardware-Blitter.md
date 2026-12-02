@@ -1,0 +1,138 @@
+# The blitter
+
+How [the Amiga hardware](Amiga-Hardware) runs the blits a program starts
+through the blitter's registers.
+
+![The data path of a blit](images/hardware-blitter.svg)
+
+The blitter copies and combines rectangles of words in chip memory. Hombre
+has its area mode, `Blitter` in `common/hardware/blitter.cpp`. Programs
+reach it by writing the registers, and the [copper](Amiga-Hardware-Copper)
+can write them too. Hombre's own drawing does not use it: graphics.library
+and Intuition draw in native code.
+
+## The registers
+
+The offsets are from `$DFF000`. All are write-only and read as 0.
+
+| Offset | Name | Use |
+|---|---|---|
+| `$040` | BLTCON0 | A's shift in bits 12 to 15, the channels A, B, C and D in bits 11 to 8, the minterm in bits 0 to 7. |
+| `$042` | BLTCON1 | B's shift in bits 12 to 15, bit 1 descending, bit 0 line mode, bits 2 and 3 fill (see [below](#what-is-missing)). |
+| `$044`, `$046` | BLTAFWM, BLTALWM | The masks for the first and the last word of A's rows. |
+| `$048`, `$04A` | BLTCPTH, BLTCPTL | C's address. |
+| `$04C`, `$04E` | BLTBPTH, BLTBPTL | B's address. |
+| `$050`, `$052` | BLTAPTH, BLTAPTL | A's address. |
+| `$054`, `$056` | BLTDPTH, BLTDPTL | D's address. |
+| `$058` | BLTSIZE | The height in lines in bits 6 to 15, the width in words in bits 0 to 5. Writing it runs the blit. |
+| `$060` to `$066` | BLTCMOD, BLTBMOD, BLTAMOD, BLTDMOD | The modulos of C, B, A and D, in bytes. |
+| `$070` to `$074` | BLTCDAT, BLTBDAT, BLTADAT | What C, B and A give while their channel is off. |
+
+## The data path
+
+- **Channels.** A, B and C are sources, D the destination. An enabled
+  source fetches a word from its pointer for each word of the blit; a
+  disabled one gives its data register. With D off nothing is written.
+- **Minterm.** For each of the 16 bit positions, the bits of A, B and C
+  form a number from 0 to 7, A the highest. The result bit is that bit of
+  the minterm. `$F0` copies A, and `$CA` takes B where A is set and C where
+  it is clear.
+- **Masks.** BLTAFWM is ANDed with the first word A fetches in each row,
+  BLTALWM with the last, before the shift. In a blit one word wide both
+  apply.
+- **Shifts.** A and B shift right by 0 to 15 bits. The bits shifted out of
+  one word enter the next, from one row into the next too, and each blit
+  starts with zeros.
+- **Channels that are off.** Their data registers go to the minterm as
+  written: the masks and shifts act only on fetched words.
+- **Modulos.** After each row the modulo, signed and even, is added to the
+  pointer of an enabled channel.
+- **Descending.** With bit 1 of BLTCON1 the pointers step down, the modulos
+  are subtracted and A and B shift left. A program points at the last word
+  of the rectangle. The first word mask then falls on the rightmost word.
+- **Size.** A width of 0 means 64 words, a height of 0 means 1024 lines.
+- **Pointers.** Bit 0 is ignored. After a blit an enabled channel's pointer
+  is where the blit left it, and a disabled one's is unchanged.
+- **Memory.** Blits reach chip memory only. A fetch from elsewhere, the
+  hardware's addresses included, gives 0 on A and B and leaves BLTCDAT's
+  value on C. A write there reaches nothing. The pointers move all the
+  same.
+
+## Start and finish
+
+- **All at once.** The write of BLTSIZE runs the whole blit before the
+  instruction that wrote it is done. Nothing takes beam time, so BBUSY
+  (DMACONR bit 14) always reads 0 and a wait loop ends at once.
+- **DMACON.** BLTEN and DMAEN are not looked at: a blit runs with them off.
+  BLTPRI is only kept.
+- **BZERO.** DMACONR bit 13 is set when every result word of the last blit
+  was 0, with D on or off.
+- **Interrupt request.** A finished blit sets BLIT, bit 6, in INTREQ, where
+  it stays until a write to INTREQ clears it. A program that polls INTREQR
+  sees it. No interrupt is delivered, even with BLIT enabled in INTENA:
+  the only level that reaches a program is
+  [level 6](Amiga-Hardware-Exceptions#hardware-interrupts), and exec does
+  not call the servers of the BLIT chain.
+- **From the copper.** The blitter registers lie below `$080`, so the
+  copper needs CDANG to write them. Its write of BLTSIZE runs the blit
+  where the [copper](Amiga-Hardware-Copper) runs its list. A WAIT never
+  has a blit to wait for.
+
+## OwnBlitter and WaitBlit
+
+`OwnBlitter`, `DisownBlitter` and `WaitBlit` do nothing, though programs
+can patch them as any library function. There is one blitter for all
+programs, and a blit runs on the core that wrote BLTSIZE without a lock.
+So `OwnBlitter` does not keep another task's register writes out. `QBlit`
+and `QBSBlit` are not implemented.
+
+## A copy
+
+A copy of 64 lines of 320 pixels, one bitplane, both rectangles in chip
+memory and as wide as the blit. `a2` holds the source, `a3` the destination
+and `a6` GfxBase. The waits and the ownership are what an Amiga needs.
+
+```asm
+_LVOWaitBlit        equ     -228
+_LVOOwnBlitter      equ     -456
+_LVODisownBlitter   equ     -462
+
+copy:   jsr     _LVOOwnBlitter(a6)
+        jsr     _LVOWaitBlit(a6)
+        lea     $DFF000,a5
+        move.l  #$09F00000,$040(a5)     ; BLTCON0: A and D, D = A; BLTCON1: 0
+        move.l  #$FFFFFFFF,$044(a5)     ; BLTAFWM, BLTALWM
+        move.l  a2,$050(a5)             ; BLTAPT
+        move.l  a3,$054(a5)             ; BLTDPT
+        move.w  #0,$064(a5)             ; BLTAMOD
+        move.w  #0,$066(a5)             ; BLTDMOD
+        move.w  #(64<<6)|20,$058(a5)    ; BLTSIZE: 64 lines of 20 words
+        jsr     _LVOWaitBlit(a6)
+        jsr     _LVODisownBlitter(a6)
+        rts
+```
+
+## What is missing
+
+- **Line mode.** A BLTSIZE write with bit 0 of BLTCON1 set does nothing: no
+  memory, pointer, BZERO or BLIT changes.
+- **Area fill.** No fill is made. A BLTSIZE write with both bit 2 (FCI) and
+  bit 3 (IFE) of BLTCON1 set does nothing, as in line mode. With other fill
+  bits, such as IFE or EFE (bit 4) alone, the blit runs as a plain one and
+  writes its result unfilled.
+- **The ECS size registers.** BLTCON0L, BLTSIZV and BLTSIZH are ignored,
+  though the Agnus identity is an ECS one.
+- **Time.** A blit takes no cycles from the beam or the copper, and the
+  program does not run on while it works.
+
+## In the source
+
+`common/hardware/blitter.cpp` is the blitter,
+`common/hardware/custom_chips.cpp` passes it the register writes, shows
+BZERO and sets BLIT, and `tests/test_blitter.cpp` tests it.
+
+## See also
+
+- [The custom chip registers](Amiga-Hardware-Custom-Chips) for DMACONR and
+  INTREQ.
+- [The copper](Amiga-Hardware-Copper) for the copper's writes and CDANG.

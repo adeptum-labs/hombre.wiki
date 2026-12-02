@@ -80,6 +80,7 @@ How Hombre is built:
 | [Video standard and beam](Amiga-Hardware-Video) | PAL and NTSC, how the standard changes, and the beam position. |
 | [Custom chip registers](Amiga-Hardware-Custom-Chips) | Every custom chip register and what it does. |
 | [The copper](Amiga-Hardware-Copper) | A program's copper list and the chip set's display. |
+| [The blitter](Amiga-Hardware-Blitter) | Area mode blits and what is missing. |
 | [The CIAs](Amiga-Hardware-CIA) | Address decoding, registers, time of day counters, port A and the interrupt mask. |
 | [The Paula mixer](Amiga-Hardware-Paula) | The four-voice mixer behind audio.device. |
 | [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | The VERTB chain, called once a frame. |
