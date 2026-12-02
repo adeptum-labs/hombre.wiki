@@ -42,6 +42,38 @@ drawing call is clipped to it. Three things draw, one after the other:
 A screen larger than 4096 pixels on a side is not drawn. On the Bochs
 display adapter the kernel can change the resolution, which ScreenMode uses.
 
+### The mouse pointer
+
+The pointer works like a sprite laid over the screen. The kernel keeps a
+copy in memory of the picture as drawn without the pointer. To move the
+pointer it puts back the old rectangle from that copy and draws the new one.
+Only those two small rectangles are written to video memory, and nothing is
+read back from it. Each screen update writes the copy as well, so the copy
+always shows what is on the screen.
+
+Mouse reports reach the screen in two ways:
+
+- **The timer.** On every 1 ms timer tick, the boot processor moves the new
+  reports into a queue and moves the visible pointer, if nobody else is
+  drawing. The pointer follows the mouse even while a task holds `Forbid`
+  or never yields.
+- **The poll.** Intuition hears of moves, buttons and the wheel only through
+  the tasks' regular poll. It takes every queued report once and in order.
+
+All drawing holds one lock. The timer only tries it. If the lock is taken,
+or the system monitor covers the screen, the timer tries again on the next
+tick. While an input handler is installed, the pointer waits for the poll,
+because the handler may change or swallow the moves.
+
+### Write-combining
+
+When the processor has a page attribute table (PAT), the firmware's
+framebuffer is mapped write-combining. The processor collects the writes and
+sends them in bursts instead of one at a time. This is done only where the
+framebuffer's 2 MiB pages hold nothing else. Otherwise the mapping stays
+as it was, and the boot log gives the reason after
+`framebuffer: write-combining off`.
+
 ## Input
 
 ![From a key press to a program](images/kernel-input.svg)
