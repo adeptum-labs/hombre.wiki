@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" width="840" height="330" role="img" aria-labelledby="t d">
-  <title id="t">Layout of the Hombre disk image</title>
-  <desc id="d">One disk, GPT with a protective MBR. Sector 0 holds stage 1 of the BIOS loader in the MBR boot code. Sectors 34 to 2047 are the BIOS boot partition with stage 2. The FAT32 EFI system partition from sector 2048 holds EFI/BOOT/BOOTX64.EFI and KERNEL.ELF. The backup GPT ends the disk.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" width="840" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Layout of the two Hombre disk images</title>
+  <desc id="d">The UEFI image hombre.img: a GPT with a protective MBR, and from sector 2048 a FAT32 EFI system partition with EFI/BOOT/BOOTX64.EFI and KERNEL.ELF, then the backup GPT. The BIOS image hombre-bios.img: an MBR whose boot code is stage 1, and from sector 2048 one active FAT32 partition whose reserved sectors from 32 hold stage 2 and whose root holds KERNEL.ELF.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -54,30 +54,42 @@
     <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
   </marker>
 </defs>
-  <rect x="1" y="1" width="838" height="328" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
-<text x="32" y="46" class="h1">The disk image</text>
-<text x="32" y="70" class="sub">One image boots on UEFI and on BIOS.</text>
-<text x="32" y="108" class="band">SECTORS</text>
-<rect x="32" y="122" width="92" height="76" rx="8" fill="url(#dark)" stroke="#D7DBE1" stroke-width="1"/>
-<text x="78.0" y="157.0" text-anchor="middle" class="labelw">MBR</text>
-<text x="78.0" y="174.0" text-anchor="middle" class="num" style="font-weight:400">stage 1 + 0xEE</text>
-<rect x="128" y="122" width="64" height="76" rx="8" fill="url(#grey)" stroke="#D7DBE1" stroke-width="1"/>
-<text x="160.0" y="157.0" text-anchor="middle" class="labelg">GPT</text>
-<text x="160.0" y="174.0" text-anchor="middle" class="small" style="font-weight:400">headers</text>
-<rect x="196" y="122" width="150" height="76" rx="8" fill="url(#blue)" stroke="#D7DBE1" stroke-width="1"/>
-<text x="271.0" y="157.0" text-anchor="middle" class="labelw">EF02 partition</text>
-<text x="271.0" y="174.0" text-anchor="middle" class="num" style="font-weight:400">stage 2</text>
-<rect x="350" y="122" width="380" height="76" rx="8" fill="url(#blue)" stroke="#D7DBE1" stroke-width="1"/>
-<text x="540.0" y="157.0" text-anchor="middle" class="labelw">EFI system partition (FAT32)</text>
-<text x="540.0" y="174.0" text-anchor="middle" class="num" style="font-weight:400">EFI/BOOT/BOOTX64.EFI, KERNEL.ELF</text>
-<rect x="734" y="122" width="74" height="76" rx="8" fill="url(#grey)" stroke="#D7DBE1" stroke-width="1"/>
-<text x="771.0" y="157.0" text-anchor="middle" class="labelg">GPT</text>
-<text x="771.0" y="174.0" text-anchor="middle" class="small" style="font-weight:400">backup</text>
-<text x="32" y="218" class="mono">0</text>
-<text x="128" y="218" class="mono">1</text>
-<text x="196" y="218" class="mono">34</text>
-<text x="350" y="218" class="mono">2048</text>
-<text x="734" y="218" class="mono">end</text>
-<text x="32" y="250" class="body">UEFI reads the ESP by its GPT type. The BIOS runs stage 1 from sector 0, and stage 2 loads</text>
-<text x="32" y="270" class="body">KERNEL.ELF from the ESP. The 0xEE entry carries the active flag some BIOSes need.</text>
+  <rect x="1" y="1" width="838" height="398" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+<text x="32" y="46" class="h1">The disk images</text>
+<text x="32" y="70" class="sub">One image for UEFI, one for a legacy BIOS; the same KERNEL.ELF in both.</text>
+<text x="32" y="108" class="band">HOMBRE.IMG (UEFI)</text>
+<rect x="32" y="122" width="92" height="64" rx="8" fill="url(#grey)" stroke="#D7DBE1" stroke-width="1"/>
+<text x="78.0" y="151.0" text-anchor="middle" class="labelg">MBR</text>
+<text x="78.0" y="168.0" text-anchor="middle" class="small" style="font-weight:400">protective</text>
+<rect x="128" y="122" width="92" height="64" rx="8" fill="url(#grey)" stroke="#D7DBE1" stroke-width="1"/>
+<text x="174.0" y="151.0" text-anchor="middle" class="labelg">GPT</text>
+<text x="174.0" y="168.0" text-anchor="middle" class="small" style="font-weight:400">headers</text>
+<rect x="224" y="122" width="506" height="64" rx="8" fill="url(#blue)" stroke="#D7DBE1" stroke-width="1"/>
+<text x="477.0" y="151.0" text-anchor="middle" class="labelw">EFI system partition (FAT32)</text>
+<text x="477.0" y="168.0" text-anchor="middle" class="num" style="font-weight:400">EFI/BOOT/BOOTX64.EFI, KERNEL.ELF</text>
+<rect x="734" y="122" width="74" height="64" rx="8" fill="url(#grey)" stroke="#D7DBE1" stroke-width="1"/>
+<text x="771.0" y="151.0" text-anchor="middle" class="labelg">GPT</text>
+<text x="771.0" y="168.0" text-anchor="middle" class="small" style="font-weight:400">backup</text>
+<text x="32" y="204" class="mono">0</text>
+<text x="128" y="204" class="mono">1</text>
+<text x="224" y="204" class="mono">2048</text>
+<text x="734" y="204" class="mono">end</text>
+<text x="32" y="250" class="band">HOMBRE-BIOS.IMG (LEGACY BIOS)</text>
+<rect x="32" y="264" width="92" height="64" rx="8" fill="url(#dark)" stroke="#D7DBE1" stroke-width="1"/>
+<text x="78.0" y="293.0" text-anchor="middle" class="labelw">MBR</text>
+<text x="78.0" y="310.0" text-anchor="middle" class="num" style="font-weight:400">stage 1</text>
+<rect x="128" y="264" width="92" height="64" rx="8" fill="url(#grey)" stroke="#D7DBE1" stroke-width="1"/>
+<text x="174.0" y="293.0" text-anchor="middle" class="labelg">gap</text>
+<text x="174.0" y="310.0" text-anchor="middle" class="small" style="font-weight:400">unused</text>
+<rect x="224" y="264" width="160" height="64" rx="8" fill="url(#red)" stroke="#D7DBE1" stroke-width="1"/>
+<text x="304.0" y="293.0" text-anchor="middle" class="labelw">Reserved sectors</text>
+<text x="304.0" y="310.0" text-anchor="middle" class="num" style="font-weight:400">boot sector; stage 2 at 32</text>
+<rect x="388" y="264" width="420" height="64" rx="8" fill="url(#blue)" stroke="#D7DBE1" stroke-width="1"/>
+<text x="598.0" y="293.0" text-anchor="middle" class="labelw">FAT32 file system</text>
+<text x="598.0" y="310.0" text-anchor="middle" class="num" style="font-weight:400">KERNEL.ELF in the root</text>
+<text x="32" y="346" class="mono">0</text>
+<text x="128" y="346" class="mono">1</text>
+<text x="224" y="346" class="mono">2048</text>
+<text x="388" y="346" class="mono">2048 + 255</text>
+<text x="32" y="380" class="body">From 2048 on, one active FAT32 partition (type 0x0C). UEFI finds the ESP by its GPT type.</text>
 </svg>

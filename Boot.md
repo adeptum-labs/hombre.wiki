@@ -1,37 +1,43 @@
 # Boot
 
-Hombre starts on a UEFI PC and on a legacy BIOS PC from the same disk image.
+Hombre starts on a UEFI PC from `build/hombre.img` (`make image`) and on a
+legacy BIOS PC from `build/hombre-bios.img` (`make image-bios`). Both load
+the same `KERNEL.ELF` and hand it the same BootInfo.
 
 ![UEFI and BIOS boot](images/boot-flow.svg)
 
-![The disk image](images/boot-disk-layout.svg)
+![The disk images](images/boot-disk-layout.svg)
 
 ## The two ways
 
 | | UEFI | Legacy BIOS |
 |---|---|---|
 | Firmware | UEFI 64-bit, Secure Boot off | BIOS with CSM or a plain BIOS |
-| What starts | `EFI/BOOT/BOOTX64.EFI` on the ESP | Stage 1 in the MBR, then stage 2 in the EF02 partition |
-| Kernel | `KERNEL.ELF` on the ESP | The same file |
+| Image | `hombre.img`: GPT, FAT32 ESP | `hombre-bios.img`: MBR, one active FAT32 partition |
+| What starts | `EFI/BOOT/BOOTX64.EFI` on the ESP | Stage 1 in the MBR, then stage 2 in the partition's reserved sectors |
+| Kernel | `KERNEL.ELF` on the ESP | `KERNEL.ELF` in the partition's root |
+| Display | GOP | VESA VBE 2.0 or later, 32-bit linear mode, the monitor's EDID size if offered |
 | Input | USB on xHCI, or PS/2 | PS/2, or USB through the BIOS's legacy USB emulation |
 
 ## Write the image to a USB stick
 
 ```
-sudo dd if=build/hombre.img of=/dev/sdX bs=4M conv=fsync status=progress
+sudo dd if=build/hombre-bios.img of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
-Check the device name with `lsblk` first. `dd` overwrites the disk it is
-given without asking.
+Use `build/hombre.img` instead for a UEFI PC. Check the device name with
+`lsblk` first. `dd` overwrites the disk it is given without asking.
 
 ## Firmware settings
 
 - **UEFI:** Secure Boot off, the stick first in the boot order.
 - **BIOS:** SATA mode AHCI (not IDE or RAID), legacy USB support on, the
   stick first in the boot order. Hombre sees only AHCI and NVMe disks.
-- **Worked example, HP Compaq dc7900 / 7900 Elite:** F10 for the setup.
-  Storage, SATA emulation: AHCI. Advanced, Device Options: legacy USB
-  support on. F9 for the boot menu.
+- **Worked example, HP Compaq dc7900 / 7900 Elite** (BIOS only): F10 for
+  the setup. Storage, Storage Options, SATA Emulation: AHCI. Advanced,
+  Device Options (on some versions Security, USB Security): legacy USB
+  support on. Storage, Boot Order: the USB device first, or F9 at power-on
+  for the boot menu.
 
 ## What the log shows
 
@@ -43,15 +49,35 @@ follow, `ps2:` and `usb:` among them.
 
 | Where | What is shown |
 |---|---|
-| Stage 1 | One letter per step, an error letter at the end. TODO: list the letters. |
-| Stage 2 | A message on screen and COM1. TODO: list the messages. |
-| Loader (UEFI) | A line on screen and COM1, then it stops. |
+| Stage 1 | Letters on screen and COM1, `HEPFL` when all is well |
+| Stage 2 | `bios: error: <why>`, then `bios: stopped while <step>`, in red |
+| Loader (UEFI) | A line on screen and COM1, then it stops |
+
+Stage 1 prints `H` when it starts, `E` when the disk extensions are there,
+`P` for the active partition, `F` for its checked boot sector and `L` when
+stage 2 is loaded. A `!` and a letter mean it stopped:
+
+| Error | Meaning |
+|---|---|
+| `!x` | The BIOS has no INT 13h extensions |
+| `!p` | No active partition in the MBR |
+| `!f` | The partition's boot sector is not valid, or has too few reserved sectors |
+| `!r` | A disk read failed three times |
+| `!m` | No stage 2 at reserved sector 32 |
+| `!s` | Stage 2's length is 0 or too large |
+
+Stage 2 logs `bios: <step>` before each step: checking the processor,
+enabling the A20 line, reading the memory map, opening the boot disk,
+reading KERNEL.ELF, loading the kernel, finding the ACPI tables, choosing
+a display mode, building the page tables, starting the kernel.
 
 ## Try it in QEMU
 
 - UEFI: `make run` boots in OVMF. `tools/boot_check.sh` is the headless check.
-- BIOS: SeaBIOS is QEMU's default firmware: boot the image without the
-  `pflash` drives. TODO: name the make target and the check switch.
+- BIOS: SeaBIOS is QEMU's default firmware. `make check-bios` boots
+  `hombre-bios.img` on the q35 and pc machines with 1 and 4 cores, to
+  Workbench, without VBE and without a kernel.
+  `tools/boot_check.sh --bios [--machine pc]` is the headless check.
 - Input without USB: `tools/check_ps2.sh <build-dir>` boots with only the
   PS/2 keyboard and mouse and types through the QEMU monitor.
 

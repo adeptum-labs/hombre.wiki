@@ -10,9 +10,9 @@ support yet.
 | Area | Supported |
 |---|---|
 | Processor | x86-64 (64-bit Intel or AMD), up to 32 cores |
-| Firmware | UEFI. No BIOS boot. |
+| Firmware | UEFI, or a legacy BIOS (separate image) |
 | Memory | 64 MB chip and up to 512 MB fast memory for Amiga programs |
-| Display | UEFI framebuffer (GOP), 32-bit RGBX or BGRX |
+| Display | UEFI framebuffer (GOP) or VESA VBE linear framebuffer, 32-bit RGBX or BGRX |
 | Keyboard and mouse | USB on an xHCI controller, or PS/2 |
 | Floppies | virtio block devices, one per drive, DF0: to DF3: |
 | Hard disks | virtio, SATA through AHCI, NVMe |
@@ -35,10 +35,12 @@ support yet.
 
 ## Firmware and boot
 
-- UEFI firmware. In QEMU that is OVMF.
-- The boot image `build/hombre.img` is a GPT disk with an EFI system
-  partition. The firmware starts Hombre's loader, which loads the kernel.
-- Secure Boot is not supported: the loader is not signed.
+- UEFI firmware, OVMF in QEMU: `build/hombre.img` is a GPT disk with an
+  EFI system partition. The firmware starts Hombre's loader, which loads
+  the kernel. Secure Boot is not supported: the loader is not signed.
+- A legacy BIOS, SeaBIOS in QEMU: `build/hombre-bios.img` (`make
+  image-bios`) is an MBR disk with one active FAT32 partition. Hombre's
+  own two-stage loader starts the same kernel. See [Boot](Boot).
 
 ## Memory
 
@@ -59,8 +61,9 @@ support yet.
 ## Display
 
 - Hombre draws into the framebuffer UEFI sets up through the Graphics
-  Output Protocol, in 32-bit RGBX or BGRX pixels. It keeps the resolution
-  the firmware set up: 1280x800 in QEMU, and on most PCs the monitor's own.
+  Output Protocol, or the BIOS loader through VESA VBE 2.0 or later, in
+  32-bit RGBX or BGRX pixels. It keeps the resolution the firmware or the
+  loader set up: 1280x800 in QEMU, and on most PCs the monitor's own.
 - Every Amiga screen mode fills the largest 16:10 area of the framebuffer,
   centred.
 - HOMBRE modes have square pixels: the mode of the framebuffer's size is
@@ -144,10 +147,10 @@ error on some hosts.
 
 ## Real machines
 
-Booting on real x86-64 PCs is a goal, not tested yet. A PC with UEFI, a
-USB keyboard and mouse on an xHCI controller and a GOP framebuffer has
-what Hombre needs to start. Its SATA and NVMe disks can hold the Amiga
-partitions Hombre mounts and boots from.
+Booting on real x86-64 PCs is a goal, not tested yet. A PC with UEFI and
+a GOP framebuffer, or a legacy BIOS with VBE, and a USB keyboard and mouse
+on an xHCI controller or PS/2 has what Hombre needs to start. Its SATA
+and NVMe disks can hold the Amiga partitions Hombre mounts and boots from.
 
 ## See also
 

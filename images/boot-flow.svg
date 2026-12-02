@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" width="840" height="520" role="img" aria-labelledby="t d">
   <title id="t">How a PC starts Hombre by UEFI and by legacy BIOS</title>
-  <desc id="d">UEFI: the firmware loads BOOTX64.EFI from the EFI system partition, which loads KERNEL.ELF and starts the kernel. BIOS: the firmware runs stage 1 from the MBR, which loads stage 2 from the BIOS boot partition, which loads KERNEL.ELF from the same EFI system partition and starts the kernel. Both hand the kernel the same BootInfo.</desc>
+  <desc id="d">UEFI: the firmware loads BOOTX64.EFI from the EFI system partition, which loads KERNEL.ELF and starts the kernel. BIOS: the firmware runs stage 1 from the MBR, which loads stage 2 from the reserved sectors of the active FAT32 partition, which loads KERNEL.ELF from that partition and starts the kernel. Both hand the kernel the same BootInfo.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -56,7 +56,7 @@
 </defs>
   <rect x="1" y="1" width="838" height="518" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
 <text x="32" y="46" class="h1">UEFI and BIOS boot</text>
-<text x="32" y="70" class="sub">Two ways in, one kernel file, one BootInfo.</text>
+<text x="32" y="70" class="sub">Two images, one kernel file, one BootInfo.</text>
 <text x="32" y="108" class="band">UEFI</text>
 <text x="452" y="108" class="band">LEGACY BIOS</text>
 <rect x="32" y="122" width="356" height="52" rx="8" fill="url(#grey)" stroke="#D7DBE1" stroke-width="1"/>
@@ -79,11 +79,11 @@
 <line x1="630.0" y1="174" x2="630.0" y2="200" stroke="#4A4F57" stroke-width="1.8" marker-end="url(#arrow)"/>
 <rect x="452" y="278" width="356" height="52" rx="8" fill="url(#blue)" stroke="#D7DBE1" stroke-width="1"/>
 <text x="630.0" y="301.0" text-anchor="middle" class="labelw">Stage 2</text>
-<text x="630.0" y="318.0" text-anchor="middle" class="num" style="font-weight:400">EF02 partition: memory map, VBE, long mode</text>
+<text x="630.0" y="318.0" text-anchor="middle" class="num" style="font-weight:400">reserved sectors: memory map, VBE, long mode</text>
 <line x1="630.0" y1="252" x2="630.0" y2="278" stroke="#4A4F57" stroke-width="1.8" marker-end="url(#arrow)"/>
 <rect x="452" y="356" width="356" height="52" rx="8" fill="url(#blue)" stroke="#D7DBE1" stroke-width="1"/>
 <text x="630.0" y="379.0" text-anchor="middle" class="labelw">KERNEL.ELF</text>
-<text x="630.0" y="396.0" text-anchor="middle" class="num" style="font-weight:400">the same file, read from the ESP</text>
+<text x="630.0" y="396.0" text-anchor="middle" class="num" style="font-weight:400">the same file, read from the FAT32 partition</text>
 <line x1="630.0" y1="330" x2="630.0" y2="356" stroke="#4A4F57" stroke-width="1.8" marker-end="url(#arrow)"/>
 <line x1="210.0" y1="330" x2="210.0" y2="356" stroke="#4A4F57" stroke-width="1.8" marker-end="url(#arrow)"/>
 <rect x="32" y="356" width="356" height="52" rx="8" fill="url(#blue)" stroke="#D7DBE1" stroke-width="1"/>
