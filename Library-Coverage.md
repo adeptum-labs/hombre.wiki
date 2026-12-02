@@ -5,7 +5,7 @@ by function. The baseline is AmigaOS 3.9: its libraries at the versions it
 shipped, with the functions its developer kit lists.
 
 The figures are for commit `057625a` of 30 November 2026, except those of
-exec.library, which were counted again at commit `e9900c8` of 2 December
+exec.library, which were counted again at commit `21e9b0c` of 2 December
 2026.
 
 ## Summary
@@ -18,14 +18,14 @@ Hombre implements these Kickstart ROM libraries natively, in C++:
 | keymap.library | 4 | 4 | 100% |
 | utility.library | 33 | 38 | 87% |
 | dos.library | 130 | 154 | 84% |
-| exec.library | 94 | 125 | 75% |
+| exec.library | 97 | 125 | 78% |
 | intuition.library | 90 | 123 | 73% |
 | graphics.library | 102 | 162 | 63% |
 | icon.library | 9 | 21 | 43% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **505** | **713** | **71%** |
+| **All eleven** | **508** | **713** | **71%** |
 
 Two more Kickstart ROM libraries have no native version yet:
 
@@ -34,7 +34,7 @@ Two more Kickstart ROM libraries have no native version yet:
 | mathffp.library | 0 | 12 | 0% |
 | mathieeesingbas.library | 0 | 12 | 0% |
 
-With them, Hombre implements 505 of the 737 functions of the ROM
+With them, Hombre implements 508 of the 737 functions of the ROM
 libraries, **69%**.
 
 A call to a function Hombre does not have stops the program and names the
@@ -119,9 +119,9 @@ counted: DisplayBeep, SetWindowPointerA and SetPrefs.
 
 **exec.library:** InitCode, FindResident, Debug, SetSR,
 SuperState, UserState, SetIntVector, Cause, SetExcept, RemLibrary, Procure,
-Vacate, SumKickData, AddMemList, ColdReboot, StackSwap, CachePreDMA,
-CachePostDMA, AddMemHandler, RemMemHandler, ObtainQuickVector and the ten
-AVL tree functions of version 45 (AVL_AddNode to AVL_FindLastNode).
+Vacate, SumKickData, AddMemList, ColdReboot, AddMemHandler, RemMemHandler,
+ObtainQuickVector and the ten AVL tree functions of version 45 (AVL_AddNode
+to AVL_FindLastNode).
 
 **graphics.library:** ClearEOL, AddBob, AddVSprite, DoCollision,
 DrawGList, InitGels, InitMasks, RemIBob, RemVSprite, SetCollision,
