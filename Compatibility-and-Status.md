@@ -63,11 +63,11 @@ variables, scripts, history, scrollback and several windows.
 | Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 64 MB chip memory and up to 512 MB fast memory, with 32-bit addresses. |
-| Amiga hardware | A first part of an ECS machine, PAL or NTSC after the screen in front: the beam position, the chip identities and the time of day counters of both CIAs, vertical blank servers called once a frame, and a copper that can take the display over, showing the background colour and low resolution bitplanes. No CIA timers, other interrupts or other DMA yet. SysInfo 4.4 runs on it, its speed test included. See [The Amiga hardware](Amiga-Hardware). |
+| Amiga hardware | A first part of an ECS machine, PAL or NTSC after the screen in front: the beam position, the chip identities and the time of day counters of both CIAs, vertical blank servers called once a frame, CIA timers, CIA-B's level 6 interrupt for the program that enables it, the blitter's area mode, Paula's four channels driven through the registers, and a copper that can take the display over, showing the background colour and low and high resolution bitplanes, scrolled and in overscan. No sprites, other interrupts or other DMA yet. SysInfo 4.4 runs on it, its speed test included, and so do cracktros such as Fairlight's, which want a PAL machine: pick a `PAL:` mode in ScreenMode first. See [The Amiga hardware](Amiga-Hardware). |
 | Processor exceptions | A program's own trap handler, `tc_TrapCode`, gets them and returns with `RTE`. See [The Amiga hardware](Amiga-Hardware-Exceptions). |
 | Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap, version and cybergraphics (version 41), plus timer.device, input.device, console.device, audio.device and scsi.device. |
 | Input handlers | Programs and commodities see, change and swallow key and mouse events through input.device, so commodity hotkeys work. Key repeat is not made yet. |
-| Sound | audio.device with four Paula-style channels, played through Intel HD Audio. |
+| Sound | audio.device with four Paula-style channels, and Paula's registers driven by a program, played through Intel HD Audio. |
 | Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |
 | Multitasking | Preemptive, with 4 ms time slices. As many tasks and DOS processes as memory allows. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. |
 | Multiple cores | Tasks run side by side, one on each core. `Forbid`, `Disable` and the AmigaOS locks still exclude other tasks, and cores with nothing to run sleep. See [Multiple cores](Multiple-Cores). |
@@ -103,8 +103,8 @@ variables, scripts, history, scrollback and several windows.
   Hombre itself stays an x86-64 operating system.
 - **MorphOS interfaces.** Compatibility with the MorphOS programming
   interfaces is a goal next to AmigaOS compatibility.
-- **More of the Amiga hardware.** Planned: the rest of the custom chips,
-  the CIA timers and expansion boards emulated, so more programs that use
+- **More of the Amiga hardware.** Planned: the rest of the custom chips
+  and expansion boards emulated, so more programs that use
   the hardware directly run too. [The Amiga hardware](Amiga-Hardware#what-is-not-modelled-yet)
   lists what is missing today.
 - **Real machines.** Booting on real x86-64 PCs is a goal. The drivers
