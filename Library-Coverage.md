@@ -4,7 +4,9 @@ How much of each AmigaOS 3.9 library Hombre implements, counted function
 by function. The baseline is AmigaOS 3.9: its libraries at the versions it
 shipped, with the functions its developer kit lists.
 
-The figures are for commit `057625a` of 30 November 2026.
+The figures are for commit `057625a` of 30 November 2026, except those of
+exec.library, which were counted again at commit `45a80e0` of 2 December
+2026.
 
 ## Summary
 
@@ -17,13 +19,13 @@ Hombre implements these Kickstart ROM libraries natively, in C++:
 | utility.library | 33 | 38 | 87% |
 | dos.library | 130 | 154 | 84% |
 | intuition.library | 90 | 123 | 73% |
-| exec.library | 80 | 125 | 64% |
+| exec.library | 93 | 125 | 74% |
 | graphics.library | 102 | 162 | 63% |
 | icon.library | 9 | 21 | 43% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **491** | **713** | **69%** |
+| **All eleven** | **504** | **713** | **71%** |
 
 Two more Kickstart ROM libraries have no native version yet:
 
@@ -32,8 +34,8 @@ Two more Kickstart ROM libraries have no native version yet:
 | mathffp.library | 0 | 12 | 0% |
 | mathieeesingbas.library | 0 | 12 | 0% |
 
-With them, Hombre implements 491 of the 737 functions of the ROM
-libraries, **67%**.
+With them, Hombre implements 504 of the 737 functions of the ROM
+libraries, **68%**.
 
 A call to a function Hombre does not have stops the program and names the
 call in the log. See [Compatibility and status](Compatibility-and-Status).
@@ -116,13 +118,10 @@ ScreenPosition, LendMenus, TimedDisplayAlert, HelpControl. Present but not
 counted: DisplayBeep, SetWindowPointerA and SetPrefs.
 
 **exec.library:** Supervisor, InitCode, FindResident, Debug, SetSR,
-SuperState, UserState, SetIntVector, AddIntServer, RemIntServer, Cause,
-Allocate, Deallocate, AllocAbs, SetExcept, AllocTrap, FreeTrap,
-RemLibrary, GetCC, Procure, Vacate, SumKickData, AddMemList, CreatePool,
-DeletePool, AllocPooled, FreePooled, ColdReboot, StackSwap, CachePreDMA,
-CachePostDMA, AddMemHandler, RemMemHandler, ObtainQuickVector, NewMinList
-and the ten AVL tree functions of version 45 (AVL_AddNode to
-AVL_FindLastNode).
+SuperState, UserState, SetIntVector, Cause, SetExcept, RemLibrary, Procure,
+Vacate, SumKickData, AddMemList, ColdReboot, StackSwap, CachePreDMA,
+CachePostDMA, AddMemHandler, RemMemHandler, ObtainQuickVector and the ten
+AVL tree functions of version 45 (AVL_AddNode to AVL_FindLastNode).
 
 **graphics.library:** ClearEOL, AddBob, AddVSprite, DoCollision,
 DrawGList, InitGels, InitMasks, RemIBob, RemVSprite, SetCollision,
@@ -200,7 +199,7 @@ out a rarer one counts. There are four:
 - `SetDefaultPubScreen` keeps the Workbench as the default public screen,
   the only public screen Hombre has.
 
-Without them, the eleven native libraries come to 487 of 713, 68%.
+Without them, the eleven native libraries come to 500 of 713, 70%.
 
 **Limits.** A function counted as implemented may still differ from
 AmigaOS in details, tags or error cases that no program has needed yet.
