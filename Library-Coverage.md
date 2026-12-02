@@ -18,8 +18,8 @@ Hombre implements these Kickstart ROM libraries natively, in C++:
 | keymap.library | 4 | 4 | 100% |
 | utility.library | 33 | 38 | 87% |
 | dos.library | 130 | 154 | 84% |
-| intuition.library | 90 | 123 | 73% |
 | exec.library | 94 | 125 | 75% |
+| intuition.library | 90 | 123 | 73% |
 | graphics.library | 102 | 162 | 63% |
 | icon.library | 9 | 21 | 43% |
 | workbench.library | 6 | 14 | 43% |
