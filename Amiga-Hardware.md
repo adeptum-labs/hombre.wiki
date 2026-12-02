@@ -27,14 +27,14 @@ machine runs at:
 | [Address map and accesses](Amiga-Hardware-Address-Map) | Where the hardware lies, the path of an access, several cores and what reads as zero. |
 | [Video standard and beam](Amiga-Hardware-Video) | PAL or NTSC, after the screen in front, and how the standard changes: the beam position, the frames and lines counted and the E clock. |
 | [The custom chip registers](Amiga-Hardware-Custom-Chips) | Every register and what it does: the beam position, the chip identities, idle inputs, and the DMA, interrupt and audio control bits as stored values. |
-| [The copper](Amiga-Hardware-Copper) | Runs a program's copper list once a frame. Its background colours, the chip set's display, show while the program has the display. |
+| [The copper](Amiga-Hardware-Copper) | Runs a program's copper list once a frame. Its background colours and low resolution bitplanes, the chip set's display, show while the program has the display. |
 | [The CIAs](Amiga-Hardware-CIA), CIA-A and CIA-B | Address decoding and the registers: time of day counters that count frames and lines, port A inputs with the left mouse button, an interrupt mask. The other registers keep what is written. |
 | [The Paula mixer](Amiga-Hardware-Paula) | Paula's sound: a four-voice mixer behind audio.device, not driven by the registers. |
 | [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | exec calls the servers of the VERTB chain once a frame, at its start. |
 | [Processor exceptions](Amiga-Hardware-Exceptions) | Delivered to the task's `tc_TrapCode` and ended with `RTE`. |
 
 Nothing in the model raises an interrupt or counts a timer yet, and the
-copper is the only DMA.
+copper and the bitplanes are the only DMA.
 [What is not modelled yet](#what-is-not-modelled-yet) lists the rest.
 
 ## What is not modelled yet
@@ -43,20 +43,20 @@ copper is the only DMA.
   count. CRA and CRB start nothing.
 - **Interrupts.** Neither the custom chips nor the CIAs raise any. INTENA,
   INTREQ and the CIA interrupt masks keep their bits and nothing else: the
-  hardware never sets an INTREQ bit or an ICR bit, and the alarm is never
-  compared. exec calls the
+  hardware sets no INTREQ bit but VERTB, which only shows in INTREQR, and
+  no ICR bit, and the alarm is never compared. exec calls the
   [vertical blank servers](Amiga-Hardware-Vertical-Blank) once a frame by
   itself; the other server chains and the interrupt handlers are never
   called.
-- **DMA.** No bitplanes, blitter, sprites, disk or audio DMA; the
-  [copper](Amiga-Hardware-Copper) shows the background colour alone. DMACON
-  keeps its bits. The registers that would drive the others, from the
-  blitter's to the bitplane pointers and the Paula audio registers, read 0
-  and ignore writes. The screen is drawn by graphics.library and Intuition,
+- **DMA.** No blitter, sprite, disk or audio DMA, and the
+  [copper's](Amiga-Hardware-Copper) display shows low resolution bitplanes
+  only. DMACON keeps its bits. The registers that would drive the others,
+  from the blitter's to the Paula audio registers, read 0 and ignore
+  writes. The screen is drawn by graphics.library and Intuition,
   not from chip registers. Copper interrupts and copper-driven blits are
   not made.
-- **Serial port, pot ports and keyboard.** SERDATR and POTGOR report idle
-  inputs. Nothing is sent or received through SERDAT or CIA-A's SDR.
+- **Serial port, pot ports and keyboard.** SERDATR reports an idle port
+  and POTGOR only the right mouse button. Nothing is sent or received through SERDAT or CIA-A's SDR.
 - **The clock chip.** The battery-backed clock at `$DC0000` reads 0.
   Programs that go through battclock.resource, as they do on Kickstart 2.0
   and later, find a clock there; only those that read the chip directly
@@ -99,6 +99,7 @@ copper is the only DMA.
 | `common/hardware/video_timing.cpp` | The standard the machine runs at, its epochs, and the beam, counts and E clock read from them. |
 | `common/hardware/custom_chips.cpp` | The custom chip registers. |
 | `common/hardware/copper.cpp` | The copper, run a frame at a time, and the lines of the display window. |
+| `common/hardware/bitplanes.cpp` | The bitplane fetch of a line and its pixels. |
 | `common/hardware/cia.cpp` | One 8520: time of day, port A, the interrupt mask. |
 | `common/hardware/amiga_hardware.cpp` | The address decoding and the split into words and bytes. |
 | `common/hardware/rom_image.cpp` | The ROM header and exec's ID string at `$F80000`. |
@@ -107,7 +108,7 @@ copper is the only DMA.
 | `common/m68k_jit.cpp` | The access routines and the hook, the exception exits and `RTE`. |
 | `common/libs/exec.cpp` | The chip memory regions, the delivery to `tc_TrapCode`, ExecBase's rates and the vertical blank servers. |
 | `common/libs/intuition.cpp` | Picks the standard after the front screen's mode. |
-| `kernel/m68k_run.cpp` | Connects the model to the translator and the clock; runs the copper and sets the mouse button from the tick. |
+| `kernel/m68k_run.cpp` | Connects the model to the translator and the clock; runs the copper, follows BEAMCON0's standard and sets the mouse buttons from the tick. |
 | `kernel/amiga_display.hpp` | Draws the chip set's display in place of the front screen. |
 
 The tests are `tests/test_chipset.cpp`, `tests/test_video_timing.cpp`,

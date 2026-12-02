@@ -30,6 +30,10 @@ SysInfo's speed test counts frames this way, while it holds Forbid.
 `WaitTOF` waits for the start of the next frame, and `VBeamPos` gives the
 line the beam is on.
 
+A program that polls the chips instead sees INTREQR's VERTB bit set from
+the start of each frame until it clears the bit with INTREQ. No interrupt
+comes of it.
+
 ## See also
 
 - [Video standard and beam](Amiga-Hardware-Video) for the frames of each

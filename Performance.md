@@ -50,5 +50,6 @@ the translated code on a modern host.
 SysInfo's test measures the processor and memory. It does not measure the
 blitter, the copper or Paula. The blitter and Paula's registers are not
 modelled yet; the [copper](Amiga-Hardware-Copper) runs a program's list
-once a frame and shows the background colour alone. See
+once a frame and shows the background colour and low resolution
+bitplanes. See
 [The Amiga hardware](Amiga-Hardware).

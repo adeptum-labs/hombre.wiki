@@ -36,6 +36,10 @@ opens in front, comes to the front or the front one closes.
 | The default monitor (`$00000`) | Keeps the standard it has |
 | HOMBRE, a graphics card's | Keeps the standard it has |
 
+While a program shows a copper list of its own, BEAMCON0's PAL bit picks
+the standard instead, and the screen's comes back with the display; see
+[the copper](Amiga-Hardware-Copper).
+
 The default monitor is the machine's own, and a screen keeps the monitor it
 was opened with:
 

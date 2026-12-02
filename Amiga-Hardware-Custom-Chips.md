@@ -13,21 +13,25 @@ The addresses are those of the registers in the first `$200` bytes from
 | `$DFF004` | VPOSR | read | `$8000` (long frame), the Agnus identity in bits 8 to 14, and bit 8 of the line in bit 0. A PAL machine reads `$A000` on lines 0 to 255 and `$A001` on lines 256 to 312; an NTSC one `$B000` and `$B001` up to line 262. |
 | `$DFF006` | VHPOSR | read | Bits 0 to 7 of the line in the high byte, the horizontal position in the low byte. |
 | `$DFF010` | ADKCONR | read | The bits ADKCON set, bits 0 to 14. |
-| `$DFF016` | POTGOR | read | Always `$FF00`: inputs nothing drives. |
+| `$DFF016` | POTGOR | read | `$FF00`, with bit 10 clear while the right mouse button is down. |
 | `$DFF018` | SERDATR | read | Always `$3800`: an idle serial port. |
 | `$DFF01C` | INTENAR | read | The bits INTENA set, bits 0 to 14. |
-| `$DFF01E` | INTREQR | read | The bits INTREQ set, bits 0 to 14. |
+| `$DFF01E` | INTREQR | read | The bits INTREQ set, bits 0 to 14, and bit 5, VERTB, from the start of each frame until INTREQ clears it. |
 | `$DFF07C` | DENISEID | read | Always `$00FC`. |
 | `$DFF02E` | COPCON | write | Kept; bit 1, CDANG, lets the copper write the registers below `$080`. |
 | `$DFF080` to `$DFF086` | COP1LC, COP2LC | write | Kept, a high and a low word each. |
 | `$DFF088`, `$DFF08A` | COPJMP1, COPJMP2 | strobe | A jump when the copper writes them; see [the copper](Amiga-Hardware-Copper). |
 | `$DFF08E`, `$DFF090` | DIWSTRT, DIWSTOP | write | Kept. |
+| `$DFF092`, `$DFF094` | DDFSTRT, DDFSTOP | write | Kept, bits 2 to 7. |
 | `$DFF096` | DMACON | write | Bit 15 set: bits 0 to 10 of the value are set. Bit 15 clear: they are cleared. |
 | `$DFF09A` | INTENA | write | The same, for bits 0 to 14. |
 | `$DFF09C` | INTREQ | write | The same, for bits 0 to 14. |
 | `$DFF09E` | ADKCON | write | The same, for bits 0 to 14. |
-| `$DFF100` | BPLCON0 | write | Kept. |
+| `$DFF0E0` to `$DFF0F6` | BPL1PT to BPL6PT | write | Kept, a high and a low word each; the bitplane DMA moves them on. |
+| `$DFF100` to `$DFF104` | BPLCON0 to BPLCON2 | write | Kept. |
+| `$DFF108`, `$DFF10A` | BPL1MOD, BPL2MOD | write | Kept, even. |
 | `$DFF180` to `$DFF1BE` | COLOR00 to COLOR31 | write | Kept, 12 bits each. |
+| `$DFF1DC` | BEAMCON0 | write | Kept; bit 5, PAL, picks the standard while a program has the display. |
 
 - **Reads of 0.** All other registers read as 0 and ignore writes. A read
   register that is written, and a write register that is read, behave like
@@ -35,9 +39,10 @@ The addresses are those of the registers in the first `$200` bytes from
   chips.
 - **The four control registers** only keep their bits. A set followed by a
   clear reads back as it was, which is what programs that save and restore
-  them need. Of the DMA bits only DMAEN and COPEN act, on the copper.
-  Setting an interrupt bit raises no interrupt, and the hardware never sets
-  an INTREQ bit itself.
+  them need. Of the DMA bits only DMAEN, COPEN and BPLEN act, on the
+  copper and the bitplanes. Setting an interrupt bit raises no interrupt;
+  the only bit the hardware sets itself is VERTB, for programs that poll
+  it.
 - **At boot** the model starts with every register at 0. graphics.library
   then points COP1LC at its own copper list, `gb_copinit`, and sets DMAEN,
   BPLEN, COPEN, BLTEN and SPREN, as on an Amiga at the Workbench.
