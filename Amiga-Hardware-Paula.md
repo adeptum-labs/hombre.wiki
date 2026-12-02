@@ -19,11 +19,11 @@ channels.
   changes them at once, or at the end of the cycle with `ADIOF_SYNCCYCLE`.
   The period is at least 124 and the volume at most 64.
 - **Rate.** A voice moves colour clock / (period × 48 000) bytes of its
-  buffer for each output frame, with the colour clock of the standard the
-  machine runs at when the voice takes its period, kept as a 16.16 fixed-point step. Each frame takes
-  the byte the voice is on; there is no interpolation. What is left over at
-  the end of a buffer carries into the next one, so repeats and queued
-  buffers join without a click.
+  buffer for each output frame, kept as a 16.16 fixed-point step. The
+  colour clock is that of the standard the machine runs at when the voice
+  takes its period. Each frame takes the byte the voice is on; there is no
+  interpolation. What is left over at the end of a buffer carries into the
+  next one, so repeats and queued buffers join without a click.
 - **Mixing.** Each sample is multiplied by its volume. Voices 0 and 3 add up
   on the left, 1 and 2 on the right. Each sum is doubled and clamped to 16
   bits.
@@ -31,16 +31,13 @@ channels.
   event, and audio.device turns the events into replies to the waiting
   requests. `CMD_STOP` pauses voices, `CMD_START` resumes them, and
   `ADCMD_FINISH` ends a buffer at once or at the end of its cycle.
-
-The output is 48 000 stereo frames a second, rendered 32 frames at a time
-as the HD Audio controller asks for them. Without a sound card audio.device
-still renders in real time and drops the frames, so programs that wait for
-a sound to end go on. The sample bytes are read from guest memory as they
-play.
+- **Output.** 48 000 stereo frames a second, rendered 32 frames at a time
+  as the HD Audio controller asks for them. Without a sound card
+  audio.device still renders in real time and drops the frames, so
+  programs that wait for a sound to end go on.
+- **Samples.** The sample bytes are read from guest memory as they play.
 
 ## See also
 
-- [Video standard and beam](Amiga-Hardware-Video) for the colour clock the periods
-  count.
-- [The Amiga hardware](Amiga-Hardware) for the parts, what is not
-  modelled yet and the source files.
+- [Video standard and beam](Amiga-Hardware-Video) for the colour clock the
+  periods count.

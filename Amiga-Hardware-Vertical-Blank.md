@@ -9,9 +9,10 @@ the VERTB chain is ever called: nothing raises the others.
 
 - **Once a frame.** A task of exec's, "vertical blank", waits for the start
   of each frame of the standard the machine runs at and calls every server
-  of the chain in turn, with A1 its `is_Data`, A5 its `is_Code`, A0 `$DFF000`
-  and A6 ExecBase, on a stack of its own. The task starts with the first
-  VERTB server, and sleeps while the chain is empty.
+  of the chain in turn, on a stack of its own. The task starts with the
+  first VERTB server, and sleeps while the chain is empty.
+- **Registers.** A server is called with A0 `$DFF000`, A1 its `is_Data`,
+  A5 its `is_Code` and A6 ExecBase.
 - **As with interrupts off.** The chain runs under Disable, so no other task
   runs meanwhile, on any core. A task that holds Disable keeps it out, as it
   keeps out a real interrupt.
@@ -31,8 +32,7 @@ line the beam is on.
 
 ## See also
 
-- [Video standard and beam](Amiga-Hardware-Video) for the frames of each standard.
+- [Video standard and beam](Amiga-Hardware-Video) for the frames of each
+  standard.
 - [Multiple cores](Multiple-Cores#forbid-and-disable) for Forbid and
   Disable on several cores.
-- [The Amiga hardware](Amiga-Hardware) for the parts, what is not
-  modelled yet and the source files.

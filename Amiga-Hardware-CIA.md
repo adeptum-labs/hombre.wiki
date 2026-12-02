@@ -11,7 +11,10 @@ have the same model; the board gives each its rate and its inputs.
 | Base address | `$BFE001`, odd bytes | `$BFD000`, even bytes |
 | Register spacing | `$100` | `$100` |
 | Time of day counts | once a frame: 49.92 (PAL) or 59.83 (NTSC) a second | once a line: 15 625 (PAL) or 15 734 (NTSC) a second |
+| Time of day wraps after, PAL | 3 days, 21 hours and 21 minutes | 17 minutes and 54 seconds |
+| Time of day wraps after, NTSC | 3 days, 5 hours and 54 minutes | 17 minutes and 46 seconds |
 | Port A inputs pulled high | bits 2 to 7 | bits 0 to 5 |
+| Port A bits that read back what was written | bits 0 and 1 | bits 6 and 7 |
 
 ## Address decoding
 
@@ -31,23 +34,24 @@ register and its low byte CIA-A's.
 
 ## The registers
 
+Every register starts at 0 at boot. "Kept" means that the register reads
+back what was written and does nothing else.
+
 | Register | CIA-A | CIA-B | Behaviour |
 |---|---|---|---|
-| 0, PRA | `$BFE001` | `$BFD000` | Port A. The input bits read high, the others read back what was written. |
-| 1, PRB | `$BFE101` | `$BFD100` | Reads back what was written. |
-| 2, DDRA | `$BFE201` | `$BFD200` | Reads back what was written. Does not change which bits of PRA are inputs. |
-| 3, DDRB | `$BFE301` | `$BFD300` | Reads back what was written. |
-| 4 to 7, TALO to TBHI | `$BFE401`–`$BFE701` | `$BFD400`–`$BFD700` | Read back what was written. The timers do not count. |
-| 8, TODLO | `$BFE801` | `$BFD800` | Time of day, bits 0 to 7. |
+| 0, PRA | `$BFE001` | `$BFD000` | [Port A](#port-a). The input bits read high, the others are kept. |
+| 1, PRB | `$BFE101` | `$BFD100` | Kept. |
+| 2, DDRA | `$BFE201` | `$BFD200` | Kept. Does not change which bits of PRA are inputs. |
+| 3, DDRB | `$BFE301` | `$BFD300` | Kept. |
+| 4 to 7, TALO to TBHI | `$BFE401`–`$BFE701` | `$BFD400`–`$BFD700` | Kept. The timers do not count. |
+| 8, TODLO | `$BFE801` | `$BFD800` | [Time of day](#the-time-of-day-counter), bits 0 to 7. |
 | 9, TODMID | `$BFE901` | `$BFD900` | Time of day, bits 8 to 15. |
 | 10, TODHI | `$BFEA01` | `$BFDA00` | Time of day, bits 16 to 23. |
-| 11 | `$BFEB01` | `$BFDB00` | Reads back what was written. |
-| 12, SDR | `$BFEC01` | `$BFDC00` | Reads back what was written. |
-| 13, ICR | `$BFED01` | `$BFDD00` | Reads 0. A write sets or clears bits of the interrupt mask. |
-| 14, CRA | `$BFEE01` | `$BFDE00` | Reads back what was written. |
-| 15, CRB | `$BFEF01` | `$BFDF00` | Reads back what was written. Bit 7 sends time of day writes to the alarm. |
-
-Every register starts at 0 at boot.
+| 11 | `$BFEB01` | `$BFDB00` | Kept. |
+| 12, SDR | `$BFEC01` | `$BFDC00` | Kept. |
+| 13, ICR | `$BFED01` | `$BFDD00` | Reads 0. A write sets or clears bits of the [interrupt mask](#the-interrupt-mask). |
+| 14, CRA | `$BFEE01` | `$BFDE00` | Kept. |
+| 15, CRB | `$BFEF01` | `$BFDF00` | Kept. Bit 7 sends time of day writes to the alarm. |
 
 ## The time of day counter
 
@@ -56,40 +60,33 @@ Every register starts at 0 at boot.
 The counter is 24 bits wide and, like the beam, is worked out when it is
 read: the frames (CIA-A) or lines (CIA-B) the video timing has counted
 since boot, plus an offset that a write sets. A change of standard changes
-the rate, never the count. On a PAL machine CIA-A wraps after 3 days, 21
-hours and 21 minutes and CIA-B after 17 minutes and 54 seconds; on an NTSC
-one after 3 days, 5 hours and 54 minutes and after 17 minutes and 46
-seconds. After a wrap each counts on from 0.
+the rate, never the count. After a wrap each counter counts on from 0.
 
 ![The latch, the stop and the restart](images/hardware-tod-latch.svg)
 
 Reading and writing work in a set order:
 
-- **The latch.** A read of TODHI takes the whole 24-bit value. Until TODLO
-  is read, TODHI, TODMID and TODLO all report that value, while the counter
-  runs on. The read of TODLO releases the latch, and later reads are live
-  again. A read of TODMID or TODLO without a read of TODHI first is live.
-- **Stop.** A write of TODHI replaces the high byte and stops the counter
-  at the value it then has.
-- **While stopped.** A write of TODMID replaces the middle byte, and the
-  counter stays stopped.
-- **Restart.** A write of TODLO replaces the low byte and starts the
-  counter again from the resulting value.
-- **While running.** A write of TODMID or TODLO replaces that byte, and the
-  counter goes on from the new value without stopping.
-- **The alarm.** While bit 7 of CRB is set, the three time of day writes go
-  to the alarm instead and the counter is left alone. The alarm is kept but
-  never compared, so it raises nothing.
+| Access | While | What happens |
+|---|---|---|
+| Read TODHI | | **The latch.** Takes the whole 24-bit value. Until TODLO is read, TODHI, TODMID and TODLO all report that value, while the counter runs on. |
+| Read TODLO | latched | Releases the latch; later reads are live again. |
+| Read TODMID or TODLO | not latched | Live: a read without a read of TODHI first is not latched. |
+| Write TODHI | | **Stop.** Replaces the high byte and stops the counter at the value it then has. |
+| Write TODMID | stopped | Replaces the middle byte; the counter stays stopped. |
+| Write TODLO | stopped | **Restart.** Replaces the low byte and starts the counter again from the resulting value. |
+| Write TODMID or TODLO | running | Replaces that byte; the counter goes on from the new value without stopping. |
+| Write any of the three | bit 7 of CRB set | **The alarm.** The write goes to the alarm instead and the counter is left alone. The alarm is kept but never compared, so it raises nothing. |
 
 ## Port A
 
-PRA reads its input bits as high, the idle level of inputs nothing drives:
-bits 2 to 7 on CIA-A and bits 0 to 5 on CIA-B. CIA-A's bit 6 is low while
-the left mouse button is held: the boot processor's tick sets it from the
-newest mouse report, USB or PS/2, so a program that polls `$BFE001` under
-`Forbid()` sees the click. The other bits, 0 and 1 on
-CIA-A and 6 and 7 on CIA-B, read back what was last written; nothing acts
-on them. Which bits are inputs is fixed by the board, not by DDRA.
+PRA reads its input bits as high, the idle level of inputs nothing drives.
+Which bits are inputs is fixed by the board, as the table at the top
+shows, not by DDRA. Nothing acts on the bits that read back what was last
+written.
+
+CIA-A's bit 6 is low while the left mouse button is held. The boot
+processor's tick sets it from the newest mouse report, USB or PS/2, so a
+program that polls `$BFE001` under `Forbid()` sees the click.
 
 ## The interrupt mask
 
@@ -99,8 +96,7 @@ event is ever pending, and ICR reads as 0.
 
 ## See also
 
-- [Video standard and beam](Amiga-Hardware-Video) for the frames and lines the time
-  of day counters count.
-- [Address map and accesses](Amiga-Hardware-Address-Map) for the CIAs' place in the range.
-- [The Amiga hardware](Amiga-Hardware) for the parts, what is not
-  modelled yet and the source files.
+- [Video standard and beam](Amiga-Hardware-Video) for the frames and lines
+  the time of day counters count.
+- [Address map and accesses](Amiga-Hardware-Address-Map) for the CIAs'
+  place in the range.

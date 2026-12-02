@@ -15,13 +15,14 @@ standard follows the screen in front. The numbers are in
 | Colour clocks a line | 227 | 228 and 227 by turns |
 | Lines a frame | 313 | 263 |
 | Length of a line | 64.00 µs | 63.56 µs on average |
-| Length of a frame | 20 031.6 µs, 49.92 a second | 16 715.4 µs, 59.83 a second |
+| Length of a frame | 20 031.9 µs, 49.92 a second | 16 715.1 µs on average, 59.83 a second |
 | Lines a second | 15 625 | 15 734 |
 | E clock | 709 379 Hz | 715 909 Hz |
 | Agnus identity (VPOSR bits 8 to 14) | `$20` | `$30` |
 | Denise identity (DENISEID) | `$FC` | `$FC` |
 
-Every frame is a long one, as in a display that is not laced.
+Every frame is a long one, as in a display that is not laced: there are no
+short frames, and every frame reports the long frame bit.
 
 ## Which standard
 
@@ -35,12 +36,15 @@ opens in front, comes to the front or the front one closes.
 | The default monitor (`$00000`) | Keeps the standard it has |
 | HOMBRE, a graphics card's | Keeps the standard it has |
 
-The default monitor is the machine's own. Hombre starts as an NTSC machine,
-so the Workbench opens there with 200 or 400 lines until ScreenMode picks a
-PAL mode. While the machine is a PAL one, a screen that names no monitor or
-the default one, such as SysInfo's, is a PAL screen with 256 or 512 lines,
-and the default monitor's modes are listed with those sizes and with names
-such as `PAL:High Res`. A screen keeps the monitor it was opened with.
+The default monitor is the machine's own, and a screen keeps the monitor it
+was opened with:
+
+- **At boot** Hombre is an NTSC machine, so the Workbench opens there with
+  200 or 400 lines until ScreenMode picks a PAL mode.
+- **While the machine is a PAL one**, a screen that names no monitor or the
+  default one, such as SysInfo's, is a PAL screen with 256 or 512 lines.
+  The default monitor's modes are listed with those sizes and with names
+  such as `PAL:High Res`.
 
 What a program reads to tell the machine follows the standard:
 
@@ -56,9 +60,8 @@ What a program reads to tell the machine follows the standard:
 
 A MonitorInfo gives the numbers `graphics/monitor.h` documents for the
 standard monitors, 262 or 312 lines of 226 colour clocks, rather than the
-beam's own 263 or 313 lines of 227.
-
-`AttnFlags` stays 0, a plain 68000, whatever the standard.
+beam's own 263 or 313 lines of 227. `AttnFlags` stays 0, a plain 68000,
+whatever the standard.
 
 ## Changing without a jump
 
@@ -81,11 +84,12 @@ frames = the epoch's frames + lines / lines a frame
 E      = the epoch's E ticks + clocks / 5
 ```
 
-A change of standard starts a new epoch at that moment, with a new frame.
-The counts of the old epoch at that moment are the new epoch's start, so
-the CIA time of day counters, the frame count and the E clock go on from
-where they were at the new rate: none jumps and none goes back. The beam
-goes back to line 0, as a frame begins.
+A change of standard starts a new epoch at that moment, with a new frame:
+
+- The counts of the old epoch at that moment are the new epoch's start. The
+  CIA time of day counters, the frame count and the E clock go on from
+  where they were at the new rate: none jumps and none goes back.
+- The beam goes back to line 0, as a frame begins.
 
 The epoch is read from any core without a lock. A sequence count, odd
 while the epoch changes, tells a reader that it read half of a change; it
@@ -105,12 +109,9 @@ The clock counts whole microseconds, so the horizontal position moves in
 steps of 3 or 4 colour clocks. A program that waits for one exact position,
 rather than for a position at or past it, may miss it.
 
-Every frame reports the long frame bit; there are no short frames.
-
 ## See also
 
-- [The CIAs](Amiga-Hardware-CIA#the-time-of-day-counter) for the time of day
-  counters that count the frames and lines.
-- [Vertical blank servers](Amiga-Hardware-Vertical-Blank) for what runs once a frame.
-- [The Amiga hardware](Amiga-Hardware) for the parts, what is not
-  modelled yet and the source files.
+- [The CIAs](Amiga-Hardware-CIA#the-time-of-day-counter) for the time of
+  day counters that count the frames and lines.
+- [Vertical blank servers](Amiga-Hardware-Vertical-Blank) for what runs
+  once a frame.

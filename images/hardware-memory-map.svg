@@ -103,8 +103,8 @@
   <rect x="472" y="376" width="336" height="76" rx="10" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="486" y="399" class="ghost">Reads zero</text>
   <text x="794" y="399" class="monos" text-anchor="end">$E00000</text>
-  <text x="486" y="420" class="small">No ROM, no expansion boards,</text>
-  <text x="486" y="438" class="small">no clock chip.</text>
+  <text x="486" y="420" class="small">A ROM header at $F80000; no</text>
+  <text x="486" y="438" class="small">expansion boards, no clock chip.</text>
   <line x1="412" y1="311" x2="440" y2="311" stroke="#9A3330" stroke-width="1.5"/>
   <line x1="440" y1="162" x2="440" y2="414" stroke="#9A3330" stroke-width="1.5"/>
   <line x1="440" y1="162" x2="466" y2="162" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
@@ -114,6 +114,6 @@
   <text x="472" y="476" class="small">An access that starts in this range goes to the model.</text>
   <rect x="32" y="506" width="776" height="72" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
   <text x="46" y="530" class="small">exec builds chip memory as two regions around the hardware, so AllocMem never returns an address</text>
-  <text x="46" y="548" class="small">in it. Of the 64 MiB of chip memory, about 58 MiB can be allocated. Addresses are 32 bits wide: the</text>
+  <text x="46" y="548" class="small">in it. All of the 64 MiB of chip memory can be allocated. Addresses are 32 bits wide: the</text>
   <text x="46" y="566" class="small">hardware is not repeated higher up, and $FFBFE001 is not a CIA.</text>
 </svg>

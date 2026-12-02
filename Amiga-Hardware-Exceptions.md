@@ -9,7 +9,7 @@ Programs that probe the processor, as SysInfo does, install a trap handler
 in their task's `tc_TrapCode` and run an instruction that may fault. Hombre
 calls the handler as exec does on a 68000.
 
-These exceptions go to the handler:
+## Which exceptions
 
 | Vector | Cause | pc stacked |
 |---|---|---|
@@ -22,8 +22,10 @@ These exceptions go to the handler:
 | 32 to 47 | `TRAP #0` to `TRAP #15` | the next instruction |
 
 Bus errors and address errors never go to the handler: they stop the
-program. Line A opcodes are how 68000 code calls Hombre's libraries, so
-they do not reach it either.
+program. Nor do line A opcodes, which are how 68000 code calls Hombre's
+libraries.
+
+## Delivery
 
 When one of these exceptions happens, exec:
 
@@ -38,33 +40,42 @@ When one of these exceptions happens, exec:
    and continues at `tc_TrapCode`.
 
 A7 is not banked: there is no separate supervisor stack, and the frame lies
-on the task's own stack. The handler takes the vector number off with
-`ADDQ.L #4,SP` and returns with `RTE`. `RTE` pops SR and then the pc, adds
-6 to A7, and keeps the SR bits a 68000 has (`$A71F`). In user mode it is a
-privilege violation.
+on the task's own stack.
 
-A task added without a handler of its own is given exec's in `tc_TrapCode`,
-which ExecBase also holds in `TaskTrapCode`. A program's handler can pass an exception on
-by jumping there with the frame as it found it. exec's handler stops the
-program the way the exception would have without a handler. A task whose
-`tc_TrapCode` is still exec's, or is 0, gets no frame: it is stopped at
-once.
+## The handler
+
+- **Return.** The handler takes the vector number off with
+  `ADDQ.L #4,SP` and returns with `RTE`. `RTE` pops SR and then the pc,
+  adds 6 to A7, and keeps the SR bits a 68000 has (`$A71F`). In user mode
+  `RTE` is a privilege violation.
+- **exec's handler.** A task added without a handler of its own is given
+  exec's in `tc_TrapCode`, which ExecBase also holds in `TaskTrapCode`. It
+  stops the program the way the exception would have without a handler.
+- **Passing on.** A program's handler can pass an exception on by jumping
+  to exec's with the frame as it found it.
+- **No frame.** A task whose `tc_TrapCode` is still exec's, or is 0, gets
+  no frame: it is stopped at once.
+
+## Supervisor
 
 exec's `Supervisor` enters supervisor mode the same way, for the function
-at A5: it replaces the return address on A7 with a frame of the caller's
-SR and that address, sets S, clears T and continues at the function. The
-function ends with `RTE`, which returns to the caller with its SR as it
-was and A7 as after an `RTS`. The registers are the function's result;
-Forbid and Disable stay as they were. Called in user mode, USP holds A7 as
-the caller has it once the call is over; called in supervisor mode, USP is
-left alone. A frame that would go below the task's stack stops the program
-as a privilege violation, and a function at an odd address or outside
-memory stops it at the fetch, as on a 68000. An exception inside the
-function, such as `MOVEC` on a 68000, goes to `tc_TrapCode` as above.
+at A5:
+
+- **Entry.** It replaces the return address on A7 with a frame of the
+  caller's SR and that address, sets S, clears T and continues at the
+  function.
+- **Return.** The function ends with `RTE`, which returns to the caller
+  with its SR as it was and A7 as after an `RTS`. The registers are the
+  function's result; Forbid and Disable stay as they were.
+- **USP.** Called in user mode, USP holds A7 as the caller has it once the
+  call is over; called in supervisor mode, USP is left alone.
+- **Failures.** A frame that would go below the task's stack stops the
+  program as a privilege violation, and a function at an odd address or
+  outside memory stops it at the fetch, as on a 68000.
+- **Exceptions inside.** An exception inside the function, such as `MOVEC`
+  on a 68000, goes to `tc_TrapCode` as above.
 
 ## See also
 
 - [When something goes wrong](Kernel#when-something-goes-wrong) for what
   stops a program.
-- [The Amiga hardware](Amiga-Hardware) for the parts, what is not
-  modelled yet and the source files.

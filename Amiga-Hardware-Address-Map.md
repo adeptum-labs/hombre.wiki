@@ -7,33 +7,33 @@ an access reaches it, how several cores share it, and what reads as zero.
 
 ![The hardware in the address space](images/hardware-memory-map.svg)
 
-The 6 MiB from `$A00000` to `$FFFFFF` are the hardware's
-(`kHardwareStart` and `kHardwareEnd` in `common/hardware/address_map.hpp`).
-Inside the range:
+The 6 MiB from `$A00000` to `$FFFFFF` are the hardware's (`kHardwareStart`
+and `kHardwareEnd` in `common/hardware/address_map.hpp`):
 
 | Addresses | What answers |
 |---|---|
 | `$A00000`–`$BFFFFF` | The two CIAs, [decoded](Amiga-Hardware-CIA#address-decoding) from bits 13, 12, 11 to 8 and 0. |
 | `$C00000`–`$DFEFFF` | Nothing: reads are 0, writes are ignored. |
 | `$DFF000`–`$DFFFFF` | The custom chips. Only address bits 1 to 8 pick the register, so the 256 registers repeat every `$200`: `$DFF204` reads VPOSR too. |
-| `$E00000`–`$FFFFFF` | Nothing: reads are 0, writes are ignored. |
+| `$E00000`–`$F7FFFF` | Nothing: reads are 0, writes are ignored. |
+| `$F80000`–`$FFFFFF` | The [ROM header](Amiga-Hardware#what-is-not-modelled-yet) and exec's ID string; the rest is empty. Writes are ignored. |
 
-Hombre's guest memory is one block: 64 MiB of chip memory from address 0
-and up to 512 MiB of fast memory after it. The hardware range lies inside
-the chip area, and is not memory, so the area ends 6 MiB further up, at
-`$45FFFFF`, and fast memory starts at `$4600000`. exec builds chip memory
-as two regions, from `$10000` to `$9FFFFF` and from `$1000000` to
-`$45FFFFF`, and `AllocMem` never returns an address in between. All of the
-64 MiB can be allocated.
+Hombre's guest memory is one block: 64 MiB of chip memory from address 0,
+then up to 512 MiB of fast memory.
 
-Programs that walk ExecBase's memory list keep a table of the first 16 MiB.
-The second chip region lies above that, so it is left out of the list; it
-is still chip memory for `AllocMem`, `AvailMem` and `TypeOfMem`. A program
-that walks the list itself sees the chip memory below the hardware range,
-10 MiB, and the fast memory.
-
-Addresses are 32 bits wide. The range is not repeated higher up: `$FFBFE001`
-is not a CIA, and lies outside guest memory.
+- **The range is not memory.** It lies inside the chip area, so the area
+  ends 6 MiB further up, at `$45FFFFF`, and fast memory starts at
+  `$4600000`.
+- **Two chip regions.** exec builds chip memory from `$10000` to `$9FFFFF`
+  and from `$1000000` to `$45FFFFF`. `AllocMem` never returns an address in
+  between, and all of the 64 MiB can be allocated.
+- **ExecBase's memory list.** Programs that walk it keep a table of the
+  first 16 MiB. The second chip region lies above that, so it is left out
+  of the list; it is still chip memory for `AllocMem`, `AvailMem` and
+  `TypeOfMem`. A program that walks the list itself sees the chip memory
+  below the hardware range, 10 MiB, and the fast memory.
+- **32-bit addresses.** The range is not repeated higher up: `$FFBFE001` is
+  not a CIA, and lies outside guest memory.
 
 ## The path of an access
 
@@ -69,14 +69,17 @@ an access is cut to the width of the chip:
   DMACON.
 - **CIAs** work in bytes. A word is two bytes and a long four, each decoded
   on its own, which is how a word access can reach both chips.
-- **Every other address** reads as 0 and ignores the write.
+- **Every other address** ignores the write and reads as 0, or as the ROM
+  header from `$F80000`.
 
-`TAS`, `BCHG`, `BCLR` and `BSET` on a hardware address read the byte and
-then write it back changed. For memory the same instructions use one locked
-exchange; for the hardware they are two separate accesses.
+Two kinds of access differ from memory:
 
-Instruction fetches and Hombre's own native code do not take this path:
-they see the guest memory that lies under the range, which nothing uses.
+- **Read-modify-write.** `TAS`, `BCHG`, `BCLR` and `BSET` on a hardware
+  address read the byte and then write it back changed: two separate
+  accesses. For memory the same instructions use one locked exchange.
+- **Instruction fetches and Hombre's own native code** do not take this
+  path. They see the guest memory that lies under the range, which
+  nothing uses but the ROM header and ID string at `$F80000`.
 
 ## Several cores
 
@@ -84,42 +87,47 @@ Tasks run on all cores at once (see [Multiple cores](Multiple-Cores)), so
 two cores may read the hardware at the same moment. The model is built for
 that:
 
-- The hook is called from any core, without the library lock, and does not
-  stop the other cores.
-- Each access reads the clock and the [video timing](Amiga-Hardware-Video#changing-without-a-jump)
-  once. A long read at `$DFF004` gets VPOSR and VHPOSR from the same moment
-  and the same standard, so the line in the high word always matches the
-  position in the low word.
-- Every register is kept in its own atomic value, read and changed with
-  relaxed atomic operations. A set or clear of DMACON, INTENA, INTREQ,
-  ADKCON or a CIA's interrupt mask is a single atomic OR or AND, so bits
-  set by two cores at once are both kept.
-- The clock is the same on every core and never goes back, so a program
-  that polls the beam on one core and then on another never sees the time
-  run backwards.
+- **No lock.** The hook is called from any core, without the library lock,
+  and does not stop the other cores.
+- **One moment for each access.** An access reads the clock and the
+  [video timing](Amiga-Hardware-Video#changing-without-a-jump) once. A long
+  read at `$DFF004` gets VPOSR and VHPOSR from the same moment and the same
+  standard, so the line in the high word always matches the position in
+  the low word.
+- **Atomic registers.** Every register is kept in its own atomic value,
+  read and changed with relaxed atomic operations. A set or clear of
+  DMACON, INTENA, INTREQ, ADKCON or a CIA's interrupt mask is a single
+  atomic OR or AND, so bits set by two cores at once are both kept.
+- **One clock.** The clock is the same on every core and never goes back,
+  so a program that polls the beam on one core and then on another never
+  sees the time run backwards.
 
-Two things are shared that a program may expect to be its own. A CIA's time
-of day latch and its stopped value belong to the chip, so a read of TODHI on
-one core and of TODLO on another release each other's latch. And a write to
-the time of day counter changes several values one after the other, so two
-cores that write the counter at the same moment can leave a mix of both.
+Two things are shared that a program may expect to be its own:
+
+- A CIA's time of day latch and its stopped value belong to the chip, so a
+  read of TODHI on one core and of TODLO on another release each other's
+  latch.
+- A write to the time of day counter changes several values one after the
+  other, so two cores that write the counter at the same moment can leave
+  a mix of both.
 
 ## What reads as zero
 
 - Every address from `$C00000` to `$DFEFFF` and from `$E00000` to
-  `$FFFFFF`.
-- Every custom chip register not in the [table](Amiga-Hardware-Custom-Chips), including the write
-  registers.
+  `$F7FFFF`.
+- Every custom chip register the [table](Amiga-Hardware-Custom-Chips) does
+  not give as a read register: the unknown ones and the write registers.
 - A CIA byte that reaches neither chip.
 - A CIA's ICR.
 
-Writes to all of these are ignored, except that the CIA registers outside
-port A, the time of day counter and ICR keep what is written.
+Writes to all of these are ignored, except to the write registers of the
+table and to ICR, which act as the table and
+[the CIAs](Amiga-Hardware-CIA#the-interrupt-mask) say. The CIA registers
+outside port A, the time of day counter and ICR keep what is written and
+read it back.
 
 ## See also
 
-- [The custom chip registers](Amiga-Hardware-Custom-Chips) and [the CIAs](Amiga-Hardware-CIA) for what
-  answers in the range.
+- [The custom chip registers](Amiga-Hardware-Custom-Chips) and
+  [the CIAs](Amiga-Hardware-CIA) for what answers in the range.
 - [Multiple cores](Multiple-Cores) for how tasks share the cores.
-- [The Amiga hardware](Amiga-Hardware) for the parts, what is not
-  modelled yet and the source files.

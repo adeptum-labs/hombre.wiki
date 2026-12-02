@@ -4,8 +4,8 @@ The custom chip registers of [the Amiga hardware](Amiga-Hardware), each
 with what it does today.
 
 The addresses are those of the registers in the first `$200` bytes from
-`$DFF000`. A read register that is written, and a write register that is
-read, behave like an unknown register: the read is 0, the write is ignored.
+`$DFF000`. "Kept" means that the write is stored for the
+[copper](Amiga-Hardware-Copper) and the display to use.
 
 | Address | Register | Direction | Behaviour |
 |---|---|---|---|
@@ -29,25 +29,24 @@ read, behave like an unknown register: the read is 0, the write is ignored.
 | `$DFF100` | BPLCON0 | write | Kept. |
 | `$DFF180` to `$DFF1BE` | COLOR00 to COLOR31 | write | Kept, 12 bits each. |
 
-All other registers read as 0 and ignore writes. The write registers read
-as 0 too, as on the chips.
-
-The four control registers only keep their bits. A set followed by a clear
-reads back as it was, which is what programs that save and restore them
-need. Of the DMA bits only DMAEN and COPEN act, on the
-[copper](Amiga-Hardware-Copper); setting an interrupt bit raises no interrupt, and
-the hardware never sets an INTREQ bit itself.
-
-The model starts with every register at 0 when Hombre boots. graphics.library
-then points COP1LC at its own copper list, `gb_copinit`, and sets DMAEN,
-BPLEN, COPEN, BLTEN and SPREN, as on an Amiga at the Workbench. The
-registers are not reset between programs: bits one program leaves set in
-DMACON are still set for the next.
+- **Reads of 0.** All other registers read as 0 and ignore writes. A read
+  register that is written, and a write register that is read, behave like
+  such an unknown register: the write is ignored, the read is 0, as on the
+  chips.
+- **The four control registers** only keep their bits. A set followed by a
+  clear reads back as it was, which is what programs that save and restore
+  them need. Of the DMA bits only DMAEN and COPEN act, on the copper.
+  Setting an interrupt bit raises no interrupt, and the hardware never sets
+  an INTREQ bit itself.
+- **At boot** the model starts with every register at 0. graphics.library
+  then points COP1LC at its own copper list, `gb_copinit`, and sets DMAEN,
+  BPLEN, COPEN, BLTEN and SPREN, as on an Amiga at the Workbench.
+- **Between programs** the registers are not reset: bits one program leaves
+  set in DMACON are still set for the next.
 
 ## See also
 
-- [Address map and accesses](Amiga-Hardware-Address-Map#the-path-of-an-access) for how an
-  access is cut into words.
-- [The copper](Amiga-Hardware-Copper) for what COP1LC, COPCON and the colours drive.
-- [The Amiga hardware](Amiga-Hardware) for the parts, what is not
-  modelled yet and the source files.
+- [Address map and accesses](Amiga-Hardware-Address-Map#the-path-of-an-access)
+  for how an access is cut into words.
+- [The copper](Amiga-Hardware-Copper) for what COP1LC, COPCON and the
+  colours drive.
