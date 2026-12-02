@@ -5,7 +5,7 @@ by function. The baseline is AmigaOS 3.9: its libraries at the versions it
 shipped, with the functions its developer kit lists.
 
 The figures are for commit `057625a` of 30 November 2026, except those of
-exec.library, which were counted again at commit `45a80e0` of 2 December
+exec.library, which were counted again at commit `e9900c8` of 2 December
 2026.
 
 ## Summary
@@ -19,13 +19,13 @@ Hombre implements these Kickstart ROM libraries natively, in C++:
 | utility.library | 33 | 38 | 87% |
 | dos.library | 130 | 154 | 84% |
 | intuition.library | 90 | 123 | 73% |
-| exec.library | 93 | 125 | 74% |
+| exec.library | 94 | 125 | 75% |
 | graphics.library | 102 | 162 | 63% |
 | icon.library | 9 | 21 | 43% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **504** | **713** | **71%** |
+| **All eleven** | **505** | **713** | **71%** |
 
 Two more Kickstart ROM libraries have no native version yet:
 
@@ -34,8 +34,8 @@ Two more Kickstart ROM libraries have no native version yet:
 | mathffp.library | 0 | 12 | 0% |
 | mathieeesingbas.library | 0 | 12 | 0% |
 
-With them, Hombre implements 504 of the 737 functions of the ROM
-libraries, **68%**.
+With them, Hombre implements 505 of the 737 functions of the ROM
+libraries, **69%**.
 
 A call to a function Hombre does not have stops the program and names the
 call in the log. See [Compatibility and status](Compatibility-and-Status).
@@ -117,7 +117,7 @@ AllocScreenBuffer, FreeScreenBuffer, ChangeScreenBuffer, ScreenDepth,
 ScreenPosition, LendMenus, TimedDisplayAlert, HelpControl. Present but not
 counted: DisplayBeep, SetWindowPointerA and SetPrefs.
 
-**exec.library:** Supervisor, InitCode, FindResident, Debug, SetSR,
+**exec.library:** InitCode, FindResident, Debug, SetSR,
 SuperState, UserState, SetIntVector, Cause, SetExcept, RemLibrary, Procure,
 Vacate, SumKickData, AddMemList, ColdReboot, StackSwap, CachePreDMA,
 CachePostDMA, AddMemHandler, RemMemHandler, ObtainQuickVector and the ten
@@ -199,7 +199,7 @@ out a rarer one counts. There are four:
 - `SetDefaultPubScreen` keeps the Workbench as the default public screen,
   the only public screen Hombre has.
 
-Without them, the eleven native libraries come to 500 of 713, 70%.
+Without them, the eleven native libraries come to 501 of 713, 70%.
 
 **Limits.** A function counted as implemented may still differ from
 AmigaOS in details, tags or error cases that no program has needed yet.

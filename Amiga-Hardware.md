@@ -475,6 +475,18 @@ program the way the exception would have without a handler. A task whose
 `tc_TrapCode` is still exec's, or is 0, gets no frame: it is stopped at
 once.
 
+exec's `Supervisor` enters supervisor mode the same way, for the function
+at A5: it replaces the return address on A7 with a frame of the caller's
+SR and that address, sets S, clears T and continues at the function. The
+function ends with `RTE`, which returns to the caller with its SR as it
+was and A7 as after an `RTS`. The registers are the function's result;
+Forbid and Disable stay as they were. Called in user mode, USP holds A7 as
+the caller has it once the call is over; called in supervisor mode, USP is
+left alone. A frame that would go below the task's stack stops the program
+as a privilege violation, and a function at an odd address or outside
+memory stops it at the fetch, as on a 68000. An exception inside the
+function, such as `MOVEC` on a 68000, goes to `tc_TrapCode` as above.
+
 ## What reads as zero
 
 - Every address from `$C00000` to `$DFEFFF` and from `$E00000` to
