@@ -8,6 +8,7 @@
 - [Compatibility and status](Compatibility-and-Status)
 - [Library coverage](Library-Coverage)
 - [Supported hardware](Supported-Hardware)
+- [Boot](Boot)
 
 ### Inside
 

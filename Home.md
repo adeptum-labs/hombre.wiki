@@ -67,6 +67,7 @@ today.
 | [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
 | [Library coverage](Library-Coverage) | How much of each AmigaOS 3.9 library Hombre implements, in percent. |
 | [Supported hardware](Supported-Hardware) | The processor, firmware, display, input and disks Hombre needs and drives. |
+| [Boot](Boot) | Booting by UEFI or legacy BIOS: the image, a USB stick, firmware settings and what to do when it fails. |
 
 How Hombre is built:
 
