@@ -4,7 +4,7 @@ Press **F12** at any time to open the system monitor. It shows what the
 machine is doing, stops programs that hang and swaps floppy disks while
 Hombre runs.
 
-![The system monitor with Clock selected](images/system-monitor.png)
+![The system monitor with Workbench selected](images/system-monitor.png)
 
 The monitor runs in the kernel, outside the Amiga system, and makes no Amiga
 library calls. That is why it opens even over a program that loops or holds
@@ -54,8 +54,28 @@ The share is of one core, so two busy tasks on two cores both read 100.
 Such a row is drawn in the warning colour.
 
 The row of gadgets at the bottom shows DF0: to DF3: with the volume in each
-drive. The line under them reports what the last disk change did, and the
-time since Hombre started.
+drive. The line under them reports what the last disk change did, holds the
+[sound volume](#sound-volume) and shows the time since Hombre started.
+
+## Sound volume
+
+The slider on the bottom line is the master volume for everything Hombre
+plays, `audio.device` and the sound hardware alike. It starts at 100% at
+every boot and stays as you left it when the monitor closes.
+
+- Drag the knob, or click the track beside it to take a step towards the
+  pointer. The wheel over the slider or the level takes a step per notch.
+- `+` and `-` go up and down to the next ten. They work in every view of
+  the monitor.
+- **Mute**, a click on the speaker or `M` silences the sound and keeps the
+  level, and the same again brings it back. Changing the level ends a mute
+  too.
+
+The waves beside the speaker show the level: none at 0, one up to 50 and two
+above that. A cross means muted. The level follows an even slope to the ear,
+so 50% plays at a quarter of the full amplitude.
+
+On a machine without a sound card the line reads `no sound card`.
 
 ## Cores
 
@@ -172,7 +192,8 @@ To get images onto a partition, add them when you make the disk with
 
 A click selects a task, an entry or a drive, or presses a button. A
 double-click does what `Enter` does. The wheel scrolls the list; drag the
-knob of the scroll bar, or click beside it to move a page.
+knob of the scroll bar, or click beside it to move a page. Over the
+[volume slider](#sound-volume) the wheel turns the volume instead.
 
 | Key | What it does |
 |---|---|
@@ -185,6 +206,8 @@ knob of the scroll bar, or click beside it to move a page.
 | `E` | Ejects the disk in the selected drive. |
 | `R` | Reboots. |
 | `C` | Puts the tasks on one core, or on all. |
+| `+`, `-` | Turns the sound volume up or down. |
+| `M` | Mutes the sound, or brings it back. |
 | `Y` | Answers a question with yes; any other key is no. |
 | `Backspace` | Goes to the parent drawer. |
 | `Escape` | Goes back, and from the task list closes the monitor. |
