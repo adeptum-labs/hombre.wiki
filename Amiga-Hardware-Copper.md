@@ -80,17 +80,20 @@ processors.
   back with the display.
 - **Back to the screen.** When the program points COP1LC back at
   `gb_copinit` and COP2LC at the view's list, or turns copper DMA off, the
-  front screen is drawn whole again. `LoadView` points COP2LC at the
-  view's list, as it does on an Amiga, so a program that restores the
-  display with `LoadView` and COP1LC and runs on gives it back. A program
-  that ends without doing so, or is ended from the system monitor, gets
-  both pointed back.
+  front screen is drawn whole again. GfxBase's `gb_LOFlist` holds the
+  view's list, so a program that writes it to COP2LC gives the display
+  back, as on an Amiga. `LoadView` points COP2LC at the view's list too,
+  as it does on an Amiga, so a program that restores the display with
+  `LoadView` and COP1LC and runs on gives it back. A program that ends
+  without doing so, or is ended from the system monitor, gets both
+  pointed back.
 
 ## See also
 
 - [The custom chip registers](Amiga-Hardware-Custom-Chips) for the
-  registers the copper reads and writes.
+  registers the copper reads and writes, and the display registers the
+  bitplanes are fetched by.
 - [Video standard and beam](Amiga-Hardware-Video) for the beam the copper
   waits on.
-- [The custom chip registers](Amiga-Hardware-Custom-Chips) for the
-  display registers the bitplanes are fetched by.
+- [The blitter](Amiga-Hardware-Blitter) for the blits a copper list
+  starts.

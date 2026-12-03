@@ -44,19 +44,23 @@ The addresses are those of the registers in the first `$200` bytes from
   clear reads back as it was, which is what programs that save and restore
   them need. Of the DMA bits DMAEN, COPEN, BPLEN and AUD0EN to
   AUD3EN act, on the copper, the bitplanes and Paula's channels; the
-  blitter runs without BLTEN. Only level 6, EXTER, is delivered as an
-  interrupt, to the program that enabled it (see
-  [processor exceptions](Amiga-Hardware-Exceptions#hardware-interrupts)).
+  blitter runs without BLTEN. Only EXTER, level 6, and VERTB, level 3,
+  are delivered as interrupts, to the program that enabled them (see
+  [hardware interrupts](Amiga-Hardware-Exceptions#hardware-interrupts)).
   VERTB, BLIT and the CIAs' PORTS and EXTER are the request bits the
   hardware sets itself, for programs that poll them.
 - **At boot** the model starts with every register at 0. graphics.library
   then points COP1LC at its own copper list, `gb_copinit`, and sets DMAEN,
   BPLEN, COPEN, BLTEN and SPREN, as on an Amiga at the Workbench.
 - **Between programs** the registers are not reset: bits one program leaves
-  set in DMACON are still set for the next. INTENA is the exception: a
+  set in DMACON are still set for the next. There are three exceptions. A
   program that ends with the
-  [interrupts](Amiga-Hardware-Exceptions#hardware-interrupts) gives it
-  back as it was before.
+  [interrupts](Amiga-Hardware-Exceptions#hardware-interrupts) gives INTENA
+  back as it was before. One that ends with the
+  [copper](Amiga-Hardware-Copper) gets COP1LC and COP2LC pointed back at
+  the system's lists. One that ends with
+  [Paula's channels](Amiga-Hardware-Paula#the-registers) on has their DMA
+  bits cleared.
 
 ## See also
 

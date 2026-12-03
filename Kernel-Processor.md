@@ -105,7 +105,7 @@ stacks, the end of a time slice, the time, and a way to sleep.
   Neither turns the PC's interrupts off, so the ticks and the system
   monitor keep running.
 - **A Forbid that waits for itself** is ended, which AmigaOS would not do.
-  Under `Forbid` no device is polled, so a program that holds `Forbid` and
+  Under `Forbid` no input is polled, so a program that holds `Forbid` and
   loops until the user lets go of its gadget never sees the release. Exec
   ends such a Forbid, as a `Permit` to the end would, only when all of
   these hold:

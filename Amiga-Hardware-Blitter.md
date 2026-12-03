@@ -80,9 +80,9 @@ The offsets are from `$DFF000`. All are write-only and read as 0.
 - **Interrupt request.** A finished blit sets BLIT, bit 6, in INTREQ, where
   it stays until a write to INTREQ clears it. A program that polls INTREQR
   sees it. No interrupt is delivered, even with BLIT enabled in INTENA:
-  the only level that reaches a program is
-  [level 6](Amiga-Hardware-Exceptions#hardware-interrupts), and exec does
-  not call the servers of the BLIT chain.
+  [level 3](Amiga-Hardware-Exceptions#hardware-interrupts) reaches a
+  program for the vertical blank only, and exec does not call the servers
+  of the BLIT chain.
 - **The copper waits.** The blitter registers lie below `$080`, so the
   copper needs CDANG to write them. While a blit it started runs, the
   [copper](Amiga-Hardware-Copper) waits before a MOVE to a blitter

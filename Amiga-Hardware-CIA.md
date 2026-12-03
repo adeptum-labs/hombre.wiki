@@ -97,7 +97,8 @@ written.
 
 CIA-A's bit 6 is low while the left mouse button is held. The boot
 processor's tick sets it from the newest mouse report, USB or PS/2, so a
-program that polls `$BFE001` under `Forbid()` sees the click.
+program that polls `$BFE001` under `Forbid()` sees the click and its
+release, however long the `Forbid()` lasts.
 
 ## The interrupt mask
 
@@ -112,9 +113,10 @@ accesses out under a lock of its own, held with interrupts off so that a
 timer interrupt never finds it taken on its own processor, and leaves
 behind the E clock count from which it requests, so an interrupt is
 checked without the lock.
+
 CIA-B's request reaches a program as a level 6 interrupt; see
-[processor exceptions](Amiga-Hardware-Exceptions#hardware-interrupts).
-The alarm is never compared.
+[hardware interrupts](Amiga-Hardware-Exceptions#hardware-interrupts).
+CIA-A's is never delivered. The alarm is never compared.
 
 ## See also
 

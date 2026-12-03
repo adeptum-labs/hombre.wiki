@@ -54,6 +54,10 @@ the audio bits of DMACON, as a tracker replayer drives them:
   mixer, which plays ahead of the beam by the card's buffer and is added
   to audio.device's sound, clamped to 16 bits. Its samples are read from
   chip memory.
+- **Under Forbid.** The sound plays on while a program holds `Forbid()`:
+  the card is filled at the end of each of the program's time slices, as
+  Paula's DMA and audio.device's interrupts go on under Forbid on an
+  Amiga.
 - **At the end.** A program that ends, or is ended from the system
   monitor, with channels on has their DMA turned off.
 

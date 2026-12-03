@@ -32,23 +32,27 @@ machine runs at:
 | [The CIAs](Amiga-Hardware-CIA), CIA-A and CIA-B | Address decoding and the registers: time of day counters that count frames and lines, timers that count E clocks, port A inputs with the left mouse button, and interrupt requests. The other registers keep what is written. |
 | [The Paula mixer](Amiga-Hardware-Paula) | Paula's sound: a four-voice mixer behind audio.device, and the four channels a program drives through the registers and DMACON. |
 | [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | exec calls the servers of the VERTB chain once a frame, at its start. |
-| [Processor exceptions](Amiga-Hardware-Exceptions) | Delivered to the task's `tc_TrapCode` and ended with `RTE`; CIA-B's level 6 interrupt delivered to the program that enabled it. |
+| [Processor exceptions](Amiga-Hardware-Exceptions) | Delivered to the task's `tc_TrapCode` and ended with `RTE`; CIA-B's level 6 and the vertical blank's level 3 interrupt delivered to the program that enabled them. |
 
 The copper, the bitplanes, the blitter's area mode and Paula's channels
-are the DMA modelled, and level 6 the only interrupt delivered.
+are the DMA modelled. Level 6, from CIA-B, and level 3, from the vertical
+blank, are the only interrupts delivered.
 [What is not modelled yet](#what-is-not-modelled-yet) lists the rest.
 
 ## What is not modelled yet
 
 - **CIA timers.** Timer B cannot count timer A's underflows or the CNT
   pin, and the alarm is never compared.
-- **Interrupts.** Only level 6 reaches a program, from CIA-B or EXTER, at
-  the 1 kHz tick of its processor rather than at the moment of the
+- **Interrupts.** Only two
+  [levels](Amiga-Hardware-Exceptions#hardware-interrupts) reach a program:
+  level 6, from CIA-B or EXTER, and level 3, from the vertical blank. They
+  come at the 1 kHz tick of its processor rather than at the moment of the
   request. The copper, the [blitter](Amiga-Hardware-Blitter), Paula's
-  audio channels and the vertical blank interrupt no program; the blitter
-  only sets its request bit. exec calls the
+  audio channels and CIA-A interrupt no program; the blitter and CIA-A
+  only set their request bits. exec calls the
   [vertical blank servers](Amiga-Hardware-Vertical-Blank) once a frame by
-  itself, and the other server chains are never called.
+  itself, beside a program's level 3 handler, and the other server chains
+  are never called.
 - **DMA.** No sprite or disk DMA, the
   [blitter](Amiga-Hardware-Blitter#what-is-missing) has no fill or line
   mode, and the [copper's](Amiga-Hardware-Copper) display shows no hold and
@@ -57,7 +61,8 @@ are the DMA modelled, and level 6 the only interrupt delivered.
   is drawn by graphics.library and Intuition, not from chip registers.
   Copper interrupts are not made.
 - **Serial port, pot ports and keyboard.** SERDATR reports an idle port
-  and POTGOR only the right mouse button. Nothing is sent or received through SERDAT or CIA-A's SDR.
+  and POTGOR only the right mouse button. Nothing is sent or received
+  through SERDAT or CIA-A's SDR.
 - **The clock chip.** The battery-backed clock at `$DC0000` reads 0.
   Programs that go through battclock.resource, as they do on Kickstart 2.0
   and later, find a clock there; only those that read the chip directly
@@ -79,7 +84,10 @@ are the DMA modelled, and level 6 the only interrupt delivered.
   There is no interlace or short frame, and the beam is not tied to what
   the PC's display shows.
 - **One state for all programs.** The model is set up once at boot and not
-  reset when a program ends.
+  reset when a program ends. A program that ends gives back only what it
+  took over: the [copper](Amiga-Hardware-Copper), the
+  [interrupts](Amiga-Hardware-Exceptions#hardware-interrupts) and
+  [Paula's channels](Amiga-Hardware-Paula#the-registers).
 
 ## Limits
 
@@ -105,17 +113,18 @@ are the DMA modelled, and level 6 the only interrupt delivered.
 | `common/hardware/cia.cpp` | One 8520: time of day, port A, the interrupt mask. |
 | `common/hardware/amiga_hardware.cpp` | The address decoding and the split into words and bytes. |
 | `common/hardware/rom_image.cpp` | The ROM header and exec's ID string at `$F80000`. |
+| `common/hardware/paula.cpp` | Paula's channels as a program drives them. |
 | `common/hardware/paula_mixer.hpp` | The four-voice mixer. |
 | `common/hardware/relaxed.hpp` | The relaxed atomic values the registers are kept in. |
 | `common/m68k_jit.cpp` | The access routines and the hook, the exception exits and `RTE`. |
 | `common/libs/exec.cpp` | The chip memory regions, the delivery to `tc_TrapCode`, ExecBase's rates and the vertical blank servers. |
 | `common/libs/intuition.cpp` | Picks the standard after the front screen's mode. |
-| `kernel/m68k_run.cpp` | Connects the model to the translator and the clock; runs the copper, follows BEAMCON0's standard and sets the mouse buttons from the tick. |
+| `kernel/m68k_run.cpp` | Connects the model to the translator and the clock; runs the copper, follows BEAMCON0's standard, raises a program's level 3 and level 6 interrupts and sets the mouse buttons from the tick. |
 | `kernel/amiga_display.hpp` | Draws the chip set's display in place of the front screen. |
 
 The tests are `tests/test_chipset.cpp`, `tests/test_video_timing.cpp`,
 `tests/test_custom_chips.cpp`, `tests/test_cia.cpp`,
 `tests/test_amiga_hardware.cpp`, `tests/test_rom_image.cpp`,
-`tests/test_copper.cpp`, `tests/test_blitter.cpp` and
-`tests/test_paula_mixer.cpp`, with the exception delivery in
-`tests/test_exec.cpp`.
+`tests/test_copper.cpp`, `tests/test_blitter.cpp`, `tests/test_paula.cpp`
+and `tests/test_paula_mixer.cpp`, with the exception and interrupt
+delivery in `tests/test_exec.cpp`.

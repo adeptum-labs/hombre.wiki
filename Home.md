@@ -66,7 +66,7 @@ today.
 | [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs and floppy swaps. |
 | [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
 | [Programs that run](Compatibility-and-Status-Programs) | The AmigaOS 3.1 programs and commands that run, the Startup-Sequence, the Workbench and the shell. |
-| [The system](Compatibility-and-Status-System) | Processor, memory, libraries, multitasking, sound, disks and file systems. |
+| [The system](Compatibility-and-Status-System) | Processor, memory, multitasking, libraries, sound, disks and file systems, the system monitor and resource tracking. |
 | [Display and input](Compatibility-and-Status-Display-and-Input) | Screens, fonts, pictures, windows, gadgets, preferences, keyboard and mouse. |
 | [Programs on the Amiga hardware](Compatibility-and-Status-Amiga-Hardware) | What programs that drive the chips find, SysInfo and the cracktros. |
 | [Library coverage](Library-Coverage) | How much of each AmigaOS 3.9 library Hombre implements, in percent. |
@@ -86,9 +86,9 @@ How Hombre is built:
 | [The copper](Amiga-Hardware-Copper) | A program's copper list and the chip set's display. |
 | [The blitter](Amiga-Hardware-Blitter) | Area mode blits and what is missing. |
 | [The CIAs](Amiga-Hardware-CIA) | Address decoding, registers, time of day counters, port A and the interrupt mask. |
-| [The Paula mixer](Amiga-Hardware-Paula) | The four-voice mixer behind audio.device. |
+| [The Paula mixer](Amiga-Hardware-Paula) | The four-voice mixer behind audio.device, and the channels a program drives through the registers. |
 | [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | The VERTB chain, called once a frame. |
-| [Processor exceptions](Amiga-Hardware-Exceptions) | A task's own trap handler, `tc_TrapCode`, and `RTE`. |
+| [Processor exceptions](Amiga-Hardware-Exceptions) | A task's own trap handler, `tc_TrapCode`, and `RTE`; the level 3 and level 6 interrupts of a program. |
 | [The kernel](Kernel) | The boot hand-off, memory, faults and the data the kernel keeps. |
 | [Processor and tasks](Kernel-Processor) | Interrupts, time, the other cores and task switching. |
 | [Devices](Kernel-Devices) | Drivers, display, input, disks and the system monitor's place. |

@@ -1,7 +1,8 @@
 # Processor exceptions and tc_TrapCode
 
 How [the Amiga hardware](Amiga-Hardware) delivers a processor exception
-to a task's own trap handler.
+to a task's own trap handler, and a level 3 or level 6 interrupt to a
+program's own handler.
 
 ![A processor exception, delivered](images/hardware-trap-frame.svg)
 
