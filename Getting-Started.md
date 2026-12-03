@@ -84,6 +84,14 @@ the Startup-Sequence and leaves a prompt such as `1.Workbench3.1:>`.
 The terminal you started `make run` from shows the kernel's own messages.
 It is wired to the machine's serial port.
 
+### When nothing can start
+
+![The sad disk](images/sad-disk.png)
+
+With no disk to boot from, Hombre shows a floppy that blinks and sheds a
+tear. That happens with DF0: empty and no bootable hard disk partition,
+and with a disk that cannot be read or started. The terminal says why.
+
 ## Hard disks
 
 A hard disk image gives you a disk that keeps what you write. Make one with
