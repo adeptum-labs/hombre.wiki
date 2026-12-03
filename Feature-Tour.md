@@ -132,7 +132,7 @@ Hombre runs programs from the original disks without changing them.
 - **The Workbench 3.1 `C:` commands**, such as `Dir`, `List`, `Type`,
   `Info`, `Copy` and `Version`.
 
-[Compatibility and status](Compatibility-and-Status) has the full list.
+[Programs that run](Compatibility-and-Status-Programs) has the full list.
 
 Programs run side by side. Hombre multitasks preemptively, so Clock keeps
 ticking while you work in the shell or open drawers. On a PC with several

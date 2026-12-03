@@ -39,7 +39,8 @@ With them, Hombre implements 516 of the 737 functions of the ROM
 libraries, **70%**.
 
 A call to a function Hombre does not have stops the program and names the
-call in the log. See [Compatibility and status](Compatibility-and-Status).
+call in the log. See
+[Other programs](Compatibility-and-Status-Programs#other-programs).
 
 ## Libraries from disk
 

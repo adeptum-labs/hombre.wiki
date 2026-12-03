@@ -65,6 +65,10 @@ today.
 | [HombreShell](HombreShell) | Builtins, commands, keys, history and scrollback. |
 | [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs and floppy swaps. |
 | [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
+| [Programs that run](Compatibility-and-Status-Programs) | The AmigaOS 3.1 programs and commands that run, the Startup-Sequence, the Workbench and the shell. |
+| [The system](Compatibility-and-Status-System) | Processor, memory, libraries, multitasking, sound, disks and file systems. |
+| [Display and input](Compatibility-and-Status-Display-and-Input) | Screens, fonts, pictures, windows, gadgets, preferences, keyboard and mouse. |
+| [Programs on the Amiga hardware](Compatibility-and-Status-Amiga-Hardware) | What programs that drive the chips find, SysInfo and the cracktros. |
 | [Library coverage](Library-Coverage) | How much of each AmigaOS 3.9 library Hombre implements, in percent. |
 | [Supported hardware](Supported-Hardware) | The processor, firmware, display, input and disks Hombre needs and drives. |
 | [Boot](Boot) | Booting by UEFI or legacy BIOS: the image, a USB stick, firmware settings and what to do when it fails. |

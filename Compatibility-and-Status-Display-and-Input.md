@@ -1,0 +1,32 @@
+# Display and input
+
+What Hombre shows on the screen and how programs take input: screens,
+fonts, windows, gadgets, pictures, preferences, the keyboard and the mouse.
+Part of [Compatibility and status](Compatibility-and-Status).
+
+## Screens and drawing
+
+| Area | Today |
+|---|---|
+| Screens | Every standard PAL and NTSC mode: Low, High and Super-High Res, plain and laced, in up to 256 colours, each scaled to fill the display. The HOMBRE modes: fifteen PC and widescreen sizes from 800x600 to 3840x2160 and the monitor's own, each in 8, 16 and 24-bit with square pixels. The Workbench opens in NTSC High Res Laced, 640x400 in 256 colours, and ScreenMode switches it to any of them. HAM and Extra-Half-Brite modes are known but not drawn as such yet. |
+| Fonts | topaz and Hasklig are built in. Hasklig is antialiased on 256-colour screens. Fonts on disk open as well. |
+| Deep bitmaps | Chunky bitmaps in 256 colours, R5G6B5 and ARGB in fast memory, through AllocBitMap and graphics.library's drawing calls, WriteChunkyPixels and the pixel array calls, and cybergraphics.library's locks and pixel arrays. |
+| Pictures | picture.datatype is native, with PNG, JPEG and 24-bit ILBM datatypes beside it, so MultiView and other datatypes programs open those pictures. The Workbench backdrop can be a PNG, JPEG or true colour ILBM picture. |
+
+## Windows and gadgets
+
+| Area | Today |
+|---|---|
+| Windows | Drag, live resize, depth, close, menus, requesters, GimmeZeroZero and super bitmap windows, shaded chrome in the colours of the palette. |
+| Requesters | `EasyRequest`, `AutoRequest` and `Request` with its boolean gadgets. |
+| Gadgets | Intuition boolean, string and proportional gadgets. GadTools buttons, checkboxes, radio buttons, cycle, palette, slider, scroller, list view, string and integer gadgets, and text and number displays. |
+| BOOPSI | rootclass, gadgetclass, imageclass and sysiclass are native. Classes on disk run as 68000 code. Gadget notifications arrive as `IDCMP_IDCMPUPDATE`. |
+| Preferences | `GetPrefs`, `SetPrefs` and `SetIPrefs`. The palette, pens, fonts, mouse pointer and screen mode IPrefs passes on reach the screen, the window chrome, the menus and the Workbench. |
+
+## Keyboard and mouse
+
+| Area | Today |
+|---|---|
+| Input | USB keyboard and USB mouse with wheel, or a PS/2 keyboard and mouse. Swedish keyboard layout. See [Supported hardware](Supported-Hardware). |
+| Keymaps | keymap.library and console.device offer programs the built-in American keymap, with its Alt characters and dead keys. Programs get raw and vanilla key events. |
+| Input handlers | Programs and commodities see, change and swallow key and mouse events through input.device, so commodity hotkeys work. Key repeat is not made yet. |
