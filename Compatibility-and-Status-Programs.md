@@ -68,9 +68,12 @@ runs it, as a real Amiga does:
   [sad disk](Getting-Started#when-nothing-can-start) stays and the serial
   log says why.
 
-This is early. A program's own `TRAP` and `ILLEGAL` vectors are not called,
-there is no disk DMA for a loader of its own, and the program cannot read a
-joystick or the keyboard. No game on such a disk runs to play yet.
+- `TRAP`, `ILLEGAL` and the other processor exceptions go to the program's
+  own vectors. A7 is not switched between user and supervisor mode.
+
+This is early. There is no disk DMA for a loader of its own, and the program
+cannot read a joystick or the keyboard. No game on such a disk runs to play
+yet.
 
 ## The Workbench and the shell
 
