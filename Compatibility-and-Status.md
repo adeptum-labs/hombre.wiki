@@ -90,6 +90,19 @@ variables, scripts, history, scrollback and several windows.
 | Resource tracking | A program's files, locks and windows are closed when it ends. Ending it from the system monitor frees its memory too. See [Resource tracking](Resource-Tracking). |
 | Where it runs | QEMU with KVM. See [Supported hardware](Supported-Hardware). |
 
+### Cracktros on the Amiga hardware
+
+Two cracktros, from Fairlight and Quartex, started from the shell on a PAL
+machine. Both drive the display themselves through the
+[Amiga hardware](Amiga-Hardware).
+
+| | |
+|---|---|
+| ![The Fairlight cracktro's picture](images/cracktro-fairlight.png) | ![The Fairlight cracktro's text](images/cracktro-fairlight-text.png) |
+| Fairlight: the opening picture | Fairlight: the text that follows |
+| ![The Quartex cracktro's release notes](images/cracktro-quartex.png) | ![The Quartex cracktro's member list](images/cracktro-quartex-members.png) |
+| Quartex: the release notes | Quartex: the member list |
+
 ## What comes next
 
 - **More programs.** Every library call that is added lets more Amiga
