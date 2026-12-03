@@ -5,7 +5,7 @@ by function. The baseline is AmigaOS 3.9: its libraries at the versions it
 shipped, with the functions its developer kit lists.
 
 The figures are for commit `057625a` of 30 November 2026, except those of
-exec.library, which were counted again at commit `c40c75f` of 2 December
+exec.library, which were counted again at commit `67a41a5` of 3 December
 2026, and those of graphics.library, counted again at commit `354303b` of
 2 December 2026.
 
@@ -19,14 +19,14 @@ Hombre implements these Kickstart ROM libraries natively, in C++:
 | keymap.library | 4 | 4 | 100% |
 | utility.library | 33 | 38 | 87% |
 | dos.library | 130 | 154 | 84% |
-| exec.library | 102 | 125 | 82% |
+| exec.library | 105 | 125 | 84% |
 | intuition.library | 90 | 123 | 73% |
 | graphics.library | 105 | 162 | 65% |
 | icon.library | 9 | 21 | 43% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **516** | **713** | **72%** |
+| **All eleven** | **519** | **713** | **73%** |
 
 Two more Kickstart ROM libraries have no native version yet:
 
@@ -35,7 +35,7 @@ Two more Kickstart ROM libraries have no native version yet:
 | mathffp.library | 0 | 12 | 0% |
 | mathieeesingbas.library | 0 | 12 | 0% |
 
-With them, Hombre implements 516 of the 737 functions of the ROM
+With them, Hombre implements 519 of the 737 functions of the ROM
 libraries, **70%**.
 
 A call to a function Hombre does not have stops the program and names the
@@ -119,10 +119,10 @@ AllocScreenBuffer, FreeScreenBuffer, ChangeScreenBuffer, ScreenDepth,
 ScreenPosition, LendMenus, TimedDisplayAlert, HelpControl. Present but not
 counted: DisplayBeep, SetWindowPointerA and SetPrefs.
 
-**exec.library:** InitCode, FindResident, SuperState, UserState,
-SetIntVector, Cause, SetExcept, Procure, Vacate, ColdReboot,
-AddMemHandler, RemMemHandler, ObtainQuickVector and the ten AVL tree
-functions of version 45 (AVL_AddNode to AVL_FindLastNode).
+**exec.library:** InitCode, FindResident, SetIntVector, SetExcept,
+Procure, Vacate, ColdReboot, AddMemHandler, RemMemHandler,
+ObtainQuickVector and the ten AVL tree functions of version 45
+(AVL_AddNode to AVL_FindLastNode).
 
 **graphics.library:** ClearEOL, AddBob, AddVSprite, DoCollision,
 DrawGList, InitGels, InitMasks, RemIBob, RemVSprite, SetCollision,
