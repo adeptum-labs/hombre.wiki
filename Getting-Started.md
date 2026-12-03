@@ -92,6 +92,9 @@ With no disk to boot from, Hombre shows a floppy that blinks and sheds a
 tear. That happens with DF0: empty and no bootable hard disk partition,
 and with a disk that cannot be read or started. The terminal says why.
 
+A disk with no file system but a boot block of its own, as many games
+have, is [started from that block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block).
+
 ## Hard disks
 
 A hard disk image gives you a disk that keeps what you write. Make one with

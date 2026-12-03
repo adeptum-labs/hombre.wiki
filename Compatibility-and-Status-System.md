@@ -10,7 +10,7 @@ and the tools around them.
 |---|---|
 | Where it runs | QEMU with KVM. See [Supported hardware](Supported-Hardware). |
 | Processor | x86-64, 64-bit kernel, UEFI or legacy BIOS boot, up to 32 cores. |
-| Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
+| Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`, or the [boot block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block) of a disk without a file system. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 64 MB chip memory and up to 512 MB fast memory, with 32-bit addresses. |
 | Multitasking | Preemptive, with 4 ms time slices. As many tasks and DOS processes as memory allows. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. `Cause` and `PA_SOFTINT` ports run [software interrupts](Amiga-Hardware-Exceptions#software-interrupts). |
@@ -20,7 +20,7 @@ and the tools around them.
 
 | Area | Today |
 |---|---|
-| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap, expansion, version and cybergraphics (version 41), plus timer.device, input.device, console.device, audio.device, scsi.device, battclock.resource and picture.datatype. See [Library coverage](Library-Coverage). |
+| Native libraries | exec, dos, intuition, graphics, layers, gadtools, icon, workbench, utility, keymap, expansion, version and cybergraphics (version 41), plus timer.device, input.device, console.device, audio.device, scsi.device, trackdisk.device, battclock.resource and picture.datatype. See [Library coverage](Library-Coverage). |
 | Libraries on disk | A 68000 library in `LIBS:` is loaded and run like a program. |
 | Sound | audio.device with four Paula-style channels, and Paula's registers driven by a program, played through Intel HD Audio. |
 | Clock | Time and date from the PC's real-time clock. |

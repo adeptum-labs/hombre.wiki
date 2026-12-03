@@ -135,6 +135,8 @@ driver: with both, both feed the same queues.
   the name is taken. Volumes with a directory cache mount read-only.
 - **Units.** Each stretch of a disk that belongs to the Amiga becomes a
   unit of `scsi.device`, up to eight, through the same cache.
+- **Floppies.** The four floppy images are units 0 to 3 of
+  `trackdisk.device`, read-only, with the geometry of an 880 KB disk.
 - **Log.** The serial log describes the disks and what was found on them in
   `hd<n>:` lines.
 

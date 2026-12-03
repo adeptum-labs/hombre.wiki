@@ -52,6 +52,26 @@ the next one loads, as with `LoadSeg`. The [probe script](Developer-Notes#the-pr
 shows this at a glance. [Library coverage](Library-Coverage) lists, library
 by library, the AmigaOS 3.9 functions Hombre has and those it lacks.
 
+## Disks with their own boot block
+
+Many games come on a disk with no file system, only a boot block. Hombre
+runs it, as a real Amiga does:
+
+- DF0: counts as boot priority 5. A bootable hard disk partition with a
+  higher priority boots instead. A disk in DF0: that cannot boot is passed
+  over for a hard disk.
+- The program starts on a PAL machine and owns the first megabyte. There is
+  no DOS and no Workbench.
+- The boot block gets an open trackdisk.device request in A1 and SysBase in
+  A6.
+- When it ends, or stops on something Hombre does not do yet, the
+  [sad disk](Getting-Started#when-nothing-can-start) stays and the serial
+  log says why.
+
+This is early. A program's own `TRAP` and `ILLEGAL` vectors are not called,
+there is no disk DMA for a loader of its own, and the program cannot read a
+joystick or the keyboard. No game on such a disk runs to play yet.
+
 ## The Workbench and the shell
 
 The [Feature tour](Feature-Tour#the-workbench) shows the Workbench desktop:
