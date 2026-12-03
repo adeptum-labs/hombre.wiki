@@ -119,5 +119,5 @@
   <text x="46" y="424" class="small">colour clock: 3 546 895 (PAL) or 3 579 545 (NTSC); period 124 gives 28 867 bytes/s on NTSC</text>
   <text x="46" y="444" class="small">volume 0 to 64; no interpolation: a frame takes the byte it is on</text>
   <text x="46" y="464" class="small">events Started, Cycle, Finished reply to the requests</text>
-  <text x="32" y="520" class="small">The mixer reads the sample bytes from guest memory; the Paula registers at $DFF0A0 and up play nothing.</text>
+  <text x="32" y="520" class="small">The mixer reads the sample bytes from guest memory. The Paula registers at $DFF0A0 and up play through a mixer of their own.</text>
 </svg>

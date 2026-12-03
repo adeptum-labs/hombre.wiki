@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-labelledby="t d">
   <title id="t">The copper and the chip set's display</title>
-  <desc id="d">A program's copper list in chip memory, WAITs and MOVEs to COLOR00, is run once a frame by the boot processor's 1 kHz tick, at the first tick past line 20. The run gives the background colour of every line as segments; the lines of the 320 by 200 NTSC window that changed are drawn to the framebuffer, scaled. When COP1LC points back at gb_copinit, or copper DMA is off, the front screen is drawn whole again.</desc>
+  <desc id="d">A program's copper list in chip memory, WAITs and MOVEs to COLOR00, is run by the boot processor's 1 kHz tick, on up to the line the beam is on. A finished frame gives the background colour and the bitplanes of every line; the lines of the display window that changed are drawn to the framebuffer, scaled. When COP1LC points back at gb_copinit and COP2LC at the view's list, or copper DMA is off, the front screen is drawn whole again.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -56,7 +56,7 @@
 </defs>
   <rect x="1" y="1" width="838" height="418" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="46" class="h1">The copper and the chip set's display</text>
-  <text x="32" y="70" class="sub">A program's list, run once a frame from the 1 kHz tick, shown in place of the front screen.</text>
+  <text x="32" y="70" class="sub">A program's list, run with the beam from the 1 kHz tick, shown in place of the front screen.</text>
   <rect x="32" y="96" width="300" height="232" rx="10" fill="#FFFFFF" stroke="#BFC3CA" stroke-width="1.5"/>
   <rect x="32" y="96" width="300" height="30" rx="10" fill="url(#blue)"/>
   <rect x="32" y="116" width="300" height="10" fill="#2F5DA6"/>
@@ -79,10 +79,10 @@
   <rect x="372" y="132" width="168" height="160" rx="10" fill="url(#dark)"/>
   <text x="388" y="160" class="labelw">Boot processor tick</text>
   <text x="388" y="186" class="tiny" style="fill:#E6E8EC">1 kHz, under Forbid too</text>
-  <text x="388" y="206" class="tiny" style="fill:#E6E8EC">once a frame,</text>
-  <text x="388" y="226" class="tiny" style="fill:#E6E8EC">past line 20:</text>
-  <text x="388" y="246" class="tiny" style="fill:#E6E8EC">run the list, then</text>
-  <text x="388" y="266" class="tiny" style="fill:#E6E8EC">draw changed lines</text>
+  <text x="388" y="206" class="tiny" style="fill:#E6E8EC">runs the list on to</text>
+  <text x="388" y="226" class="tiny" style="fill:#E6E8EC">the beam's line, and</text>
+  <text x="388" y="246" class="tiny" style="fill:#E6E8EC">draws the changed</text>
+  <text x="388" y="266" class="tiny" style="fill:#E6E8EC">lines of the last frame</text>
   <line x1="334" y1="212" x2="366" y2="212" stroke="#4A4F57" stroke-width="2" marker-end="url(#arrow)"/>
   <line x1="542" y1="212" x2="574" y2="212" stroke="#4A4F57" stroke-width="2" marker-end="url(#arrow)"/>
   <rect x="580" y="96" width="228" height="232" rx="10" fill="#FFFFFF" stroke="#BFC3CA" stroke-width="1.5"/>
@@ -104,9 +104,9 @@
   <rect x="594" y="228" width="200" height="4" fill="#00FFFF"/>
   <rect x="594" y="232" width="200" height="2" fill="#00FFFF" opacity="0.45"/>
   <text x="594" y="276" class="small">320 x 200 NTSC, 256 lines PAL,</text>
-  <text x="594" y="294" class="small">from line $2C, COLOR00 only;</text>
+  <text x="594" y="294" class="small">or overscan; COLOR00, bitplanes;</text>
   <text x="594" y="312" class="small">no pointer while shown</text>
   <rect x="32" y="350" width="776" height="46" rx="10" fill="url(#grey)"/>
-  <text x="48" y="370" class="body">COP1LC back at <tspan class="mono">gb_copinit</tspan>, or COPEN off: the front screen is drawn whole again.</text>
-  <text x="48" y="388" class="small">A program that ends without that, or is ended from the system monitor, gets COP1LC pointed back.</text>
+  <text x="48" y="370" class="body">COP1LC back at <tspan class="mono">gb_copinit</tspan> and COP2LC at the view's list, or COPEN off: the front screen is drawn whole again.</text>
+  <text x="48" y="388" class="small">A program that ends without that, or is ended from the system monitor, gets both pointed back.</text>
 </svg>
