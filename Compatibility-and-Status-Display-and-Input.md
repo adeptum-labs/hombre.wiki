@@ -8,7 +8,7 @@ the keyboard and the mouse.
 
 | Area | Today |
 |---|---|
-| Screens | Every standard PAL and NTSC mode: Low, High and Super-High Res, plain and laced, in up to 256 colours, each scaled to fill the display. The HOMBRE modes: fifteen PC and widescreen sizes from 800x600 to 3840x2160 and the monitor's own, each in 8, 16 and 24-bit with square pixels. The Workbench opens in NTSC High Res Laced, 640x400 in 256 colours, and ScreenMode switches it to any of them. HAM and Extra-Half-Brite modes are known but not drawn as such yet. |
+| Screens | Every standard PAL and NTSC mode: Low, High and Super-High Res, plain and laced, in up to 256 colours, each scaled to fill the display. The HOMBRE modes: fifteen PC and widescreen sizes from 800x600 to 3840x2160 and the monitor's own, each in 8, 16 and 24-bit with square pixels. The Workbench opens in NTSC High Res Laced, 640x400 in 256 colours, and ScreenMode switches it to any of them. HAM and Extra-Half-Brite modes are known but not drawn as such yet. A quiet screen (`SCREENQUIET`, `SA_Quiet`) has no title bar. What a program writes straight into the front screen's bitplanes shows too. |
 | Fonts | topaz and Hasklig are built in. Hasklig is antialiased on 256-colour screens. Fonts on disk open as well. |
 | Deep bitmaps | Chunky bitmaps in 256 colours, R5G6B5 and ARGB in fast memory, through AllocBitMap and graphics.library's drawing calls, WriteChunkyPixels and the pixel array calls, and cybergraphics.library's locks and pixel arrays. |
 | Pictures | picture.datatype is native, with PNG, JPEG and 24-bit ILBM datatypes beside it, so MultiView and other datatypes programs open those pictures. The Workbench backdrop can be a PNG, JPEG or true colour ILBM picture. |

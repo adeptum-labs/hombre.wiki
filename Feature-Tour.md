@@ -31,7 +31,8 @@ shell closes. At a shell prompt, type `loadwb` yourself.
   or its own image in complemented colours when it has none.
 - **Drawers.** Double-click a disk or a drawer and it opens in its own
   window, with the icons of its `.info` files. The window scrolls with
-  proportional sliders and arrow buttons.
+  proportional sliders and arrow buttons. A double-clicked icon opens when
+  the button comes up.
 - **Drag and drop.** Drag an icon to a new place in its window. Drop it on
   another drawer or disk and the file moves there, or is copied when the
   target is another volume. Dropping onto the Ram Disk is a quick way to
@@ -281,7 +282,8 @@ Amiga side.
 ![The system monitor](images/system-monitor.png)
 
 It shows the load of each core, memory use and the tasks, inspects, suspends
-and ends them, reboots the machine and swaps the floppies in DF0: to DF3:.
+and ends them, reboots the machine, swaps the floppies in DF0: to DF3: and
+sets the sound volume.
 The [System monitor](System-Monitor) page has the whole story.
 
 ## The window look

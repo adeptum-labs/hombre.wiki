@@ -47,7 +47,8 @@ on.
 
 Other programs may well run. If a program needs a library call that Hombre
 does not have yet, Hombre stops that program, names the call in its log and
-returns to the shell. The [probe script](Developer-Notes#the-probe-script)
+returns to the shell. A program file whose hunk has no `HUNK_END` before
+the next one loads, as with `LoadSeg`. The [probe script](Developer-Notes#the-probe-script)
 shows this at a glance. [Library coverage](Library-Coverage) lists, library
 by library, the AmigaOS 3.9 functions Hombre has and those it lacks.
 
@@ -57,6 +58,10 @@ The [Feature tour](Feature-Tour#the-workbench) shows the Workbench desktop:
 disk and drawer windows, drag and drop, Snapshot, the menus, Information
 and the backdrop. Programs can also register application windows, icons and
 menu items with it.
+
+`CloseWorkBench` works even while a shell window is open, which stays. When
+a program that closed the Workbench ends without opening it again, the
+Workbench opens its windows by itself.
 
 [HombreShell](HombreShell) has all sixteen Workbench 3.1 shell builtins,
 variables, scripts, history, scrollback and several windows.

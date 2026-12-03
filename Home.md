@@ -63,7 +63,7 @@ today.
 | [Feature tour](Feature-Tour) | The boot, the Workbench, Amiga programs, Preferences, the shell, disks and the window look, with screenshots. |
 | [Getting started](Getting-Started) | What to install, how to build, and how to boot your Workbench disks. |
 | [HombreShell](HombreShell) | Builtins, commands, keys, history and scrollback. |
-| [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs and floppy swaps. |
+| [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs, floppy swaps and sound volume. |
 | [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
 | [Programs that run](Compatibility-and-Status-Programs) | The AmigaOS 3.1 programs and commands that run, the Startup-Sequence, the Workbench and the shell. |
 | [The system](Compatibility-and-Status-System) | Processor, memory, multitasking, libraries, sound, disks and file systems, the system monitor and resource tracking. |

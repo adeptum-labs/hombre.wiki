@@ -36,9 +36,15 @@ drawing call is clipped to it. Three things draw, one after the other:
 2. **The Amiga screen.** Intuition tells the kernel which rectangle of the
    front screen changed. The kernel turns the screen's bitplanes into
    pixels, scales them into the largest 16:10 area of the framebuffer and
-   draws the mouse pointer on top.
+   draws the mouse pointer on top. While a program has the display, the
+   [copper's lines](Amiga-Hardware-Copper) are drawn instead.
 3. **The system monitor.** While it is open the Amiga screen is covered
    and draws nothing.
+
+A program may write straight into the front screen's planes. The kernel
+keeps a copy of the planes as drawn, and each tick of the boot processor
+compares about 4 KiB with it and draws up to eight rows that differ. This
+covers screens of bitplanes whose shown planes fit 256 KiB.
 
 A screen larger than 4096 pixels on a side is not drawn. On the Bochs
 display adapter the kernel can change the resolution, which ScreenMode uses.

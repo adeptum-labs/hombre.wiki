@@ -1,8 +1,8 @@
 # System monitor
 
 Press **F12** at any time to open the system monitor. It shows what the
-machine is doing, stops programs that hang and swaps floppy disks while
-Hombre runs.
+machine is doing, stops programs that hang, swaps floppy disks while
+Hombre runs and sets the sound volume.
 
 ![The system monitor with Workbench selected](images/system-monitor.png)
 
@@ -75,7 +75,8 @@ The waves beside the speaker show the level: none at 0, one up to 50 and two
 above that. A cross means muted. The level follows an even slope to the ear,
 so 50% plays at a quarter of the full amplitude.
 
-On a machine without a sound card the line reads `no sound card`.
+On a machine without a sound card the line reads `no sound card`, and the
+keys do nothing.
 
 ## Cores
 

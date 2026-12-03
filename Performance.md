@@ -49,7 +49,8 @@ the translated code on a modern host.
 
 SysInfo's test measures the processor and memory. It does not measure the
 blitter, the copper or Paula. The [blitter](Amiga-Hardware-Blitter) runs
-each blit at once, in native code; the [copper](Amiga-Hardware-Copper)
-runs a program's list once a frame and shows the background colour and
-bitplanes; [Paula's channels](Amiga-Hardware-Paula) play. See
+the processor's blits at once, in native code, and the copper's a part at a
+time; the [copper](Amiga-Hardware-Copper) runs a program's list with the
+beam and shows the background colour and bitplanes;
+[Paula's channels](Amiga-Hardware-Paula) play. See
 [The Amiga hardware](Amiga-Hardware).

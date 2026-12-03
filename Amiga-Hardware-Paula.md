@@ -36,6 +36,8 @@ through a mixer of its own; see [the registers](#the-registers).
   as the HD Audio controller asks for them. Without a sound card
   audio.device still renders in real time and drops the frames, so
   programs that wait for a sound to end go on.
+- **Volume.** The [system monitor's volume](System-Monitor#sound-volume)
+  scales everything the card plays.
 - **Samples.** The sample bytes are read from guest memory as they play.
 
 ## The registers

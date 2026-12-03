@@ -6,7 +6,7 @@ shipped, with the functions its developer kit lists.
 
 The figures are for commit `057625a` of 30 November 2026, except those of
 exec.library, which were counted again at commit `67a41a5` of 3 December
-2026, and those of graphics.library, counted again at commit `354303b` of
+2026, and those of graphics.library, counted again at commit `8742bde` of
 2 December 2026.
 
 ## Summary
@@ -21,12 +21,12 @@ Hombre implements these Kickstart ROM libraries natively, in C++:
 | dos.library | 130 | 154 | 84% |
 | exec.library | 105 | 125 | 84% |
 | intuition.library | 90 | 123 | 73% |
-| graphics.library | 105 | 162 | 65% |
+| graphics.library | 107 | 162 | 66% |
 | icon.library | 9 | 21 | 43% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **519** | **713** | **73%** |
+| **All eleven** | **521** | **713** | **73%** |
 
 Two more Kickstart ROM libraries have no native version yet:
 
@@ -35,8 +35,8 @@ Two more Kickstart ROM libraries have no native version yet:
 | mathffp.library | 0 | 12 | 0% |
 | mathieeesingbas.library | 0 | 12 | 0% |
 
-With them, Hombre implements 519 of the 737 functions of the ROM
-libraries, **70%**.
+With them, Hombre implements 521 of the 737 functions of the ROM
+libraries, **71%**.
 
 A call to a function Hombre does not have stops the program and names the
 call in the log. See
@@ -128,8 +128,8 @@ ObtainQuickVector and the ten AVL tree functions of version 45
 DrawGList, InitGels, InitMasks, RemIBob, RemVSprite, SetCollision,
 SortGList, AddAnimOb, Animate, GetGBuffers, InitGMasks, InitVPort, MrgCop,
 MakeVPort, QBlit, QBSBlit, BltPattern, InitView, CBump, CMove, CWait,
-WaitBOVP, GetSprite, FreeSprite, ChangeSprite, MoveSprite, OwnBlitter,
-DisownBlitter, FreeVPortCopLists, FreeCopList, FreeCprList, ScrollVPort,
+WaitBOVP, GetSprite, FreeSprite, ChangeSprite, MoveSprite,
+FreeVPortCopLists, FreeCopList, FreeCprList, ScrollVPort,
 UCopperListInit, FreeGBuffers, XorRegionRegion, SetRGB4CM, GfxNew,
 GfxFree, GfxAssociate, BitMapScale, ScalerDiv, GfxLookUp, FontExtent,
 CalcIVG, AttachPalExtra, GetExtSpriteA, CoerceMode, ChangeVPBitMap,
@@ -183,9 +183,10 @@ part of AmigaOS 3.9 and is not on this page.
 A function counts when it does the work AmigaOS does. A function that only
 returns a fixed value, or does nothing where AmigaOS does something, is
 listed as "present but not counted". A function that has nothing to do on
-Hombre, for a reason the code states, counts: `WaitBlit`, because there is
-no [blit](Amiga-Hardware-Blitter#start-and-finish) to wait for,
-`SetChipRev`, `SetMaxPen`, `FindConfigDev`, which finds no boards on a PC,
+Hombre, for a reason the code states, counts: `WaitBlit`, because the
+processor's [blits](Amiga-Hardware-Blitter#start-and-finish) are done at
+once, `OwnBlitter` and `DisownBlitter`, because Hombre's drawing does not
+use the blitter, `SetChipRev`, `SetMaxPen`, `FindConfigDev`, which finds no boards on a PC,
 and `ExAllEnd`, because `ExAll` keeps no state to free. Hombre's intuition gives a GadTools gadget's message its final
 form before the program gets it, so `GT_FilterIMsg` and
 `GT_PostFilterIMsg` return the message as it is, and count.
@@ -200,7 +201,7 @@ out a rarer one counts. There are four:
 - `SetDefaultPubScreen` keeps the Workbench as the default public screen,
   the only public screen Hombre has.
 
-Without them, the eleven native libraries come to 506 of 713, 71%.
+Without them, the eleven native libraries come to 517 of 713, 73%.
 
 **Limits.** A function counted as implemented may still differ from
 AmigaOS in details, tags or error cases that no program has needed yet.

@@ -33,6 +33,7 @@ the libraries and the translator run under the address sanitizer.
 | `make check-smp` | Boots machines with several cores and verifies that they start. |
 | `make check-mp` | Verifies that tasks run side by side on several cores. |
 | `make check-idle` | Verifies that an idle machine seldom takes the library lock. |
+| `make check-copper` | Runs the [copper](Amiga-Hardware-Copper) demo on one and four cores. |
 | `make check-workbench DISK=...` | Boots a real Workbench 3.1 disk and verifies it. |
 | `make check-wbpattern DISK=... DISK1=...` | Runs WBPattern from the Extras disk and checks the Workbench backdrop. |
 | `make test-m68k M68K_TESTS_DIR=...` | Runs the SingleStepTests/680x0 suite through the translator. |
@@ -76,7 +77,8 @@ the boots that type on the USB keyboard.
 
 The main boot attaches the generated [test disk](#the-test-disk). It
 verifies the volume, the root directory and the startup sequence read from
-it, and that the shell runs that `S:Startup-Sequence`. A second boot puts
+it, and that the shell runs that `S:Startup-Sequence`. It has neither a USB
+nor a PS/2 controller. A second boot puts
 the test disk in DF0: and DF1: with the other drives empty.
 
 Further boots type at the shell and move the mouse:
@@ -115,7 +117,8 @@ Every boot runs `tools/boot_check.sh`. Its `--keys` option types at the
 shell and its `--mouse` option sends QEMU monitor commands, separated by
 `;`, once a marker of your choice shows. A `screendump <file>.ppm` among
 them saves the screen at that moment, and `--smp <n>` sets the number of
-cores. The head of the script describes every option.
+cores. `--no-ps2` leaves out the PS/2 controller. The head of the script
+describes every option.
 
 ### Several cores
 

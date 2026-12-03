@@ -36,7 +36,8 @@ machine runs at:
 
 The copper, the bitplanes, the blitter's area mode and Paula's channels
 are the DMA modelled. Level 6, from CIA-B, and level 3, from the vertical
-blank, are the only interrupts delivered.
+blank, are the only hardware interrupts delivered; exec's `Cause` runs
+[software interrupts](Amiga-Hardware-Exceptions#software-interrupts).
 [What is not modelled yet](#what-is-not-modelled-yet) lists the rest.
 
 ## What is not modelled yet
@@ -57,8 +58,8 @@ blank, are the only interrupts delivered.
   [blitter](Amiga-Hardware-Blitter#what-is-missing) has no fill or line
   mode, and the [copper's](Amiga-Hardware-Copper) display shows no hold and
   modify, extra half bright, dual playfield or sprites. Paula's audio
-  interrupts, ADKCON's modulation and AUDxDAT are not modelled. The screen
-  is drawn by graphics.library and Intuition, not from chip registers.
+  interrupts, ADKCON's modulation and AUDxDAT are not modelled. Intuition's
+  screens are drawn from their own bitmaps, not from the chip registers.
   Copper interrupts are not made.
 - **Serial port, pot ports and keyboard.** SERDATR reports an idle port
   and POTGOR only the right mouse button. Nothing is sent or received

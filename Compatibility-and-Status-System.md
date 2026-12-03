@@ -13,7 +13,7 @@ and the tools around them.
 | Boot | A splash with a progress bar, then the boot disk's `S:Startup-Sequence`. |
 | 68k translator | The 68000 instruction set, translated block by block to x86-64. |
 | Memory for Amiga programs | 64 MB chip memory and up to 512 MB fast memory, with 32-bit addresses. |
-| Multitasking | Preemptive, with 4 ms time slices. As many tasks and DOS processes as memory allows. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. |
+| Multitasking | Preemptive, with 4 ms time slices. As many tasks and DOS processes as memory allows. Signals, message ports, semaphores and devices work across tasks. A process that detaches from its command, as IPrefs does, keeps running. `Cause` and `PA_SOFTINT` ports run [software interrupts](Amiga-Hardware-Exceptions#software-interrupts). |
 | Multiple cores | Tasks run side by side, one on each core. `Forbid`, `Disable` and the AmigaOS locks still exclude other tasks, and cores with nothing to run sleep. See [Multiple cores](Multiple-Cores). |
 
 ## Libraries, sound and clock
@@ -38,7 +38,7 @@ and the tools around them.
 
 | Area | Today |
 |---|---|
-| System monitor | F12 opens a monitor outside the Amiga system: processor and memory use, the tasks, suspend, end and reboot, and floppy swaps. See [System monitor](System-Monitor). |
+| System monitor | F12 opens a monitor outside the Amiga system: processor and memory use, the tasks, suspend, end and reboot, floppy swaps and the sound volume. See [System monitor](System-Monitor). |
 | Resource tracking | A program's files, locks and windows are closed when it ends. Ending it from the system monitor frees its memory too. See [Resource tracking](Resource-Tracking). |
 
 ## See also

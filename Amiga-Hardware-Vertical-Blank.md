@@ -10,7 +10,9 @@ the VERTB chain is ever called: nothing raises the others.
 - **Once a frame.** A task of exec's, "vertical blank", waits for the start
   of each frame of the standard the machine runs at and calls every server
   of the chain in turn, on a stack of its own. The task starts with the
-  first VERTB server, and sleeps while the chain is empty.
+  first VERTB server, and sleeps while the chain is empty. It also runs
+  [software interrupts](Amiga-Hardware-Exceptions#software-interrupts) that
+  nothing else would run, on that stack.
 - **Registers.** A server is called with A0 `$DFF000`, A1 its `is_Data`,
   A5 its `is_Code` and A6 ExecBase.
 - **As with interrupts off.** The chain runs under Disable, so no other task

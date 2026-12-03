@@ -19,6 +19,11 @@ leave blocks behind that others go on using. Only **End** in the
 [system monitor](System-Monitor) frees them, because a program killed in the
 middle of its work cannot clean up.
 
+Either way, the [copper](Amiga-Hardware-Copper), the
+[interrupts](Amiga-Hardware-Exceptions#hardware-interrupts) and
+[Paula's channels](Amiga-Hardware-Paula#the-registers) a program took over
+are given back, and a Workbench it closed and left closed opens again.
+
 ## What it looks like
 
 Free memory in the Workbench screen bar, before Clock starts:
