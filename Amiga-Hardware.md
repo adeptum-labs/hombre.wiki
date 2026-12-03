@@ -28,7 +28,7 @@ machine runs at:
 | [Video standard and beam](Amiga-Hardware-Video) | PAL or NTSC, after the screen in front, and how the standard changes: the beam position, the frames and lines counted and the E clock. |
 | [The custom chip registers](Amiga-Hardware-Custom-Chips) | Every register and what it does: the beam position, the chip identities, idle inputs, and the DMA, interrupt and audio control bits as stored values. |
 | [The copper](Amiga-Hardware-Copper) | Runs a program's copper list with the beam. Its background colours and low and high resolution bitplanes, in the normal or the overscan window, show while the program has the display. |
-| [The blitter](Amiga-Hardware-Blitter) | Area mode blits in chip memory, run whole when the processor writes BLTSIZE and a bounded part a tick when the copper does, with BZERO, BBUSY and the BLIT interrupt request. No area fill or line mode. |
+| [The blitter](Amiga-Hardware-Blitter) | Area mode blits in chip memory, run whole when the processor writes BLTSIZE and a bounded part a tick when the copper does, with BZERO, BBUSY for the time the chips take, and the BLIT interrupt request. No area fill or line mode. |
 | [The CIAs](Amiga-Hardware-CIA), CIA-A and CIA-B | Address decoding and the registers: time of day counters that count frames and lines, timers that count E clocks, port A inputs with the left mouse button, and interrupt requests. The other registers keep what is written. |
 | [The Paula mixer](Amiga-Hardware-Paula) | Paula's sound: a four-voice mixer behind audio.device, and the four channels a program drives through the registers and DMACON. |
 | [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | exec calls the servers of the VERTB chain once a frame, at its start. |

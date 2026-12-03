@@ -63,9 +63,15 @@ The offsets are from `$DFF000`. All are write-only and read as 0.
 ## Start and finish
 
 - **From the processor, all at once.** The processor's write of BLTSIZE
-  runs the whole blit before the instruction that wrote it is done.
-  Nothing takes beam time, so BBUSY (DMACONR bit 14) reads 0 after it and
-  a wait loop ends at once.
+  runs the whole blit in memory before the instruction that wrote it is
+  done. BBUSY (DMACONR bit 14) still reads 1 for as long as the chips
+  would take over it: the cycles a word of HRM Table 6-2 for the channels
+  BLTCON0 uses, from 2 for D only to 4 for A, B, C and D, times the words
+  and the lines, or 4 a line in line mode, at the colour clock of the
+  standard the machine runs at, rounded up to whole microseconds. A
+  400 line clear of 23 words, D only, reads busy for 5 188 us on PAL. A
+  program that waits for BBUSY waits as long as on an Amiga, so one that
+  times its frame by its blits runs at the speed it does there.
 - **From the copper, a part at a time.** The copper's write of BLTSIZE
   only starts the blit. The boot processor's 1 kHz tick runs it on, whole
   rows of at most 4 096 words a tick in all, so a 64 by 1 024 word blit
@@ -135,8 +141,11 @@ copy:   jsr     _LVOOwnBlitter(a6)
 - **The ECS size registers.** BLTCON0L, BLTSIZV and BLTSIZH are ignored,
   though the Agnus identity is an ECS one.
 - **Time.** A blit takes no cycles from the beam, the bitplanes or the
-  processor. The processor's blit ends before its next instruction; the
-  copper's runs at a pace of its own, not the chip's.
+  processor. The processor's blit is done in memory before its next
+  instruction, and BBUSY's time leaves out the DMA it would compete with,
+  BLTPRI and fill mode's extra cycles. BLIT is set when the blit is done
+  in memory, not when BBUSY clears. The copper's blit runs at a pace of
+  its own, not the chip's.
 
 ## In the source
 

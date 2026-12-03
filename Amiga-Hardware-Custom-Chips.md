@@ -10,7 +10,7 @@ The addresses are those of the registers in the first `$200` bytes from
 
 | Address | Register | Direction | Behaviour |
 |---|---|---|---|
-| `$DFF002` | DMACONR | read | The bits DMACON set, bits 0 to 10, and bit 13, BZERO, from the [blitter](Amiga-Hardware-Blitter#start-and-finish), and bit 14, BBUSY, while a blit the copper started runs. |
+| `$DFF002` | DMACONR | read | The bits DMACON set, bits 0 to 10, and bit 13, BZERO, from the [blitter](Amiga-Hardware-Blitter#start-and-finish), and bit 14, BBUSY, while a blit the copper started runs and for the time the chips take over one the processor started. |
 | `$DFF004` | VPOSR | read | `$8000` (long frame), the Agnus identity in bits 8 to 14, and bit 8 of the line in bit 0. A PAL machine reads `$A000` on lines 0 to 255 and `$A001` on lines 256 to 312; an NTSC one `$B000` and `$B001` up to line 262. |
 | `$DFF006` | VHPOSR | read | Bits 0 to 7 of the line in the high byte, the horizontal position in the low byte. |
 | `$DFF010` | ADKCONR | read | The bits ADKCON set, bits 0 to 14. |
