@@ -118,7 +118,7 @@ selected task.
 
 This program has taken `Forbid` and loops. The Amiga side is stuck: no other
 task gets a core, on any core. The monitor still opens, and shows which task
-it is.
+it is, here on a machine with one core.
 
 ![A looping program that holds Forbid](images/system-monitor-hung.png)
 
