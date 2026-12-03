@@ -89,6 +89,8 @@ blank, are the only hardware interrupts delivered; exec's `Cause` runs
   took over: the [copper](Amiga-Hardware-Copper), the
   [interrupts](Amiga-Hardware-Exceptions#hardware-interrupts) and
   [Paula's channels](Amiga-Hardware-Paula#the-registers).
+  When the program had taken the copper, the Workbench screen is also drawn
+  again, so that damage to display memory does not stay on it.
 
 ## Limits
 
