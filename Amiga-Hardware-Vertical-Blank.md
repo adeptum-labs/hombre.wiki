@@ -31,8 +31,12 @@ SysInfo's speed test counts frames this way, while it holds Forbid.
 line the beam is on.
 
 A program that polls the chips instead sees INTREQR's VERTB bit set from
-the start of each frame until it clears the bit with INTREQ. No interrupt
-comes of it.
+the start of each frame until it clears the bit with INTREQ. A program that
+has taken the machine over, with its own handler at `$6C` and VERTB and the
+master bit enabled in INTENA, has that handler entered once a frame as a
+level 3 interrupt: see [Hardware
+interrupts](Amiga-Hardware-Exceptions#hardware-interrupts). The servers run
+on beside it.
 
 ## See also
 
