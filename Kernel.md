@@ -88,7 +88,7 @@ yet: the whole kernel window is writable.
 | Page allocator | Physical pages of 4 KiB, zeroed, in runs of any length | Two bitmaps with one bit a page. It takes the lowest free run. Only usable memory at or above 1 MiB is managed. | The caller gets 0, logs it and goes on without. |
 | Kernel heap | Memory for `new` | First fit over a free list. It grows by 2 MiB or more from the page allocator and never gives pages back. | `new` halts the kernel. |
 | Device mapper | Addresses for device registers | 16 pages of 2 MiB, handed out upwards and never unmapped. | The driver does not start. |
-| exec | `AllocMem` for programs and libraries | Free lists inside Amiga memory, as on an Amiga. First fit, fast memory before chip. | `AllocMem` returns 0. |
+| exec | `AllocMem` for programs and libraries | Free lists inside Amiga memory, as on an Amiga. First fit, fast memory before chip; `MEMF_REVERSE` fits from the top, as display planes do. | `AllocMem` returns 0. |
 | Translator | Room for x86-64 code | The code region fills from the start. | Every block is dropped and translation starts over. |
 | Task stacks | One stack for each task, and one for each core | Places of 128 KiB in the stack window. Each holds 16 mapped pages above one unmapped page; the boot task's holds 30. | The task does not start, or the core runs none. |
 

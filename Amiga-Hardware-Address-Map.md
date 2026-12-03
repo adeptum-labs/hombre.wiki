@@ -27,6 +27,15 @@ then up to 512 MiB of fast memory.
 - **Two chip regions.** exec builds chip memory from `$10000` to `$9FFFFF`
   and from `$1000000` to `$45FFFFF`. `AllocMem` never returns an address in
   between, and all of the 64 MiB can be allocated.
+- **Displays at the top.** `AllocMem` takes a block from the bottom of the
+  first region that holds it, or from the top with `MEMF_REVERSE`, as exec
+  does since V36. The planes of screens and windows, and what a window
+  hides, are taken from the top of a chip region. They are far larger
+  than on an Amiga, and from the bottom they would fill the low chip
+  memory that programs written for a 512K machine write to at fixed
+  addresses: the UnitA cracktro clears `$50000` and unpacks its music to
+  `$57000`. Programs' own blocks and their hunks still come from the
+  bottom, as on an Amiga.
 - **ExecBase's memory list.** Programs that walk it keep a table of the
   first 16 MiB. The second chip region lies above that, so it is left out
   of the list; it is still chip memory for `AllocMem`, `AvailMem` and
