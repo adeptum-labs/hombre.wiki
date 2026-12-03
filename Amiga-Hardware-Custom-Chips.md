@@ -69,3 +69,21 @@ The addresses are those of the registers in the first `$200` bytes from
 - [The copper](Amiga-Hardware-Copper) for what COP1LC, COPCON and the
   colours drive.
 - [The blitter](Amiga-Hardware-Blitter) for what the BLT registers do.
+
+## Disk DMA
+
+A program that starts from a disk's
+[boot block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block)
+has the four floppy drives for itself.
+
+- CIA-B port B selects a drive, starts its motor, picks the side and steps
+  the head. CIA-A port A gives the track 0, ready, write protect and disk
+  change lines. A motor is ready at once.
+- A track is made from the ADF image in the AmigaDOS MFM format.
+- DSKPT, DSKLEN, DSKSYNC and ADKCON's WORDSYNC read it into chip memory. As
+  on the Amiga, the second write of DSKLEN starts the read.
+- DSKBLK is requested after 2 microseconds a word, about the time the drive
+  takes. DSKSYN marks the sync word. DSKBYTR says only whether a transfer
+  runs.
+- The disks are read-only, and a copper write of DSKLEN starts nothing.
+

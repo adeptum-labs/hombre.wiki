@@ -54,7 +54,7 @@ blank, are the only hardware interrupts delivered; exec's `Cause` runs
   [vertical blank servers](Amiga-Hardware-Vertical-Blank) once a frame by
   itself, beside a program's level 3 handler, and the other server chains
   are never called.
-- **DMA.** No sprite or disk DMA, the
+- **DMA.** No sprite DMA or disk writing, the
   [blitter](Amiga-Hardware-Blitter#what-is-missing) has no fill or line
   mode, and the [copper's](Amiga-Hardware-Copper) display shows no hold and
   modify, extra half bright, dual playfield or sprites. Paula's audio

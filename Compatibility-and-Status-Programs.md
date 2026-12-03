@@ -64,15 +64,15 @@ runs it, as a real Amiga does:
   no DOS and no Workbench.
 - The boot block gets an open trackdisk.device request in A1 and SysBase in
   A6.
+- A loader of the program's own can read the floppy images through
+  [disk DMA](Amiga-Hardware-Custom-Chips#disk-dma).
 - When it ends, or stops on something Hombre does not do yet, the
   [sad disk](Getting-Started#when-nothing-can-start) stays and the serial
   log says why.
-
 - `TRAP`, `ILLEGAL` and the other processor exceptions go to the program's
   own vectors. A7 is not switched between user and supervisor mode.
 
-This is early. There is no disk DMA for a loader of its own, and the program
-cannot read a joystick or the keyboard. No game on such a disk runs to play
+This is early. The program cannot read a joystick or the keyboard. No game on such a disk runs to play
 yet.
 
 ## The Workbench and the shell

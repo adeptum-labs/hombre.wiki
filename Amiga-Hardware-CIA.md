@@ -40,7 +40,7 @@ back what was written and does nothing else.
 | Register | CIA-A | CIA-B | Behaviour |
 |---|---|---|---|
 | 0, PRA | `$BFE001` | `$BFD000` | [Port A](#port-a). The input bits read high, the others are kept. |
-| 1, PRB | `$BFE101` | `$BFD100` | Kept. |
+| 1, PRB | `$BFE101` | `$BFD100` | Kept. On CIA-B it also drives the [floppy drives](Amiga-Hardware-Custom-Chips#disk-dma). |
 | 2, DDRA | `$BFE201` | `$BFD200` | Kept. Does not change which bits of PRA are inputs. |
 | 3, DDRB | `$BFE301` | `$BFD300` | Kept. |
 | 4 to 7, TALO to TBHI | `$BFE401`–`$BFE701` | `$BFD400`–`$BFD700` | [The timers](#the-timers): a write sets the latch, a read the count. |
