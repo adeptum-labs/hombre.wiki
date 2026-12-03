@@ -18,15 +18,15 @@ The offsets are from `$DFF000`. All are write-only and read as 0.
 | Offset | Name | Use |
 |---|---|---|
 | `$040` | BLTCON0 | A's shift in bits 12 to 15, the channels A, B, C and D in bits 11 to 8, the minterm in bits 0 to 7. |
-| `$042` | BLTCON1 | B's shift in bits 12 to 15, bit 1 descending, bit 0 line mode, bits 2 and 3 fill (see [below](#what-is-missing)). |
+| `$042` | BLTCON1 | B's shift in bits 12 to 15, bit 1 descending, bit 0 line mode, bits 3 (IFE) and 4 (EFE) fill and bit 2 (FCI) its first bit (see [below](#what-is-missing)). |
 | `$044`, `$046` | BLTAFWM, BLTALWM | The masks for the first and the last word of A's rows. |
 | `$048`, `$04A` | BLTCPTH, BLTCPTL | C's address. |
 | `$04C`, `$04E` | BLTBPTH, BLTBPTL | B's address. |
 | `$050`, `$052` | BLTAPTH, BLTAPTL | A's address. |
 | `$054`, `$056` | BLTDPTH, BLTDPTL | D's address. |
-| `$058` | BLTSIZE | The height in lines in bits 6 to 15, the width in words in bits 0 to 5. Writing it runs the blit. |
+| `$058` | BLTSIZE | The height in lines in bits 6 to 15, the width in words in bits 0 to 5. Writing it starts the blit. |
 | `$060` to `$066` | BLTCMOD, BLTBMOD, BLTAMOD, BLTDMOD | The modulos of C, B, A and D, in bytes. |
-| `$070` to `$074` | BLTCDAT, BLTBDAT, BLTADAT | What C, B and A give while their channel is off. |
+| `$070` to `$074` | BLTCDAT, BLTBDAT, BLTADAT | What C, B and A give while their channel is off (see [below](#the-data-path)). |
 
 ## The data path
 
@@ -43,8 +43,11 @@ The offsets are from `$DFF000`. All are write-only and read as 0.
 - **Shifts.** A and B shift right by 0 to 15 bits. The bits shifted out of
   one word enter the next, from one row into the next too, and each blit
   starts with zeros.
-- **Channels that are off.** Their data registers go to the minterm as
-  written: the masks and shifts act only on fetched words.
+- **Channels that are off.** A disabled A takes BLTADAT through the same
+  masks and shift as a fetched word. A disabled B takes BLTBDAT as it was
+  shifted when written: by BLTCON1's B shift at the time of the write,
+  with the word written to BLTBDAT before carried in. A disabled C gives
+  BLTCDAT as written.
 - **Modulos.** After each row the modulo, signed and even, is added to the
   pointer of an enabled channel.
 - **Descending.** With bit 1 of BLTCON1 the pointers step down, the modulos
@@ -54,15 +57,22 @@ The offsets are from `$DFF000`. All are write-only and read as 0.
 - **Pointers.** Bit 0 is ignored. After a blit an enabled channel's pointer
   is where the blit left it, and a disabled one's is unchanged.
 - **Memory.** Blits reach chip memory only. A fetch from elsewhere, the
-  hardware's addresses included, gives 0 on A and B and leaves BLTCDAT's
-  value on C. A write there reaches nothing. The pointers move all the
-  same.
+  hardware's addresses included, gives 0 on every channel. A write there
+  reaches nothing. The pointers move all the same.
 
 ## Start and finish
 
-- **All at once.** The write of BLTSIZE runs the whole blit before the
-  instruction that wrote it is done. Nothing takes beam time, so BBUSY
-  (DMACONR bit 14) always reads 0 and a wait loop ends at once.
+- **From the processor, all at once.** The processor's write of BLTSIZE
+  runs the whole blit before the instruction that wrote it is done.
+  Nothing takes beam time, so BBUSY (DMACONR bit 14) reads 0 after it and
+  a wait loop ends at once.
+- **From the copper, a part at a time.** The copper's write of BLTSIZE
+  only starts the blit. The boot processor's 1 kHz tick runs it on, whole
+  rows of at most 4 096 words a tick in all, so a 64 by 1 024 word blit
+  takes 16 ticks; a tick in which the copper does not run goes on with it
+  too. BBUSY reads 1 until it ends. A processor's write to the blitter
+  meanwhile does not wait for it: a program waits for BBUSY first, as on
+  an Amiga.
 - **DMACON.** BLTEN and DMAEN are not looked at: a blit runs with them off.
   BLTPRI is only kept.
 - **BZERO.** DMACONR bit 13 is set when every result word of the last blit
@@ -73,15 +83,18 @@ The offsets are from `$DFF000`. All are write-only and read as 0.
   the only level that reaches a program is
   [level 6](Amiga-Hardware-Exceptions#hardware-interrupts), and exec does
   not call the servers of the BLIT chain.
-- **From the copper.** The blitter registers lie below `$080`, so the
-  copper needs CDANG to write them. Its write of BLTSIZE runs the blit
-  where the [copper](Amiga-Hardware-Copper) runs its list. A WAIT never
-  has a blit to wait for.
+- **The copper waits.** The blitter registers lie below `$080`, so the
+  copper needs CDANG to write them. While a blit it started runs, the
+  [copper](Amiga-Hardware-Copper) waits before a MOVE to a blitter
+  register, and at a WAIT or SKIP whose bit 15 of the second word, BFD,
+  is clear, until the blit ends.
 
 ## OwnBlitter and WaitBlit
 
 `OwnBlitter`, `DisownBlitter` and `WaitBlit` do nothing, though programs
-can patch them as any library function. There is one blitter for all
+can patch them as any library function. `WaitBlit` returns at once even
+while a blit the copper started runs; a program that waits for one polls
+BBUSY. There is one blitter for all
 programs, and a blit runs on the core that wrote BLTSIZE without a lock.
 So `OwnBlitter` does not keep another task's register writes out. `QBlit`
 and `QBSBlit` are not implemented.
@@ -116,20 +129,21 @@ copy:   jsr     _LVOOwnBlitter(a6)
 
 - **Line mode.** A BLTSIZE write with bit 0 of BLTCON1 set does nothing: no
   memory, pointer, BZERO or BLIT changes.
-- **Area fill.** No fill is made. A BLTSIZE write with both bit 2 (FCI) and
-  bit 3 (IFE) of BLTCON1 set does nothing, as in line mode. With other fill
-  bits, such as IFE or EFE (bit 4) alone, the blit runs as a plain one and
-  writes its result unfilled.
+- **Area fill.** No fill is made. A BLTSIZE write with bit 3 (IFE) or
+  bit 4 (EFE) of BLTCON1 set does nothing, as in line mode. FCI, bit 2,
+  alone is no fill: the blit runs as a plain one.
 - **The ECS size registers.** BLTCON0L, BLTSIZV and BLTSIZH are ignored,
   though the Agnus identity is an ECS one.
-- **Time.** A blit takes no cycles from the beam or the copper, and the
-  program does not run on while it works.
+- **Time.** A blit takes no cycles from the beam, the bitplanes or the
+  processor. The processor's blit ends before its next instruction; the
+  copper's runs at a pace of its own, not the chip's.
 
 ## In the source
 
 `common/hardware/blitter.cpp` is the blitter,
 `common/hardware/custom_chips.cpp` passes it the register writes, shows
-BZERO and sets BLIT, and `tests/test_blitter.cpp` tests it.
+BZERO and BBUSY and sets BLIT, `common/hardware/copper.cpp` starts the
+copper's blits and waits for them, and `tests/test_blitter.cpp` tests it.
 
 ## See also
 

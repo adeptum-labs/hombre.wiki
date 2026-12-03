@@ -10,7 +10,7 @@ The addresses are those of the registers in the first `$200` bytes from
 
 | Address | Register | Direction | Behaviour |
 |---|---|---|---|
-| `$DFF002` | DMACONR | read | The bits DMACON set, bits 0 to 10, and bit 13, BZERO, from the [blitter](Amiga-Hardware-Blitter#start-and-finish). BBUSY reads 0. |
+| `$DFF002` | DMACONR | read | The bits DMACON set, bits 0 to 10, and bit 13, BZERO, from the [blitter](Amiga-Hardware-Blitter#start-and-finish), and bit 14, BBUSY, while a blit the copper started runs. |
 | `$DFF004` | VPOSR | read | `$8000` (long frame), the Agnus identity in bits 8 to 14, and bit 8 of the line in bit 0. A PAL machine reads `$A000` on lines 0 to 255 and `$A001` on lines 256 to 312; an NTSC one `$B000` and `$B001` up to line 262. |
 | `$DFF006` | VHPOSR | read | Bits 0 to 7 of the line in the high byte, the horizontal position in the low byte. |
 | `$DFF010` | ADKCONR | read | The bits ADKCON set, bits 0 to 14. |
@@ -20,7 +20,7 @@ The addresses are those of the registers in the first `$200` bytes from
 | `$DFF01E` | INTREQR | read | The bits INTREQ set, bits 0 to 14, bit 5, VERTB, from the start of each frame until INTREQ clears it, bit 6, BLIT, from each blit until INTREQ clears it, bit 3, PORTS, while CIA-A requests, and bit 13, EXTER, while CIA-B does. |
 | `$DFF07C` | DENISEID | read | Always `$00FC`. |
 | `$DFF02E` | COPCON | write | Kept; bit 1, CDANG, lets the copper write the registers below `$080`. |
-| `$DFF040` to `$DFF074` | The BLT registers | write | Kept for the [blitter](Amiga-Hardware-Blitter#the-registers); a write of BLTSIZE, `$DFF058`, runs a blit. |
+| `$DFF040` to `$DFF074` | The BLT registers | write | Kept for the [blitter](Amiga-Hardware-Blitter#the-registers); a write of BLTSIZE, `$DFF058`, starts a blit. |
 | `$DFF080` to `$DFF086` | COP1LC, COP2LC | write | Kept, a high and a low word each. |
 | `$DFF088`, `$DFF08A` | COPJMP1, COPJMP2 | strobe | A jump when the copper writes them; see [the copper](Amiga-Hardware-Copper). |
 | `$DFF08E`, `$DFF090` | DIWSTRT, DIWSTOP | write | Kept. |
@@ -53,7 +53,10 @@ The addresses are those of the registers in the first `$200` bytes from
   then points COP1LC at its own copper list, `gb_copinit`, and sets DMAEN,
   BPLEN, COPEN, BLTEN and SPREN, as on an Amiga at the Workbench.
 - **Between programs** the registers are not reset: bits one program leaves
-  set in DMACON are still set for the next.
+  set in DMACON are still set for the next. INTENA is the exception: a
+  program that ends with the
+  [interrupts](Amiga-Hardware-Exceptions#hardware-interrupts) gives it
+  back as it was before.
 
 ## See also
 

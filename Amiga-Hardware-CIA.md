@@ -108,8 +108,10 @@ them, and clears them.
 
 An enabled source that happened is the chip's interrupt request: CIA-A's
 shows as PORTS and CIA-B's as EXTER in INTREQR. Each chip works its
-accesses out under a lock of its own and leaves behind the E clock count
-from which it requests, so an interrupt is checked without the lock.
+accesses out under a lock of its own, held with interrupts off so that a
+timer interrupt never finds it taken on its own processor, and leaves
+behind the E clock count from which it requests, so an interrupt is
+checked without the lock.
 CIA-B's request reaches a program as a level 6 interrupt; see
 [processor exceptions](Amiga-Hardware-Exceptions#hardware-interrupts).
 The alarm is never compared.

@@ -85,14 +85,20 @@ that level, to the task that last wrote INTENA:
 - **When.** Each processor's 1 kHz tick checks whether the task it runs
   owns INTENA and whether CIA-B requests, or EXTER is set in INTREQ, with
   EXTER and the master bit enabled. The processor then takes the
-  interrupt before its next block of code. A request lost to a task
-  switch is raised again at the next tick.
+  interrupt before its next block of code, unless the task is in
+  `Disable()`, which on an Amiga turns INTENA's master bit off. A request
+  lost to a task switch, or held off by `Disable()`, is raised again at
+  the next tick.
 - **Entry.** exec checks the handler at `$78` (non-zero, even, in memory)
   and the stack, pushes a 68000 frame, the pc as a long and then SR, sets
   S, clears T, raises the interrupt mask to 6 and continues at the
   handler, which ends with `RTE`.
-- **Other programs.** The interrupt never reaches another task, and a task
-  that ends gives INTENA's ownership back.
+- **Other programs.** The interrupt never reaches another task. A task
+  that ends, or is ended, gives INTENA's ownership back with the hardware
+  as the system had it: INTENA as before the program first wrote it,
+  CIA-B's timers stopped with no source enabled or pending, and `$78` the
+  system's vector again. A program that writes INTENA after it does not
+  reach a handler in the freed memory of the one before.
 
 Hombre's own interrupts serve the other levels; VERTB servers are called
 by exec as [vertical blank servers](Amiga-Hardware-Vertical-Blank).

@@ -24,8 +24,10 @@ processors.
   to the line the beam is on, so each instruction reads the list when the
   chip would, and a program that changes its list at line 20 changes the
   lines after it. A finished frame is drawn while the next one runs, a
-  bounded number of host pixels a tick. The tick comes under `Forbid()`
-  too.
+  bounded number of host pixels a tick. A frame that comes before the
+  drawing got to its last row is drawn from the row it stopped at, so on
+  a large framebuffer every row is drawn in turn. The tick comes under
+  `Forbid()` too.
 - **From COP1LC.** Every frame starts at COP1LC, as the chip restarts there.
   The copper's own writes to COPJMP1 and COPJMP2 jump; the processor's do
   nothing that lasts, as they only move the copper within one frame.
@@ -38,8 +40,11 @@ processors.
   writes, so the colour a frame ends with starts the next. Below `$080` a
   MOVE needs CDANG, as on an ECS Agnus.
 - **Blits.** With CDANG the copper can write the
-  [blitter's](Amiga-Hardware-Blitter) registers, and its write of BLTSIZE
-  runs the blit.
+  [blitter's](Amiga-Hardware-Blitter) registers. Its write of BLTSIZE
+  starts a blit that runs on at most 4 096 words a tick, so a list that
+  starts many blits keeps the tick short. The copper waits for that blit
+  before a MOVE to a blitter register and at a WAIT or SKIP with BFD
+  clear, as on the chips, and goes on with the beam where it is.
 - **A stop for the frame.** A MOVE below `$080` without CDANG stops the
   copper for the frame, as does a fetch outside chip memory or from the
   hardware's addresses.
@@ -75,8 +80,11 @@ processors.
   back with the display.
 - **Back to the screen.** When the program points COP1LC back at
   `gb_copinit` and COP2LC at the view's list, or turns copper DMA off, the
-  front screen is drawn whole again. A program that ends without doing so,
-  or is ended from the system monitor, gets both pointed back.
+  front screen is drawn whole again. `LoadView` points COP2LC at the
+  view's list, as it does on an Amiga, so a program that restores the
+  display with `LoadView` and COP1LC and runs on gives it back. A program
+  that ends without doing so, or is ended from the system monitor, gets
+  both pointed back.
 
 ## See also
 
