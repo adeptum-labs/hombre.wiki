@@ -1,8 +1,8 @@
 # Display and input
 
-What Hombre shows on the screen and how programs take input: screens,
-fonts, windows, gadgets, pictures, preferences, the keyboard and the mouse.
-Part of [Compatibility and status](Compatibility-and-Status).
+What [Compatibility and status](Compatibility-and-Status) says about the
+display and input: screens, fonts, pictures, windows, gadgets, preferences,
+the keyboard and the mouse.
 
 ## Screens and drawing
 
@@ -27,6 +27,13 @@ Part of [Compatibility and status](Compatibility-and-Status).
 
 | Area | Today |
 |---|---|
-| Input | USB keyboard and USB mouse with wheel, or a PS/2 keyboard and mouse. Swedish keyboard layout. See [Supported hardware](Supported-Hardware). |
+| Input | USB keyboard and USB mouse with wheel, or a PS/2 keyboard and mouse. Swedish keyboard layout. See [Supported hardware](Supported-Hardware#keyboard-and-mouse). |
 | Keymaps | keymap.library and console.device offer programs the built-in American keymap, with its Alt characters and dead keys. Programs get raw and vanilla key events. |
 | Input handlers | Programs and commodities see, change and swallow key and mouse events through input.device, so commodity hotkeys work. Key repeat is not made yet. |
+
+## See also
+
+- [Feature tour](Feature-Tour) for screenshots of the screens, the windows
+  and the Preferences editors.
+- [The system](Compatibility-and-Status-System) for the libraries behind
+  them.

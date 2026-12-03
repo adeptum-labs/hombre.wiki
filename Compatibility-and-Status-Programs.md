@@ -1,15 +1,16 @@
 # Programs that run
 
-Programs from the AmigaOS 3.1 disks that run on Hombre today, the boot
-script they start from, and the Workbench and shell they run in. Part of
-[Compatibility and status](Compatibility-and-Status).
+What [Compatibility and status](Compatibility-and-Status) says about
+programs: those from the AmigaOS 3.1 disks that run today, the
+Startup-Sequence, what happens to other programs, and the Workbench and
+the shell.
 
 ## Programs from the AmigaOS 3.1 disks
 
 | Program | From | Notes |
 |---|---|---|
 | Clock | Workbench disk, `Utilities/Clock` | The analogue clock, started from its icon or from the shell. Shows the PC's time and date. |
-| MultiView | Workbench disk, `Utilities/MultiView` | Opens ILBM pictures through the disk's datatypes and PNG and JPEG pictures through Hombre's own, and saves them as ILBM. |
+| MultiView | Workbench disk, `Utilities/MultiView` | Opens ILBM pictures through the disk's datatypes and PNG and JPEG pictures through Hombre's own. Saves them as ILBM. |
 | Calculator | Extras disk, `Tools/Calculator` | Started from its icon. Buttons and display work. |
 | Palette | Extras disk, `Prefs/Palette` | Colours picked with the colour wheel. Use recolours the whole system. |
 | WBPattern | Extras disk, `Prefs/WBPattern` | Preset patterns and IFF pictures. Test and Use show on the backdrop at once. |
@@ -32,7 +33,8 @@ The entries from the Workbench disk, and WBPattern, are covered by boot
 checks that run against the real 3.1 disks.
 
 Programs that drive the Amiga's chips themselves, such as SysInfo and
-cracktros, are on [Programs on the Amiga hardware](Compatibility-and-Status-Amiga-Hardware).
+cracktros, are on
+[Programs on the Amiga hardware](Compatibility-and-Status-Amiga-Hardware).
 
 ## The Startup-Sequence
 
@@ -58,3 +60,10 @@ menu items with it.
 
 [HombreShell](HombreShell) has all sixteen Workbench 3.1 shell builtins,
 variables, scripts, history, scrollback and several windows.
+
+## See also
+
+- [The system](Compatibility-and-Status-System) for what is under the
+  programs.
+- [Display and input](Compatibility-and-Status-Display-and-Input) for what
+  they can show and read.
