@@ -59,7 +59,9 @@ runs it, as a real Amiga does:
 - The program starts on a PAL machine and owns the first megabyte. There is
   no DOS and no Workbench.
 - The boot block gets an open trackdisk.device request in A1 and SysBase in
-  A6.
+  A6. Returning 0 with an address in A0 goes on there.
+- DF0: to DF3: hold the disks given at boot. They cannot be swapped while
+  such a program runs.
 - A loader of the program's own can read the floppy images through
   [disk DMA](Amiga-Hardware-Custom-Chips#disk-dma).
 - `TRAP`, `ILLEGAL` and the other processor exceptions go to the program's

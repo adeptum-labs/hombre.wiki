@@ -97,7 +97,7 @@ to user mode, keeping the interrupt level and the condition codes.
 At power-on the machine is as a Kickstart leaves it: INTENA is `$602C`,
 the vectors `$08` to `$BC` name a system handler in the ROM range, and the
 autovectors `$64` to `$7C` name stubs there that acknowledge their level
-and return. A program that takes the machine over, as a game or demo does,
+and return, for a program that chains to the old vector. A program that takes the machine over, as a game or demo does,
 puts its own handlers at the autovectors and enables what it wants in
 INTENA. Hombre delivers levels 1 to 6 to the task that last wrote INTENA:
 
@@ -106,7 +106,7 @@ INTENA. Hombre delivers levels 1 to 6 to the task that last wrote INTENA:
   blank, or a CIA's interrupt line. The program takes it before its next
   block of code: after its own write to INTENA or INTREQ, after the
   tick's run of the copper and blitter, or at the 1 kHz tick. A system
-  handler left at an autovector is never entered.
+  stub left at an autovector is never entered by itself.
 - **Held off.** Not while the task is in `Disable()`, which on an Amiga
   turns INTENA's master bit off, or while the mask holds the level off. A
   program that enables a request and disables it again within one block
