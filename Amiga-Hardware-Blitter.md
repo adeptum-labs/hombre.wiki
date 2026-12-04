@@ -72,6 +72,13 @@ Offsets are from `$DFF000`. All are write-only and read as 0.
   in line mode, at the colour clock of the running standard, rounded up to
   whole microseconds. A 400 line clear of 23 words, D only, reads busy for
   5 188 µs on PAL.
+- **What the screen shows.** While a program has the display, the picture
+  does not show such a blit all at once. The words it overwrites are kept,
+  and a line the beam fetches reads each as it was until the blitter would
+  have written it: one blit after the other, each word taking its cycles on
+  the bus cycles that bitplane fetch and refresh leave. A game that redraws
+  a buffer still on show, below the beam, looks as it should. The processor
+  sees the blit done at once.
 - **From the copper, a part at a time.** The copper's write of BLTSIZE only
   starts the blit. The boot processor's 1 kHz tick runs it on, whole rows
   of at most 4 096 words a tick in all, so a 64 by 1 024 word blit takes 16
@@ -140,8 +147,9 @@ copy:   jsr     _LVOOwnBlitter(a6)
 - **The ECS size registers.** BLTCON0L, BLTSIZV and BLTSIZH are ignored,
   though the Agnus identity is an ECS one.
 - **Time.** A blit takes no cycles from the beam, the bitplanes or the
-  processor. The processor's blit is done before its next instruction, and
-  BBUSY's time leaves out the DMA it would compete with, BLTPRI and fill
+  processor. The processor's blit is done in memory before its next
+  instruction; the modelled pace on screen leaves out the processor's own
+  bus cycles and sprite, audio and disk DMA. BBUSY's time leaves out the DMA it would compete with, BLTPRI and fill
   mode's extra cycles. BLIT is set when the blit is done in memory, not
   when BBUSY clears. The copper's blit runs at a pace of its own, not the
   chip's.

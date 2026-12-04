@@ -25,7 +25,9 @@ display in place of the Intuition screen.
 - **With the beam.** The boot processor's 1 kHz tick runs the list up to
   the line the beam is on, so each instruction reads the list when the
   chip would, and a program that changes its list at line 20 changes the
-  lines after it. The tick comes under `Forbid()` too.
+  lines after it. The tick comes under `Forbid()` too. A processor that
+  starts a blit or reads the beam position first brings the list and the
+  bitplane fetches up to the beam.
 - **From COP1LC.** Every frame starts at COP1LC, as the chip restarts
   there. The copper's own writes to COPJMP1 and COPJMP2 jump; the
   processor's do nothing that lasts, as they only move the copper within

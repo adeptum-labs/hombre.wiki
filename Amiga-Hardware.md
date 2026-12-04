@@ -113,6 +113,7 @@ exec's `Cause` runs
 | `common/hardware/copper.cpp` | The copper, run a frame at a time, and the lines of the display window. |
 | `common/hardware/bitplanes.cpp` | The bitplane fetch of a line and its pixels. |
 | `common/hardware/blitter.cpp` | The blitter's area mode. |
+| `common/hardware/blit_shadow.cpp` | What the screen shows of a blit the blitter would not yet have finished. |
 | `common/hardware/cia.cpp` | One 8520: time of day, timers, port A, the serial register, the interrupt mask. |
 | `common/hardware/chip_lock.hpp` | The lock a CIA or Paula holds over one access. |
 | `common/hardware/floppy.cpp` | The four drives on CIA-B's lines and the MFM tracks made from the ADF images. |
