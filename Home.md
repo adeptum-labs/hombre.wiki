@@ -12,21 +12,23 @@ unmodified Amiga 68000 programs straight from real Amiga floppy images.
 
 Put a Workbench 3.1 disk in DF0:, let its Startup-Sequence bring up the
 Workbench and double-click Clock. That is the real Clock from the real disk,
-running on an operating system written from scratch.
+running on an operating system written from scratch, with no Kickstart ROM
+anywhere.
 
 ## Why Hombre
 
 - **Your Amiga software, unmodified.** 68000 code is translated to x86-64
   as it runs.
 - **Native, not emulated.** The AmigaOS libraries are written in C++ for
-  the PC. No Kickstart ROM is needed.
+  the PC. A program that calls the system runs native code from that
+  moment on.
 - **Real Amiga disks.** ADF and DMS floppy images in DF0: to DF3:, and
   writable Amiga hard disk partitions you can boot from.
 - **A Workbench you already know.** Drawers, icons, menus and the 3.1
-  Preferences editors.
+  Preferences editors, with shaded windows, soft shadows and antialiased
+  text.
 - **A shell that feels like home.** HombreShell runs the 3.1 `C:` commands
   and your scripts.
-- **A fresh look.** Shaded windows, soft shadows and antialiased text.
 - **A modern foundation.** A 64-bit kernel with UEFI boot and preemptive
   multitasking on all processor cores.
 - **Free software.** GNU General Public License, version 3 or later.
@@ -42,7 +44,7 @@ running on an operating system written from scratch.
 | ![HDToolBox with the hard disk](images/hdtoolbox.png) | ![Two HombreShell windows](images/two-shells.png) |
 | HDToolBox from the Install disk, with the hard disk | Two shells side by side |
 
-More pictures are in the [Feature tour](Feature-Tour).
+The [Feature tour](Feature-Tour) has more.
 
 ## Where it is going
 
@@ -52,50 +54,32 @@ More pictures are in the [Feature tour](Feature-Tour).
 - Native software alongside Amiga programs, on the same libraries.
 - Booting on real x86-64 machines. Today Hombre runs under KVM/QEMU.
 
-Hombre is in early development and moves fast. The
-[Compatibility and status](Compatibility-and-Status) page says what runs
-today.
+Hombre is in early development and moves fast.
+[Compatibility and status](Compatibility-and-Status) says what runs today.
 
 ## Start here
 
-| Page | What you find there |
+| Page | Read it to |
 |---|---|
-| [Feature tour](Feature-Tour) | The boot, the Workbench, Amiga programs, Preferences, the shell, disks and the window look, with screenshots. |
-| [Getting started](Getting-Started) | What to install, how to build, and how to boot your Workbench disks. |
-| [HombreShell](HombreShell) | Builtins, commands, keys, history and scrollback. |
-| [System monitor](System-Monitor) | F12: processor and memory use, tasks, hung programs, floppy swaps and sound volume. |
-| [Compatibility and status](Compatibility-and-Status) | What runs today and what comes next. |
-| [Programs that run](Compatibility-and-Status-Programs) | The AmigaOS 3.1 programs and commands that run, the Startup-Sequence, the Workbench and the shell. |
-| [The system](Compatibility-and-Status-System) | Processor, memory, multitasking, libraries, sound, disks and file systems, the system monitor and resource tracking. |
-| [Display and input](Compatibility-and-Status-Display-and-Input) | Screens, fonts, pictures, windows, gadgets, preferences, keyboard and mouse. |
-| [Programs on the Amiga hardware](Compatibility-and-Status-Amiga-Hardware) | What programs that drive the chips find, SysInfo and the cracktros. |
-| [Library coverage](Library-Coverage) | How much of each AmigaOS 3.9 library Hombre implements, in percent. |
-| [Supported hardware](Supported-Hardware) | The processor, firmware, display, input and disks Hombre needs and drives. |
-| [Boot](Boot) | Booting by UEFI or legacy BIOS: the image, a USB stick, firmware settings and what to do when it fails. |
+| [Feature tour](Feature-Tour) | See the Workbench, programs, Preferences, shell and disks in screenshots. |
+| [Getting started](Getting-Started) | Build Hombre and boot your own Workbench disks. |
+| [HombreShell](HombreShell) | Learn the builtins, commands, keys and console windows. |
+| [System monitor](System-Monitor) | Use F12 to watch the machine, end a hung program or swap floppies. |
+| [Compatibility and status](Compatibility-and-Status) | Find out what runs today, with pages on [programs](Compatibility-and-Status-Programs), [the system](Compatibility-and-Status-System), [display and input](Compatibility-and-Status-Display-and-Input) and [programs that drive the chips](Compatibility-and-Status-Amiga-Hardware). |
+| [Library coverage](Library-Coverage) | Count, library by library, the AmigaOS 3.9 functions Hombre has. |
+| [Supported hardware](Supported-Hardware) and [Boot](Boot) | Check what Hombre needs from a PC, and boot it by UEFI or BIOS. |
 
-How Hombre is built:
+How it is built:
 
-| Page | What you find there |
+| Page | Read it to |
 |---|---|
-| [How it works](How-It-Works) | The design in three diagrams: the stack, the boot and the translator. |
-| [Performance](Performance) | SysInfo's speed test on Hombre, and how to read its figures. |
-| [The Amiga hardware](Amiga-Hardware) | The chips Amiga programs find, and what is not modelled yet. |
-| [Address map and accesses](Amiga-Hardware-Address-Map) | Where the hardware lies, the path of an access and what reads as zero. |
-| [Video standard and beam](Amiga-Hardware-Video) | PAL and NTSC, how the standard changes, and the beam position. |
-| [Custom chip registers](Amiga-Hardware-Custom-Chips) | Every custom chip register and what it does. |
-| [The copper](Amiga-Hardware-Copper) | A program's copper list and the chip set's display. |
-| [The blitter](Amiga-Hardware-Blitter) | Area mode blits and what is missing. |
-| [The CIAs](Amiga-Hardware-CIA) | Address decoding, registers, time of day counters, port A and the interrupt mask. |
-| [The Paula mixer](Amiga-Hardware-Paula) | The four-voice mixer behind audio.device, and the channels a program drives through the registers. |
-| [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | The VERTB chain, called once a frame. |
-| [Processor exceptions](Amiga-Hardware-Exceptions) | A task's own trap handler, `tc_TrapCode`, and `RTE`; the level 3 and level 6 interrupts of a program. |
-| [The kernel](Kernel) | The boot hand-off, memory, faults and the data the kernel keeps. |
-| [Processor and tasks](Kernel-Processor) | Interrupts, time, the other cores and task switching. |
-| [Devices](Kernel-Devices) | Drivers, display, input, disks and the system monitor's place. |
-| [Multiple cores](Multiple-Cores) | How Amiga programs stay correct when tasks run on all cores. |
-| [The scheduler](Scheduler) | Which task runs on which core, commands from `System()`, idle cores and how many tasks there can be. |
-| [Resource tracking](Resource-Tracking) | What Hombre gives back when a program ends or is ended. |
-| [Developer notes](Developer-Notes) | Make targets, tests, boot checks, the probe script and tracing. |
+| [How it works](How-It-Works) | See the design in three diagrams: the stack, the boot and the translator. |
+| [Performance](Performance) | Read SysInfo's speed test on Hombre. |
+| [The Amiga hardware](Amiga-Hardware) | Meet the chip model that demos and SysInfo find, register by register. |
+| [The kernel](Kernel) | Follow the boot hand-off, memory, faults, [tasks](Kernel-Processor) and [devices](Kernel-Devices). |
+| [Multiple cores](Multiple-Cores) and [The scheduler](Scheduler) | Learn how single-processor Amiga programs stay correct on every core. |
+| [Resource tracking](Resource-Tracking) | See what Hombre gives back when a program ends or is ended. |
+| [Developer notes](Developer-Notes) | Run the tests and boot checks, probe a command and trace it. |
 
 ## The name
 
