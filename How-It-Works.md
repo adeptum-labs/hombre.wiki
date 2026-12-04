@@ -94,10 +94,9 @@ Amiga-style bitmaps through graphics.library. Intuition gives every window
 its own bitmap and composes the screen from back to front, shadows
 included, into the PC's framebuffer. What a program draws straight into
 the screen's bitmap goes to the window it shows in, which keeps it when it
-moves. Even a program that writes into the
-front screen's planes itself is shown:
-[the kernel](Kernel-Devices#display) compares them with what it drew and
-redraws the rows that changed.
+moves. Even a program that writes into the front screen's planes itself is
+shown: [the kernel](Kernel-Devices#display) compares them with what it
+drew and redraws the rows that changed.
 
 ## Next
 

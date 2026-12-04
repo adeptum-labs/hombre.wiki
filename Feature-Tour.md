@@ -28,8 +28,8 @@ prompt, type `loadwb` yourself.
   inside out and shows its second image, or its own image in complemented
   colours when it has none.
 - **Drawers.** Double-click a disk or a drawer and it opens in its own
-  window, with proportional sliders and arrow buttons. An icon opens when
-  the button comes up.
+  window, with proportional sliders and arrow buttons. A double-clicked
+  icon opens when the button comes up.
 - **Drag and drop.** Drag an icon to a new place in its window. Drop it on
   another drawer or disk and the file moves there, or is copied when the
   target is another volume. Dropping onto the Ram Disk copies a file off a
@@ -40,8 +40,8 @@ prompt, type `loadwb` yourself.
 - **Start programs.** A double-clicked program gets a proper Workbench
   startup message, as Amiga programs expect.
 - **Move, resize, reorder.** Drag a window by its title bar, resize it live
-  from the bottom-right corner, and send it back or forth with the depth
-  button.
+  from the bottom-right corner, and bring it to the front or send it back
+  with the depth button.
 
 Floppies are read-only. Snapshot, Rename, Delete and whatever else changes
 a disk work on hard disk partitions and the Ram Disk.
@@ -68,6 +68,7 @@ These items of the Workbench 3.1 menus work today:
 View By and Format Disk are ghosted. The Icons menu works on one selected
 icon.
 
+- **New Drawer** makes a drawer, with its icon, in the active window.
 - **Copy** duplicates a file or drawer under a `copy_of_` name.
 - **Rename** and **Delete** take the `.info` file along. Delete asks first,
   and a drawer goes with everything in it.
@@ -182,7 +183,8 @@ on 16 and 24-bit screens, and the pixels stay square
 ([Supported hardware](Supported-Hardware#display)). CyberGraphX programs
 find the modes through cybergraphics.library, lock a screen's bitmap to
 write into it, and move pixel arrays in RGB, ARGB, RGBA, grey and palette
-formats.
+formats. A program that asks for a depth gets a mode of that format, such
+as `HOMBRE:1920x1080 24bit`.
 
 ![A CyberGraphX test program's gradient on a 24-bit screen](images/cgxtest.png)
 
@@ -245,7 +247,9 @@ its reach. New partitions mount after a restart.
 
 Press **F12** at any time. The monitor runs in the kernel, outside the
 Amiga system, so it opens even over a program that hangs the Amiga side,
-and ends that program. See [System monitor](System-Monitor).
+and ends that program. It also shows the load of each core, memory and the
+tasks, swaps floppies and sets the sound volume. See
+[System monitor](System-Monitor).
 
 ## The window look
 

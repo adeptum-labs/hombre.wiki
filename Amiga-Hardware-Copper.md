@@ -3,8 +3,9 @@
 ![copperbars on an NTSC 320x200 display](images/copperbars-ntsc.png)
 
 `copperbars`, a 68000 demo on the test disk, points the copper at a list
-of its own and paints these bars line by line, as Amiga demos do. On Hombre the list runs with the beam, and the chip set's display
-replaces the Intuition screen until the left mouse button gives it back.
+of its own and paints these bars line by line, as Amiga demos do. On
+Hombre the list runs with the beam, and the chip set's display replaces
+the Intuition screen until the left mouse button gives it back.
 `make check-copper` runs it on one and four processors.
 
 ![The copper and the chip set's display](images/hardware-copper.svg)

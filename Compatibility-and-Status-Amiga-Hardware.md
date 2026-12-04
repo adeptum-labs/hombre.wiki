@@ -1,8 +1,9 @@
 # Programs on the Amiga hardware
 
-Two cracktros, from Fairlight and Quartex, started from the shell on a PAL
-machine. Neither asks the system to draw: both drive the display through
-the chips themselves, and Hombre's model of those chips shows it.
+These screenshots show two cracktros, from Fairlight and Quartex, started
+from the shell on a PAL machine. Neither asks the system to draw: both
+drive the display through the chips themselves, and Hombre's model of
+those chips shows it.
 
 | | |
 |---|---|

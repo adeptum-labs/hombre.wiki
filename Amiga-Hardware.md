@@ -49,8 +49,8 @@ level 2 from the keyboard; exec's `Cause` runs
   [reach a program](Amiga-Hardware-Exceptions#hardware-interrupts), at the
   1 kHz tick of its processor rather than at the moment of the request.
   The copper, the [blitter](Amiga-Hardware-Blitter), Paula's audio
-  channels and the disk interrupt no program; the blitter and the disk
-  only set their request bits. exec calls the
+  channels and the disk never interrupt a program; the blitter and the
+  disk only set their request bits. exec calls the
   [vertical blank servers](Amiga-Hardware-Vertical-Blank) once a frame by
   itself, beside a program's level 3 handler; the other server chains are
   never called.

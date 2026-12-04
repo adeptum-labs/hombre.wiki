@@ -36,7 +36,7 @@ The details are on four pages:
 - **PowerPC programs.** Planned: a PowerPC translator beside the 68k one,
   so PPC Amiga and MorphOS programs run the way 68k programs do today.
   Hombre itself stays an x86-64 operating system.
-- **MorphOS interfaces,** as a goal next to AmigaOS compatibility.
+- **MorphOS interfaces.** A goal beside AmigaOS compatibility.
 - **More of the Amiga hardware.** Planned: the rest of the custom chips
   and expansion boards, so more programs that drive the hardware run.
   [The Amiga hardware](Amiga-Hardware#what-is-not-modelled-yet) lists what
