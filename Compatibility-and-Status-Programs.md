@@ -71,9 +71,10 @@ runs it, as a real Amiga does:
   log says why.
 - `TRAP`, `ILLEGAL` and the other processor exceptions go to the program's
   own vectors. A7 is not switched between user and supervisor mode.
+- A program may load or unpack new code over old without flushing a cache.
 
-This is early. The program cannot read a joystick or the keyboard. No game on such a disk runs to play
-yet.
+This is early. Toki gets as far as its in-game demo. The program cannot read
+a joystick or the keyboard, so no game on such a disk can be played yet.
 
 ## The Workbench and the shell
 
