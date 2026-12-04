@@ -45,6 +45,12 @@ Each stage writes a line on the screen and on COM1 (115200 8N1) before it
 starts, so the last line says how far the boot got. The kernel's own lines
 follow, `ps2:` and `usb:` among them.
 
+**On a PC without a serial port**, press Shift while the boot bar shows.
+The kernel's log comes up on screen, with a report of the PCI devices,
+memory, screen mode and sound codecs. The boot waits there for one more
+key, so the screen can be photographed. A CPU exception, a panic or a halt
+shows the log by itself.
+
 | Where | What is shown |
 |---|---|
 | Stage 1 | Letters on screen and COM1, `HEPFL` when all is well |
@@ -84,7 +90,8 @@ a display mode, building the page tables, starting the kernel.
 
 - No UHCI or EHCI driver. A USB keyboard works only on xHCI, or through
   the BIOS's PS/2 emulation.
-- No IDE-mode SATA: set the controller to AHCI.
+- No IDE-mode SATA: set the controller to AHCI. The log says so when it
+  finds one in IDE mode.
 - After boot, the Amiga volumes must be on an AHCI or NVMe disk, even when
   Hombre booted from a USB stick.
 
