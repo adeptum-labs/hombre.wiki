@@ -1,15 +1,14 @@
 # Programs that run
 
-What [Compatibility and status](Compatibility-and-Status) says about
-programs: those from the AmigaOS 3.1 disks that run today, the
-Startup-Sequence, what happens to other programs, and the Workbench and
-the shell.
+These programs come straight off the AmigaOS 3.1 disks, unmodified, and
+run on Hombre today. The entries from the Workbench disk, and WBPattern,
+are covered by boot checks that run against the real 3.1 disks.
 
 ## Programs from the AmigaOS 3.1 disks
 
 | Program | From | Notes |
 |---|---|---|
-| Clock | Workbench disk, `Utilities/Clock` | The analogue clock, started from its icon or from the shell. Shows the PC's time and date. |
+| Clock | Workbench disk, `Utilities/Clock` | The analogue clock, from its icon or the shell. Shows the PC's time and date. |
 | MultiView | Workbench disk, `Utilities/MultiView` | Opens ILBM pictures through the disk's datatypes and PNG and JPEG pictures through Hombre's own. Saves them as ILBM. |
 | Calculator | Extras disk, `Tools/Calculator` | Started from its icon. Buttons and display work. |
 | Palette | Extras disk, `Prefs/Palette` | Colours picked with the colour wheel. Use recolours the whole system. |
@@ -22,15 +21,12 @@ the shell.
 | Locale | Extras disk, `Prefs/Locale` | The world map and time zones. Countries and languages need the Locale disk. |
 | KeyShow | Extras disk, `Tools/KeyShow` | Shows the keymap and the keys as they are pressed. |
 | HDToolBox | Install disk, `HDTools/HDToolBox` | Lists the hard disks through scsi.device, shows their partitions and its help. |
-| IPrefs | Workbench disk, `C:` | Started by the Startup-Sequence. Stays in the background and applies the palette, fonts, pointer and screen mode. |
+| IPrefs | Workbench disk, `C:` | Started by the Startup-Sequence. Applies the palette, fonts, pointer and screen mode from the background. |
 | LoadWB | Workbench disk, `C:` | Starts the Hombre Workbench desktop. |
 | Version | Workbench disk, `C:` | Runs at every boot. |
 | Dir, List, Type, Info, Assign, Date, Which, Avail, Status | Workbench disk, `C:` | The read-only commands. `Date` reads the PC's real-time clock. |
 | Copy, MakeDir, Rename, Delete, Protect, Filenote, SetDate | Workbench disk, `C:` | On `RAM:` and on hard disk partitions. |
 | Wait, Break | Workbench disk, `C:` | With `Run` and several shells. |
-
-The entries from the Workbench disk, and WBPattern, are covered by boot
-checks that run against the real 3.1 disks.
 
 Programs that drive the Amiga's chips themselves, such as SysInfo and
 cracktros, are on
@@ -45,33 +41,33 @@ on.
 
 ## Other programs
 
-Other programs may well run. If a program needs a library call that Hombre
-does not have yet, Hombre stops that program, names the call in its log and
-returns to the shell. A program file whose hunk has no `HUNK_END` before
-the next one loads, as with `LoadSeg`. The [probe script](Developer-Notes#the-probe-script)
-shows this at a glance. [Library coverage](Library-Coverage) lists, library
-by library, the AmigaOS 3.9 functions Hombre has and those it lacks.
+Other programs may well run. One that needs a library call Hombre does not
+have yet is stopped, the call is named in the log, and you are back at the
+shell. The [probe script](Developer-Notes#the-probe-script) shows this at a
+glance, and [Library coverage](Library-Coverage) lists the AmigaOS 3.9
+functions Hombre has and lacks, library by library. A program file whose
+hunk has no `HUNK_END` before the next one loads, as with `LoadSeg`.
 
 ## Disks with their own boot block
 
 Many games come on a disk with no file system, only a boot block. Hombre
 runs it, as a real Amiga does:
 
-- DF0: counts as boot priority 5. A bootable hard disk partition with a
-  higher priority boots instead. A disk in DF0: that cannot boot is passed
-  over for a hard disk.
+- DF0: counts as boot priority 5, so only a bootable hard disk partition
+  with a higher priority boots instead. A disk in DF0: that cannot boot is
+  passed over for a hard disk.
 - The program starts on a PAL machine and owns the first megabyte. There is
   no DOS and no Workbench.
 - The boot block gets an open trackdisk.device request in A1 and SysBase in
   A6.
 - A loader of the program's own can read the floppy images through
   [disk DMA](Amiga-Hardware-Custom-Chips#disk-dma).
-- When it ends, or stops on something Hombre does not do yet, the
-  [sad disk](Getting-Started#when-nothing-can-start) stays and the serial
-  log says why.
 - `TRAP`, `ILLEGAL` and the other processor exceptions go to the program's
   own vectors. A7 is not switched between user and supervisor mode.
 - A program may load or unpack new code over old without flushing a cache.
+- When it ends, or stops on something Hombre does not do yet, the
+  [sad disk](Getting-Started#when-nothing-can-start) stays and the serial
+  log says why.
 
 Input comes from the PC:
 
@@ -79,7 +75,7 @@ Input comes from the PC:
 |---|---|
 | Joystick in port 2 | Cursor keys; fire is Right Ctrl or Space. |
 | Mouse in port 1 | The mouse. |
-| Keyboard | The keyboard. |
+| Keyboard, through CIA-A | The keyboard, with a level 2 interrupt for the program that enables it. |
 
 This is early. Toki can be played. Other such disks are untested, there are
 no sprites, and USB gamepads are not read.
@@ -88,19 +84,17 @@ no sprites, and USB gamepads are not read.
 
 The [Feature tour](Feature-Tour#the-workbench) shows the Workbench desktop:
 disk and drawer windows, drag and drop, Snapshot, the menus, Information
-and the backdrop. Programs can also register application windows, icons and
-menu items with it.
+and the backdrop. Programs can also register application windows, icons
+and menu items with it.
 
-`CloseWorkBench` works even while a shell window is open, which stays. When
-a program that closed the Workbench ends without opening it again, the
-Workbench opens its windows by itself.
+`CloseWorkBench` works even while a shell window is open, which stays.
+When a program that closed the Workbench ends without opening it again,
+the Workbench opens its windows by itself.
 
 [HombreShell](HombreShell) has all sixteen Workbench 3.1 shell builtins,
 variables, scripts, history, scrollback and several windows.
 
-## See also
+## Next
 
-- [The system](Compatibility-and-Status-System) for what is under the
-  programs.
-- [Display and input](Compatibility-and-Status-Display-and-Input) for what
-  they can show and read.
+[The system](Compatibility-and-Status-System) covers what lies under these
+programs.

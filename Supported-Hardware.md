@@ -1,9 +1,9 @@
 # Supported hardware
 
-Hombre is an operating system for 64-bit x86 PCs. Today it runs in QEMU
-with KVM; booting on real PCs is a goal. This page lists the hardware
-Hombre drives, what it needs from the machine, and what it does not
-support yet.
+Amiga programs need nothing special from the PC: their 68000 code is
+translated to plain x86-64 code. Hombre itself needs a 64-bit x86 processor
+and a handful of common devices. Today it runs in QEMU with KVM; booting on
+real PCs is a goal.
 
 ## At a glance
 
@@ -22,37 +22,34 @@ support yet.
 
 ## Processor
 
-- A 64-bit x86 processor. Amiga programs need no special processor
-  features: their 68000 code is translated to plain x86-64 code.
 - Every core the firmware's ACPI tables mark enabled is started, up to 32.
   Without x2APIC, cores with an APIC number above 254 are left out. Cores
   cannot be added while Hombre runs.
-- The local APIC of each core drives its timer. Hombre uses x2APIC when
-  the processor has it and the classic xAPIC otherwise.
+- Each core's local APIC drives its timer, through x2APIC when the
+  processor has it and the classic xAPIC otherwise.
 - The time stamp counter (TSC) is Hombre's clock.
 
-[The kernel](Kernel-Processor) has the details.
+[Processor and tasks](Kernel-Processor) has the details.
 
 ## Firmware and boot
 
-- UEFI firmware, OVMF in QEMU: `build/hombre.img` is a GPT disk with an
-  EFI system partition. The firmware starts Hombre's loader, which loads
-  the kernel. Secure Boot is not supported: the loader is not signed.
-- A legacy BIOS, SeaBIOS in QEMU: `build/hombre-bios.img` (`make
-  image-bios`) is an MBR disk with one active FAT32 partition. Hombre's
-  own two-stage loader starts the same kernel. See [Boot](Boot).
+- **UEFI**, OVMF in QEMU: `build/hombre.img` is a GPT disk with an EFI
+  system partition, from which the firmware starts Hombre's loader. Secure
+  Boot is not supported: the loader is not signed.
+- **Legacy BIOS**, SeaBIOS in QEMU: `build/hombre-bios.img`
+  (`make image-bios`) is an MBR disk with one active FAT32 partition.
+  Hombre's own two-stage loader starts the same kernel. See [Boot](Boot).
 
 ## Memory
 
 - Amiga programs get 64 MB of chip memory ("graphics mem" on the
   Workbench) and 512 MB of fast memory ("other mem"), with 32-bit
   addresses as on a 68020 or later Amiga. The 6 MB from `$A00000` to
-  `$FFFFFF` belong to the [Amiga hardware](Amiga-Hardware-Address-Map),
-  so 58 MB of the chip memory can be used.
-- The kernel keeps the rest, at least 64 MB, for its task stacks,
-  translated code and disk buffers. On a PC with less room, fast memory
-  shrinks in 64 MB steps. With 512 MB in QEMU, programs get 320 MB of fast
-  memory.
+  `$FFFFFF` belong to the [Amiga hardware](Amiga-Hardware-Address-Map), so
+  58 MB of the chip memory can be used.
+- The kernel keeps the rest, at least 64 MB, for task stacks, translated
+  code and disk buffers. On a PC with less room, fast memory shrinks in
+  64 MB steps: with 512 MB in QEMU, programs get 320 MB of fast memory.
 - 16 and 24-bit screens live in fast memory. A mode whose screen would take
   more than a quarter of it is not offered.
 - 68000 programs that keep flags in the top byte of a pointer do not run,
@@ -60,15 +57,15 @@ support yet.
 
 ## Display
 
-- Hombre draws into the framebuffer UEFI sets up through the Graphics
+- Hombre draws into the framebuffer that UEFI sets up through the Graphics
   Output Protocol, or the BIOS loader through VESA VBE 2.0 or later, in
-  32-bit RGBX or BGRX pixels. It keeps the resolution the firmware or the
-  loader set up: 1280x800 in QEMU, and on most PCs the monitor's own.
+  32-bit RGBX or BGRX pixels, at the resolution set up there: 1280x800 in
+  QEMU, the monitor's own on most PCs.
 - Every Amiga screen mode fills the largest 16:10 area of the framebuffer,
   centred.
 - HOMBRE modes have square pixels: the mode of the framebuffer's size is
-  drawn pixel for pixel, others are scaled to fit with their shape kept
-  and black bars beside them.
+  drawn pixel for pixel, others are scaled with their shape kept and black
+  bars beside them.
 - On the Bochs VGA adapter of QEMU's standard display and VirtualBox, a
   HOMBRE screen switches the display to its own size, so QEMU's window
   follows ScreenMode; Amiga screens switch it back. A size the adapter's
@@ -78,13 +75,13 @@ support yet.
 
 ## Keyboard and mouse
 
-- USB keyboard and USB mouse through an xHCI (USB 3) host controller.
-- Both use the HID boot protocol, which practically every keyboard and
-  mouse supports. The mouse wheel works.
-- Devices must be plugged in directly: devices behind a USB hub are not
+- USB keyboard and mouse through an xHCI (USB 3) host controller, using
+  the HID boot protocol that practically every keyboard and mouse
+  supports. The mouse wheel works.
+- Devices must be plugged in directly: those behind a USB hub are not
   supported yet.
-- PS/2 keyboards and mice work through the 8042 controller. On a PC
-  with legacy USB support, the BIOS shows USB keyboards and mice as PS/2.
+- PS/2 keyboards and mice work through the 8042 controller. On a PC with
+  legacy USB support, the BIOS shows USB keyboards and mice as PS/2.
 - Older USB controllers (UHCI, OHCI, EHCI) are not supported.
 - Without a USB or PS/2 keyboard Hombre cannot take input. It says so on
   the screen and the boot ends.
@@ -92,42 +89,42 @@ support yet.
 ## Disks
 
 - Floppy images reach Hombre as virtio block devices (modern virtio PCI),
-  one for each drive. Hombre reads ADF and DMS images in them, with OFS and
-  FFS file systems, read-only.
-- Hard disks reach Hombre in three ways, up to eight disks in all:
+  one per drive. ADF and DMS images with OFS and FFS file systems are
+  read, read-only.
+- Hard disks come three ways, up to eight in all:
   - virtio block devices;
   - SATA disks on an AHCI controller (PCI class 01, subclass 06). Every
     port with an ATA disk is used; ATAPI drives and port multipliers are
     skipped. A disk needs 48-bit addressing;
   - NVMe drives (PCI class 01, subclass 08), every active namespace.
 - Both 512 and 4096 byte sectors work. Hombre always shows the Amiga 512
-  byte blocks and reads and writes the larger sectors whole.
-- Amiga partitions are found as an Amiga or a PC with AROS or Amithlon
-  finds them: an RDB, or a bare DOS volume, at the start of the whole
-  disk; an RDB inside an MBR partition of type 0x30 or 0x76; an RDB inside
-  a GPT partition.
-- A disk or partition without an Amiga RDB is never written. A disk with
-  a PC partition table shows HDToolBox only its Amiga partitions; a blank
-  disk can be partitioned.
+  byte blocks and reads and writes larger sectors whole.
+- Amiga partitions are found as an Amiga, or a PC with AROS or Amithlon,
+  finds them: an RDB or a bare DOS volume at the start of the whole disk,
+  an RDB inside an MBR partition of type 0x30 or 0x76, or an RDB inside a
+  GPT partition.
+- A disk or partition without an Amiga RDB is never written. HDToolBox
+  sees only the Amiga partitions of a disk with a PC partition table; a
+  blank disk can be partitioned.
 - USB storage and real floppy drives are not supported yet.
 
 ## Sound
 
-- Intel High Definition Audio controllers (PCI class 04, subclass 03),
-  as on most PCs since 2004, and QEMU's `ich9-intel-hda`.
+- Intel High Definition Audio controllers (PCI class 04, subclass 03), as
+  on most PCs since 2004, and QEMU's `ich9-intel-hda`.
 - Hombre drives the first codec it finds. It follows the codec's widgets
   from an output pin, preferring line out, then speaker, then headphones,
   to an audio converter, and plays a 48 kHz 16-bit stereo stream.
-- audio.device mixes the four Amiga channels like Paula: channels 0 and
-  3 on the left, 1 and 2 on the right.
-- Codecs with unusual routing may stay silent; this has been tried in
-  QEMU only.
+- audio.device mixes the four Amiga channels like Paula: 0 and 3 on the
+  left, 1 and 2 on the right.
+- Codecs with unusual routing may stay silent; this has been tried in QEMU
+  only.
 - Older sound cards (AC97, Sound Blaster) are not supported.
 
 ## Virtual machines
 
-QEMU with KVM is the supported way to run Hombre. `make run` sets all of
-this up:
+QEMU with KVM is the supported way to run Hombre, and `make run` sets it
+up:
 
 | QEMU setting | Value |
 |---|---|
@@ -141,18 +138,18 @@ this up:
 | Sound | `ich9-intel-hda` with `hda-output`, through `-audiodev` |
 
 Sound goes to PulseAudio or PipeWire; `make run AUDIODEV=alsa` (or `sdl`,
-or `none` for silence) picks another QEMU sound backend. `-pdpe1gb` hides
-1 GiB pages from the guest: with them exposed, KVM fails with an internal
-error on some hosts.
+or `none` for silence) picks another QEMU backend. `-pdpe1gb` hides 1 GiB
+pages from the guest: with them exposed, KVM fails with an internal error
+on some hosts.
 
 ## Real machines
 
-Booting on real x86-64 PCs is a goal, not tested yet. A PC with UEFI and
-a GOP framebuffer, or a legacy BIOS with VBE, and a USB keyboard and mouse
-on an xHCI controller or PS/2 has what Hombre needs to start. Its SATA
-and NVMe disks can hold the Amiga partitions Hombre mounts and boots from.
+Booting on real x86-64 PCs is a goal, not tested yet. A PC with UEFI and a
+GOP framebuffer, or a legacy BIOS with VBE, and a USB keyboard and mouse on
+xHCI or PS/2 has what Hombre needs to start. Its SATA and NVMe disks can
+hold the Amiga partitions Hombre mounts and boots from.
 
-## See also
+## Next
 
-- [Getting started](Getting-Started): building and booting in QEMU.
-- [Compatibility and status](Compatibility-and-Status): what runs today.
+[Boot](Boot) shows how to put Hombre on a USB stick and what to do when a
+boot fails.

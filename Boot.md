@@ -1,8 +1,8 @@
 # Boot
 
-Hombre starts on a UEFI PC from `build/hombre.img` (`make image`) and on a
-legacy BIOS PC from `build/hombre-bios.img` (`make image-bios`). Both load
-the same `KERNEL.ELF` and hand it the same BootInfo.
+Hombre boots on a UEFI PC from `build/hombre.img` (`make image`) and on a
+legacy BIOS PC from `build/hombre-bios.img` (`make image-bios`). Both
+load the same `KERNEL.ELF` and hand it the same BootInfo.
 
 ![UEFI and BIOS boot](images/boot-flow.svg)
 
@@ -25,8 +25,8 @@ the same `KERNEL.ELF` and hand it the same BootInfo.
 sudo dd if=build/hombre-bios.img of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
-Use `build/hombre.img` instead for a UEFI PC. Check the device name with
-`lsblk` first. `dd` overwrites the disk it is given without asking.
+Use `build/hombre.img` for a UEFI PC. Check the device name with `lsblk`
+first: `dd` overwrites the disk it is given without asking.
 
 ## Firmware settings
 
@@ -39,13 +39,11 @@ Use `build/hombre.img` instead for a UEFI PC. Check the device name with
   support on. Storage, Boot Order: the USB device first, or F9 at power-on
   for the boot menu.
 
-## What the log shows
+## Reading a boot that stops
 
 Each stage writes a line on the screen and on COM1 (115200 8N1) before it
 starts, so the last line says how far the boot got. The kernel's own lines
 follow, `ps2:` and `usb:` among them.
-
-## When a stage fails
 
 | Where | What is shown |
 |---|---|
@@ -73,9 +71,10 @@ a display mode, building the page tables, starting the kernel.
 
 ## Try it in QEMU
 
-- UEFI: `make run` boots in OVMF. `tools/boot_check.sh` is the headless check.
+- UEFI: `make run` boots in OVMF; `tools/boot_check.sh` is the headless
+  check.
 - BIOS: SeaBIOS is QEMU's default firmware. `make check-bios` boots
-  `hombre-bios.img` on the q35 and pc machines with 1 and 4 cores, to
+  `hombre-bios.img` on the q35 and pc machines with 1 and 4 cores, to the
   Workbench, without VBE and without a kernel.
   `tools/boot_check.sh --bios [--machine pc]` is the headless check.
 - Input without USB: `tools/check_ps2.sh <build-dir>` boots with only the
@@ -86,7 +85,8 @@ a display mode, building the page tables, starting the kernel.
 - No UHCI or EHCI driver. A USB keyboard works only on xHCI, or through
   the BIOS's PS/2 emulation.
 - No IDE-mode SATA: set the controller to AHCI.
-- After boot, the Amiga volumes must be on an AHCI or NVMe disk, even
-  when Hombre booted from a USB stick.
+- After boot, the Amiga volumes must be on an AHCI or NVMe disk, even when
+  Hombre booted from a USB stick.
 
-See also [Supported hardware](Supported-Hardware) and [Devices](Kernel-Devices).
+Next: [the kernel](Kernel#the-hand-off-from-the-loader) takes over from
+the loader.

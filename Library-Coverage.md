@@ -1,17 +1,15 @@
 # Library coverage
 
-How much of each AmigaOS 3.9 library Hombre implements, counted function
-by function. The baseline is AmigaOS 3.9: its libraries at the versions it
-shipped, with the functions its developer kit lists.
+Hombre has no Kickstart ROM: the ROM libraries it provides are its own C++
+code. This page counts, function by function, how much of each it has,
+against the libraries AmigaOS 3.9 shipped and the functions its developer
+kit lists. Each function's code was read to decide.
 
-The figures are for commit `057625a` of 30 November 2026, except those of
-exec.library, which were counted again at commit `67a41a5` of 3 December
-2026, and those of graphics.library, counted again at commit `8742bde` of
-2 December 2026.
+The figures are for commit `057625a` of 30 November 2026; exec.library was
+counted again at `67a41a5` of 3 December 2026 and graphics.library at
+`8742bde` of 2 December 2026.
 
 ## Summary
-
-Hombre implements these Kickstart ROM libraries natively, in C++:
 
 | Library | Implemented | Functions in 3.9 | Coverage |
 |---|---:|---:|---:|
@@ -36,19 +34,16 @@ Two more Kickstart ROM libraries have no native version yet:
 | mathieeesingbas.library | 0 | 12 | 0% |
 
 With them, Hombre implements 521 of the 737 functions of the ROM
-libraries, **71%**.
-
-A call to a function Hombre does not have stops the program and names the
-call in the log. See
-[Other programs](Compatibility-and-Status-Programs#other-programs).
+libraries, **71%**. A call to a function it does not have stops the
+program and names the call in the log
+([Other programs](Compatibility-and-Status-Programs#other-programs)).
 
 ## Libraries from disk
 
-The other AmigaOS 3.9 libraries are not part of the Kickstart ROM. They
-are files in `LIBS:`. Hombre loads the copy on your disk and runs it as
-68000 code, as an Amiga does, so these libraries are not missing. Whether a
-program that uses them runs depends on the Hombre calls the library itself
-makes.
+The other AmigaOS 3.9 libraries are files in `LIBS:`, not part of the ROM.
+Hombre loads the copy on your disk and runs it as 68000 code, as an Amiga
+does, so they are not missing. Whether a program that uses one runs
+depends on the calls the library itself makes.
 
 | Library | Functions in 3.9 |
 |---|---:|
@@ -77,8 +72,8 @@ version.library has no functions of its own. Hombre provides it natively.
 
 ## Devices and resources
 
-Some devices and resources have functions of their own besides their I/O
-commands. Only those functions are counted here.
+Only the functions of their own that some devices and resources have,
+besides their I/O commands, are counted.
 
 | Module | Implemented | Functions in 3.9 | Notes |
 |---|---:|---:|---|
@@ -91,15 +86,15 @@ commands. Only those functions are counted here.
 
 ## Classes
 
-AmigaOS 3.9 also ships BOOPSI classes, most of them the ReAction gadgets
-and images. Hombre runs the copies on disk as 68000 code, and they are not
-counted on this page. picture.datatype is the one 3.9 class Hombre
-provides natively, with its one function, `ObtainEngine`.
+AmigaOS 3.9 also ships BOOPSI classes, most of them ReAction gadgets and
+images. Hombre runs the copies on disk as 68000 code and does not count
+them. picture.datatype is the one 3.9 class Hombre provides natively, with
+its one function, `ObtainEngine`.
 
 ## What is missing
 
-The functions of each native library that Hombre does not implement, in
-the order of the library's vectors.
+The functions of each native library Hombre does not implement, in vector
+order. They are the to-do list for the next programs.
 
 **utility.library:** FilterTagChanges, CheckDate, ApplyTagChanges,
 PackStructureTags, UnpackStructureTags.
@@ -163,10 +158,9 @@ ObtainConfigBinding and ReleaseConfigBinding.
 ## How the figures were measured
 
 **The functions of 3.9.** The lists come from the SFD files of the Native
-Developer Kit for AmigaOS 3.9, checked against its FD files, which agree
-with them. hdwrench.library has an FD file only. A function counts once,
-under its own name: the varargs and alias forms the kit lists next to it
-use the same vector and do not count again.
+Developer Kit for AmigaOS 3.9, which agree with its FD files.
+hdwrench.library has an FD file only. A function counts once, under its
+own name: varargs and alias forms share its vector.
 
 **Private functions.** The kit marks some vectors private and gives them
 no name. They are left out of both columns. Hombre implements some vectors
@@ -179,17 +173,18 @@ documentation all the same.
 MorphOS or of Hombre's own are not counted. cybergraphics.library is not
 part of AmigaOS 3.9 and is not on this page.
 
-**What counts as implemented.** Each function's code in Hombre was read.
-A function counts when it does the work AmigaOS does. A function that only
-returns a fixed value, or does nothing where AmigaOS does something, is
-listed as "present but not counted". A function that has nothing to do on
-Hombre, for a reason the code states, counts: `WaitBlit`, because the
-processor's [blits](Amiga-Hardware-Blitter#start-and-finish) are done at
-once, `OwnBlitter` and `DisownBlitter`, because Hombre's drawing does not
-use the blitter, `SetChipRev`, `SetMaxPen`, `FindConfigDev`, which finds no boards on a PC,
-and `ExAllEnd`, because `ExAll` keeps no state to free. Hombre's intuition gives a GadTools gadget's message its final
-form before the program gets it, so `GT_FilterIMsg` and
-`GT_PostFilterIMsg` return the message as it is, and count.
+**What counts as implemented.** A function counts when it does the work
+AmigaOS does. One that only returns a fixed value, or does nothing where
+AmigaOS does something, is listed as "present but not counted". One that
+has nothing to do on Hombre, for a reason the code states, counts:
+`WaitBlit`, because the processor's
+[blits](Amiga-Hardware-Blitter#start-and-finish) are done at once;
+`OwnBlitter` and `DisownBlitter`, because Hombre's drawing does not use the
+blitter; `SetChipRev`; `SetMaxPen`; `FindConfigDev`, which finds no boards
+on a PC; and `ExAllEnd`, because `ExAll` keeps no state to free. Hombre's
+intuition gives a GadTools gadget's message its final form before the
+program gets it, so `GT_FilterIMsg` and `GT_PostFilterIMsg` return the
+message as it is, and count.
 
 **Partial functions.** A function that does the common case and leaves
 out a rarer one counts. There are four:
@@ -204,8 +199,8 @@ out a rarer one counts. There are four:
 Without them, the eleven native libraries come to 517 of 713, 73%.
 
 **Limits.** A function counted as implemented may still differ from
-AmigaOS in details, tags or error cases that no program has needed yet.
-The figures say how much of each interface is there. They do not measure
-how well a function works. Each total includes the functions the 3.9
-version of the library added, such as the version 44 functions of icon
-and workbench and the version 45 functions of exec.
+AmigaOS in details, tags or error cases no program has needed yet. The
+figures say how much of each interface is there, not how well a function
+works. Each total includes the functions the 3.9 version of the library
+added, such as the version 44 functions of icon and workbench and the
+version 45 functions of exec.
