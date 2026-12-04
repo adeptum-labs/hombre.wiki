@@ -1,10 +1,10 @@
 # The CIAs
 
-The two 8520 CIAs of [the Amiga hardware](Amiga-Hardware): their
-addresses, registers, time of day counters, port A and interrupt mask.
-
-Each CIA is an 8520 as the board wires it (`common/hardware/cia.cpp`). Both
-have the same model; the board gives each its rate and its inputs.
+Two 8520 CIAs carry the Amiga's odds and ends: the time of day counters
+that count frames and lines, the timers that count E clocks, the mouse
+and joystick buttons, the floppy lines and the keyboard. On Hombre both are
+the same model, `common/hardware/cia.cpp`, which the board wires up with
+its own rate and inputs.
 
 | | CIA-A | CIA-B |
 |---|---|---|
@@ -48,7 +48,7 @@ back what was written and does nothing else.
 | 9, TODMID | `$BFE901` | `$BFD900` | Time of day, bits 8 to 15. |
 | 10, TODHI | `$BFEA01` | `$BFDA00` | Time of day, bits 16 to 23. |
 | 11 | `$BFEB01` | `$BFDB00` | Kept. |
-| 12, SDR | `$BFEC01` | `$BFDC00` | Kept. |
+| 12, SDR | `$BFEC01` | `$BFDC00` | Kept. On CIA-A, a boot block program reads [the keyboard](#the-keyboard) here. |
 | 13, ICR | `$BFED01` | `$BFDD00` | A read gives and clears the [sources that happened](#the-interrupt-mask); a write sets or clears mask bits. |
 | 14, CRA | `$BFEE01` | `$BFDE00` | Timer A's start, one-shot and load bits; the others are kept. |
 | 15, CRB | `$BFEF01` | `$BFDF00` | The same for timer B. Bit 7 sends time of day writes to the alarm. |
@@ -57,10 +57,10 @@ back what was written and does nothing else.
 
 ![The time of day counters](images/hardware-tod-rates.svg)
 
-The counter is 24 bits wide and, like the beam, is worked out when it is
+The counter is 24 bits wide and, like the beam, worked out when it is
 read: the frames (CIA-A) or lines (CIA-B) the video timing has counted
-since boot, plus an offset that a write sets. A change of standard changes
-the rate, never the count. After a wrap each counter counts on from 0.
+since boot, plus an offset a write sets. A change of standard changes the
+rate, never the count. After a wrap each counter counts on from 0.
 
 ![The latch, the stop and the restart](images/hardware-tod-latch.svg)
 
@@ -79,48 +79,53 @@ Reading and writing work in a set order:
 
 ## The timers
 
-Timers A and B count E clocks down from their latch, worked out from the
-E clock count when they are read rather than ticked. A one-shot timer
-stops at its underflow; a continuous one reloads its latch. Writing the
-high byte loads the latch into a stopped timer, and also starts a
-one-shot one, running or not; CRA's or CRB's load bit loads the latch at
-once. Each underflow sets the timer's
-bit in ICR. Timer B counting timer A's underflows or the CNT pin is not
-modelled.
+Timers A and B count E clocks down from their latch, worked out from the E
+clock count when read rather than ticked. A one-shot timer stops at its
+underflow; a continuous one reloads its latch. Writing the high byte loads
+the latch into a stopped timer and also starts a one-shot one, running or
+not; CRA's or CRB's load bit loads the latch at once. Each underflow sets
+the timer's bit in ICR. Timer B counting timer A's underflows or the CNT
+pin is not modelled.
 
 ## Port A
 
 PRA reads its input bits as high, the idle level of inputs nothing drives.
-Which bits are inputs is fixed by the board, as the table at the top
-shows, not by DDRA. Nothing acts on the bits that read back what was last
-written.
+The board fixes which bits are inputs, as the table at the top shows, not
+DDRA. Nothing acts on the bits that read back what was last written.
 
 CIA-A's bit 6 is low while the left mouse button is held. The boot
 processor's tick sets it from the newest mouse report, USB or PS/2, so a
 program that polls `$BFE001` under `Forbid()` sees the click and its
-release, however long the `Forbid()` lasts.
+release, however long the `Forbid()` lasts. For a boot block program, bit
+7 is the joystick's fire button, Right Ctrl or Space. CIA-A's bits 2 to 5
+give a boot block program the floppy lines.
+
+## The keyboard
+
+A [boot block program](Compatibility-and-Status-Programs#disks-with-their-own-boot-block)
+reads the keyboard as an Amiga's keyboard sends it: each key as a raw key
+code, rotated left one bit and inverted, in CIA-A's SDR, with ICR bit 3
+set until the byte is read. A change of CRA's serial mode bit, the
+handshake, takes the next byte from a queue of 64. Other programs get
+their keys from input.device; their SDR is only kept.
 
 ## The interrupt mask
 
-A write to ICR with bit 7 set sets the mask bits given in bits 0 to 4; with
-bit 7 clear it clears them. A read of ICR gives the timer underflows that
+A write to ICR with bit 7 set sets the mask bits given in bits 0 to 4;
+with bit 7 clear it clears them. A read of ICR gives the sources that
 happened, enabled or not, with bit 7 set when an enabled one is among
-them, and clears them.
+them, and clears them; a keyboard byte not read yet still shows.
 
 An enabled source that happened is the chip's interrupt request: CIA-A's
 shows as PORTS and CIA-B's as EXTER in INTREQR. Each chip works its
 accesses out under a lock of its own, held with interrupts off so that a
 timer interrupt never finds it taken on its own processor, and leaves
-behind the E clock count from which it requests, so an interrupt is
-checked without the lock.
+behind the E clock count at which it requests, so an interrupt is checked
+without the lock.
 
-CIA-B's request reaches a program as a level 6 interrupt; see
-[hardware interrupts](Amiga-Hardware-Exceptions#hardware-interrupts).
-CIA-A's is never delivered. The alarm is never compared.
+CIA-B's request reaches a program as a level 6 interrupt, and CIA-A's as
+level 2 for a boot block program only; see
+[hardware interrupts](Amiga-Hardware-Exceptions#hardware-interrupts). The
+alarm is never compared.
 
-## See also
-
-- [Video standard and beam](Amiga-Hardware-Video) for the frames and lines
-  the time of day counters count.
-- [Address map and accesses](Amiga-Hardware-Address-Map) for the CIAs'
-  place in the range.
+Next: [the Paula mixer](Amiga-Hardware-Paula).

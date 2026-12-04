@@ -1,14 +1,12 @@
 # Processor exceptions and tc_TrapCode
 
-How [the Amiga hardware](Amiga-Hardware) delivers a processor exception
-to a task's own trap handler, a level 3 or level 6 interrupt to a
-program's own handler, and a software interrupt to its `Interrupt`.
+SysInfo finds out which processor it runs on by installing a trap handler
+in its task's `tc_TrapCode` and running instructions that may fault.
+Hombre delivers such an exception to the task's handler as exec does on a
+68000, with the same frame and the same `RTE`. This page also covers how a
+program's own interrupt handlers and software interrupts are entered.
 
 ![A processor exception, delivered](images/hardware-trap-frame.svg)
-
-Programs that probe the processor, as SysInfo does, install a trap handler
-in their task's `tc_TrapCode` and run an instruction that may fault. Hombre
-calls the handler as exec does on a 68000.
 
 ## Which exceptions
 
@@ -22,7 +20,7 @@ calls the handler as exec does on a 68000.
 | 11 | A line F opcode | the instruction |
 | 32 to 47 | `TRAP #0` to `TRAP #15` | the next instruction |
 
-Bus errors and address errors never go to the handler: they stop the
+Bus errors and address errors never reach the handler: they stop the
 program. Nor do line A opcodes, which are how 68000 code calls Hombre's
 libraries.
 
@@ -31,31 +29,41 @@ libraries.
 When one of these exceptions happens, exec:
 
 1. Checks that the task has a handler of its own, that A7 is even, and that
-   10 bytes below A7 are guest memory. When A7 lies inside the task's stack,
-   the 10 bytes must lie inside it too, so a handler that faults again stops
-   at the bottom of the stack instead of running down through memory.
+   the 10 bytes below A7 are guest memory. When A7 lies inside the task's
+   stack, the 10 bytes must too, so a handler that faults again stops at
+   the bottom of the stack instead of running down through memory.
 2. Saves A7 in USP when the task was in user mode.
-3. Pushes the frame: the pc as a long, then SR as a word, then the vector
+3. Pushes the frame: the pc as a long, SR as a word, then the vector
    number as a long, which ends up at the new A7.
 4. Sets the S bit, clears the T bit, leaves the interrupt mask as it was,
    and continues at `tc_TrapCode`.
 
-A7 is not banked: there is no separate supervisor stack, and the frame lies
-on the task's own stack.
+A7 is not banked: there is no separate supervisor stack, and the frame
+lies on the task's own stack.
 
 ## The handler
 
 - **Return.** The handler takes the vector number off with
-  `ADDQ.L #4,SP` and returns with `RTE`. `RTE` pops SR and then the pc,
-  adds 6 to A7, and keeps the SR bits a 68000 has (`$A71F`). In user mode
+  `ADDQ.L #4,SP` and returns with `RTE`, which pops SR and then the pc,
+  adds 6 to A7 and keeps the SR bits a 68000 has (`$A71F`). In user mode
   `RTE` is a privilege violation.
-- **exec's handler.** A task added without a handler of its own is given
-  exec's in `tc_TrapCode`, which ExecBase also holds in `TaskTrapCode`. It
-  stops the program the way the exception would have without a handler.
+- **exec's handler.** A task added without a handler of its own gets exec's
+  in `tc_TrapCode`, which ExecBase also holds in `TaskTrapCode`. It stops
+  the program the way the exception would have without a handler.
 - **Passing on.** A program's handler can pass an exception on by jumping
   to exec's with the frame as it found it.
 - **No frame.** A task whose `tc_TrapCode` is still exec's, or is 0, gets
   no frame: it is stopped at once.
+
+## A boot block program
+
+A program started from a disk's
+[boot block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block)
+owns the machine, so its exceptions go through the 68000's vector table
+instead: a 6-byte frame of SR and pc on its current stack, supervisor
+mode, and `RTE` back. A7 is not banked here either. A vector that is
+missing or odd ends the program as the exception would have. Every other
+task keeps `tc_TrapCode`, even when the table holds vectors.
 
 ## Supervisor
 
@@ -83,27 +91,34 @@ to user mode, keeping the interrupt level and the condition codes.
 ## Hardware interrupts
 
 A program that takes the machine over, as a demo does, installs handlers
-at the level 3 and level 6 autovectors, `$6C` and `$78`, and enables VERTB,
-EXTER and the master bit in INTENA, with a CIA-B timer started for level
-6. Hombre delivers those two levels, and only those, to the task that last
-wrote INTENA:
+at the level 3 and level 6 autovectors, `$6C` and `$78`, and enables
+VERTB, EXTER and the master bit in INTENA, with a CIA-B timer started for
+level 6. A boot block program may also install one at level 2, `$68`, and
+enable PORTS for its keyboard. Hombre delivers those levels, and only
+those, to the task that last wrote INTENA:
 
 - **When.** Each processor's 1 kHz tick checks whether the task it runs
-  owns INTENA and whether a level is requested: level 6 when CIA-B
-  requests, or EXTER is set in INTREQ, with EXTER and the master bit
-  enabled; level 3 when VERTB and the master bit are enabled and a frame
-  has begun that the handler has neither cleared in INTREQ nor been
-  entered for, or VERTB was set in INTREQ. The processor then takes the
-  interrupt before its next block of code, unless the task is in
-  `Disable()`, which on an Amiga turns INTENA's master bit off. A request
-  lost to a task switch, or held off by `Disable()` or the mask, is raised
-  again at the next tick.
-- **Priority.** Level 6 goes first and comes in over a level 3 handler;
-  level 3 waits while a level 6 handler runs.
-- **Once a frame.** The level 3 handler is entered once a frame. Its
-  write to INTREQ that clears VERTB ends the request until the next
-  frame; one that leaves VERTB set is still entered only once a frame,
-  where a 68000 would take it again at once.
+  owns INTENA and whether a level is requested:
+  - level 6 when CIA-B requests, or EXTER is set in INTREQ, with EXTER and
+    the master bit enabled;
+  - level 3 when VERTB and the master bit are enabled and a frame has begun
+    that the handler has neither cleared in INTREQ nor been entered for, or
+    VERTB was set in INTREQ;
+  - level 2, for a boot block program with a handler at `$68`, when CIA-A
+    requests, or PORTS is set in INTREQ, with PORTS and the master bit
+    enabled.
+
+  The processor then takes the interrupt before its next block of code,
+  unless the task is in `Disable()`, which on an Amiga turns INTENA's
+  master bit off. A request lost to a task switch, or held off by
+  `Disable()` or the mask, is raised again at the next tick.
+- **Priority.** Level 6 goes first, then 3, then 2. A higher level comes
+  in over a lower level's handler; a lower one waits while a higher
+  handler runs.
+- **Once a frame.** The level 3 handler is entered once a frame. Its write
+  to INTREQ that clears VERTB ends the request until the next frame; one
+  that leaves VERTB set is still entered only once a frame, where a 68000
+  would take it again at once.
 - **Entry.** exec checks the handler at the autovector (non-zero, even, in
   memory) and the stack, pushes a 68000 frame, the pc as a long and then
   SR, sets S, clears T, raises the interrupt mask to the level and
@@ -115,9 +130,10 @@ wrote INTENA:
   `$78` the system's vectors again. A program that writes INTENA after it
   does not reach a handler in the freed memory of the one before.
 
-Hombre's own interrupts serve the other levels, and exec's [vertical blank
-servers](Amiga-Hardware-Vertical-Blank) keep running beside a program's
-level 3 handler, which on an Amiga would have replaced them.
+Hombre's own interrupts serve the other levels, and exec's
+[vertical blank servers](Amiga-Hardware-Vertical-Blank) keep running
+beside a program's level 3 handler, which on an Amiga would have replaced
+them.
 
 ## Software interrupts
 
@@ -136,7 +152,5 @@ A0 `$DFF000`, A1 `is_Data`, A5 `is_Code` and A6 ExecBase.
 - **Limits.** One round runs at most 64. A handler that does not return is
   stopped and logged, and a broken SoftInts list is emptied.
 
-## See also
-
-- [When something goes wrong](Kernel#when-something-goes-wrong) for what
-  stops a program.
+[When something goes wrong](Kernel#when-something-goes-wrong) lists what
+stops a program.
