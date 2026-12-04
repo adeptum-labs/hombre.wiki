@@ -96,11 +96,15 @@ vector, the PC's input goes to the chips instead of to intuition:
 F12 still opens the system monitor.
 
 **Lotus Esprit Turbo Challenge** starts from its disk: the cracktro (left
-click leaves it), the attract sequence, the options menu and the start of
-a race. A full race and the sound are not verified. It is a PAL game on
-what is here an NTSC machine, so expect it to run about a fifth fast. Its
+click leaves it), the attract sequence, the options menu and a race with
+its striped road. The dashboard is made of sprites, which are not shown
+yet. A full race and the sound are not verified. It is a PAL game on what
+is here an NTSC machine, so expect it to run about a fifth fast. Its
 disk also runs a command from AmigaDOS 1.3 written in BCPL, which Hombre
 does not run: it says so and returns 5, and the script goes on.
+
+**Lotus Turbo Challenge 2** reaches its options menu and a race. A full
+race and the sound are not verified.
 
 ## The Workbench and the shell
 

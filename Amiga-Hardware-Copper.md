@@ -73,7 +73,9 @@ display in place of the Intuition screen.
   value it has when the line's fetch starts. Each plane pointer then moves
   on by the words fetched and its modulo, BPL1MOD for the odd planes and
   BPL2MOD for the even, so a list reloads them every frame, as on the
-  chips.
+  chips. The modulo is added when the line's fetch ends, so a value a list
+  writes during the fetch already counts for that line. A pointer written
+  during a fetch misses the words not yet fetched.
 - **A start the beam has passed.** A line fetches only if the beam meets
   DDFSTRT on it. A list that writes DDFSTRT to a position already passed
   gets no planes on that line, and the pointers do not move.

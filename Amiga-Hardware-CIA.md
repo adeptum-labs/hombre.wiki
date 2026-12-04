@@ -34,7 +34,9 @@ register and its low byte CIA-A's.
 
 ## The registers
 
-Every register starts at 0 at boot. "Kept" means that the register reads
+Every register starts at 0 at boot, except CIA-B's PRB and DDRB, which
+start at `$FF` as Kickstart leaves them: every drive deselected and the
+step line high, so a loader's first step counts. "Kept" means that the register reads
 back what was written and does nothing else.
 
 | Register | CIA-A | CIA-B | Behaviour |

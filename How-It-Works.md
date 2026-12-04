@@ -42,6 +42,9 @@ step.
 - **Blocks.** The translator works a block at a time: a short straight run
   of 68000 code, up to the next branch or call. A block is kept once
   translated, so a loop is translated once and then runs as native code.
+- **Code that changes.** A program may patch its own instructions or load
+  new code over old, without flushing a cache. The translator watches for
+  writes into code it has translated and translates those blocks again.
 - **Library calls.** A call such as `OpenLibrary` or `OpenWindow` goes
   straight into Hombre's C++ code. The 68000 registers carry the arguments
   as the AmigaOS calling convention says, and the result comes back in D0.
