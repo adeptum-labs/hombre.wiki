@@ -73,8 +73,16 @@ runs it, as a real Amiga does:
   own vectors. A7 is not switched between user and supervisor mode.
 - A program may load or unpack new code over old without flushing a cache.
 
-This is early. Toki gets as far as its in-game demo. The program cannot read
-a joystick or the keyboard, so no game on such a disk can be played yet.
+Input comes from the PC:
+
+| The program reads | From |
+|---|---|
+| Joystick in port 2 | Cursor keys; fire is Right Ctrl or Space. |
+| Mouse in port 1 | The mouse. |
+| Keyboard | The keyboard. |
+
+This is early. Toki can be played. Other such disks are untested, there are
+no sprites, and USB gamepads are not read.
 
 ## The Workbench and the shell
 
