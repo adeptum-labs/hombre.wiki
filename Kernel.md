@@ -56,11 +56,11 @@ The kernel stops if `magic` or `version` is wrong. Then it:
     `S:Startup-Sequence`, or `C:Version` when the boot disk has none.
 
 A step that fails logs one line. The kernel halts without a usable
-`BootInfo` or a memory allocator, and shows the
-[sad disk](Getting-Started#when-nothing-can-start) and halts without a disk
-it can start. It carries on without a timer, a sound card or a core that
-does not start. Without a framebuffer or a keyboard it runs the
-Startup-Sequence and then halts.
+`BootInfo` or a memory allocator. Without a disk it can start it shows the
+[sad disk](Getting-Started#when-nothing-can-start), and halts unless DF0:
+holds a disk it could read, in which case it waits for another. It carries
+on without a timer, a sound card or a core that does not start. Without a
+framebuffer or a keyboard it runs the Startup-Sequence and then halts.
 
 ## Memory
 

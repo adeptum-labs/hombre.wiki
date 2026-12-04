@@ -1,8 +1,8 @@
 # Vertical blank servers
 
 SysInfo times its speed test by counting frames with a vertical blank
-server, while it holds `Forbid`. On Hombre there is no vertical blank
-interrupt to call it, so exec calls the servers itself, once a frame.
+server, while it holds `Forbid`. On Hombre no interrupt runs the server
+chain, so exec calls the servers itself, once a frame.
 
 `AddIntServer` and `RemIntServer` keep the server chains of PORTS, COPER,
 VERTB, EXTER and NMI, by priority, as lists in ExecBase's `IntVects`. Only

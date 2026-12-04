@@ -4,7 +4,8 @@ A 68000 program that writes `$DFF180` changes the background colour; one
 that reads `$BFE001` learns whether the left mouse button is down. On
 Hombre those addresses are not memory: every access to them leaves
 translated code for a model of [the Amiga hardware](Amiga-Hardware), on
-whichever core the program runs, without a lock and without a task switch.
+whichever core the program runs, without the library lock and without a
+task switch.
 
 ## Where the hardware lives
 

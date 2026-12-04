@@ -16,7 +16,7 @@ does something today, at its address in the first `$200` bytes from
 | `$DFF010` | ADKCONR | read | The bits ADKCON set, bits 0 to 14. |
 | `$DFF016` | POTGOR | read | `$FF00`, with bit 10 clear while the right mouse button is down. |
 | `$DFF018` | SERDATR | read | Always `$3800`: an idle serial port. |
-| `$DFF01A` | DSKBYTR | read | Bit 14 while a [disk transfer](#disk-dma) runs; nothing else. |
+| `$DFF01A` | DSKBYTR | read | Bit 14 while a [disk transfer](#disk-dma) runs, with bit 13 when DSKLEN asked for a write; no data byte. |
 | `$DFF01C` | INTENAR | read | The bits INTENA set, bits 0 to 14. |
 | `$DFF01E` | INTREQR | read | The bits INTREQ set, bits 0 to 14. The hardware sets bit 5, VERTB, from the start of each frame and bit 6, BLIT, after each blit, both until INTREQ clears them; bit 3, PORTS, while CIA-A requests; bit 13, EXTER, while CIA-B does; and the disk's DSKBLK and DSKSYN. |
 | `$DFF07C` | DENISEID | read | Always `$00FC`. |
@@ -44,10 +44,10 @@ does something today, at its address in the first `$200` bytes from
   the chips.
 - **The four control registers** only keep their bits, so a set followed by
   a clear reads back as it was, as programs that save and restore them
-  need. Of the DMA bits, DMAEN, COPEN, BPLEN and AUD0EN to AUD3EN act, on
-  the copper, the bitplanes and Paula's channels; the blitter runs without
-  BLTEN. EXTER at level 6, VERTB at level 3 and, for a boot block program,
-  PORTS at level 2 are delivered as
+  need. Of the DMA bits, DMAEN, COPEN, BPLEN, DSKEN and AUD0EN to AUD3EN
+  act, on the copper, the bitplanes, disk DMA and Paula's channels; the
+  blitter runs without BLTEN. EXTER at level 6, VERTB at level 3 and, for
+  a boot block program, PORTS at level 2 are delivered as
   [interrupts](Amiga-Hardware-Exceptions#hardware-interrupts) to the
   program that enabled them. The other request bits the hardware sets are
   there for programs that poll them.
@@ -77,8 +77,9 @@ has the four floppy drives to itself, as a game's own loader expects.
   the head. CIA-A port A gives the track 0, ready, write protect and disk
   change lines. A motor is ready at once.
 - A track is made from the ADF image in the AmigaDOS MFM format.
-- DSKPT, DSKLEN, DSKSYNC and ADKCON's WORDSYNC read it into chip memory.
-  As on the Amiga, the second write of DSKLEN starts the read.
+- DSKPT, DSKLEN, DSKSYNC and ADKCON's WORDSYNC read it into chip memory,
+  with DMAEN and DSKEN set. As on the Amiga, the second write of DSKLEN
+  starts the read.
 - DSKBLK is requested after 2 microseconds a word, about the time the
   drive takes. DSKSYN marks the sync word. DSKBYTR says only whether a
   transfer runs.

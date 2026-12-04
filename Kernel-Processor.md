@@ -2,7 +2,7 @@
 
 How [the kernel](Kernel) sets up the processor, takes interrupts, keeps
 time, starts the other cores and switches between tasks. It is also where
-Hombre bends one AmigaOS rule on purpose: see
+Hombre bends an AmigaOS rule on purpose: see
 [a Forbid that waits for itself](#tasks).
 
 ## Segments and the TSS

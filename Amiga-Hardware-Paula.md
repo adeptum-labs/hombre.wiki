@@ -1,8 +1,8 @@
 # The Paula mixer
 
 A tracker replayer that pokes Paula's registers and a program that asks
-audio.device for a sound both end up in the same place on Hombre: a mixer
-modelled on Paula's four channels, played through the PC's HD Audio card.
+audio.device for a sound are played the same way on Hombre: by a mixer
+modelled on Paula's four channels, through the PC's HD Audio card.
 
 ![The Paula mixer](images/hardware-paula.svg)
 
