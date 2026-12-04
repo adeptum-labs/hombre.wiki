@@ -16,7 +16,7 @@ counted again at `67a41a5` of 3 December 2026 and graphics.library at
 | gadtools.library | 19 | 19 | 100% |
 | keymap.library | 4 | 4 | 100% |
 | utility.library | 33 | 38 | 87% |
-| dos.library | 130 | 154 | 84% |
+| dos.library | 133 | 154 | 86% |
 | exec.library | 105 | 125 | 84% |
 | intuition.library | 94 | 123 | 76% |
 | graphics.library | 107 | 162 | 66% |
@@ -24,7 +24,7 @@ counted again at `67a41a5` of 3 December 2026 and graphics.library at
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **525** | **713** | **74%** |
+| **All eleven** | **528** | **713** | **74%** |
 
 Two more Kickstart ROM libraries have no native version yet:
 
@@ -33,8 +33,8 @@ Two more Kickstart ROM libraries have no native version yet:
 | mathffp.library | 0 | 12 | 0% |
 | mathieeesingbas.library | 0 | 12 | 0% |
 
-With them, Hombre implements 525 of the 737 functions of the ROM
-libraries, **71%**. A call to a function it does not have stops the
+With them, Hombre implements 528 of the 737 functions of the ROM
+libraries, **72%**. A call to a function it does not have stops the
 program and names the call in the log
 ([Other programs](Compatibility-and-Status-Programs#other-programs)).
 
@@ -100,10 +100,9 @@ order. They are the to-do list for the next programs.
 PackStructureTags, UnpackStructureTags.
 
 **dos.library:** ReplyPkt, AbortPkt, LockRecord, LockRecords, UnLockRecord,
-UnLockRecords, SplitName, ReadLink, MakeLink, ChangeMode, GetConsoleTask,
+UnLockRecords, ReadLink, MakeLink, GetConsoleTask,
 SetConsoleTask, Format, Relabel, Inhibit, InternalLoadSeg,
-InternalUnLoadSeg, AddSegment, RemSegment, CliInitNewcli, CliInitRun,
-SameDevice. Present but not counted: SetVBuf and FindSegment.
+InternalUnLoadSeg, AddSegment, RemSegment, CliInitNewcli, CliInitRun. Present but not counted: SetVBuf and FindSegment.
 
 **intuition.library:** OpenIntuition, Intuition, ClearDMRequest,
 DisplayAlert, MoveScreen, SetDMRequest, ShowTitle, ViewAddress, ViewPortAddress, WBenchToBack,
@@ -195,7 +194,7 @@ out a rarer one counts. There are four:
 - `SetDefaultPubScreen` keeps the Workbench as the default public screen,
   the only public screen Hombre has.
 
-Without them, the eleven native libraries come to 521 of 713, 73%.
+Without them, the eleven native libraries come to 524 of 713, 73%.
 
 **Limits.** A function counted as implemented may still differ from
 AmigaOS in details, tags or error cases no program has needed yet. The
