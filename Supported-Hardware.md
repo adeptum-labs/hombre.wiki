@@ -112,9 +112,11 @@ real PCs is a goal.
 
 - Intel High Definition Audio controllers (PCI class 04, subclass 03), as
   on most PCs since 2004, and QEMU's `ich9-intel-hda`.
-- Hombre drives the first codec it finds. It follows the codec's widgets
-  from an output pin, preferring line out, then speaker, then headphones,
-  to an audio converter, and plays a 48 kHz 16-bit stereo stream.
+- Hombre drives the first codec with an audio function group. It follows
+  the codec's widgets from the speaker (or line out) pin and the headphone
+  pin to audio converters, and plays a 48 kHz 16-bit stereo stream.
+- Where the headphone jack reports a plug, the speakers go quiet while
+  headphones are in.
 - audio.device mixes the four Amiga channels like Paula: 0 and 3 on the
   left, 1 and 2 on the right.
 - Codecs with unusual routing may stay silent; this has been tried in QEMU
