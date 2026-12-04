@@ -28,9 +28,8 @@ in front:
 - The beam position, the chip identities and the time of day counters and
   timers of both CIAs.
 - Vertical blank servers, called once a frame.
-- CIA-B's level 6 and the vertical blank's level 3 interrupt, for the
-  program that enables them, and CIA-A's keyboard at level 2 for a boot
-  block program.
+- Interrupt levels 1 to 6, for the program that takes them over, with the
+  keyboard, mouse and joystick on the chips.
 - The blitter's area mode.
 - Paula's four channels, driven through the registers.
 - A copper that can take the display over, with the background colour and

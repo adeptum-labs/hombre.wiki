@@ -52,6 +52,10 @@ lies on the task's own stack.
   the program the way the exception would have without a handler.
 - **Passing on.** A program's handler can pass an exception on by jumping
   to exec's with the frame as it found it.
+- **A taken vector.** When a program has put its own handler in the
+  exception's vector, the exception goes there instead, as on a 68000: a
+  6-byte frame of SR and pc, and `RTE` back. The system's vectors are put
+  back when the program ends.
 - **No frame.** A task whose `tc_TrapCode` is still exec's, or is 0, gets
   no frame: it is stopped at once.
 
@@ -90,35 +94,29 @@ to user mode, keeping the interrupt level and the condition codes.
 
 ## Hardware interrupts
 
-A program that takes the machine over, as a demo does, installs handlers
-at the level 3 and level 6 autovectors, `$6C` and `$78`, and enables
-VERTB, EXTER and the master bit in INTENA, with a CIA-B timer started for
-level 6. A boot block program may also install one at level 2, `$68`, and
-enable PORTS for its keyboard. Hombre delivers those levels, and only
-those, to the task that last wrote INTENA:
+At power-on the machine is as a Kickstart leaves it: INTENA is `$602C`,
+the vectors `$08` to `$BC` name a system handler in the ROM range, and the
+autovectors `$64` to `$7C` name stubs there that acknowledge their level
+and return. A program that takes the machine over, as a game or demo does,
+puts its own handlers at the autovectors and enables what it wants in
+INTENA. Hombre delivers levels 1 to 6 to the task that last wrote INTENA:
 
-- **When.** Each processor's 1 kHz tick checks whether the task it runs
-  owns INTENA and whether a level is requested:
-  - level 6 when CIA-B requests, or EXTER is set in INTREQ, with EXTER and
-    the master bit enabled;
-  - level 3 when VERTB and the master bit are enabled and a frame has begun
-    that the handler has neither cleared in INTREQ nor been entered for, or
-    VERTB was set in INTREQ;
-  - level 2, for a boot block program with a handler at `$68`, when CIA-A
-    requests, or PORTS is set in INTREQ, with PORTS and the master bit
-    enabled.
-
-  The processor then takes the interrupt before its next block of code,
-  unless the task is in `Disable()`, which on an Amiga turns INTENA's
-  master bit off. A request lost to a task switch, or held off by
-  `Disable()` or the mask, is raised again at the next tick.
-- **Priority.** Level 6 goes first, then 3, then 2. A higher level comes
-  in over a lower level's handler; a lower one waits while a higher
-  handler runs.
-- **Once a frame.** The level 3 handler is entered once a frame. Its write
-  to INTREQ that clears VERTB ends the request until the next frame; one
-  that leaves VERTB set is still entered only once a frame, where a 68000
-  would take it again at once.
+- **When.** A level is requested when the master bit is set and a request
+  enabled in INTENA is pending: a bit of INTREQ, a new frame's vertical
+  blank, or a CIA's interrupt line. The program takes it before its next
+  block of code: after its own write to INTENA or INTREQ, after the
+  tick's run of the copper and blitter, or at the 1 kHz tick. A system
+  handler left at an autovector is never entered.
+- **Held off.** Not while the task is in `Disable()`, which on an Amiga
+  turns INTENA's master bit off, or while the mask holds the level off. A
+  program that enables a request and disables it again within one block
+  of code misses it.
+- **Priority.** The highest level above the mask goes first. A higher
+  level comes in over a lower level's handler; a lower one waits.
+- **Once a frame.** The vertical blank enters level 3 once a frame. A
+  write to INTREQ that clears VERTB ends the request until the next
+  frame; one that leaves it set is still entered only once a frame, where
+  a 68000 would take it again at once.
 - **Entry.** exec checks the handler at the autovector (non-zero, even, in
   memory) and the stack, pushes a 68000 frame, the pc as a long and then
   SR, sets S, clears T, raises the interrupt mask to the level and
@@ -126,11 +124,11 @@ those, to the task that last wrote INTENA:
 - **Other programs.** The interrupts never reach another task. A task
   that ends, or is ended, gives INTENA's ownership back with the hardware
   as the system had it: INTENA as before the program first wrote it,
-  CIA-B's timers stopped with no source enabled or pending, and `$6C` and
-  `$78` the system's vectors again. A program that writes INTENA after it
+  CIA-B's timers stopped with no source enabled or pending, and the
+  system's vectors back. A program that writes INTENA after it
   does not reach a handler in the freed memory of the one before.
 
-Hombre's own interrupts serve the other levels, and exec's
+exec's
 [vertical blank servers](Amiga-Hardware-Vertical-Blank) keep running
 beside a program's level 3 handler, which on an Amiga would have replaced
 them.

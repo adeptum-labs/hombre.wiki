@@ -48,7 +48,7 @@ back what was written and does nothing else.
 | 9, TODMID | `$BFE901` | `$BFD900` | Time of day, bits 8 to 15. |
 | 10, TODHI | `$BFEA01` | `$BFDA00` | Time of day, bits 16 to 23. |
 | 11 | `$BFEB01` | `$BFDB00` | Kept. |
-| 12, SDR | `$BFEC01` | `$BFDC00` | Kept. On CIA-A, a boot block program reads [the keyboard](#the-keyboard) here. |
+| 12, SDR | `$BFEC01` | `$BFDC00` | Kept. On CIA-A, a program that has taken the machine reads [the keyboard](#the-keyboard) here. |
 | 13, ICR | `$BFED01` | `$BFDD00` | A read gives and clears the [sources that happened](#the-interrupt-mask); a write sets or clears mask bits. |
 | 14, CRA | `$BFEE01` | `$BFDE00` | Timer A's start, one-shot and load bits; the others are kept. |
 | 15, CRB | `$BFEF01` | `$BFDF00` | The same for timer B. Bit 7 sends time of day writes to the alarm. |
@@ -96,13 +96,13 @@ DDRA. Nothing acts on the bits that read back what was last written.
 CIA-A's bit 6 is low while the left mouse button is held. The boot
 processor's tick sets it from the newest mouse report, USB or PS/2, so a
 program that polls `$BFE001` under `Forbid()` sees the click and its
-release, however long the `Forbid()` lasts. For a boot block program, bit
-7 is the joystick's fire button, Right Ctrl or Space. CIA-A's bits 2 to 5
-give a boot block program the floppy lines.
+release, however long the `Forbid()` lasts. For a program that has
+taken the machine, bit 7 is the joystick's fire button, Right Ctrl or
+Space. CIA-A's bits 2 to 5 give a boot block program the floppy lines.
 
 ## The keyboard
 
-A [boot block program](Compatibility-and-Status-Programs#disks-with-their-own-boot-block)
+A [program that has taken the machine](Compatibility-and-Status-Programs#programs-that-take-the-machine-over)
 reads the keyboard as an Amiga's keyboard sends it: each key as a raw key
 code, rotated left one bit and inverted, in CIA-A's SDR, with ICR bit 3
 set until the byte is read. A change of CRA's serial mode bit, the
@@ -124,7 +124,7 @@ behind the E clock count at which it requests, so an interrupt is checked
 without the lock.
 
 CIA-B's request reaches a program as a level 6 interrupt, and CIA-A's as
-level 2 for a boot block program only; see
+level 2; see
 [hardware interrupts](Amiga-Hardware-Exceptions#hardware-interrupts). The
 alarm is never compared.
 

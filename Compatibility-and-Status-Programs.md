@@ -69,7 +69,17 @@ runs it, as a real Amiga does:
   [sad disk](Getting-Started#when-nothing-can-start) stays and the serial
   log says why.
 
-Input comes from the PC:
+Input comes from the PC, as for every
+[program that takes the machine over](#programs-that-take-the-machine-over).
+
+This is early. Toki can be played. Other such disks are untested, there are
+no sprites, and USB gamepads are not read.
+
+## Programs that take the machine over
+
+A game started from AmigaDOS can drive the chips itself. It gets its
+interrupts, and while it runs its own copper list or has the level 2
+vector, the PC's input goes to the chips instead of to intuition:
 
 | The program reads | From |
 |---|---|
@@ -77,8 +87,14 @@ Input comes from the PC:
 | Mouse in port 1 | The mouse. |
 | Keyboard, through CIA-A | The keyboard, with a level 2 interrupt for the program that enables it. |
 
-This is early. Toki can be played. Other such disks are untested, there are
-no sprites, and USB gamepads are not read.
+F12 still opens the system monitor.
+
+**Lotus Esprit Turbo Challenge** starts from its disk: the cracktro (left
+click leaves it), the attract sequence, the options menu and the start of
+a race. A full race and the sound are not verified. It is a PAL game on
+what is here an NTSC machine, so expect it to run about a fifth fast. Its
+disk also runs a command from AmigaDOS 1.3 written in BCPL, which Hombre
+does not run: it says so and returns 5, and the script goes on.
 
 ## The Workbench and the shell
 

@@ -11,8 +11,8 @@ does something today, at its address in the first `$200` bytes from
 | `$DFF002` | DMACONR | read | The bits DMACON set, bits 0 to 10; bit 13, BZERO, from the [blitter](Amiga-Hardware-Blitter#start-and-finish); bit 14, BBUSY, while a blit the copper started runs and for the time the chips take over one the processor started. |
 | `$DFF004` | VPOSR | read | `$8000` (long frame), the Agnus identity in bits 8 to 14, and bit 8 of the line in bit 0. A PAL machine reads `$A000` on lines 0 to 255 and `$A001` on lines 256 to 312; an NTSC one `$B000` and `$B001` up to line 262. |
 | `$DFF006` | VHPOSR | read | Bits 0 to 7 of the line in the high byte, the horizontal position in the low byte. |
-| `$DFF00A` | JOY0DAT | read | A boot block program's mouse counters, Y in the high byte and X in the low; 0 for other programs. |
-| `$DFF00C` | JOY1DAT | read | A boot block program's joystick in port 2, from the cursor keys; 0 for other programs. |
+| `$DFF00A` | JOY0DAT | read | The mouse counters, Y in the high byte and X in the low, for a [program that has taken the machine](Compatibility-and-Status-Programs#programs-that-take-the-machine-over); else 0. |
+| `$DFF00C` | JOY1DAT | read | The joystick in port 2, from the cursor keys, for such a program; else 0. |
 | `$DFF010` | ADKCONR | read | The bits ADKCON set, bits 0 to 14. |
 | `$DFF016` | POTGOR | read | `$FF00`, with bit 10 clear while the right mouse button is down. |
 | `$DFF018` | SERDATR | read | Always `$3800`: an idle serial port. |
@@ -46,12 +46,10 @@ does something today, at its address in the first `$200` bytes from
   a clear reads back as it was, as programs that save and restore them
   need. Of the DMA bits, DMAEN, COPEN, BPLEN, DSKEN and AUD0EN to AUD3EN
   act, on the copper, the bitplanes, disk DMA and Paula's channels; the
-  blitter runs without BLTEN. EXTER at level 6, VERTB at level 3 and, for
-  a boot block program, PORTS at level 2 are delivered as
-  [interrupts](Amiga-Hardware-Exceptions#hardware-interrupts) to the
-  program that enabled them. The other request bits the hardware sets are
-  there for programs that poll them.
-- **At boot** every register is 0. graphics.library then points COP1LC at
+  blitter runs without BLTEN. Enabled requests are delivered as
+  [interrupts](Amiga-Hardware-Exceptions#hardware-interrupts), levels 1 to
+  6, to the program that last wrote INTENA.
+- **At boot** INTENA is `$602C` and the other registers are 0. graphics.library then points COP1LC at
   its own copper list, `gb_copinit`, and sets DMAEN, BPLEN, COPEN, BLTEN
   and SPREN, as on an Amiga at the Workbench.
 - **Between programs** the registers are not reset: bits one program leaves

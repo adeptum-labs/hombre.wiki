@@ -84,11 +84,10 @@ Offsets are from `$DFF000`. All are write-only and read as 0.
 - **BZERO.** DMACONR bit 13 is set when every result word of the last blit
   was 0, with D on or off.
 - **Interrupt request.** A finished blit sets BLIT, bit 6, in INTREQ, until
-  a write to INTREQ clears it. A program that polls INTREQR sees it, but no
-  interrupt is delivered, even with BLIT enabled in INTENA:
-  [level 3](Amiga-Hardware-Exceptions#hardware-interrupts) reaches a
-  program for the vertical blank only, and exec does not call the servers
-  of the BLIT chain.
+  a write to INTREQ clears it. A program that polls INTREQR sees it, and one
+  that enables BLIT gets a
+  [level 3 interrupt](Amiga-Hardware-Exceptions#hardware-interrupts). exec
+  does not call the servers of the BLIT chain.
 - **The copper waits.** The blitter registers lie below `$080`, so the
   copper needs CDANG to write them. While a blit it started runs, the
   [copper](Amiga-Hardware-Copper) waits before a MOVE to a blitter

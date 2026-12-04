@@ -28,9 +28,9 @@ to 512 MiB of fast memory.
 - **The range is not memory.** It lies inside the chip area, so the area
   ends 6 MiB further up, at `$45FFFFF`, and fast memory starts at
   `$4600000`.
-- **Two chip regions.** exec builds chip memory from `$10000` to `$9FFFFF`
+- **Two chip regions.** exec builds chip memory from `$100000` to `$9FFFFF`
   and from `$1000000` to `$45FFFFF`. `AllocMem` never returns an address
-  in between, and all of the 64 MiB can be allocated.
+  in between. The first megabyte is left to programs that write there.
 - **Displays at the top.** `AllocMem` takes a block from the bottom of the
   first region that holds it, or from the top with `MEMF_REVERSE`, as exec
   does since V36. The planes of screens and windows, and what a window

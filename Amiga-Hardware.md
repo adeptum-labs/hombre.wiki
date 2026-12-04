@@ -35,37 +35,34 @@ vertical blank server. Its line rate, frame rate and E clock follow the
 | [Processor exceptions](Amiga-Hardware-Exceptions) | `tc_TrapCode` and `RTE`, `Supervisor`, a program's own level 2, 3 and 6 handlers, and software interrupts. |
 
 The DMA modelled is the copper, the bitplanes, the blitter's area mode,
-Paula's channels and floppy disk reads. The hardware interrupts that reach
-a program are level 6 from CIA-B, level 3 from the vertical blank, and,
-for a [boot block program](Compatibility-and-Status-Programs#disks-with-their-own-boot-block),
-level 2 from the keyboard; exec's `Cause` runs
+Paula's channels and floppy disk reads. A program that takes the machine over gets
+[interrupt levels 1 to 6](Amiga-Hardware-Exceptions#hardware-interrupts);
+exec's `Cause` runs
 [software interrupts](Amiga-Hardware-Exceptions#software-interrupts).
 
 ## What is not modelled yet
 
 - **CIA timers.** Timer B cannot count timer A's underflows or the CNT
   pin, and the alarm is never compared.
-- **Interrupts.** Only levels 6, 3 and, for a boot block program, 2
-  [reach a program](Amiga-Hardware-Exceptions#hardware-interrupts), at the
-  1 kHz tick of its processor rather than at the moment of the request.
-  The copper, the [blitter](Amiga-Hardware-Blitter), Paula's audio
-  channels and the disk never interrupt a program; the blitter and the
-  disk only set their request bits. exec calls the
+- **Interrupts.** Requests are looked at between blocks of translated
+  code and at the 1 kHz tick, not at the moment they are raised, and the
+  copper only moves at the tick. Paula's audio interrupts are not made.
+  exec calls the
   [vertical blank servers](Amiga-Hardware-Vertical-Blank) once a frame by
   itself, beside a program's level 3 handler; the other server chains are
   never called.
 - **DMA.** No sprite DMA and no disk writing. The
   [blitter](Amiga-Hardware-Blitter#what-is-missing) has no fill or line
   mode, and the [copper's](Amiga-Hardware-Copper) display shows no hold
-  and modify, extra half bright, dual playfield or sprites. Paula's audio
-  interrupts, ADKCON's modulation and AUDxDAT are not modelled, and copper
-  interrupts are not made. Intuition's screens are drawn from their own
+  and modify, extra half bright, dual playfield or sprites. ADKCON's
+  modulation and AUDxDAT are not modelled. Intuition's screens are drawn from their own
   bitmaps, not from the chip registers.
 - **Serial port and pot ports.** SERDATR reports an idle port and POTGOR
   only the right mouse button. Nothing is sent or received through SERDAT,
-  and CIA-A's SDR receives only a boot block program's keyboard.
-- **Input for other programs.** JOY0DAT, JOY1DAT, the fire button and the
-  keyboard through CIA-A follow the PC's input only for a boot block
+  and CIA-A's SDR receives only the keyboard.
+- **Input for other programs.** JOY0DAT, JOY1DAT, the fire buttons and the
+  keyboard through CIA-A follow the PC's input only for a program that
+  [has taken the machine](Compatibility-and-Status-Programs#programs-that-take-the-machine-over), as a boot block
   program. Other programs read the left and right mouse buttons there, and
   nothing else.
 - **The clock chip.** The battery-backed clock at `$DC0000` reads 0.
@@ -119,7 +116,7 @@ level 2 from the keyboard; exec's `Cause` runs
 | `common/hardware/cia.cpp` | One 8520: time of day, timers, port A, the serial register, the interrupt mask. |
 | `common/hardware/chip_lock.hpp` | The lock a CIA or Paula holds over one access. |
 | `common/hardware/floppy.cpp` | The four drives on CIA-B's lines and the MFM tracks made from the ADF images. |
-| `common/hardware/amiga_hardware.cpp` | The address decoding, the split into words and bytes, and a boot block program's input. |
+| `common/hardware/amiga_hardware.cpp` | The address decoding, the split into words and bytes, and the input of a program that takes the machine. |
 | `common/hardware/rom_image.cpp` | The ROM header and exec's ID string at `$F80000`. |
 | `common/hardware/paula.cpp` | Paula's channels as a program drives them. |
 | `common/hardware/paula_mixer.hpp` | The four-voice mixer. |
@@ -127,7 +124,7 @@ level 2 from the keyboard; exec's `Cause` runs
 | `common/m68k_jit.cpp` | The access routines and the hook, the exception exits and `RTE`. |
 | `common/libs/exec.cpp` | The chip memory regions, the delivery to `tc_TrapCode`, ExecBase's rates and the vertical blank servers. |
 | `common/libs/intuition.cpp` | Picks the standard after the front screen's mode. |
-| `kernel/m68k_run.cpp` | Connects the model to the translator and the clock; runs the copper, follows BEAMCON0's standard, raises a program's level 2, 3 and 6 interrupts and feeds the mouse, keyboard and joystick from the tick. |
+| `kernel/m68k_run.cpp` | Connects the model to the translator and the clock; runs the copper, follows BEAMCON0's standard, raises a program's interrupts and feeds the mouse, keyboard and joystick from the tick. |
 | `kernel/amiga_display.hpp` | Draws the chip set's display in place of the front screen. |
 
 The tests are `tests/test_chipset.cpp`, `test_video_timing.cpp`,
