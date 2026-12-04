@@ -67,23 +67,32 @@ time since Hombre started.
 
 ## Themes
 
-The four buttons in the title bar pick the look of the whole system:
-window frames, title bars, the screen bar, menus, requesters, gadgets and
-the monitor itself. `T` goes to the next theme and `Shift`+`T` to the one
-before. Open screens and windows repaint at once.
+The monitor has two tabs at the right of its title bar, **System Monitor**
+and **Settings**; keys `1` and `2` pick them. Settings shows the four
+themes, each with a small preview. Click one, or step through them with
+`T` and `Shift`+`T`, which work on both tabs.
+
+![The Settings tab](images/system-monitor-settings.png)
+
+A theme is the look of the whole system: window frames, title bars, the
+screen bar, menus, requesters, gadgets and the monitor itself. Open
+screens and windows repaint at once.
 
 | Theme | Look |
 |---|---|
-| Hombre | The default, shown in the pictures on this page. |
+| Hombre | The default, shown in the other pictures on this page. |
 | Workbench 3.1 | The flat bevels and four colours of AmigaOS 3.1. |
-| AmigaOS 4 | Shaded buttons, a light blue bar and smoothed text in the monitor. |
+| OS4 | Blue striped title bars, rounded tabs and smoothed text in the monitor. |
 | Elementary | Rounded cards and a blue accent, after elementary OS. |
 
 ![The monitor in the Workbench 3.1 theme](images/system-monitor-theme-workbench31.png)
 
-![The monitor in the AmigaOS 4 theme](images/system-monitor-theme-amigaos4.png)
+![The monitor in the OS4 theme](images/system-monitor-theme-os4.png)
 
 ![The monitor in the Elementary theme](images/system-monitor-theme-elementary.png)
+
+The colours of every theme follow the Palette preferences. Where a chosen
+colour would make text unreadable, the theme picks a contrasting one.
 
 A screen of fewer than five bitplanes keeps the classic look in every
 theme. Window sizes and gadget positions are the same in all four, so
@@ -246,6 +255,7 @@ knob, or click beside it to move a page.
 | `C` | Puts the tasks on one core, or on all. |
 | `+`, `-` | Turns the sound volume up or down. |
 | `M` | Mutes the sound, or brings it back. |
+| `1`, `2` | Shows the System Monitor or the Settings tab. |
 | `T`, `Shift`+`T` | Picks the next theme, or the one before. |
 | `Y` | Answers a question with yes; any other key is no. |
 | `Backspace` | Goes to the parent drawer. |
