@@ -18,6 +18,14 @@ from the task list. While it is open, the keys and the mouse are the
 monitor's: nothing you type reaches the Amiga programs, and nothing stays
 held down in them. It does not open while the display is changing mode.
 
+## At the sad disk
+
+F12 also works while nothing can boot, before any Amiga system runs. The
+task list is empty and the memory counts are zero. Insert a disk into DF0:
+from a hard disk partition and close the monitor: a disk with a volume or
+a boot block of its own then starts as if it had been in the drive at
+power-on.
+
 ## What it shows
 
 **CPU** lists every processor core the machine reports. Those that run

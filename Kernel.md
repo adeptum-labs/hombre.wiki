@@ -57,8 +57,8 @@ The kernel stops if `magic` or `version` is wrong. Then it:
 
 A step that fails logs one line. The kernel halts without a usable
 `BootInfo` or a memory allocator. Without a disk it can start it shows the
-[sad disk](Getting-Started#when-nothing-can-start), and halts unless DF0:
-holds a disk it could read, in which case it waits for another. It carries
+[sad disk](Getting-Started#when-nothing-can-start) and waits there for a
+disk in DF0:, from the drive or the system monitor. It carries
 on without a timer, a sound card or a core that does not start. Without a
 framebuffer or a keyboard it runs the Startup-Sequence and then halts.
 

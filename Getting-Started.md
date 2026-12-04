@@ -85,8 +85,9 @@ shows the kernel's messages.
 
 With DF0: empty and no bootable hard disk partition, or with a disk that
 cannot be read or started, Hombre shows a floppy that blinks and sheds a
-tear. The terminal says why. With a disk in DF0: that was read but holds
-nothing to start, Hombre waits there for another disk; otherwise it stops.
+tear. The terminal says why. Hombre waits there for a disk in DF0:. Swap
+one in, or press **F12** and insert an image from a hard disk partition
+with the [system monitor](System-Monitor#at-the-sad-disk).
 
 A disk with no file system but a boot block of its own, as many games
 have, is [started from that block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block).
