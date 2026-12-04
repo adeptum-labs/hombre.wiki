@@ -143,27 +143,15 @@ make check-mp
 ```
 
 `make check` and the checks that boot real disks give the machine four
-cores. `CORES=<n>` gives it another number; a boot that names a count of
-its own keeps it.
+cores; `CORES=<n>` gives it another number, unless a boot names a count of
+its own.
 
-- `make check` ends with `check-onecore`, which boots one core: the shell
-  runs commands, tasks wake and preempt each other, timer requests end,
-  Ctrl+C breaks a wait and the monitor holds and ends a spinning command.
-- `make check-smp` boots without a disk with 1, 2, 4 and 8 cores, and with
-  8 places of which 4 cores are enabled. Each boot has to start the enabled
-  cores, see their timers tick and see a changed page mapping on all of
-  them. A last boot crashes the third of four cores and expects the others
-  to be stopped.
-- `make check-mp` boots the test disk with four cores and runs the
-  programs below: `mpbusy`, `mpstress` while the system monitor switches
-  between one core and all, and four spinning programs that have to move
-  to core 0 and back, also while one of them holds `Forbid`. While a
-  program started with `System()` spins, the shell has to run another
-  command, and the monitor has to end one that spins so under `Forbid`.
-  `manytest` runs on four cores and on one, `mpstress` again on 16 and 32,
-  and `check-idle` follows.
-- `make check-idle` boots 4 and 16 cores, leaves the shell waiting and
-  fails if the library lock is taken more than 2500 times a second.
+| Check | Boots | Must see |
+|---|---|---|
+| `check-onecore`, at the end of `make check` | One core | The shell runs commands, tasks wake and preempt each other, timer requests end, Ctrl+C breaks a wait, the monitor holds and ends a spinning command. |
+| `check-smp` | No disk; 1, 2, 4 and 8 cores, and 4 enabled of 8 | Every enabled core starts, its timer ticks, and it sees a changed page mapping. A last boot crashes the third of four cores and expects the others to stop. |
+| `check-mp` | The test disk on four cores | `mpbusy`; `mpstress` while the monitor switches between one core and all; four spinners that move to core 0 and back, also while one holds `Forbid`; the shell running a command beside a spinning `System()` command, and the monitor ending one that spins under `Forbid`; `manytest` on four cores and one; `mpstress` on 16 and 32; then `check-idle`. |
+| `check-idle` | 4 and 16 cores, shell waiting | The library lock taken at most 2500 times a second. |
 
 You can run the same programs by hand: `make run` gives the machine four
 cores, `make run SMP=8` or `SMP=1` another number.

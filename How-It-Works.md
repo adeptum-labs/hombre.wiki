@@ -78,20 +78,14 @@ there, and [The scheduler](Scheduler) which task runs where.
 
 ## Disks and volumes
 
-- QEMU hands each floppy image to Hombre as a small read-only disk. The
-  kernel reads it, unpacks it if it is a DMS archive and mounts the OFS or
-  FFS volume inside.
-- Hard disks come from virtio, SATA or NVMe. The kernel finds the Amiga
-  partitions on each, an RDB at the start of the disk or inside an MBR or
-  GPT partition, and makes each a drive, DH0: and on, read and written
-  through a block cache shared by the whole disk.
-- The same disks are units of `scsi.device`, so HDToolBox sees them as an
-  Amiga would see a SCSI disk. A unit covers only the Amiga's part of a
-  disk.
-- The Ram Disk lives in memory and holds `T:` and `ENV:`.
-- dos gives every volume and drive its AmigaDOS name, so `DF0:`,
-  `Workbench3.1:`, `SYS:`, `C:` and `RAM:` work in the shell, on the
-  Workbench and inside Amiga programs.
+The kernel reads each floppy image whole, unpacks a DMS archive, and
+mounts the OFS or FFS volume inside, read-only. On hard disks from virtio,
+SATA or NVMe it finds the Amiga partitions, an RDB at the start of the
+disk or inside an MBR or GPT partition, and makes each a drive, DH0: and
+on, read and written through a block cache shared by the whole disk. The
+same disks are units of `scsi.device`, so HDToolBox sees them as an Amiga
+sees a SCSI disk, and dos gives every volume and drive its AmigaDOS name.
+[Devices](Kernel-Devices#disks) has the details.
 
 ## The screen
 
@@ -100,9 +94,10 @@ Amiga-style bitmaps through graphics.library. Intuition gives every window
 its own bitmap and composes the screen from back to front, shadows
 included, into the PC's framebuffer. What a program draws straight into
 the screen's bitmap goes to the window it shows in, which keeps it when it
-moves. A program that writes into the front screen's planes itself is
-shown too: the kernel compares the planes with a copy of what it drew, a
-few rows every millisecond, and redraws the rows that changed.
+moves. Even a program that writes into the
+front screen's planes itself is shown:
+[the kernel](Kernel-Devices#display) compares them with what it drew and
+redraws the rows that changed.
 
 ## Next
 

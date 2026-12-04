@@ -83,9 +83,10 @@ icon.
 
 **Window > Show > All Files** adds the files and drawers that have no icon,
 with default icons, in rows across the window. They open, drag, copy,
-rename and delete like any other. A drawer opens the way its icon says, or
-the way the window it came from shows, and **Snapshot** keeps the setting.
-**Snapshot > All** leaves these files without icons.
+rename and delete like any other, and **Only Icons** hides them again. A
+drawer opens the way its icon says, or the way the window it came from
+shows, and **Snapshot** keeps the setting. **Snapshot > All** leaves these
+files without icons.
 
 ### Information
 
@@ -176,16 +177,12 @@ monitor's own size, each with its shape, as `HOMBRE:1920x1080 (16:9)`. The
 Colors slider picks the depth: up to 256 colours gives 8 bits, up to 65536
 gives 16, more gives 24.
 
-- **Square pixels.** A mode of the display's own size is shown pixel for
-  pixel; any other is scaled with its shape kept and black bars beside it.
-  In QEMU and VirtualBox the display takes the screen's size instead
-  ([Supported hardware](Supported-Hardware#display)).
-- **The whole system in true colour.** Windows, menus, requesters, icons,
-  shadows and antialiased text draw on 16 and 24-bit screens.
-- **CyberGraphX programs.** cybergraphics.library finds the modes, locks a
-  screen's bitmap for a program to write into, and moves pixel arrays in
-  RGB, ARGB, RGBA, grey and palette formats. A program that asks for a
-  depth gets a mode such as `HOMBRE:1920x1080 24bit`.
+Windows, menus, requesters, icons, shadows and antialiased text all draw
+on 16 and 24-bit screens, and the pixels stay square
+([Supported hardware](Supported-Hardware#display)). CyberGraphX programs
+find the modes through cybergraphics.library, lock a screen's bitmap to
+write into it, and move pixel arrays in RGB, ARGB, RGBA, grey and palette
+formats.
 
 ![A CyberGraphX test program's gradient on a 24-bit screen](images/cgxtest.png)
 
@@ -216,22 +213,18 @@ drives.
 ## Hard disks
 
 Every partition of a Rigid Disk Block (RDB) becomes a drive, DH0: and on,
-with its own icon on the Workbench.
+with its own icon. OFS and FFS partitions with 512 byte blocks can be
+written: `Copy`, `Rename`, `Delete`, Prefs saved to `ENVARC:`, snapshots
+and your own programs' files. A new file, directory, name or comment is on
+the disk when the call returns, a file's data when the file is closed.
 
-- **Hard disk images.** An HDF holds an RDB-partitioned disk or a single
-  bare DOS volume ([Getting started](Getting-Started#hard-disks)).
-- **Read and write.** OFS and FFS partitions with 512 byte blocks take
-  `Copy`, `MakeDir`, `Rename`, `Delete`, Prefs saved to `ENVARC:`,
-  Workbench snapshots and your own programs' files. A new file, directory,
-  name or comment is on the disk when the call returns, a file's data when
-  the file is closed.
-- **Boot from the hard disk.** Without a floppy in DF0:, Hombre boots the
-  bootable partition with the highest boot priority. A floppy in DF0:
-  counts as priority 5, as on an Amiga, so it wins over a partition of
-  priority 0.
-- **PC disks, SATA and NVMe.** Amiga partitions are also found inside the
-  MBR or GPT of a PC disk, and other systems' partitions are never touched
-  ([Supported hardware](Supported-Hardware#disks)).
+Hard disk images (HDF), virtio, SATA and NVMe disks, and Amiga partitions
+inside a PC's MBR or GPT all work; other systems' partitions are never
+touched. Hombre boots from the bootable partition with the highest boot
+priority when DF0: is empty, or when that priority is above 5, which a
+floppy in DF0: counts as on an Amiga. See
+[Getting started](Getting-Started#hard-disks) and
+[Supported hardware](Supported-Hardware#disks).
 
 ### HDToolBox
 

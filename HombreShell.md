@@ -137,11 +137,12 @@ editing.
 
 ### Typing into a CON: window
 
+The line edits as in the shell, with Left, Right, Backspace and the last
+16 lines on Up and Down, plus:
+
 | Key | Action |
 |---|---|
-| Typing, Backspace, Del | Insert and delete at the cursor. |
-| Left, Right | Move the cursor within the line. |
-| Up, Down | Bring back the last 16 lines entered. |
+| Del | Delete under the cursor. |
 | Ctrl+X | Clear the line. |
 | Enter | Hand the line to the program. |
 | `Ctrl+\` | End of file. The close gadget ends the input too. |

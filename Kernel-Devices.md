@@ -144,8 +144,9 @@ driver, and with both, both feed the same queues.
 - **Log.** The serial log describes the disks and what was found on them
   in `hd<n>:` lines.
 
-[How it works](How-It-Works#disks-and-volumes) describes what dos does
-with the volumes.
+dos gives every volume and drive its AmigaDOS name, so `DF0:`,
+`Workbench3.1:`, `SYS:`, `C:` and `RAM:` work in the shell, on the
+Workbench and inside Amiga programs.
 
 ## The system monitor's place
 
