@@ -2,7 +2,8 @@
 
 A program has taken `Forbid` and loops forever. On an Amiga that is the end
 of the session. On Hombre, press **F12**: the system monitor opens over it,
-shows which task it is, and ends it.
+shows which task it is, and ends it. It also picks the system's
+[theme](#themes).
 
 ![The system monitor with Workbench selected](images/system-monitor.png)
 
@@ -63,6 +64,40 @@ and the row is drawn in the warning colour.
 Along the bottom are DF0: to DF3: with the volume in each drive, and a
 line with the last disk change, the [sound volume](#sound-volume) and the
 time since Hombre started.
+
+## Themes
+
+The four buttons in the title bar pick the look of the whole system:
+window frames, title bars, the screen bar, menus, requesters, gadgets and
+the monitor itself. `T` goes to the next theme and `Shift`+`T` to the one
+before. Open screens and windows repaint at once.
+
+| Theme | Look |
+|---|---|
+| Hombre | The default, shown in the pictures on this page. |
+| Workbench 3.1 | The flat bevels and four colours of AmigaOS 3.1. |
+| AmigaOS 4 | Shaded buttons, a light blue bar and smoothed text in the monitor. |
+| Elementary | Rounded cards and a blue accent, after elementary OS. |
+
+![The monitor in the Workbench 3.1 theme](images/system-monitor-theme-workbench31.png)
+
+![The monitor in the AmigaOS 4 theme](images/system-monitor-theme-amigaos4.png)
+
+![The monitor in the Elementary theme](images/system-monitor-theme-elementary.png)
+
+A screen of fewer than five bitplanes keeps the classic look in every
+theme. Window sizes and gadget positions are the same in all four, so
+programs see no difference.
+
+### Where the choice is kept
+
+The theme is written to `ENV:Sys/monitor.prefs` and
+`ENVARC:Sys/monitor.prefs`. At the next start it is read from the disk
+before anything boots, so the sad disk shows it too. When `ENVARC:` cannot
+be written, as on a floppy or at the sad disk, the monitor says
+`Theme cannot be saved: ENVARC: is not available` and the theme lasts
+until the machine restarts. A hard disk needs the `Prefs/Env-Archive`
+drawer.
 
 ## Sound volume
 
@@ -211,6 +246,7 @@ knob, or click beside it to move a page.
 | `C` | Puts the tasks on one core, or on all. |
 | `+`, `-` | Turns the sound volume up or down. |
 | `M` | Mutes the sound, or brings it back. |
+| `T`, `Shift`+`T` | Picks the next theme, or the one before. |
 | `Y` | Answers a question with yes; any other key is no. |
 | `Backspace` | Goes to the parent drawer. |
 | `Escape` | Goes back, and from the task list closes the monitor. |
