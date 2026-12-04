@@ -6,18 +6,17 @@ shows which task it is, and ends it.
 
 ![The system monitor with Workbench selected](images/system-monitor.png)
 
-The monitor runs in the kernel, outside the Amiga system, and makes no
-Amiga library calls. That is why it opens over a program that loops or
-holds `Forbid` or `Disable`, while the machine keeps running behind it and
-the numbers update. It also swaps floppy disks and sets the sound volume.
+The monitor runs in the kernel and makes no Amiga library calls, so it
+opens over a program that loops or holds `Forbid` or `Disable`, while the
+machine runs on behind it. It also swaps floppy disks and sets the sound
+volume.
 
 ## Opening and closing
 
-- **F12** opens and closes the monitor. So does the close gadget, and
-  `Escape` from the task list.
-- While it is open, the keys and the mouse are the monitor's. Nothing you
-  type reaches the Amiga programs, and nothing stays held down in them.
-- The monitor does not open while the display is changing mode.
+**F12** opens and closes the monitor, as do the close gadget and `Escape`
+from the task list. While it is open, the keys and the mouse are the
+monitor's: nothing you type reaches the Amiga programs, and nothing stays
+held down in them. It does not open while the display is changing mode.
 
 ## What it shows
 
@@ -53,9 +52,9 @@ The share is of one core, so two busy tasks on two cores both read 100.
 **F** marks a task that holds `Forbid`, **D** one that holds `Disable`,
 and the row is drawn in the warning colour.
 
-Along the bottom, a row of gadgets shows DF0: to DF3: with the volume in
-each drive. The line under them reports the last disk change, holds the
-[sound volume](#sound-volume) and shows the time since Hombre started.
+Along the bottom are DF0: to DF3: with the volume in each drive, and a
+line with the last disk change, the [sound volume](#sound-volume) and the
+time since Hombre started.
 
 ## Sound volume
 
@@ -71,11 +70,9 @@ every boot and stays where you leave it when the monitor closes.
   level; the same again brings it back, and so does changing the level.
 
 The waves beside the speaker show the level: none at 0, one up to 50, two
-above. A cross means muted. The level follows an even slope to the ear, so
-50% plays at a quarter of full amplitude.
-
-Without a sound card the line reads `no sound card` and the keys do
-nothing.
+above, a cross when muted. The level follows an even slope to the ear, so
+50% plays at a quarter of full amplitude. Without a sound card the line
+reads `no sound card` and the keys do nothing.
 
 ## Cores
 
@@ -90,9 +87,8 @@ the box reads `tasks on core 0 only`:
 `Disable` moves only once it lets go. Hombre starts on all cores at every
 boot, and a machine with one core has no such button.
 
-Use the switch to find out whether a program fails only because tasks run
-side by side. [Multiple cores](Multiple-Cores) says what programs can
-notice there.
+Use it to find out whether a program fails only because tasks run side
+by side ([Multiple cores](Multiple-Cores)).
 
 ## Tasks
 
@@ -156,9 +152,9 @@ the images from the hard disk partitions.
 
 ![Floppy images on a hard disk partition](images/system-monitor-browse.png)
 
-The browser lists drawers first, then files ending in `.adf` or `.dms`, up
-to 256 entries. Hombre reads the image a piece at a time, so the machine
-keeps running, and the status line names the volume once it is in.
+The browser lists drawers, then `.adf` and `.dms` files, up to 256
+entries. Hombre reads the image a piece at a time while the machine runs
+on, and the status line names the volume once it is in.
 
 ![HombreTest in DF1: and Pics in DF2:](images/system-monitor-inserted.png)
 

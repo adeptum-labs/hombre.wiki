@@ -97,8 +97,8 @@ real PCs is a goal.
     port with an ATA disk is used; ATAPI drives and port multipliers are
     skipped. A disk needs 48-bit addressing;
   - NVMe drives (PCI class 01, subclass 08), every active namespace.
-- Both 512 and 4096 byte sectors work. Hombre always shows the Amiga 512
-  byte blocks and reads and writes larger sectors whole.
+- 512 and 4096 byte sectors both work. Amiga software always sees 512
+  byte blocks, and larger sectors are read and written whole.
 - Amiga partitions are found as an Amiga, or a PC with AROS or Amithlon,
   finds them: an RDB or a bare DOS volume at the start of the whole disk,
   an RDB inside an MBR partition of type 0x30 or 0x76, or an RDB inside a

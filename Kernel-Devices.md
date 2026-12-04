@@ -55,12 +55,11 @@ uses.
 
 ### The mouse pointer
 
-The pointer works like a sprite laid over the screen. The kernel keeps a
-copy in memory of the picture without the pointer. To move the pointer it
-puts back the old rectangle from that copy and draws the new one, so only
-two small rectangles are written to video memory and nothing is read back.
-Each screen update writes the copy as well, so it always matches the
-screen.
+The pointer works like a sprite. The kernel keeps a copy of the picture
+without the pointer; to move it, it puts back the old rectangle from the
+copy and draws the new one, so only two small rectangles are written to
+video memory and nothing is read back. Each screen update writes the copy
+too.
 
 Mouse reports reach the screen two ways:
 
@@ -104,10 +103,10 @@ keyboards and mice that the BIOS emulates on them. It runs beside the USB
 driver, and with both, both feed the same queues.
 
 - Start-up: flush the output buffer, ports off, configuration byte with
-  the interrupts off and the translation on, self-test, port tests, ports
-  on. The keyboard is reset and enabled. The mouse is reset, given its
-  defaults and asked for a wheel (sample rates 200, 100 and 80, then its
-  id: 3 means a wheel and 4-byte packets), then enabled.
+  interrupts off and translation on, self-test, port tests, ports on. The
+  keyboard is reset and enabled; the mouse is reset, given its defaults,
+  asked for a wheel (sample rates 200, 100 and 80, then id 3 means a wheel
+  and 4-byte packets) and enabled.
 - Every wait is bounded, so a PC with no 8042 logs `ps2: no controller`
   and the boot goes on.
 - Core 0 polls the controller on its 1 kHz tick, 16 bytes at most. A
