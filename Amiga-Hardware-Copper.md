@@ -74,6 +74,9 @@ display in place of the Intuition screen.
   on by the words fetched and its modulo, BPL1MOD for the odd planes and
   BPL2MOD for the even, so a list reloads them every frame, as on the
   chips.
+- **A start the beam has passed.** A line fetches only if the beam meets
+  DDFSTRT on it. A list that writes DDFSTRT to a position already passed
+  gets no planes on that line, and the pointers do not move.
 - **Colours.** A line shows the colours set when its fetch starts; COLOR00
   changes within a line show around the planes.
 - **Not shown:** super high resolution, hold and modify, extra half bright,
