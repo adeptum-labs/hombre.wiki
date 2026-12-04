@@ -1,12 +1,12 @@
 # Multiple cores
 
-Hombre runs Amiga tasks on every core of the PC at once. Two programs that
-compute each get a core of their own.
+AmigaOS was written for one processor, and its programs count on that.
+Hombre runs Amiga tasks on every core of the PC at once anyway: two
+programs that compute each get a core of their own.
 
 ![The system monitor with three busy tasks on four cores](images/system-monitor-cores.png)
 
-AmigaOS was written for one processor, and its programs count on that.
-Hombre keeps what they count on, with one exception:
+Hombre keeps what programs count on, with one exception:
 
 | On one 68000 | On Hombre |
 |---|---|
@@ -26,8 +26,8 @@ start, and the libraries they load from disk.
 
 Hombre's own code runs behind the **library lock**: the built-in libraries
 and devices, the translator, the scheduler, and native tasks such as
-HombreShell and the Workbench. The system's lists are therefore changed by
-one core at a time, as on a single 68000.
+HombreShell and the Workbench. So the system's lists are changed by one
+core at a time, as on a single 68000.
 
 68000 code that the system calls in the middle of its own work keeps the
 lock: hooks, BOOPSI dispatchers, `BeginIO`, and a library's `Open` and
@@ -37,8 +37,8 @@ lock: hooks, BOOPSI dispatchers, `BeginIO`, and a library's `Open` and
 
 ![Forbid stops every other core](images/cores-forbid.svg)
 
-`Forbid` and `Disable` stop every other core, as they stop every other task
-on an Amiga. A task that ends while it holds one gives it up.
+`Forbid` and `Disable` stop every other core, as they stop every other
+task on an Amiga. A task that ends while it holds one gives it up.
 
 Opening or closing a library or device stops the other cores for a moment
 too, as AmigaOS does that under `Forbid`. Code that walks the task lists
@@ -52,8 +52,7 @@ wait on `TaskReady` meanwhile.
 Two things differ from an Amiga. Without `Forbid`, a task that runs on
 another core is on neither task list, and more than one task can be
 `TS_RUN`. And writing to `INTENA` excludes nobody: its bits only turn on a
-program's own
-[interrupts](Amiga-Hardware-Exceptions#hardware-interrupts).
+program's own [interrupts](Amiga-Hardware-Exceptions#hardware-interrupts).
 
 ## The AmigaOS locks
 
@@ -65,10 +64,11 @@ the same locks, as AmigaOS does: graphics takes the RastPort's layer before
 it draws, Intuition a window's layers, and DOS the semaphores of its list.
 
 These calls lock: `LockLayer`, `LockLayerRom`, `AttemptLockLayerRom`,
-`LockLayerInfo`, `LockLayers`, `ObtainGIRPort`, `BeginRefresh`, `LockIBase`,
-`LockPubScreen`, `LockPubScreenList`, `LockDosList`, `AttemptLockDosList`
-and `LockBitMapTagList`. Calls that only read, such as `ReadPixel`, take
-none. A program that ends gives back the locks it still holds.
+`LockLayerInfo`, `LockLayers`, `ObtainGIRPort`, `BeginRefresh`,
+`LockIBase`, `LockPubScreen`, `LockPubScreenList`, `LockDosList`,
+`AttemptLockDosList` and `LockBitMapTagList`. Calls that only read, such
+as `ReadPixel`, take none. A program that ends gives back the locks it
+still holds.
 
 ## Shared memory
 
@@ -81,13 +81,13 @@ before its own earlier write reaches the others.
 
 ## What programs can notice
 
-- A program at low priority pauses on all cores while a task above it runs,
-  the input tasks included. See [The scheduler](Scheduler#priority-decides).
+- A program at low priority pauses on all cores while a task above it
+  runs, the input tasks included ([The scheduler](Scheduler#priority-decides)).
 - A program that spends its time in library calls gains little from more
   cores.
 - While a task holds `Forbid`, or a hook or library function runs long, the
-  other cores wait and input can stall. Sound can stall too while a hook
-  or library function runs long; under `Forbid` it plays on. Under `Forbid`
+  other cores wait and input can stall. Sound stalls too while a hook or
+  library function runs long, but plays on under `Forbid`. Under `Forbid`
   no other device is polled and no timer request completes, unless exec
   ends the Forbid of a task that
   [waits under it for its own gadget](Kernel-Processor#tasks).
@@ -99,11 +99,10 @@ To find out whether a program fails only because tasks run side by side,
 put every task on one core with **One core** in the
 [system monitor](System-Monitor#cores).
 
-## See also
+## Next
 
-- [The scheduler](Scheduler): which task runs on which core, and what idle
-  and waiting cores do.
-- [The kernel](Kernel-Processor#the-other-cores): which cores start and how the lock
-  is built.
-- [Developer notes](Developer-Notes#several-cores): the test programs and
-  boot checks for several cores.
+[The scheduler](Scheduler) shows which task runs on which core.
+[Processor and tasks](Kernel-Processor#the-other-cores) shows how the
+cores start and how the lock is built, and the
+[developer notes](Developer-Notes#several-cores) list the test programs
+for several cores.

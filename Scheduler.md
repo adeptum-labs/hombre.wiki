@@ -1,17 +1,16 @@
 # The scheduler
 
 AmigaOS has one running task. Hombre has one for each core, and applies the
-AmigaOS rules to all cores together.
+AmigaOS rules to all of them together. The pictures below show how.
 
 ## Priority decides
 
 ![Only the highest ready priority runs](images/cores-priority.svg)
 
 The tasks that run together share the highest ready priority. A lower task
-waits even while a core is free.
-
-The system's tasks count too: input.device and Intuition's input task run at
-priority 20, the Workbench at 1.
+waits even while a core is free. The system's tasks count too:
+input.device and Intuition's input task run at priority 20, the Workbench
+at 1.
 
 ## Picking the next task
 
@@ -32,9 +31,9 @@ beside a higher one.
 
 ![Commands started by System()](images/cores-system.svg)
 
-A command started by a plain task, one that is not a DOS process, keeps its
-core as well. `System()` with `SYS_Asynch` starts a process of its own,
-which takes turns like any other.
+A command started by a plain task, one that is not a DOS process, keeps
+its core as well. `System()` with `SYS_Asynch` starts a process of its
+own, which takes turns like any other.
 
 ## Idle cores
 
@@ -56,21 +55,18 @@ the wait as idle.
 
 ![What Hombre costs the host](images/cores-cost.svg)
 
-The [developer notes](Developer-Notes#host-cpu-use) say how to measure your
-own PC.
+The [developer notes](Developer-Notes#host-cpu-use) show how to measure
+your own PC.
 
 ## How many tasks
 
 As on AmigaOS, memory limits the number of tasks and DOS processes. Each
 task takes a stack of 64 KiB from the memory the
-[kernel](Kernel#amiga-memory) keeps for itself.
+[kernel](Kernel#amiga-memory) keeps for itself. A task there is no room
+for is refused: `AddTask` returns 0 and the log says why.
 
-A task there is no room for is refused: `AddTask` returns 0 and the log says
-why.
+## Next
 
-## See also
-
-- [Multiple cores](Multiple-Cores): what programs count on and how it is
-  kept.
-- [The kernel](Kernel-Processor#tasks): stacks, time slices and the timer tick.
-- [System monitor](System-Monitor): the core each task runs on.
+[Processor and tasks](Kernel-Processor#tasks) covers stacks, time slices
+and the timer tick, and the [system monitor](System-Monitor) shows the
+core each task runs on.
