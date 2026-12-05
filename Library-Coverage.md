@@ -88,8 +88,10 @@ besides their I/O commands, are counted.
 
 AmigaOS 3.9 also ships BOOPSI classes, most of them ReAction gadgets and
 images. Hombre runs the copies on disk as 68000 code and does not count
-them. picture.datatype is the one 3.9 class Hombre provides natively, with
-its one function, `ObtainEngine`.
+them. Two classes are native instead. picture.datatype has its one function,
+`ObtainEngine`. clicktab.gadget, the tab gadget, has its five functions and
+draws its tabs in the current [theme](System-Monitor#themes); a newer copy
+on disk replaces it.
 
 ## What is missing
 

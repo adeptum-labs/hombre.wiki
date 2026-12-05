@@ -19,7 +19,7 @@ gadgets, preferences, the keyboard and the mouse.
 |---|---|
 | Windows | Drag, live resize, depth, close, menus, requesters, GimmeZeroZero and super bitmap windows, shaded chrome in the colours of the palette. |
 | Requesters | `EasyRequest`, `AutoRequest` and `Request` with its boolean gadgets. |
-| Gadgets | Intuition boolean, string and proportional gadgets. GadTools buttons, checkboxes, radio buttons, cycle, palette, slider, scroller, list view, string and integer gadgets, and text and number displays. |
+| Gadgets | Intuition boolean, string and proportional gadgets. GadTools buttons, checkboxes, radio buttons, cycle, palette, slider, scroller, list view, string and integer gadgets, and text and number displays. Tabs through a native clicktab.gadget. |
 | BOOPSI | rootclass, gadgetclass, buttongclass, propgclass, imageclass, frameiclass, sysiclass, icclass, modelclass and pointerclass are native. Classes on disk run as 68000 code. Gadget notifications arrive as `IDCMP_IDCMPUPDATE`. |
 | Preferences | `GetPrefs`, `SetPrefs` and `SetIPrefs`. The palette, pens, fonts, mouse pointer and screen mode IPrefs passes on reach the screen, the window chrome, the menus and the Workbench. |
 
