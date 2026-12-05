@@ -55,6 +55,37 @@ over it. A screen larger than 4096 pixels on a side is not drawn. On the Bochs
 display adapter the kernel can change the resolution, which ScreenMode
 uses.
 
+### Graphics drivers
+
+At boot the kernel chooses once what scans out the picture and what draws,
+and logs both on COM1.
+
+| Adapter | Log lines | Mode switching | Drawing in video memory |
+|---|---|---|---|
+| GeForce 8600M (G84) | `display: g84`, `2d: g84` | Display engine | 2D engine |
+| Bochs VGA (QEMU) | `display: vesa`, `2d: cpu` | Bochs registers | Processor |
+| Any other | `display: vesa`, `2d: cpu` | None | Processor |
+
+On a G84:
+
+- **Display.** The driver takes over the mode the firmware set up. It
+  moves the picture and colour table to its own video memory and uses the
+  panel's scaler for HOMBRE modes of other sizes. Clocks, panel power and
+  backlight stay as the firmware left them. If the hardware is not as
+  expected, the firmware's mode is kept and the log says why.
+- **2D engine.** `graphics.library` and `cybergraphics.library` fill, copy
+  and upload in a window of video memory, up to 64 MiB. A self test at boot
+  turns off each operation whose result differs; the processor does those.
+  The engine is used only when the display takeover succeeded.
+- **Forcing the firmware's mode.** On a BIOS boot, hold Alt while the
+  loader picks the display mode: no GPU driver starts. UEFI boots have no
+  such key.
+
+The G84 drivers have not run on the real chip yet. The screen is still
+drawn by the processor into the picture the display engine shows: the 2D
+engine cannot turn Amiga screen formats into that picture. The mouse
+pointer is drawn in software.
+
 ### The mouse pointer
 
 The pointer works like a sprite. The kernel keeps a copy of the picture

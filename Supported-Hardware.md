@@ -70,8 +70,14 @@ real PCs is a goal.
   HOMBRE screen switches the display to its own size, so QEMU's window
   follows ScreenMode; Amiga screens switch it back. A size the adapter's
   video memory cannot hold is scaled into the firmware's resolution.
-- No other graphics card is driven, and there is no hardware acceleration.
-  Without the Bochs adapter the resolution stays as the firmware set it.
+- On a GeForce 8600M GT (PCI 10de:0407, chip G84), as in the Zepto Znote
+  6324W laptop, Hombre drives the display engine and the 2D engine
+  itself. This is **not tested on the real chip yet**: it is written from
+  public descriptions of the hardware and tested only against stand-ins.
+  See [Devices](Kernel-Devices#graphics-drivers).
+- No other graphics card is driven. Without the Bochs adapter or a G84
+  the resolution stays as the firmware set it, and the processor does all
+  drawing.
 
 ## Keyboard and mouse
 
