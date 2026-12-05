@@ -49,7 +49,9 @@ keeps a copy of the planes as drawn; each tick, the boot processor
 compares about 4 KiB with it and draws up to eight rows that differ. This
 covers screens whose shown planes fit 256 KiB.
 
-A screen larger than 4096 pixels on a side is not drawn. On the Bochs
+A screen larger than its display mode, as a viewer's own screen for a
+large picture is, is shown whole and scaled to fit; there is no scrolling
+over it. A screen larger than 4096 pixels on a side is not drawn. On the Bochs
 display adapter the kernel can change the resolution, which ScreenMode
 uses.
 

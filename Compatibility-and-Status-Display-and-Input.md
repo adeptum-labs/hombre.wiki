@@ -11,7 +11,7 @@ gadgets, preferences, the keyboard and the mouse.
 | Screen handling | The depth gadget at the right end of the title bar sends the front screen to the back. A quiet screen (`SCREENQUIET`, `SA_Quiet`) has no title bar. What a program writes straight into the front screen's bitplanes shows too. |
 | Fonts | topaz and Hasklig are built in; Hasklig is antialiased on 256-colour screens. Fonts on disk open as well. |
 | Deep bitmaps | Chunky bitmaps in 256 colours, R5G6B5 and ARGB in fast memory, through AllocBitMap and graphics.library's drawing calls, WriteChunkyPixels and the pixel array calls, and cybergraphics.library's locks and pixel arrays. |
-| Pictures | picture.datatype is native, with PNG, JPEG and 24-bit ILBM datatypes beside it, so MultiView and other datatypes programs open those pictures. The Workbench backdrop can be a PNG, JPEG or true colour ILBM picture. |
+| Pictures | picture.datatype is native, with PNG, JPEG and 24-bit ILBM datatypes beside it, so MultiView and other datatypes programs open those pictures. The Workbench backdrop can be a PNG, JPEG or true colour ILBM picture. Beside a true colour Workbench, PNG and JPEG pictures name a true colour mode that holds them, so MultiView's separate screen is true colour too. |
 
 ## Windows and gadgets
 
