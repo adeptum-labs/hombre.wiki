@@ -53,8 +53,13 @@ shows the log by itself.
 
 **On a PC with a GeForce 8600M**, if the picture goes black or wrong, boot
 the BIOS image and hold Alt while the loader picks the display mode.
-Hombre then leaves the card in the firmware's mode. See
-[Devices](Kernel-Devices#graphics-drivers).
+Hombre then leaves the card in the firmware's mode. Hold Ctrl instead for a
+careful boot: the log comes up with the card's registers before the
+driver changes anything and waits for a key, then the new mode must be
+confirmed with a key within 10 seconds, or the firmware's mode comes back.
+When the driver gives up while taking the panel over, the log comes up on
+screen with a register dump and the reason, and the boot waits for a key.
+See [Devices](Kernel-Devices#graphics-drivers).
 
 | Where | What is shown |
 |---|---|

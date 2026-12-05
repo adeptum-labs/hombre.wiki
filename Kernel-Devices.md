@@ -72,14 +72,27 @@ On a G84:
   moves the picture and colour table to its own video memory and uses the
   panel's scaler for HOMBRE modes of other sizes. Clocks, panel power and
   backlight stay as the firmware left them. If the hardware is not as
-  expected, the firmware's mode is kept and the log says why.
+  expected, the firmware's mode is kept and the log says why: a dump of
+  the display engine's registers, the panel's head and output last, then
+  the reason and the values that did not match. A clock or the panel's
+  output that moves during a change counts as a failure, and the firmware's
+  mode comes back. When the takeover fails at boot, the log comes up on
+  screen and the boot waits for a key, so it can be photographed.
 - **2D engine.** `graphics.library` and `cybergraphics.library` fill, copy
   and upload in a window of video memory, up to 64 MiB. A self test at boot
   turns off each operation whose result differs; the processor does those.
-  The engine is used only when the display takeover succeeded.
+  The test first runs the engine's command ring once around. The engine is
+  used only when the display takeover succeeded.
 - **Forcing the firmware's mode.** On a BIOS boot, hold Alt while the
   loader picks the display mode: no GPU driver starts. UEFI boots have no
   such key.
+- **Careful boot.** On a BIOS boot, hold Ctrl while the loader picks the
+  display mode. The 2D engine stays off. Before the takeover the log shows
+  the register dump and waits for a key (not Shift, Ctrl or Alt). After it
+  the log shows in the new mode; press a key within 10 seconds to keep it,
+  or the firmware's mode comes back and the log waits for a key once more.
+  Without a keyboard the firmware's mode stays. Alt wins when both are
+  held.
 
 The G84 drivers have not run on the real chip yet. The screen is still
 drawn by the processor into the picture the display engine shows: the 2D
