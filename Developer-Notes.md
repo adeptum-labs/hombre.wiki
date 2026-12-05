@@ -20,7 +20,7 @@ was missing.
 | `common/libs/` | The native AmigaOS libraries and devices, and the window chrome. |
 | `common/hardware/` | The model of the [Amiga hardware](Amiga-Hardware). |
 | `common/image/` | Picture decoding for the datatypes, through Wuffs. |
-| `themes/` | The [theme pictures and colours](#editing-themes). |
+| `themes/` | The [theme pictures and colours](Theme-Engine). |
 | `assets/` | The splash artwork, `splash.jpg`, and the packed image the kernel carries, `splash.rle`. |
 | `tests/` | The host unit tests, one program per `test_*.cpp`. |
 | `tools/` | Build and check scripts, the test disk builder and its 68000 programs, and the [host tools](#host-tools). |
@@ -28,28 +28,6 @@ was missing.
 The shared sources are built twice: for the kernel and for the host, where
 every test program and host tool links them. That is what lets the
 libraries and the translator run under the address sanitizer.
-
-## Editing themes
-
-Each [system theme](System-Monitor#themes) keeps its art in
-`themes/<name>/`. `tools/mktheme.py` turns it into tables at build time, so
-Hombre reads no files at run time: edit, run `make`, boot.
-
-- `theme.json`, `colors`: one `"#RRGGBB"` per pen.
-- `theme.json`, `elements`: the pictures. `slice` gives the left, top,
-  right and bottom borders that keep their size; the middle stretches to
-  fit. `min` is the smallest box the picture suits, and `small` says what a
-  smaller box gets.
-- The PNGs are indexed, 8 bits, not interlaced. The palette index is the
-  meaning, not the colour: 0 leaves the pixel alone, 1 to 24 are the chrome
-  pens, and 25 to 28 are pens the code chooses. Keep the palette and its
-  order when saving, or the picture changes meaning.
-
-Because a pixel names a pen, every theme still follows the Palette
-preferences. Rounded outlines, arrows, the palette-following rules and the
-classic look of screens with fewer than five bitplanes are code, in
-`common/libs/`. The pixel tests hold CRCs of the current look, so a change
-to the art changes them.
 
 ## Make targets
 

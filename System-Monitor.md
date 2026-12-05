@@ -98,6 +98,9 @@ A screen of fewer than five bitplanes keeps the classic look in every
 theme. Window sizes and gadget positions are the same in all four, so
 programs see no difference.
 
+[Theme engine](Theme-Engine) tells how themes are built and how to make
+one of your own.
+
 ### Where the choice is kept
 
 The theme is written to `ENV:Sys/monitor.prefs` and

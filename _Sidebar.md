@@ -33,6 +33,7 @@
     - [Devices](Kernel-Devices)
     - [Multiple cores](Multiple-Cores)
     - [The scheduler](Scheduler)
+- [Theme engine](Theme-Engine)
 - [Resource tracking](Resource-Tracking)
 - [Developer notes](Developer-Notes)
 
