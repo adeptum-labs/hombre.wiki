@@ -43,6 +43,21 @@ driver is involved. At the sad disk, press `F12`, `Tab` to the drives,
 boots. Limits: 32 files, 4 MiB each, 56 MiB together, names cut to 31
 characters. Disks added to the stick appear at the next boot.
 
+## Booting from a CD or DVD
+
+```
+make iso DISKS="wb31.adf extras.adf"
+```
+
+builds `build/hombre.iso` with both loaders. Burn it as an image, not as a
+file on a data disc. The disk images must be given to the build: the loader
+reads them from the image inside the CD, so files added beside it are not
+seen.
+
+Under legacy BIOS the CD boots, lists its disks under `BOOT:` and installs.
+Under UEFI it boots and lists them, but offers no install: use the USB stick
+for that.
+
 ## Installing to a hard disk
 
 Both loaders can copy the medium they booted from onto an internal disk,
