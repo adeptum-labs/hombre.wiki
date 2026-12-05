@@ -43,6 +43,31 @@ driver is involved. At the sad disk, press `F12`, `Tab` to the drives,
 boots. Limits: 32 files, 4 MiB each, 56 MiB together, names cut to 31
 characters. Disks added to the stick appear at the next boot.
 
+## Installing to a hard disk
+
+Both loaders can copy the medium they booted from onto an internal disk,
+which then boots without the stick. No other system is needed.
+
+**This erases the whole target disk.** There is no way to install beside
+another system.
+
+1. Copy the `.adf` and `.dms` files you want to keep to the stick first.
+   They are installed with it and stay under `BOOT:`.
+2. Boot from the stick. When a disk can be installed to, the loader prints
+   `Press I within 3 seconds to install Hombre to a hard disk`.
+3. Press `I`, then the number of the disk. `Esc` cancels.
+4. Type `YES` in capitals and press `Enter`. Anything else cancels.
+5. At `Installed. Remove the boot medium before the next start.`, Hombre
+   boots on from the stick. Remove it before the next start.
+
+The medium itself is never listed. Every write is read back, and an install
+that stops part way leaves a disk that does not boot. Copying the 64 MiB
+image can take several minutes on a disk the firmware drives without DMA.
+
+Use the stick built for your firmware: `hombre.img` installs a UEFI disk
+(GPT), `hombre-bios.img` a legacy BIOS disk (MBR). A machine with a second
+disk shows the three second prompt at every boot.
+
 ## Firmware settings
 
 - **UEFI:** Secure Boot off, the stick first in the boot order.
