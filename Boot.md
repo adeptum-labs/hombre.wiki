@@ -51,7 +51,9 @@ memory, screen mode and sound codecs. The boot waits there for one more
 key, so the screen can be photographed. A CPU exception, a panic or a halt
 shows the log by itself.
 
-**On a PC with a GeForce 8600M**, if the picture goes black or wrong, boot
+**On a PC with a GeForce 8600M**, Hombre takes the screen over when a
+program first shows, or at the sad disk when there is nothing to start. If
+the picture goes black or wrong, boot
 the BIOS image and hold Alt while the loader picks the display mode.
 Hombre then leaves the card in the firmware's mode. Hold Ctrl instead for a
 careful boot: the log comes up with the card's registers before the
