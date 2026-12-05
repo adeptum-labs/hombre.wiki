@@ -28,6 +28,21 @@ sudo dd if=build/hombre-bios.img of=/dev/sdX bs=4M conv=fsync status=progress
 Use `build/hombre.img` for a UEFI PC. Check the device name with `lsblk`
 first: `dd` overwrites the disk it is given without asking.
 
+## Floppy images on the boot medium
+
+Copy `.adf` and `.dms` files to the top folder of the stick's partition,
+on any PC, or let the build do it for paths without spaces:
+
+```
+make image-bios DISKS="wb31.adf extras.adf"
+```
+
+The loader reads them into memory before Hombre starts, so no USB or CD
+driver is involved. At the sad disk, press `F12`, `Tab` to the drives,
+`Enter` on DF0:, open `BOOT:`, pick the disk and press `F12` again: it
+boots. Limits: 32 files, 4 MiB each, 56 MiB together, names cut to 31
+characters. Disks added to the stick appear at the next boot.
+
 ## Firmware settings
 
 - **UEFI:** Secure Boot off, the stick first in the boot order.

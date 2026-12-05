@@ -197,11 +197,12 @@ any other key leaves things as they are.
 ## Floppy disks
 
 The monitor changes the disks in DF0: to DF3: while Hombre runs, taking
-the images from the hard disk partitions.
+the images from the [boot medium](Boot#floppy-images-on-the-boot-medium)
+(`BOOT:`) or from the hard disk partitions.
 
 1. Select a drive: click it, or press `Tab` and move with the arrow keys.
 2. Press **Insert**, `Enter` or double-click the drive.
-3. Pick a partition, then open drawers down to the image. **Up** or
+3. Pick `BOOT:` or a partition, then open drawers down to the image. **Up** or
    `Backspace` goes back one level.
 4. Open the `.adf` or `.dms` file.
 
