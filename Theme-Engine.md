@@ -91,8 +91,11 @@ Midnight is Elementary with dark bars and a picture of its own.
    ```
 
    The folder name is the theme's name inside the build. It must be lower
-   case letters, digits and `_`, and start with a letter. The folder holds
-   `theme.json` and `bar_active.png`.
+   case letters, digits and `_`, and start with a letter. It may not be a
+   C++ keyword (`new`, `class`, `default` and the like), as the name goes
+   into the generated headers, nor `skins`, `overrides`, `u8`, `u16` or
+   `u32`, which those headers use. The folder holds `theme.json` and
+   `bar_active.png`.
 
 2. Open `themes/midnight/theme.json`. Its keys:
 
@@ -145,9 +148,12 @@ Midnight is Elementary with dark bars and a picture of its own.
    make theme-check
    ```
 
-   This validates every theme and runs the generator's own test, and
-   prints nothing when all is well. A mistake stops with one line, for
-   example `mktheme: themes/midnight/theme.json: needs a skin or a base` when
+   This validates every theme and runs the generator's own test. Make
+   echoes the two commands and the test prints its summary
+   (`Ran N tests ... OK`), so a run that is well still shows a few lines.
+   A theme with `follow` `fixed` whose title ink is close to its bar in
+   brightness prints a `warning:` line as well, which does not stop the
+   run. A mistake stops with one line, for example `mktheme: themes/midnight/theme.json: needs a skin or a base` when
    the `base` line is gone.
    The [error list](#limits-and-errors) is below.
 
@@ -172,7 +178,11 @@ themes keep their own colours.*
 
 To build a theme with the example themes of the test tree without copying
 them, give their folder to make: `make EXTRA_THEMES=tests/fixtures/themes`.
-Do not do both, as the same theme name twice is an error.
+Do not do both, as the same theme name twice is an error. The folders are
+part of what the build depends on: make keeps them in `theme_roots.txt` in
+the build folder, so a build that names other folders than the last one in
+the same folder makes the headers again, and a plain `make` after
+`make EXTRA_THEMES=...` returns to the shipped four themes.
 
 The shortest theme is a few lines. This one is the shipped Workbench 3.1:
 
@@ -197,7 +207,7 @@ Every key of a `theme.json`:
 | `name` | string | required | The name shown under the preview. 1 to 16 characters, printable ASCII or Latin-1. |
 | `prefs` | string | the folder name | The name after `theme=` in `monitor.prefs`. 1 to 24 characters from `a-z`, `0-9`, `_` and `-`, starting with a letter or digit. |
 | `aliases` | list of strings | `[]` | More names read from `monitor.prefs`, under the same rules as `prefs`. |
-| `enum` | string | the folder name with a capital first letter | The C++ name `chrome::Theme::<enum>`. A C++ identifier, unique. |
+| `enum` | string | the folder name with a capital first letter | The C++ name `chrome::Theme::<enum>`. A C++ identifier that is not a keyword, unique without regard to case. |
 | `order` | integer | 1000 | Place in the list, 0 to 9999. |
 | `default` | boolean | `false` | Marks the default theme. Exactly one theme has it. |
 | `skin` | string | the base's skin | One of the folders of `skins/`. Needed when there is no `base`. |
@@ -259,7 +269,14 @@ names nothing known.
   in `theme.json`; the line `theme=<name>` is read up to 31 characters,
   which leaves room for 25.
 - A prefs name or alias belongs to one theme only, compared without regard
-  to case. An `enum` name too.
+  to case. An `enum` name too: `Dusk` and `DUSK` clash, as the generator
+  checks the names without regard to case.
+- A theme or skin folder, an `enum` and a picture name may not be a C++
+  keyword. A theme or skin folder may not be `skins`, `overrides`, `u8`,
+  `u16` or `u32`, a skin folder not `theme` either, and a picture name not
+  `skins`, `overrides`, `u8`, `u16`, `u32` or `NineSlice`: the generated
+  headers use those names. A picture name may not be the name of another
+  picture's pixel array (`kDotPixels` for `dot`).
 
 The generator stops at the first mistake, prints
 `mktheme: <file>: <what is wrong>`, exits with status 1 and writes no
@@ -270,6 +287,9 @@ header. Some messages:
 | `unknown keys [...]` | A key the format does not have. |
 | `name needs a string of 1 to 16 characters` | Empty or too long. |
 | `theme folder name must match ^[a-z][a-z0-9_]*$` | The folder's name. |
+| `theme folder name 'X' is a C++ keyword` | Also for `enum` and picture names. |
+| `theme folder name 'X' is a name the generated headers use` | `skins` and the like. |
+| `enum X is used by theme Y too, as Z; names that differ only by case clash` | Two enum names alike but for case. |
 | `prefs 'X' does not match ^[a-z0-9][a-z0-9_-]{0,23}$` | Also for `alias`. |
 | `prefs name 'X' is used by theme Y too` | A clash between themes. |
 | `exactly one theme needs default true, found N (...)` | None or several. |
@@ -287,6 +307,7 @@ header. Some messages:
 | `X is WxH, skin Y has WxH` | A picture of the wrong size. |
 | `needs colour type 3, bit depth 8, not interlaced` | The PNG's format. |
 | `X uses palette index N, above 28` | A pixel role that does not exist. |
+| `X uses palette index N, outside 1 to 24, the chrome pens a strip may use` | A title bar or tab picture with a pixel that is not a theme pen. |
 | `N themes, at most 200 fit an id` | Too many themes. |
 
 ## Skins
@@ -481,10 +502,16 @@ The rules for the file:
   renumbers every pixel. To check, compare `build/chrome_themes.hpp`
   before and after: it lists each picture as role numbers.
 - No pixel has a role above 28.
+- A picture that painters read as a strip of pens has no pixel with role 0
+  or above 24. The skin marks such a picture with `"strip": true` in its
+  `skin.json`, and a theme cannot set it. In the shipped skins these are
+  the title bars of every skin, the Hombre tabs and the OS4 short bars.
 
 A picture of the skin whose `small` chain reaches a replaced picture gets a
 table of its own in the theme, which shares the skin's pixels. All other
-pictures are the skin's own.
+pictures are the skin's own. A picture that two themes have alike, as when a
+theme inherits the overrides of its base, is written once and both point at
+it.
 
 ## Build and checks
 
@@ -495,14 +522,18 @@ works before any disk is mounted.
 
 | Header | Holds |
 |---|---|
-| `theme_list.hpp` | The `Theme` enum, `kThemeCount`, `kDefaultTheme`, and the skin and follow mode of each theme. |
+| `theme_list.hpp` | The `Theme` enum, `kThemeCount`, `kDefaultTheme`, and the skin, the follow mode and the picture set number of each theme. |
 | `theme_names.hpp` | The shown names, prefs names, the prefs lines and the aliases. It checks the 16 and 25 character limits at compile time. |
 | `theme_colours.hpp` | The 3.1 defaults, one table of 32 colours and one set of monitor colours per theme. A colour that `pens` computes is 0. |
 | `chrome_themes.hpp` | The nine-slice tables of the skins, the overrides of each theme and the pictures of every theme. |
 
+The tables are `inline constexpr`, so every unit that includes a header sees
+one copy and a pointer to a picture is the same everywhere.
+
 The headers are rewritten only when their text changes. `make` runs the
 generator when a theme or skin file or folder, `tools/mktheme.py`, or
-`chrome_palette.hpp` changes, which is how an added or removed theme shows.
+`chrome_palette.hpp` changes, or when the list of theme roots changes, which
+is how an added or removed theme shows.
 Adding a theme changes `theme_list.hpp`, so the code that includes
 `chrome_theme.hpp` is built again once. A colour edit changes only
 `theme_colours.hpp`.
@@ -585,8 +616,12 @@ preview draws its own theme while another is in force.
 2. `Intuition::set_theme` queues the change, as the caller may have
    interrupted a program in the middle of drawing.
 3. At a safe point Intuition writes the new colours to its screens. On
-   screens whose skin changes it redraws the screen bar, window frames and
-   gadgets.
+   screens whose skin changes, or whose pictures change, it redraws the
+   screen bar, window frames and gadgets. Every theme has a **picture set
+   number** in `kThemeInfo`: themes of one skin that draw the same pictures
+   have the same number, and `chrome_differs(from, to, depth)` compares the
+   skin and the number. Elementary to Midnight redraws; Hombre to a Hombre
+   theme with no pictures of its own only recolours.
 4. The theme is written to `ENV:` and `ENVARC:` as its prefs line.
 
 At boot the kernel reads the file from the boot volume itself, before any
@@ -658,7 +693,8 @@ draw, is a new skin and needs code.
 
 1. Add `skins/<name>/skin.json` with the skin's `enum`, the `follow` modes
    it allows, the `monitor` colours it uses and its `elements`, each with
-   `image`, `slice`, `min` and `small`, and the PNGs next to it. A skin with
+   `image`, `slice`, `min` and `small` (and `strip` for a picture that the
+   painters read as a strip of chrome pens), and the PNGs next to it. A skin with
    no pictures, as Classic, has `"elements": {}`. The folder name follows
    the rule for theme folders. A skin gets a member in `ThemePictures` of
    its folder name, and a `<Name>Pictures` struct from its elements.
