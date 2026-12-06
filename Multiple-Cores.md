@@ -31,7 +31,8 @@ core at a time, as on a single 68000.
 
 68000 code that the system calls in the middle of its own work keeps the
 lock: hooks, BOOPSI dispatchers, `BeginIO`, and a library's `Open` and
-`Close`.
+`Close`. A `Forbid` in such code takes effect at once, even while another
+task changes the DOS list.
 
 ## Forbid and Disable
 
@@ -106,18 +107,28 @@ before its own earlier write reaches the others.
     writer's `Forbid` too.
   - A writer that keeps the list for more than half a second does not hold
     `Forbid` up for good: the `Forbid` goes ahead, and the log names the
-    writer once.
+    writer once. Later `Forbid`s wait for that writer again only once it
+    has let go of the list. Time that the waiting task spends behind
+    another task's `Forbid` does not count towards the half second.
+  - Two `Forbid`s do not wait at all: one a task takes up again when its
+    `Wait` returns, and one it takes under `Disable`, which stays in force
+    after the `Enable`. Nor does one in a hook, BOOPSI dispatcher or
+    `BeginIO` ([above](#what-runs-side-by-side)).
   - The other way round, while a task holds `Forbid` no other task gets the
     DOS list. Its `LockDosList` or `AttemptLockDosList` runs only after the
     `Permit`, or once the forbidding task waits, as on AmigaOS. Under its own
     `Forbid` a task's `AttemptLockDosList` returns 0 while a waiting task
     holds the list for writing.
   - With tasks on one core, as the system monitor's **One core** leaves
-    them, a `Forbid` has no writer to wait for. There a task that holds the
-    DOS list for writing keeps its core from the tasks of its own priority
-    until it lets go. A task of higher priority that interrupts it and
-    forbids can still find the list half changed, as can any task on a PC
-    with a single core.
+    them, a task that holds the DOS list for writing keeps its core from
+    the tasks of its own priority until it lets go. A task of higher
+    priority can still interrupt it, and a writer on another core moves to
+    the one core in the middle of its change when **One core** is chosen.
+    A task that forbids while such a writer is ready to run hands it the
+    core: the writer keeps it from every task until it lets go, for half a
+    second at most, and only then does the `Forbid` take effect. On a PC
+    with a single core none of this happens, and a `Forbid` can find the
+    list half changed.
   - Only the DOS list works this way. The other locks, such as a layer's or
     `LockIBase`, never hold `Forbid` up, and the DOS list never waits for
     them.
