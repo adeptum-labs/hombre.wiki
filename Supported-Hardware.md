@@ -90,7 +90,8 @@ real PCs is a goal.
   legacy USB support, the BIOS shows USB keyboards and mice as PS/2.
 - Keyboards and mice need an xHCI controller. The older UHCI, OHCI and EHCI
   controllers carry USB sticks only, so on a PC without xHCI use the PS/2
-  keyboard (or the BIOS's legacy USB emulation).
+  keyboard. A USB keyboard that the BIOS emulates as PS/2 may stop working
+  once Hombre takes an EHCI controller over from the BIOS.
 - Without a USB or PS/2 keyboard Hombre cannot take input. It says so on
   the screen and the boot ends.
 

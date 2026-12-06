@@ -141,7 +141,7 @@ the boot log gives the reason after `framebuffer: write-combining off`.
 - Mass storage runs on the same controllers (xHCI, EHCI) through one pipe
   interface and a Bulk-Only Transport and SCSI layer on top
   (`kernel/usb_storage.cpp`). The calling task polls each transfer with a
-  deadline; the timer interrupt only serves the keyboard and mouse. Ports
+  deadline; the timer interrupt also drains each xHCI controller's event ring, which carries the keyboard and mouse reports, port changes and transfer completions. Ports
   are watched from the main loop every 100 ms, a stable connection is
   brought up in small steps, and a removed stick has its disk marked gone
   before the controller frees the device.

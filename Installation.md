@@ -158,8 +158,8 @@ newer medium.
 |---|---|
 | `Installation cancelled.` | Esc, a wrong number or anything but `YES`. Nothing was written. |
 | `Installed. Remove the boot medium before the next start.` | Done. |
-| `Installation failed: ... The disk was not changed.` | The failure came before anything was written: the medium could not be read through, or the first write was refused. |
-| `Installation failed: ... at sector N. The disk will not boot.` | A read, write or compare failed after the install had begun. Try again or use another disk. |
+| `Installation failed: ... The disk was not changed.` | The failure came before the first write: the medium could not be read through, so the disk is as it was. |
+| `Installation failed: ... at sector N. The disk will not boot.` | A write or compare failed once the install had begun, including a refused first write (a write-protected disk). Try again or use another disk. |
 
 When the prompt does not appear:
 
