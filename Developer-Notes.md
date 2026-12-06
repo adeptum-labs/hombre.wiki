@@ -161,7 +161,7 @@ cores, `make run SMP=8` or `SMP=1` another number.
 | Command | What it shows |
 |---|---|
 | `run mpbusy a`, then `run mpbusy b` within twenty seconds | On several cores they print `mpbusy: A ran alongside B` and `mpbusy: B ran alongside A`. |
-| `mpstress` | Adds to shared counters with and without protection. With several cores the unprotected one reads `unguarded total lost updates`. |
+| `mpstress` | Adds to shared counters with and without protection, and checks that `Forbid` never finds a change of the DOS list half done. With several cores the unprotected counter reads `unguarded total lost updates`. |
 | `manytest` | Starts 48 commands at once and prints `manytest: 48 commands run at once`. |
 | `run spintest n` | Loops for good. Start a few and watch them spread in the system monitor. |
 | `run spintest` | Loops while it holds `Forbid`. |

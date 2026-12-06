@@ -45,6 +45,10 @@ too, as AmigaOS does that under `Forbid`. Code that walks the task lists
 under `Forbid` finds every task but itself: the tasks the other cores ran
 wait on `TaskReady` meanwhile.
 
+A task's first `Forbid` waits while a task on another core changes the DOS
+list, so that it never stops that task halfway through
+([below](#what-programs-can-notice)).
+
 ## ExecBase
 
 ![One ExecBase, a few fields for each task](images/cores-execbase.svg)
@@ -91,9 +95,32 @@ before its own earlier write reaches the others.
   no other device is polled and no timer request completes, unless exec
   ends the Forbid of a task that
   [waits under it for its own gadget](Kernel-Processor#tasks).
-- `LockDosList` does not also call `Forbid`, as it does on AmigaOS. A
-  program written for AmigaOS 1.3 that walks the DOS list under `Forbid`
-  alone is not protected from one that changes it under `LockDosList`.
+- `LockDosList` does not also call `Forbid`, as it does on AmigaOS: that
+  would stop every core for as long as a task holds the list. Instead a
+  task's `Forbid` waits until no other task that runs, or is ready to,
+  holds the DOS list for writing. So a program written for AmigaOS 1.3
+  that walks the DOS list under `Forbid` alone never finds it half
+  changed.
+  - A writer that waits or is suspended does not hold `Forbid` up. It
+    changes nothing until it runs again, and on AmigaOS a `Wait` ends the
+    writer's `Forbid` too.
+  - A writer that keeps the list for more than half a second does not hold
+    `Forbid` up for good: the `Forbid` goes ahead, and the log names the
+    writer once.
+  - The other way round, while a task holds `Forbid` no other task gets the
+    DOS list. Its `LockDosList` or `AttemptLockDosList` runs only after the
+    `Permit`, or once the forbidding task waits, as on AmigaOS. Under its own
+    `Forbid` a task's `AttemptLockDosList` returns 0 while a waiting task
+    holds the list for writing.
+  - With tasks on one core, as the system monitor's **One core** leaves
+    them, a `Forbid` has no writer to wait for. There a task that holds the
+    DOS list for writing keeps its core from the tasks of its own priority
+    until it lets go. A task of higher priority that interrupts it and
+    forbids can still find the list half changed, as can any task on a PC
+    with a single core.
+  - Only the DOS list works this way. The other locks, such as a layer's or
+    `LockIBase`, never hold `Forbid` up, and the DOS list never waits for
+    them.
 
 To find out whether a program fails only because tasks run side by side,
 put every task on one core with **One core** in the
