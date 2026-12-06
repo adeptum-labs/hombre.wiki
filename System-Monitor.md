@@ -68,8 +68,9 @@ time since Hombre started.
 ## Themes
 
 The monitor has two tabs at the right of its title bar, **System Monitor**
-and **Settings**; keys `1` and `2` pick them. Settings shows the four
-themes, each with a small preview. Click one, or step through them with
+and **Settings**; keys `1` and `2` pick them. Settings shows the themes, each
+with a small preview, four to a page; with more than four, `<` and `>`
+buttons turn the pages. Click a preview, or step through the themes with
 `T` and `Shift`+`T`, which work on both tabs.
 
 ![The Settings tab](images/system-monitor-settings.png)
@@ -95,11 +96,11 @@ The colours of every theme follow the Palette preferences. Where a chosen
 colour would make text unreadable, the theme picks a contrasting one.
 
 A screen of fewer than five bitplanes keeps the classic look in every
-theme. Window sizes and gadget positions are the same in all four, so
+theme. Window sizes and gadget positions are the same in every theme, so
 programs see no difference.
 
-[Theme engine](Theme-Engine) tells how themes are built and how to make
-one of your own.
+[Theme engine](Theme-Engine) tells how themes are built and how to add
+one of your own: a folder with a `theme.json`, and no code.
 
 ### Where the choice is kept
 

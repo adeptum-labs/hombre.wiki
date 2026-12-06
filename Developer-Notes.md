@@ -20,7 +20,7 @@ was missing.
 | `common/libs/` | The native AmigaOS libraries and devices, and the window chrome. |
 | `common/hardware/` | The model of the [Amiga hardware](Amiga-Hardware). |
 | `common/image/` | Picture decoding for the datatypes, through Wuffs. |
-| `themes/` | The [theme pictures and colours](Theme-Engine). |
+| `themes/`, `skins/` | The [themes and skins](Theme-Engine): one folder of data per theme, the pictures of each skin. |
 | `assets/` | The splash artwork, `splash.jpg`, and the packed image the kernel carries, `splash.rle`. |
 | `tests/` | The host unit tests, one program per `test_*.cpp`. |
 | `tools/` | Build and check scripts, the test disk builder and its 68000 programs, and the [host tools](#host-tools). |
