@@ -58,7 +58,8 @@ Hombre offers them as the drive `BOOT:`.
 - **CD:** the disks go in with `DISKS=`. Files added beside the image on
   the disc are not seen, because the loader reads the image inside it.
 - **Limits:** 32 files, 4 MiB each, 56 MiB together, names cut to 31
-  characters. A file that does not fit is skipped, and the loader logs
+  characters (two names that end up equal get `~1`, `~2` before the
+  extension). A file that does not fit is skipped, and the loader logs
   why on the screen (BIOS) or the serial console (UEFI).
 - Disks added to a stick appear at the next boot.
 
@@ -88,18 +89,21 @@ Monitor](System-Monitor#floppy-disks) describes the drive controls.
 ## Install to a hard disk
 
 Insert the target disk before starting. The loader offers an install only
-when it finds a disk it can safely write: not the medium itself, large
-enough, with 512-byte sectors. A machine with such a disk shows the
-prompt at every boot from the medium, and one without shows nothing and
-waits for nothing.
+when it finds a disk it can write: not the medium itself, large enough,
+with 512-byte sectors. At most 8 disks are looked at under BIOS and 9
+under UEFI. USB sticks and cards count as disks too, and are marked
+`removable`. A machine with such a disk shows the prompt at every boot,
+also from the installed disk, and one without shows nothing and waits for
+nothing.
 
 1. Boot from the medium. A line appears and waits three seconds:
 
    `Press I within 3 seconds to install Hombre to a hard disk`
 
-2. Press `I`. The disks are listed with a number, their size and whether
-   they already hold a partition table. Press the number, or `Esc` to
-   cancel.
+2. Press `I`. Each disk is listed with a number, its size, MBR, GPT or no
+   partition table, and where it sits (`BIOS drive 0x81`, `SATA port 1`,
+   `USB`, ...). Two disks of the same size are told apart by that last
+   part. Press the number, or `Esc` to cancel.
 
    ![The disk list under legacy BIOS](images/install-bios-choose.png)
 
@@ -137,7 +141,9 @@ newer medium.
 
 - The medium is never listed, so it cannot be erased by mistake.
 - Nothing is written before the medium's own partition table has been read
-  and checked. Extended partitions and images over 1 GiB are refused.
+  and checked and the whole image has been read once. Extended partitions
+  and images over 1 GiB are refused, and so is a medium shorter than its
+  table says.
 - The first sector of the target is cleared first and written last, so an
   install that stops part way leaves a disk that does not boot rather than
   one that half boots.
@@ -150,15 +156,15 @@ newer medium.
 |---|---|
 | `Installation cancelled.` | Esc, a wrong number or anything but `YES`. Nothing was written. |
 | `Installed. Remove the boot medium before the next start.` | Done. |
-| `Installation failed: ... at sector N. The disk will not boot.` | A read, write or compare failed. Try again or use another disk. |
-| `the target is too small` | The disk cannot hold the image. This cannot show up in the list, which only holds disks that fit. |
-| `the boot medium's partition table cannot be copied` | The medium has an extended partition or no usable table. |
-| `the boot medium is larger than 1 GiB` | Refused: the image is meant to be small. |
+| `Installation failed: ... The disk was not changed.` | The failure came before anything was written: the medium could not be read through, or the first write was refused. |
+| `Installation failed: ... at sector N. The disk will not boot.` | A read, write or compare failed after the install had begun. Try again or use another disk. |
 
 When the prompt does not appear:
 
-- There is no other disk, or it is smaller than 64 MiB (a UEFI install
-  needs 33 sectors more).
+- There is no other disk, or it is smaller than 64 MiB.
+- The medium's own partition table is one the installer will not copy: an
+  extended partition, no used partition, or an image over 1 GiB. The
+  loader then says nothing and boots on.
 - The disk has sectors that are not 512 bytes, or is write protected
   (UEFI can tell, BIOS finds out at the first write).
 - Under UEFI the loader could not tell for certain which disk it came
@@ -175,6 +181,6 @@ installed disk is not a volume there: the `BOOT:` disks work, but
 nothing can be saved on it. Switching the controller to AHCI in the BIOS
 setup, when it has the option, gives Hombre the disk.
 
-Under BIOS the copy goes through the firmware a few kilobytes at a time,
-so it is slower than a normal disk copy. Expect minutes for the 64 MiB
+Under BIOS the copy goes through the firmware 32 KiB at a time (16 KiB
+from a CD), so it is slower than a normal disk copy. Expect minutes for the 64 MiB
 image rather than seconds.
