@@ -28,60 +28,11 @@ sudo dd if=build/hombre-bios.img of=/dev/sdX bs=4M conv=fsync status=progress
 Use `build/hombre.img` for a UEFI PC. Check the device name with `lsblk`
 first: `dd` overwrites the disk it is given without asking.
 
-## Floppy images on the boot medium
+## Disks, CDs and installing
 
-Copy `.adf` and `.dms` files to the top folder of the stick's partition,
-on any PC, or let the build do it for paths without spaces:
-
-```
-make image-bios DISKS="wb31.adf extras.adf"
-```
-
-The loader reads them into memory before Hombre starts, so no USB or CD
-driver is involved. At the sad disk, press `F12`, `Tab` to the drives,
-`Enter` on DF0:, open `BOOT:`, pick the disk and press `F12` again: it
-boots. Limits: 32 files, 4 MiB each, 56 MiB together, names cut to 31
-characters. Disks added to the stick appear at the next boot.
-
-## Booting from a CD or DVD
-
-```
-make iso DISKS="wb31.adf extras.adf"
-```
-
-builds `build/hombre.iso` with both loaders. Burn it as an image, not as a
-file on a data disc. The disk images must be given to the build: the loader
-reads them from the image inside the CD, so files added beside it are not
-seen.
-
-Under legacy BIOS the CD boots, lists its disks under `BOOT:` and installs.
-Under UEFI it boots and lists them, but offers no install: use the USB stick
-for that.
-
-## Installing to a hard disk
-
-Both loaders can copy the medium they booted from onto an internal disk,
-which then boots without the stick. No other system is needed.
-
-**This erases the whole target disk.** There is no way to install beside
-another system.
-
-1. Copy the `.adf` and `.dms` files you want to keep to the stick first.
-   They are installed with it and stay under `BOOT:`.
-2. Boot from the stick. When a disk can be installed to, the loader prints
-   `Press I within 3 seconds to install Hombre to a hard disk`.
-3. Press `I`, then the number of the disk. `Esc` cancels.
-4. Type `YES` in capitals and press `Enter`. Anything else cancels.
-5. At `Installed. Remove the boot medium before the next start.`, Hombre
-   boots on from the stick. Remove it before the next start.
-
-The medium itself is never listed. Every write is read back, and an install
-that stops part way leaves a disk that does not boot. Copying the 64 MiB
-image can take several minutes on a disk the firmware drives without DMA.
-
-Use the stick built for your firmware: `hombre.img` installs a UEFI disk
-(GPT), `hombre-bios.img` a legacy BIOS disk (MBR). A machine with a second
-disk shows the three second prompt at every boot.
+The loaders read the `.adf` and `.dms` files in the boot partition's root
+for `BOOT:`, `make iso` builds a bootable CD, and both loaders can copy the
+medium onto a hard disk. See [Installation](Installation).
 
 ## Firmware settings
 

@@ -197,7 +197,7 @@ any other key leaves things as they are.
 ## Floppy disks
 
 The monitor changes the disks in DF0: to DF3: while Hombre runs, taking
-the images from the [boot medium](Boot#floppy-images-on-the-boot-medium)
+the images from the [boot medium](Installation#amiga-disks-on-the-medium)
 (`BOOT:`) or from the hard disk partitions.
 
 1. Select a drive: click it, or press `Tab` and move with the arrow keys.

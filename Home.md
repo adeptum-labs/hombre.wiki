@@ -68,6 +68,7 @@ Hombre is in early development and moves fast.
 | [Compatibility and status](Compatibility-and-Status) | Find out what runs today, with pages on [programs](Compatibility-and-Status-Programs), [the system](Compatibility-and-Status-System), [display and input](Compatibility-and-Status-Display-and-Input) and [programs that drive the chips](Compatibility-and-Status-Amiga-Hardware). |
 | [Library coverage](Library-Coverage) | Count, library by library, the AmigaOS 3.9 functions Hombre has. |
 | [Supported hardware](Supported-Hardware) and [Boot](Boot) | Check what Hombre needs from a PC, and boot it by UEFI or BIOS. |
+| [Installation](Installation) | Make a USB stick or CD, put Amiga disks on it and install to a hard disk. |
 
 How it is built:
 

@@ -12,6 +12,7 @@
     - [Programs on the Amiga hardware](Compatibility-and-Status-Amiga-Hardware)
 - [Library coverage](Library-Coverage)
 - [Supported hardware](Supported-Hardware)
+- [Installation](Installation)
 - [Boot](Boot)
 
 ### Inside
