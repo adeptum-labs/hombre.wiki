@@ -64,8 +64,9 @@ checks and the probe script always read `build/`.
 
 `make run` opens the boot image as a snapshot with firmware variables of
 its own, and so do the boot checks, so `make check` can run while a
-`make run` window is open. A reset from inside, the monitor's Reboot
-included, boots the machine again. The serial port logs `usb:` and
+`make run` window is open. A reset from inside boots the machine again;
+the monitor's Reboot restarts Hombre alone, and Shift+`Y` resets the
+machine. The serial port logs `usb:` and
 `shell:` lines, each submitted line as `shell: line: <text>`, what
 programs print to a shell, and how each command ended, as in
 `m68k: C:version returned 0`.

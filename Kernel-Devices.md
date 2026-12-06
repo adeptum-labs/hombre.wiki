@@ -18,7 +18,8 @@ written by the core whose task asks.
 | virtio block device | Vendor `1AF4` | Floppies in device slots `0x10` to `0x13`, hard disks in slots `0x18` to `0x1F`. One request at a time, 64 KiB at most. |
 | AHCI controller | PCI class | SATA hard disks. The driver takes the controller over from the firmware and resets a link that is down. |
 | NVMe controller | PCI class | NVMe hard disks. |
-| xHCI controller | PCI class, up to four | One USB keyboard and one USB mouse. |
+| xHCI controller | PCI class, up to four | One USB keyboard and one USB mouse, and USB mass storage sticks. |
+| EHCI controller | PCI class, up to four | High speed USB mass storage sticks in root ports. Full and low speed devices are left to the companion controller. |
 | i8042 controller | Fixed ports `0x60` and `0x64` | A PS/2 keyboard and mouse. |
 | HD Audio controller | PCI class, the first one | 48 kHz stereo sound, written about 43 ms ahead of what plays. |
 | Bochs display adapter | Device `1234:1111` | Changing the resolution while Hombre runs. |
@@ -137,6 +138,13 @@ the boot log gives the reason after `framebuffer: write-combining off`.
 - The xHCI driver brings up the first USB keyboard it finds and, with it,
   the first mouse. Devices behind a hub are not found.
 - Typed characters use the Swedish layout.
+- Mass storage runs on the same controllers (xHCI, EHCI) through one pipe
+  interface and a Bulk-Only Transport and SCSI layer on top
+  (`kernel/usb_storage.cpp`). The calling task polls each transfer with a
+  deadline; the timer interrupt only serves the keyboard and mouse. Ports
+  are watched from the main loop every 100 ms, a stable connection is
+  brought up in small steps, and a removed stick has its disk marked gone
+  before the controller frees the device.
 - A key for a shell goes to the shell of the active window, or to the
   shell whose program opened that window.
 - A lost keyboard is logged as `usb: keyboard lost`. The boot shell shows
@@ -211,7 +219,13 @@ up its core.
 - What it cannot do from an interrupt, it asks a task to do: suspend,
   resume or end a task, run tasks on one core or all, list a drawer,
   insert or eject a disk. The task publishes the answer.
-- Reboot does not wait for a task: it resets the PC from the interrupt.
+- Reboot does not wait for a task: the interrupt restarts Hombre itself.
+  It stops the other processors, the timer and every driver that moves
+  data by itself (xHCI, EHCI, virtio, AHCI, NVMe, HD Audio), copies a fresh
+  kernel over the old one from the image the loader kept, and starts it
+  with a new boot record. The disks in the floppy drives travel with the
+  record. If anything about that cannot be done safely, or Shift+`Y` was
+  pressed, it resets the PC instead.
 
 ## Next
 

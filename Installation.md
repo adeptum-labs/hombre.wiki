@@ -47,10 +47,12 @@ xorriso -as cdrecord -v dev=/dev/sr0 build/hombre.iso
 
 ## Amiga disks on the medium
 
-The loaders cannot drive USB or CD hardware once Hombre runs, but the
-firmware can read it before that. So both loaders read the `.adf` and
-`.dms` files in the top folder of the boot partition into memory, and
-Hombre offers them as the drive `BOOT:`.
+The firmware can read the boot medium before Hombre runs, so both loaders
+read the `.adf` and `.dms` files in the top folder of the boot partition
+into memory, and Hombre offers them as the drive `BOOT:`. This is a copy
+taken at power-on. Once Hombre runs it also drives USB sticks itself: a
+stick you plug in later shows up in the monitor as
+[`USB0:`](System-Monitor#usb-sticks), drawers and all.
 
 - **USB stick:** copy the files into the stick's top folder from any
   computer, or give them to the build with `DISKS=`. A path with spaces

@@ -187,7 +187,13 @@ still on theirs.
   included, and the shell stays. At the prompt it closes the shell, as
   `EndCLI` does. So does a shell window's close gadget, once the running
   command is done.
-- **Reboot** (`R`) restarts the machine.
+- **Reboot** (`R`) restarts Hombre without resetting the machine. The kernel
+  stops the hardware it uses and starts again from the copy of itself the
+  loader kept in memory, so it takes a second or two and does not go
+  through the firmware. The disks in DF0: to DF3: come back in their
+  drives, and a disk in DF0: is what boots, even when a hard disk
+  partition would otherwise win. **Shift+`Y`** at the question resets the
+  whole machine instead, as a power-on would.
 
 Suspend, End and Reboot ask first. **OK** or `Y` goes ahead; `Cancel` or
 any other key leaves things as they are.
@@ -198,11 +204,12 @@ any other key leaves things as they are.
 
 The monitor changes the disks in DF0: to DF3: while Hombre runs, taking
 the images from the [boot medium](Installation#amiga-disks-on-the-medium)
-(`BOOT:`) or from the hard disk partitions.
+(`BOOT:`), from a [USB stick](#usb-sticks) (`USB0:`) or from the hard disk
+partitions.
 
 1. Select a drive: click it, or press `Tab` and move with the arrow keys.
 2. Press **Insert**, `Enter` or double-click the drive.
-3. Pick `BOOT:` or a partition, then open drawers down to the image. **Up** or
+3. Pick `BOOT:`, a `USB` volume or a partition, then open drawers down to the image. **Up** or
    `Backspace` goes back one level.
 4. Open the `.adf` or `.dms` file.
 
@@ -213,6 +220,30 @@ entries. Hombre reads the image a piece at a time while the machine runs
 on, and the status line names the volume once it is in.
 
 ![HombreTest in DF1: and Pics in DF2:](images/system-monitor-inserted.png)
+
+### USB sticks
+
+A stick with a FAT16 or FAT32 file system (MBR, GPT or no partition table)
+shows up in the same list as `USB0:`, `USB1:` and so on, one name for each
+FAT volume, lowest free number first. Plug it in at any time: it appears
+within a second or two and goes when you pull it. Drawers work as on a hard
+disk, and only `.adf` and `.dms` files of 1 byte to 4 MiB are listed.
+Hombre copies the image into memory, so the stick can come out once the disk
+is in the drive. An insert that is still reading when the stick is pulled
+stops with an error, and an image already in the drive stays.
+
+Up to 4 sticks and 8 volumes are kept. exFAT sticks (most of 64 GB and up)
+are not read: format them FAT32. A stick that holds an Amiga RDB present at
+boot is also a hard disk like any other. See
+[Supported hardware](Supported-Hardware#usb-storage).
+
+### Restarting with a disk in DF0:
+
+Put the disk into DF0: from `BOOT:` or a stick, then press **Reboot** and
+`Y`. Hombre restarts and boots from that disk. Several drives are kept
+too. A disk that came from `BOOT:` or a stick, or from a hard disk
+partition, is carried across; an image read from the drive's own device is
+read again by the new start.
 
 Close the monitor and the new disks are on the Workbench.
 

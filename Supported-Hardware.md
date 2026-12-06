@@ -88,7 +88,9 @@ real PCs is a goal.
   supported yet.
 - PS/2 keyboards and mice work through the 8042 controller. On a PC with
   legacy USB support, the BIOS shows USB keyboards and mice as PS/2.
-- Older USB controllers (UHCI, OHCI, EHCI) are not supported.
+- Keyboards and mice need an xHCI controller. The older UHCI, OHCI and EHCI
+  controllers carry USB sticks only, so on a PC without xHCI use the PS/2
+  keyboard (or the BIOS's legacy USB emulation).
 - Without a USB or PS/2 keyboard Hombre cannot take input. It says so on
   the screen and the boot ends.
 
@@ -112,7 +114,23 @@ real PCs is a goal.
 - A disk or partition without an Amiga RDB is never written. HDToolBox
   sees only the Amiga partitions of a disk with a PC partition table; a
   blank disk can be partitioned.
-- USB storage and real floppy drives are not supported yet.
+- Real floppy drives are not supported yet.
+
+### USB storage
+
+- USB mass storage sticks (Bulk-Only Transport, SCSI) work on xHCI (USB 3)
+  and on EHCI (USB 2.0) controllers, read and write, with 512 and 4096 byte
+  blocks. A stick holding an Amiga RDB at boot is used as a hard disk. Every
+  FAT16 or FAT32 stick, present at boot or plugged in later, is browsable
+  from the monitor as `USB0:` and on (read-only), see
+  [System Monitor](System-Monitor#usb-sticks).
+- EHCI takes the controller over from the BIOS, hands full and low speed
+  devices to the companion controller and drives only high speed devices
+  in root ports. Sticks behind a hub, on UHCI or OHCI ports, and exFAT
+  sticks are not supported. Sticks plugged in after boot are offered to
+  the monitor only: they are not mounted as Amiga volumes.
+- A stick that does not answer costs up to a few seconds at boot before it
+  is skipped. On real hardware these drivers have not been tried yet.
 
 ## Sound
 
