@@ -128,17 +128,21 @@ display halts the other core it runs on.
   such as a menu that waits for one of two flags, or a frame wait that
   looks at two counters. It may load registers from memory and work on
   them, but not keep a count from one turn to the next, call a
-  subroutine or store anything but a constant.
-- A loop that stores to `INTENA` each turn, as a game does that holds an
-  interrupt off around its look at the counters, halts too, since the
-  same store again changes nothing. Such a store lets a waiting interrupt
-  through at once, so the halt ends before the vertical blank, a CIA timer
-  or the disk's DMA can come due, by the same 250 µs rule as a line wait.
+  subroutine or store to memory. Another core or DMA may write the same
+  place, which the loop's own store would then no longer write over.
+- A loop that writes constants to `INTENA`, as a game does that holds an
+  interrupt off around its look at the counters, halts too if a turn
+  leaves `INTENA` as it found it and enables nothing on the way that is
+  not enabled between turns. A loop that opens interrupts for one look and
+  closes them again spins, since halted it would never take them. This is
+  checked before every halt, so a change by another task counts. The halt
+  ends before the vertical blank, a CIA timer or the disk's DMA can come
+  due, by the same 250 µs rule as a line wait.
 - An interrupt for the program, a task switch, a request from the monitor
   and code written over end a halt at once.
 - Only a task's own code halts, never code a library calls back, and
   never a loop that reads a hardware register other than the beam's, nor
-  one that stores to any other. A wait for the blitter, which reads
+  one that stores to any but `INTENA`. A wait for the blitter, which reads
   `DMACONR`, spins: a blit is over in tens of microseconds, long before a
   timer tick.
 
