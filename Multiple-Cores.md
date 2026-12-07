@@ -106,6 +106,31 @@ The `core` figure of the
 [system monitor's chip set figures](System-Monitor#chip-set-figures)
 shows where it runs.
 
+## A program that waits in a loop
+
+A loop of one test and a branch back to it, such as a game's wait for a
+line of the beam or for a flag that an interrupt or another task sets,
+halts its core instead of spinning, until something could change what the
+test finds. Core 0 never halts so: its tick runs the copper and draws the
+display, and a game on it missed lines and vertical blanks more often
+when it halted than when it spun. So with **One core**, or on a PC with a
+single core, such loops spin as before, while a program that holds the
+display halts the other core it runs on.
+
+- A wait for a line, which reads the beam's line at `$DFF006` a byte at a
+  time, halts until the core's next timer tick as long as that tick comes
+  at least 250 µs before the line. Closer than that it spins, so it sees
+  its line as it did before.
+- A wait on memory spins for 100 µs, then halts until the next timer tick.
+  A store by another core is therefore seen up to a millisecond late.
+- An interrupt for the program, a task switch, a request from the monitor
+  and code written over end a halt at once.
+- Only a task's own code halts, never code a library calls back, and
+  never a loop that reads a hardware register other than the beam's.
+
+The [system monitor](System-Monitor#what-it-shows) counts a halted core as
+idle, so a game that waits for the beam shows its core mostly idle.
+
 ## What programs can notice
 
 - A program at low priority pauses on all cores while a task above it

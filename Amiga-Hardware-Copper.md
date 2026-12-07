@@ -59,16 +59,18 @@ display in place of the Intuition screen.
   pixels from position `$58`. The window is fitted to the framebuffer with
   square pixels and black beside it: the background colour, COLOR00, as
   the beam meets it, with the bitplanes over it. The pointer is hidden.
-- **Drawing.** A finished frame is drawn while the next one runs, by the
-  boot processor's tick, and only the lines that changed since the last
-  frame. A tick draws for 300 µs, which keeps short what a program on that
-  processor loses to it. One behind the pace that has every row drawn by
-  three quarters of the frame goes on to 750 µs, so that a slow
-  framebuffer still finishes a frame within it. The time is checked
-  between rows. A frame that comes before the drawing reached its last
-  row is drawn from the row it stopped at, so every row is drawn in turn.
-  With more than one core, the program's task runs on another core than
-  the one that draws ([Multiple cores](Multiple-Cores#a-program-that-holds-the-display)).
+- **Drawing.** The boot processor's tick draws the frame as the beam
+  leaves its lines, so a row shows about a millisecond after the beam
+  passed it, and only the lines that changed since the last frame. A tick
+  draws for 300 µs, which keeps short what a program on that processor
+  loses to it, and goes on to 750 µs while it is behind the beam. The time
+  is checked between rows. A frame the drawing could not keep up with is
+  finished as a whole frame once the copper ends it, from the row it
+  stopped at, and the drawing follows the beam again only after its last
+  row, so a slow framebuffer still has every row drawn in turn. A frame
+  that turns out to need the overscan window is drawn whole again. With
+  more than one core, the program's task runs on another core than the
+  one that draws ([Multiple cores](Multiple-Cores#a-program-that-holds-the-display)).
 - **Bitplanes.** With DMAEN and BPLEN set, each line inside the display
   window fetches BPLCON0's 1 to 6 low resolution planes, or 1 to 4 high
   resolution ones, from DDFSTRT to DDFSTOP, up to 50 words a plane. The

@@ -31,8 +31,10 @@ power-on.
 
 **CPU** lists every processor core the machine reports. Those that run
 tasks show their load, the others read `off`. A core that waits to enter
-the system, that a `Forbid` or `Disable` holds still, or that sleeps with
-nothing to run does not count as busy. Beyond 32 cores, the last place
+the system, that a `Forbid` or `Disable` holds still, that sleeps with
+nothing to run, or that halts in a program's
+[wait loop](Multiple-Cores#a-program-that-waits-in-a-loop) does not count as
+busy. Beyond 32 cores, the last place
 says how many more there are. With several cores the box also holds the
 [switch between one core and all](#cores).
 
