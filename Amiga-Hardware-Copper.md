@@ -16,9 +16,9 @@ such a display, and `make check-sprites` runs it the same way.
 
 A program takes the display by pointing COP1LC or COP2LC at a copper list
 of its own in chip memory and turning copper DMA on. The system's list,
-`gb_copinit`, is a COPJMP2 to the view's list, which COP2LC points at, as
-on Kickstart 2.0 and later, so a program that only loads COP2LC takes the
-display too. While DMAEN and COPEN are set and COP1LC is not the system's
+`gb_copinit`, points the eight sprites at a blank one and ends with a
+COPJMP2 to the view's list, which COP2LC points at, as on Kickstart 2.0
+and later, so a program that only loads COP2LC takes the display too. While DMAEN and COPEN are set and COP1LC is not the system's
 list, or COP2LC is set and not the view's, Hombre shows the chip set's
 display in place of the Intuition screen.
 
@@ -125,7 +125,8 @@ writes it to COP2LC gives the display back, as on an Amiga. `LoadView`
 points COP2LC at the view's list too, so a program that restores the
 display with `LoadView` and COP1LC and runs on gives it back. A program
 that ends without doing so, or is ended from the system monitor, gets both
-pointed back.
+pointed back. With the front screen back, no sprite is left armed and all
+eight point at the blank one.
 
 A [boot block program](Compatibility-and-Status-Programs#disks-with-their-own-boot-block)
 owns the machine: its chip set picture stays, with the registers as they
