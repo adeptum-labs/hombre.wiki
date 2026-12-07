@@ -84,6 +84,28 @@ share needs a semaphore or `Forbid`. Locks built on `TAS` work. Locks made
 of plain reads and writes, such as Peterson's, do not: an x86 core may read
 before its own earlier write reaches the others.
 
+## A program that holds the display
+
+Core 0's timer interrupt runs the copper and draws the
+[chip set's display](Amiga-Hardware-Copper#what-shows), for up to 750 µs
+a tick, time the task it interrupts loses. A game that waits for one line
+of the beam, 64 µs, can miss it there and wait a whole frame, and its
+music slows down with it. So while a program shows a copper list of its
+own, or a boot block program owns the machine, and other cores run tasks
+too, the program's task runs on one of those. It moves at its next block
+of translated code, also when it never waits.
+
+- Other tasks, the program's own included, still run on core 0.
+- A task that holds `Forbid` or `Disable` stays where it is until it lets
+  go.
+- With **One core**, or on a PC with a single core, it stays on core 0.
+- Once the program gives the display back, its task runs on any core
+  again.
+
+The `core` figure of the
+[system monitor's chip set figures](System-Monitor#chip-set-figures)
+shows where it runs.
+
 ## What programs can notice
 
 - A program at low priority pauses on all cores while a task above it

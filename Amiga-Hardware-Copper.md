@@ -59,11 +59,16 @@ display in place of the Intuition screen.
   pixels from position `$58`. The window is fitted to the framebuffer with
   square pixels and black beside it: the background colour, COLOR00, as
   the beam meets it, with the bitplanes over it. The pointer is hidden.
-- **Drawing.** A finished frame is drawn while the next one runs, a
-  bounded number of host pixels a tick, and only the lines that changed
-  since the last frame. A frame that comes before the drawing reached its
-  last row is drawn from the row it stopped at, so on a large framebuffer
-  every row is drawn in turn.
+- **Drawing.** A finished frame is drawn while the next one runs, by the
+  boot processor's tick, and only the lines that changed since the last
+  frame. A tick draws for 300 µs, which keeps short what a program on that
+  processor loses to it. One behind the pace that has every row drawn by
+  three quarters of the frame goes on to 750 µs, so that a slow
+  framebuffer still finishes a frame within it. The time is checked
+  between rows. A frame that comes before the drawing reached its last
+  row is drawn from the row it stopped at, so every row is drawn in turn.
+  With more than one core, the program's task runs on another core than
+  the one that draws ([Multiple cores](Multiple-Cores#a-program-that-holds-the-display)).
 - **Bitplanes.** With DMAEN and BPLEN set, each line inside the display
   window fetches BPLCON0's 1 to 6 low resolution planes, or 1 to 4 high
   resolution ones, from DDFSTRT to DDFSTOP, up to 50 words a plane. The
