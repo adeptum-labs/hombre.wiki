@@ -115,8 +115,8 @@ drawer.
 ## Sound volume
 
 The slider on the bottom line is the master volume for everything Hombre
-plays, `audio.device` and the sound hardware alike. It starts at 100% at
-every boot and stays where you leave it when the monitor closes.
+plays, `audio.device` and the sound hardware alike. It starts at 40% and
+stays where you leave it, also across restarts.
 
 - Drag the knob, or click the track to step towards the pointer. The wheel
   over the slider or the level steps once per notch.
@@ -129,6 +129,29 @@ The waves beside the speaker show the level: none at 0, one up to 50, two
 above, a cross when muted. The level follows an even slope to the ear, so
 50% plays at a quarter of full amplitude. Without a sound card the line
 reads `no sound card` and the keys do nothing.
+
+### What is kept
+
+**Reboot** hands the level and the mute to the restarted Hombre, from a
+boot block game too.
+
+To last over a power-off or a reset of the machine, the setting is saved
+to `ENV:Sys/volume.prefs` and `ENVARC:Sys/volume.prefs` about a second
+after the last change. The file is one line, `volume=60`, or
+`volume=60 muted`. As with the theme, a hard disk needs the
+`Prefs/Env-Archive` drawer. On a floppy that cannot be written, nothing
+is saved and the serial log says so once. A boot block game saves nothing.
+
+At start Hombre takes the first of these:
+
+1. the setting a **Reboot** handed on,
+2. the saved `volume.prefs`,
+3. 40%, not muted.
+
+The file is read from the disk the system starts from. When a boot block
+starts or nothing can boot, the first hard disk partition that has it is
+used, then the first floppy. A file whose first line is not of that form
+counts as missing.
 
 ## Cores
 
@@ -193,7 +216,8 @@ still on theirs.
   loader kept in memory, so it takes a second or two and does not go
   through the firmware. The disks in DF0: to DF3: come back in their
   drives, and a disk in DF0: is what boots, even when a hard disk
-  partition would otherwise win. **Shift+`Y`** at the question resets the
+  partition would otherwise win. The [sound volume](#sound-volume) stays
+  too. **Shift+`Y`** at the question resets the
   whole machine instead, as a power-on would.
 
 Suspend, End and Reboot ask first. **OK** or `Y` goes ahead; `Cancel` or
