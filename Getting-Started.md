@@ -91,6 +91,8 @@ with the [system monitor](System-Monitor#at-the-sad-disk).
 
 A disk with no file system but a boot block of its own, as many games
 have, is [started from that block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block).
+In a running system it is
+[a disk that is not a DOS disk](System-Monitor#disks-without-a-file-system).
 
 ## Hard disks
 

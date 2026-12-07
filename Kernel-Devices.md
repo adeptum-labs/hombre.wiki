@@ -177,7 +177,9 @@ driver, and with both, both feed the same queues.
 ## Disks
 
 - **Floppies.** The kernel reads a floppy whole into memory, 8 MiB at
-  most, unpacks a DMS archive and mounts the volume from the copy. Once a
+  most, unpacks a DMS archive and mounts the volume from the copy. A disk
+  without a volume stays in its drive, and dos reports it as
+  [not a DOS disk](System-Monitor#disks-without-a-file-system). Once a
   second it reads five sectors of each drive; if they changed, the disk
   was swapped, and the kernel reads the new one and tells dos. The four
   images are also units 0 to 3 of `trackdisk.device`, read-only, with the

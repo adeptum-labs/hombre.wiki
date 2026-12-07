@@ -222,6 +222,25 @@ on, and the status line names the volume once it is in.
 
 ![HombreTest in DF1: and Pics in DF2:](images/system-monitor-inserted.png)
 
+### Disks without a file system
+
+Many games load their data themselves and keep no AmigaDOS file system on
+the disk, or only a `DOS` boot block with no usable root block behind it.
+Such a disk goes into the drive like any other. As on an Amiga:
+
+- The Workbench shows an icon named after the drive, such as `DF1:NDOS`.
+  It does not open.
+- The monitor shows `NDOS` for the drive.
+- `Info` lists the drive as `Not a DOS disk`. A packet that asks the drive
+  about its disk gets `ID_NOT_REALLY_DOS`.
+- Opening, listing or writing a file on it fails with
+  `ERROR_NOT_A_DOS_DISK`.
+- `trackdisk.device` and the floppy drive model read the disk, and
+  [restarting with it in DF0:](#restarting-with-a-disk-in-df0) runs its
+  boot block.
+
+The disk cannot be formatted: floppies are read-only.
+
 ### USB sticks
 
 A stick with a FAT16 or FAT32 file system (MBR, GPT or no partition table)
@@ -253,8 +272,10 @@ Close the monitor and the new disks are on the Workbench.
 **Eject** (`E`) takes the disk out of the selected drive. Ejecting DF0:
 asks first.
 
-An image goes in read-only. It must be an ADF or a DMS archive of 4 MiB or
-less holding an AmigaDOS volume. The status line says what went wrong:
+An image goes in read-only. It must be an ADF, or a DMS archive of 4 MiB or
+less that unpacks to a whole disk. It need not hold an AmigaDOS file system:
+see [Disks without a file system](#disks-without-a-file-system). The status
+line says what went wrong:
 
 | Status line | Cause |
 |---|---|
@@ -262,7 +283,7 @@ less holding an AmigaDOS volume. The status line says what went wrong:
 | `insert: empty file` | The file holds nothing. |
 | `insert: unknown format` | Neither an ADF nor a DMS archive. |
 | `insert: DMS unpack failed` | The archive is damaged. |
-| `insert: mount ...` | No AmigaDOS volume on the disk. |
+| `insert: mount not a floppy image size` | The archive does not unpack to the size of a floppy. |
 | `insert: no memory` | No room to hold the image. |
 | `disk request waiting: Forbid held` | A task holds `Forbid`. Suspend or end it. |
 | `disk request waiting: DOS list locked` | A task holds the DOS list. The change happens once it lets go. |
