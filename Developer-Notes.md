@@ -42,6 +42,7 @@ libraries and the translator run under the address sanitizer.
 | `make check-mp` | Verifies that tasks run side by side on several cores. |
 | `make check-idle` | Verifies that an idle machine seldom takes the library lock. |
 | `make check-copper` | Runs the [copper](Amiga-Hardware-Copper) demo on one and four cores. |
+| `make check-sprites` | Runs the [sprite](Amiga-Hardware-Copper#what-shows) demo on one and four cores. |
 | `make check-bios` | Boots the [BIOS image](Boot#try-it-in-qemu). |
 | `make check-workbench DISK=...` | Boots a real Workbench 3.1 disk and verifies it. |
 | `make check-wbpattern DISK=... DISK1=...` | Runs WBPattern from the Extras disk and checks the Workbench backdrop. |
@@ -193,8 +194,8 @@ The build generates a small Amiga floppy for these checks: an OFS volume
 named `HombreTest`, packed as a DMS archive. Its programs are 68000
 assembly from `tools/m68k/`: a `Version`, a `LoadWB`, a test library and
 the test programs, among them `tasktest`, `timertest`, the
-Workbench-started `wbtest`, the `copperbars` demo and those the checks
-above name.
+Workbench-started `wbtest`, the `copperbars` and `spritetest` demos and
+those the checks above name.
 
 `mousetest` opens a window and prints the mouse and window events it
 receives: a handy first program to try with `make run`.

@@ -14,7 +14,7 @@ game from its own boot block.
 | Libraries | Most Kickstart ROM libraries are native. A 68000 library in `LIBS:` runs like a program. See [Library coverage](Library-Coverage). |
 | Disks | ADF, DMS and HDF images. OFS and FFS, read and written on hard disk partitions, read-only on floppies. |
 | Screens | Every standard PAL and NTSC mode up to 256 colours, and PC and widescreen modes up to 3840x2160 in 24-bit. |
-| Amiga hardware | A first part of an ECS machine: beam, CIAs, copper, bitplanes, the blitter's area mode, Paula, floppy disk DMA and interrupts. No sprites yet. |
+| Amiga hardware | A first part of an ECS machine: beam, CIAs, copper, bitplanes, sprites, the blitter's area mode, Paula, floppy disk DMA and interrupts. No sprite collisions yet. |
 | Where it runs | QEMU with KVM. See [Supported hardware](Supported-Hardware). |
 
 The details are on four pages:

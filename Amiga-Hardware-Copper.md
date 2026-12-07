@@ -6,7 +6,9 @@
 of its own and paints these bars line by line, as Amiga demos do. On
 Hombre the list runs with the beam, and the chip set's display replaces
 the Intuition screen until the left mouse button gives it back.
-`make check-copper` runs it on one and four processors.
+`make check-copper` runs it on one and four processors. `spritetest`, also
+on the test disk, moves a [sprite](#what-shows) and an attached pair over
+such a display, and `make check-sprites` runs it the same way.
 
 ![The copper and the chip set's display](images/hardware-copper.svg)
 
@@ -53,12 +55,13 @@ display in place of the Intuition screen.
 ## What shows
 
 - **The window.** The 200 NTSC or 256 PAL lines from line `$2C`, 320 low
-  resolution pixels wide from position `$81`. A frame with planes outside
-  that window shows the overscan one instead until the program gives the
-  display back: PAL lines `$1A` to `$137` or NTSC `$15` to `$105`, 384
-  pixels from position `$58`. The window is fitted to the framebuffer with
-  square pixels and black beside it: the background colour, COLOR00, as
-  the beam meets it, with the bitplanes over it. The pointer is hidden.
+  resolution pixels wide from position `$81`. A frame with planes or
+  sprites outside that window shows the overscan one instead until the
+  program gives the display back: PAL lines `$1A` to `$137` or NTSC `$15`
+  to `$105`, 384 pixels from position `$58`. The window is fitted to the
+  framebuffer with square pixels and black beside it: the background
+  colour, COLOR00, as the beam meets it, with the bitplanes and the sprites
+  over it. The system's pointer is hidden; a program's own sprites show.
 - **Drawing.** The boot processor's tick draws the frame as the beam
   leaves its lines, so a row shows about a millisecond after the beam
   passed it, and only the lines that changed since the last frame. A tick
@@ -88,8 +91,22 @@ display in place of the Intuition screen.
   gets no planes on that line, and the pointers do not move.
 - **Colours.** A line shows the colours set when its fetch starts; COLOR00
   changes within a line show around the planes.
+- **Sprites.** All eight show. With DMAEN and SPREN set, sprite DMA fetches
+  the control words on line 25 (PAL) or 20 (NTSC) from the pointers loaded
+  before it, then the data line by line from VSTART to VSTOP. The processor
+  or the list can also write SPRxPOS, SPRxCTL, SPRxDATA and SPRxDATB
+  itself: a write of DATA arms a sprite and one of CTL disarms it. An armed
+  sprite shows 16 low resolution pixels from position HSTART + 1, inside the
+  display window, in high resolution too. An odd sprite with ATTACH set
+  joins the even one before it into 15 colours. BPLCON2's playfield 2 code
+  says which pairs lie in front of the planes; colour 0 of the planes is
+  behind every sprite. A sprite is used again on later lines, or again on
+  the same line when the list moves it, up to 16 starts a line for all
+  eight. A DDFSTRT of `$30` or less costs the last sprites their DMA on the
+  lines that fetch planes. COLOR16 to COLOR31, BPLCON2 and the window's
+  left and right edges count for a line as they are at its first sprite.
 - **Not shown:** super high resolution, hold and modify, extra half bright,
-  dual playfield and sprites.
+  dual playfield and sprite collisions.
 - **PAL or NTSC.** While the program has the display, BEAMCON0's PAL bit
   picks the beam's standard, so a program that sets it on an NTSC machine
   gets 50 frames a second and 256 lines. The system keeps the bit at its

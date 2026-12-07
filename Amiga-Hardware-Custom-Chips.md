@@ -36,6 +36,8 @@ does something today, at its address in the first `$200` bytes from
 | `$DFF0E0` to `$DFF0F6` | BPL1PT to BPL6PT | write | Kept, a high and a low word each; the bitplane DMA moves them on. |
 | `$DFF100` to `$DFF104` | BPLCON0 to BPLCON2 | write | Kept. |
 | `$DFF108`, `$DFF10A` | BPL1MOD, BPL2MOD | write | Kept, even. |
+| `$DFF120` to `$DFF13E` | SPR0PT to SPR7PT | write | Kept, a high and a low word each; the sprite DMA moves them on. |
+| `$DFF140` to `$DFF17E` | SPRxPOS, SPRxCTL, SPRxDATA, SPRxDATB | write | Kept; a write of CTL disarms the sprite, one of DATA arms it. See [the copper](Amiga-Hardware-Copper#what-shows). |
 | `$DFF180` to `$DFF1BE` | COLOR00 to COLOR31 | write | Kept, 12 bits each. |
 | `$DFF1DC` | BEAMCON0 | write | Kept; bit 5, PAL, picks the standard while a program has the display. |
 
@@ -44,9 +46,9 @@ does something today, at its address in the first `$200` bytes from
   the chips.
 - **The four control registers** only keep their bits, so a set followed by
   a clear reads back as it was, as programs that save and restore them
-  need. Of the DMA bits, DMAEN, COPEN, BPLEN, DSKEN and AUD0EN to AUD3EN
-  act, on the copper, the bitplanes, disk DMA and Paula's channels; the
-  blitter runs without BLTEN. Enabled requests are delivered as
+  need. Of the DMA bits, DMAEN, COPEN, BPLEN, SPREN, DSKEN and AUD0EN to
+  AUD3EN act, on the copper, the bitplanes, the sprites, disk DMA and
+  Paula's channels; the blitter runs without BLTEN. Enabled requests are delivered as
   [interrupts](Amiga-Hardware-Exceptions#hardware-interrupts), levels 1 to
   6, to the program that last wrote INTENA.
 - **At boot** INTENA is `$602C` and the other registers are 0. graphics.library then points COP1LC at

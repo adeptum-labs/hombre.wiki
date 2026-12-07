@@ -32,14 +32,14 @@ in front:
   keyboard, mouse and joystick on the chips.
 - The blitter's area mode.
 - Paula's four channels, driven through the registers.
-- A copper that can take the display over, with the background colour and
-  low and high resolution bitplanes, scrolled and in overscan.
+- A copper that can take the display over, with the background colour,
+  sprites and low and high resolution bitplanes, scrolled and in overscan.
 - Floppy disk DMA, reading, for a boot block program.
 - Processor exceptions, delivered to a program's own trap handler,
   `tc_TrapCode`, and ended with `RTE`. See
   [Processor exceptions](Amiga-Hardware-Exceptions).
 
-There are no sprites, no other interrupts and no other DMA yet.
+There are no sprite collisions, no other interrupts and no other DMA yet.
 [What is not modelled yet](Amiga-Hardware#what-is-not-modelled-yet) lists
 the rest, and [The Amiga hardware](Amiga-Hardware) describes how the model
 works.

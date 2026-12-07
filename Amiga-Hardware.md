@@ -27,15 +27,16 @@ vertical blank server. Its line rate, frame rate and E clock follow the
 | [Address map and accesses](Amiga-Hardware-Address-Map) | Where the hardware lies, the path of an access, several cores, and what reads as zero. |
 | [Video standard and beam](Amiga-Hardware-Video) | PAL or NTSC after the screen in front: the beam position, frame and line counts and the E clock. |
 | [Custom chip registers](Amiga-Hardware-Custom-Chips) | Every register and what it does, and the floppy disk DMA. |
-| [The copper](Amiga-Hardware-Copper) | A program's copper list, run with the beam, and the bitplanes it shows. |
+| [The copper](Amiga-Hardware-Copper) | A program's copper list, run with the beam, and the bitplanes and sprites it shows. |
 | [The blitter](Amiga-Hardware-Blitter) | Area mode blits in chip memory, with BBUSY for the time the chips take. No fill or line mode. |
 | [The CIAs](Amiga-Hardware-CIA) | Address decoding, time of day counters, timers, port A, the keyboard and the interrupt mask. |
 | [The Paula mixer](Amiga-Hardware-Paula) | audio.device's four-voice mixer, and the channels a program drives through the registers. |
 | [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | The VERTB chain, called once a frame. |
 | [Processor exceptions](Amiga-Hardware-Exceptions) | `tc_TrapCode` and `RTE`, `Supervisor`, a program's own level 2, 3 and 6 handlers, and software interrupts. |
 
-The DMA modelled is the copper, the bitplanes, the blitter's area mode,
-Paula's channels and floppy disk reads. A program that takes the machine over gets
+The DMA modelled is the copper, the bitplanes, the sprites, the blitter's
+area mode, Paula's channels and floppy disk reads. A program that takes the
+machine over gets
 [interrupt levels 1 to 6](Amiga-Hardware-Exceptions#hardware-interrupts);
 exec's `Cause` runs
 [software interrupts](Amiga-Hardware-Exceptions#software-interrupts).
@@ -51,12 +52,12 @@ exec's `Cause` runs
   [vertical blank servers](Amiga-Hardware-Vertical-Blank) once a frame by
   itself, beside a program's level 3 handler; the other server chains are
   never called.
-- **DMA.** No sprite DMA and no disk writing. The
+- **DMA.** No disk writing. The
   [blitter](Amiga-Hardware-Blitter#what-is-missing) has no fill or line
   mode, and the [copper's](Amiga-Hardware-Copper) display shows no hold
-  and modify, extra half bright, dual playfield or sprites. ADKCON's
-  modulation and AUDxDAT are not modelled. Intuition's screens are drawn from their own
-  bitmaps, not from the chip registers.
+  and modify, extra half bright, dual playfield or sprite collisions.
+  ADKCON's modulation and AUDxDAT are not modelled. Intuition's screens are
+  drawn from their own bitmaps, not from the chip registers.
 - **Serial port and pot ports.** SERDATR reports an idle port and POTGOR
   only the right mouse button. Nothing is sent or received through SERDAT,
   and CIA-A's SDR receives only the keyboard.
@@ -112,6 +113,7 @@ exec's `Cause` runs
 | `common/hardware/custom_chips.cpp` | The custom chip registers. |
 | `common/hardware/copper.cpp` | The copper, run a frame at a time, and the lines of the display window. |
 | `common/hardware/bitplanes.cpp` | The bitplane fetch of a line and its pixels. |
+| `common/hardware/sprites.cpp` | The sprites' DMA and comparators through a frame, and their pixels in a window row. |
 | `common/hardware/blitter.cpp` | The blitter's area mode. |
 | `common/hardware/blit_shadow.cpp` | What the screen shows of a blit the blitter would not yet have finished. |
 | `common/hardware/cia.cpp` | One 8520: time of day, timers, port A, the serial register, the interrupt mask. |
@@ -130,8 +132,9 @@ exec's `Cause` runs
 
 The tests are `tests/test_chipset.cpp`, `test_video_timing.cpp`,
 `test_custom_chips.cpp`, `test_cia.cpp`, `test_amiga_hardware.cpp`,
-`test_rom_image.cpp`, `test_copper.cpp`, `test_blitter.cpp`,
-`test_floppy.cpp`, `test_paula.cpp` and `test_paula_mixer.cpp`, with the
-exception and interrupt delivery in `test_exec.cpp`.
+`test_rom_image.cpp`, `test_copper.cpp`, `test_sprites.cpp`,
+`test_blitter.cpp`, `test_floppy.cpp`, `test_paula.cpp` and
+`test_paula_mixer.cpp`, with the exception and interrupt delivery in
+`test_exec.cpp`.
 
 Start with the [address map](Amiga-Hardware-Address-Map).
