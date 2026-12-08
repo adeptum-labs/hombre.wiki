@@ -58,6 +58,9 @@ runs it, as a real Amiga does:
   passed over for a hard disk.
 - The program starts on a PAL machine and owns the first megabyte. There is
   no DOS and no Workbench.
+- In exec's `MemList` it sees only the free end of fast memory. The
+  system's own data lies below it
+  ([address map](Amiga-Hardware-Address-Map)).
 - The boot block gets an open trackdisk.device request in A1 and SysBase in
   A6. Returning 0 with an address in A0 goes on there.
 - DF0: to DF3: hold the disks given at boot. Swap them while the program

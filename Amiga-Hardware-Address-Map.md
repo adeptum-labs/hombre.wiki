@@ -44,6 +44,12 @@ to 512 MiB of fast memory.
   list. It is still chip memory for `AllocMem`, `AvailMem` and
   `TypeOfMem`. A program that walks the list sees the 10 MiB of chip
   memory below the hardware range, and the fast memory.
+- **A boot block's program** may take what the list names as its own.
+  Before it starts, exec moves the fast region's header past what is
+  allocated there, so the list names only the free memory at the end of
+  fast memory. What lies below, ExecBase among it, stays allocated and can
+  be freed, and `AllocMem` uses its free parts after the other regions.
+  Without fast memory nothing moves.
 - **32-bit addresses.** The range is not repeated higher up: `$FFBFE001` is
   not a CIA, and lies outside guest memory.
 

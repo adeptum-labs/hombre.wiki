@@ -44,6 +44,23 @@ A core with nothing to run halts and leaves the
 waits at its prompt sleeps until a key arrives, and so does a program that
 waits for a line from its console.
 
+### The tick of core 0
+
+Core 0's timer polls the devices, so it ticks 1000 times a second. It
+slows to 100 a second while the whole machine idles, which is while all of
+these hold:
+
+- Every core waits with nothing to run.
+- No program has the display or takes the chips' interrupts.
+- No sound plays, and the sound card's stream has stopped.
+- The system monitor is closed.
+- No key is held, and no input came for half a second.
+- No sleeping task or timer request is due within 11 ms.
+
+The fast tick comes back as soon as core 0's halt ends. Input that comes
+while the tick is slow is read up to 10 ms late. The sad disk slows the
+tick too while the system monitor is closed.
+
 ### Waiting for the lock
 
 ![A core that waits for the lock halts](images/cores-wait.svg)

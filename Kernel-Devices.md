@@ -1,9 +1,11 @@
 # Devices
 
 No device in Hombre raises an interrupt. Every driver polls: it asks the
-device whether it is done and gives up after a set time. Core 0's 1 ms
-timer tick does much of that polling, which is why the mouse pointer moves
-even while a program holds `Forbid`. This page covers what
+device whether it is done and gives up after a set time. Core 0's timer
+tick does much of that polling, which is why the mouse pointer moves even
+while a program holds `Forbid`. The tick comes every millisecond, or every
+10 ms while [the whole machine idles](Scheduler#the-tick-of-core-0). This
+page covers what
 [the kernel](Kernel) drives, how it shows the screen, reads input and
 disks, and where the system monitor runs.
 
@@ -21,7 +23,7 @@ written by the core whose task asks.
 | xHCI controller | PCI class, up to four | One USB keyboard and one USB mouse, and USB mass storage sticks. |
 | EHCI controller | PCI class, up to four | High speed USB mass storage sticks in root ports. Full and low speed devices are left to the companion controller. |
 | i8042 controller | Fixed ports `0x60` and `0x64` | A PS/2 keyboard and mouse. |
-| HD Audio controller | PCI class, the first one | 48 kHz stereo sound, written about 43 ms ahead of what plays. |
+| HD Audio controller | PCI class, the first one | 48 kHz stereo sound, written about 43 ms ahead of what plays. The stream stops after a second of silence and starts again with the next sound. |
 | Bochs display adapter | Device `1234:1111` | Changing the resolution while Hombre runs. |
 | Framebuffer | `BootInfo` | The screen. |
 | Local APIC | The processor | The timer. |
@@ -29,6 +31,19 @@ written by the core whose task asks.
 | Serial port | Fixed port | The log. |
 
 [Supported hardware](Supported-Hardware) lists what this means for a PC.
+
+## Waiting for a device
+
+The virtio, AHCI, NVMe, xHCI and EHCI drivers wait for a transfer in two
+steps:
+
+1. They look again and again for up to 200 µs, or 500 µs for an AHCI
+   command. A short transfer ends in that time, and waking from a halt
+   would cost more.
+2. Then the core halts between looks. Its timer wakes it after 20 µs at
+   first, then twice as long each time, up to 1 ms.
+
+Where interrupts are off, or no timer runs, they spin.
 
 ## Display
 
@@ -48,7 +63,9 @@ clipped to it. Three things draw, one after the other:
 A program may write straight into the front screen's planes. The kernel
 keeps a copy of the planes as drawn; each tick, the boot processor
 compares about 4 KiB with it and draws up to eight rows that differ. This
-covers screens whose shown planes fit 256 KiB.
+covers screens whose shown planes fit 256 KiB. The compare pauses while
+Intuition composes in the front screen's planes, so that a window being
+moved or sized does not show half built.
 
 A screen larger than its display mode, as a viewer's own screen for a
 large picture is, is shown whole and scaled to fit; there is no scrolling
@@ -110,7 +127,7 @@ too.
 
 Mouse reports reach the screen two ways:
 
-- **The timer.** On every 1 ms tick, the boot processor moves the new
+- **The timer.** On every tick, the boot processor moves the new
   reports into a queue and moves the visible pointer, if nobody else is
   drawing. The pointer follows the mouse even while a task holds `Forbid`
   or never yields.
@@ -163,7 +180,7 @@ driver, and with both, both feed the same queues.
   and 4-byte packets) and enabled.
 - Every wait is bounded, so a PC with no 8042 logs `ps2: no controller`
   and the boot goes on.
-- Core 0 polls the controller on its 1 kHz tick, 16 bytes at most. A
+- Core 0 polls the controller on its timer tick, 16 bytes at most. A
   report the queue has no room for waits for the next tick.
 - The keyboard sends scancode set 1, which becomes the USB report the rest
   of the system already knows. As on USB, a held key types once and the

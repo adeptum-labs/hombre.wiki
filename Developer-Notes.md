@@ -180,10 +180,11 @@ tools/measure_cpu.sh build 1,4,8 shell busy forbid
 
 Boots the image under KVM with each number of cores, brings the machine
 into each scenario and prints how much of a host thread the emulator uses.
-The scenarios are `shell`, `shells`, `workbench`, `busy`, `forbid`,
-`system` and `contend`; `workbench` needs a Workbench disk given with
-`--workbench`. The machine gets the devices of `make run`, and disks are
-copied, never written. It needs `socat`. The head of the script describes
+The scenarios are `shell`, `shells`, `workbench`, `saddisk`, `bootkey`,
+`busy`, `forbid`, `system` and `contend`; `workbench` needs a Workbench
+disk given with `--workbench`. `saddisk` waits at the sad disk, `bootkey`
+at the boot log for a key. The machine gets the devices of `make run`, and
+disks are copied, never written. It needs `socat`. The head of the script describes
 each scenario, option and column, and
 [The scheduler](Scheduler#what-an-idle-machine-costs) shows figures from
 one PC.

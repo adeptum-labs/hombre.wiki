@@ -105,8 +105,11 @@ INTENA. Hombre delivers levels 1 to 6 to the task that last wrote INTENA:
   enabled in INTENA is pending: a bit of INTREQ, a new frame's vertical
   blank, or a CIA's interrupt line. The program takes it before its next
   block of code: after its own write to INTENA or INTREQ, after the
-  tick's run of the copper and blitter, or at the 1 kHz tick. A system
-  stub left at an autovector is never entered by itself.
+  tick's run of the copper and blitter, or at the 1 kHz tick. A program
+  halted in a
+  [wait loop](Multiple-Cores#a-program-that-waits-in-a-loop) is woken for
+  its next timed interrupt. A system stub left at an autovector is never
+  entered by itself.
 - **Held off.** Not while the task is in `Disable()`, which on an Amiga
   turns INTENA's master bit off, or while the mask holds the level off. A
   program that enables a request and disables it again within one block

@@ -347,6 +347,7 @@ opened. The serial log gets a `chipset:` line every second.
 | `blt` | `blit`, `w` | Words blitted. |
 | `bltt` | `blit`, `us` | Microseconds blitting. |
 | `vpos` | `vpos` | Reads of `VPOSR` and `VHPOSR`. |
+| not shown | `late`, `us` | [Wait loop](Multiple-Cores#a-program-that-waits-in-a-loop) halts that ended after the moment they waited for, and the longest delay in us. |
 | `core` | `core` | Core the program's task last ran on. |
 | `wide`, `high` | `320x256` | Window shown, in low resolution pixels and lines. |
 | `hres` | `hires`, `lores` | 1 for a high resolution picture. |

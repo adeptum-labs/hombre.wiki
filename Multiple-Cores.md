@@ -109,27 +109,26 @@ shows where it runs.
 ## A program that waits in a loop
 
 A loop of one test and a branch back to it, such as a game's wait for a
-line of the beam or for a flag that an interrupt or another task sets,
-halts its core instead of spinning, until something could change what the
-test finds. Core 0 never halts so: its tick runs the copper and draws the
-display, and a game on it missed lines and vertical blanks more often
-when it halted than when it spun. So with **One core**, or on a PC with a
-single core, such loops spin as before, while a program that holds the
-display halts the other core it runs on.
+line of the beam, for a button or for a flag that an interrupt or another
+task sets, halts its core instead of spinning, until something could
+change what the test finds. A branch to itself, `bra.s *`, halts too.
 
-- A wait for a line, which reads the beam's line at `$DFF006` a byte at a
-  time, halts until the core's next timer tick as long as that tick comes
-  at least 250 µs before the line. Closer than that it spins, so it sees
-  its line as it did before.
+Core 0 does not halt so while a program has the display, as its tick then
+runs the copper and draws. So with **One core**, or on a PC with a single
+core, such a program's loops spin. Without a program on the display, core
+0 halts like the others.
+
 - A wait on memory spins for 100 µs, then halts until the next timer tick.
   A store by another core is therefore seen up to a millisecond late.
+- A wait on [hardware](#hardware-a-loop-can-wait-for) halts at once.
 - A longer loop halts the same way: up to 32 instructions straight from
   the first to a branch back to it, whose other branches all leave it,
   such as a menu that waits for one of two flags, or a frame wait that
   looks at two counters. It may load registers from memory and work on
   them, but not keep a count from one turn to the next, call a
   subroutine or store to memory. Another core or DMA may write the same
-  place, which the loop's own store would then no longer write over.
+  place, which the loop's own store would then no longer write over. It
+  may read one hardware register, at one address and size.
 - A loop that writes constants to `INTENA`, as a game does that holds an
   interrupt off around its look at the counters, halts too if a turn
   leaves `INTENA` as it found it and enables nothing on the way that is
@@ -137,14 +136,33 @@ display halts the other core it runs on.
   closes them again spins, since halted it would never take them. This is
   checked before every halt, so a change by another task counts. The halt
   ends before the vertical blank, a CIA timer or the disk's DMA can come
-  due, by the same 250 µs rule as a line wait.
+  due. Such a loop cannot also read a hardware register.
+- A halt that has to end at a known moment, such as a line of the beam,
+  the end of a blit or a CIA timer's underflow, is ended by a timer wake
+  250 µs before it, or by the tick if that comes first. Closer than that
+  the loop spins.
+- The program's next timed interrupt ends a halt the same way, so the
+  program takes it on time.
 - An interrupt for the program, a task switch, a request from the monitor
-  and code written over end a halt at once.
+  and code written over end a halt at once. So does a change of the
+  hardware that time does not foretell: the mouse, a button, a key or the
+  joystick, a write to `INTENA`, `INTREQ` or a CIA, the end of the
+  copper's blit, or another video standard.
 - Only a task's own code halts, never code a library calls back, and
-  never a loop that reads a hardware register other than the beam's, nor
-  one that stores to any but `INTENA`. A wait for the blitter, which reads
-  `DMACONR`, spins: a blit is over in tens of microseconds, long before a
-  timer tick.
+  never a loop that stores to any hardware register but `INTENA`.
+
+### Hardware a loop can wait for
+
+| The loop reads | It halts |
+|---|---|
+| `VPOSR` or `VHPOSR`, the beam, as a byte, word or long | Until the beam reaches a position that ends the loop, or sooner. |
+| `DMACONR`, as in a wait for the blitter | Until the blit ends. A blit that ends within 250 µs is spun for. |
+| `INTREQR` | Until a request it looks for can come due. A wait that depends on `DSKSYNC` spins. |
+| A CIA's ICR | Until a CIA timer it looks for underflows, or a key arrives. A wait that depends on the alarm bit spins. |
+| CIA-A's PRA, `$BFE001`, as in a wait for the left or fire button | Until an input changes. A wait that depends on the floppy lines spins. |
+| `POTGOR`, `JOY0DAT`, `JOY1DAT` | Until an input changes. `JOY0DAT` and `JOY1DAT` spin for a program that has not [taken the machine](Compatibility-and-Status-Programs#programs-that-take-the-machine-over). |
+
+A loop that reads any other hardware register spins.
 
 The [system monitor](System-Monitor#what-it-shows) counts a halted core as
 idle, so a game that waits for the beam or for its next frame shows its

@@ -39,6 +39,8 @@ through a mixer of its own; see [the registers](#the-registers).
   as the HD Audio controller asks for them. Without a sound card
   audio.device still renders in real time and drops the frames, so
   programs that wait for a sound to end go on.
+- **Silence.** After a second in which audio.device is idle and no Paula
+  channel plays, the card's stream stops. The next sound starts it again.
 - **Volume.** The [system monitor's volume](System-Monitor#sound-volume)
   scales everything the card plays.
 - **Samples** are read from guest memory as they play.

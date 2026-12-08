@@ -22,7 +22,7 @@ in the same 176-byte frame and calls one dispatcher, with interrupts off.
 | 3 | Breakpoint | The one in use | Logs it and returns. The boot uses it to test the IDT. |
 | 2, 8, 18 | Non-maskable interrupt, double fault, machine check | Each its own, 32 KiB | Prints the registers and halts. A non-maskable interrupt sent by a core that has crashed halts without a word. |
 | Other exceptions | Page fault, general protection fault and so on | The one in use | Prints the registers and halts. |
-| `0x40` | Timer | Its own, 32 KiB | Handles the tick, see [Tasks](#tasks). |
+| `0x40` | Timer | Its own, 32 KiB | Handles the tick, see [Tasks](#tasks), or ends a halt early, see [Time](#time). |
 | `0xC0` | Wake-up from another core | One of 32 KiB for both of these | Ends a halt. |
 | `0xE0` | Flush request from another core | The same | Drops old page translations. |
 | `0xFF` | Spurious APIC interrupt | The one in use | Returns. |
@@ -41,7 +41,16 @@ takes no room from the task it interrupts.
   backwards.
 - **The timer** is the local APIC's, in x2APIC mode when the processor has
   it. It interrupts 1000 times a second on every core; a core other than
-  core 0 that halts with nothing to run slows it to 10 a second.
+  core 0 that halts with nothing to run slows it to 10 a second. Core 0
+  slows it to 100 a second while
+  [the whole machine idles](Scheduler#the-tick-of-core-0).
+- **Early wakes.** A halt that has to end before the next tick cuts the
+  timer's period in two. The first interrupt is no tick, and the tick
+  still comes when it would have. A slowed timer takes no early wake.
+- **Waits.** The sad disk halts between its frames, the boot log halts
+  until a key comes, and
+  [disk and USB drivers](Kernel-Devices#waiting-for-a-device) halt while a
+  transfer completes.
 - **The date** comes from the PC's CMOS clock, read once at boot and
   advanced by the clock from then on.
 
