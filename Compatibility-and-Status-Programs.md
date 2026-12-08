@@ -72,8 +72,10 @@ runs it, as a real Amiga does:
 - `TRAP`, `ILLEGAL` and the other processor exceptions go to the program's
   own vectors. A7 is not switched between user and supervisor mode.
 - A program may load or unpack new code over old without flushing a cache,
-  whether its own instructions, `CopyMem`, trackdisk.device or the disk DMA
-  write it.
+  whether its own instructions, `CopyMem`, trackdisk.device, the disk DMA
+  or the blitter write it.
+- The [blitter's pointers](Amiga-Hardware-Blitter#the-data-path) wrap at
+  2 MiB, as on the chips.
 - When it ends, or stops on something Hombre does not do yet, the
   [sad disk](Getting-Started#when-nothing-can-start) stays and the serial
   log says why.
@@ -81,7 +83,9 @@ runs it, as a real Amiga does:
 Input comes from the PC, as for every
 [program that takes the machine over](#programs-that-take-the-machine-over).
 
-This is early. Toki can be played. Other such disks are untested, there are
+This is early. Toki can be played. Sanity's Arte demo runs through, though
+there are some small glitches, and moving objects may show a step where a
+new frame meets the old one. Other such disks are untested, there are
 no sprite collisions, and USB gamepads are not read.
 
 ## Programs that take the machine over

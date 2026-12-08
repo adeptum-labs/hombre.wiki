@@ -54,7 +54,10 @@ the audio bits of DMACON, as a tracker replayer drives them:
   plays that block once. At the end of every block it takes LC and LEN
   again, so the loop a replayer writes once the block plays follows it. A
   length of 0 is 65 536 words.
-- **DMA off.** Clearing the channel's bit, or DMAEN, silences it.
+- **DMA off.** Clearing the channel's bit, or DMAEN, stops its fetching.
+  It holds the level of the last sample it played, as Paula's output does,
+  for up to a tenth of a second, and then stops. So a program that turns
+  DMA off and on again to start a note makes no click.
 - **Period and volume** take effect at once; a volume above 64 plays as
   64.
 - **Output.** The sound card's pump hands what changed to the registers'

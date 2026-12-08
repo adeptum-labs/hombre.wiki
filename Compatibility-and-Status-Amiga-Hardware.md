@@ -19,6 +19,8 @@ those chips shows it.
 - Cracktros such as these, from the shell or the Workbench. They want a
   PAL machine: pick a `PAL:` mode in ScreenMode first.
 - Toki, from its own [boot block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block).
+- Sanity's Arte demo, from its boot block too, with some
+  [glitches](Compatibility-and-Status-Programs#disks-with-their-own-boot-block).
 
 ## What the model has today
 
@@ -30,10 +32,11 @@ in front:
 - Vertical blank servers, called once a frame.
 - Interrupt levels 1 to 6, for the program that takes them over, with the
   keyboard, mouse and joystick on the chips.
-- The blitter's area mode.
+- The blitter's area mode, fills included.
 - Paula's four channels, driven through the registers.
 - A copper that can take the display over, with the background colour,
-  sprites and low and high resolution bitplanes, scrolled and in overscan.
+  sprites and low and high resolution bitplanes, scrolled, in overscan and
+  as dual playfields.
 - Floppy disk DMA, reading, for a boot block program.
 - Processor exceptions, delivered to a program's own trap handler,
   `tc_TrapCode`, and ended with `RTE`. See

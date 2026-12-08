@@ -45,6 +45,8 @@ step.
 - **Code that changes.** A program may patch its own instructions or load
   new code over old, without flushing a cache. The translator watches for
   writes into code it has translated and translates those blocks again.
+  A dropped block's other words are watched no longer, unless another block
+  holds them, so a program that patches its code every frame stays fast.
 - **Library calls.** A call such as `OpenLibrary` or `OpenWindow` goes
   straight into Hombre's C++ code. The 68000 registers carry the arguments
   as the AmigaOS calling convention says, and the result comes back in D0.

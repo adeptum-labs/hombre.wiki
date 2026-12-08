@@ -28,7 +28,7 @@ vertical blank server. Its line rate, frame rate and E clock follow the
 | [Video standard and beam](Amiga-Hardware-Video) | PAL or NTSC after the screen in front: the beam position, frame and line counts and the E clock. |
 | [Custom chip registers](Amiga-Hardware-Custom-Chips) | Every register and what it does, and the floppy disk DMA. |
 | [The copper](Amiga-Hardware-Copper) | A program's copper list, run with the beam, and the bitplanes and sprites it shows. |
-| [The blitter](Amiga-Hardware-Blitter) | Area mode blits in chip memory, with BBUSY for the time the chips take. No fill or line mode. |
+| [The blitter](Amiga-Hardware-Blitter) | Area mode blits and fills in chip memory, with BBUSY for the time the chips take. No line mode. |
 | [The CIAs](Amiga-Hardware-CIA) | Address decoding, time of day counters, timers, port A, the keyboard and the interrupt mask. |
 | [The Paula mixer](Amiga-Hardware-Paula) | audio.device's four-voice mixer, and the channels a program drives through the registers. |
 | [Vertical blank servers](Amiga-Hardware-Vertical-Blank) | The VERTB chain, called once a frame. |
@@ -53,9 +53,9 @@ exec's `Cause` runs
   itself, beside a program's level 3 handler; the other server chains are
   never called.
 - **DMA.** No disk writing. The
-  [blitter](Amiga-Hardware-Blitter#what-is-missing) has no fill or line
-  mode, and the [copper's](Amiga-Hardware-Copper) display shows no hold
-  and modify, extra half bright, dual playfield or sprite collisions.
+  [blitter](Amiga-Hardware-Blitter#what-is-missing) has no line mode, and
+  the [copper's](Amiga-Hardware-Copper) display shows no hold and modify,
+  extra half bright or sprite collisions.
   ADKCON's modulation and AUDxDAT are not modelled. Intuition's screens are
   drawn from their own bitmaps, not from the chip registers.
 - **Serial port and pot ports.** SERDATR reports an idle port and POTGOR

@@ -8,7 +8,8 @@ an Amiga.
 ![The data path of a blit](images/hardware-blitter.svg)
 
 The blitter copies and combines rectangles of words in chip memory. Hombre
-has its area mode, `Blitter` in `common/hardware/blitter.cpp`, for
+has its area mode, fills included, `Blitter` in
+`common/hardware/blitter.cpp`, for
 programs that write its registers and for the
 [copper](Amiga-Hardware-Copper). Hombre's own drawing does not use it:
 graphics.library and Intuition draw in native code.
@@ -20,7 +21,7 @@ Offsets are from `$DFF000`. All are write-only and read as 0.
 | Offset | Name | Use |
 |---|---|---|
 | `$040` | BLTCON0 | A's shift in bits 12 to 15, the channels A, B, C and D in bits 11 to 8, the minterm in bits 0 to 7. |
-| `$042` | BLTCON1 | B's shift in bits 12 to 15, bit 1 descending, bit 0 line mode, bits 3 (IFE) and 4 (EFE) fill and bit 2 (FCI) its first bit (see [below](#what-is-missing)). |
+| `$042` | BLTCON1 | B's shift in bits 12 to 15, bit 1 descending, bit 0 line mode, bits 3 (IFE) and 4 (EFE) fill and bit 2 (FCI) its first bit (see [below](#the-data-path)). |
 | `$044`, `$046` | BLTAFWM, BLTALWM | The masks for the first and the last word of A's rows. |
 | `$048`, `$04A` | BLTCPTH, BLTCPTL | C's address. |
 | `$04C`, `$04E` | BLTBPTH, BLTBPTL | B's address. |
@@ -48,19 +49,32 @@ Offsets are from `$DFF000`. All are write-only and read as 0.
 - **Channels that are off.** A disabled A takes BLTADAT through the same
   masks and shift as a fetched word. A disabled B takes BLTBDAT as it was
   shifted when written: by BLTCON1's B shift at the time of the write,
-  with the word written before carried in. A disabled C gives BLTCDAT as
+  with zeros shifted in. A disabled C gives BLTCDAT as
   written.
 - **Modulos.** After each row the modulo, signed and even, is added to the
   pointer of an enabled channel.
 - **Descending.** With bit 1 of BLTCON1 the pointers step down, the modulos
   are subtracted and A and B shift left. A program points at the last word
   of the rectangle, and the first word mask falls on the rightmost word.
+- **Area fill.** In a descending blit, bit 3 (IFE) or bit 4 (EFE) of
+  BLTCON1 fills the minterm's result before D stores it. Each row starts
+  its carry at FCI, bit 2, and runs from bit 0 of its first word towards
+  lower addresses. A set bit turns the carry over, and the result is the
+  carry; with IFE the set bit stays set as well. An ascending blit does not
+  fill, and FCI alone is no fill.
 - **Size.** A width of 0 means 64 words, a height of 0 means 1024 lines.
 - **Pointers.** Bit 0 is ignored. After a blit an enabled channel's
   pointer is where the blit left it, a disabled one's unchanged.
 - **Memory.** Blits reach chip memory only. A fetch from elsewhere, the
   hardware's addresses included, gives 0, and a write there reaches
   nothing. The pointers move all the same.
+- **Wrap.** For a
+  [boot block program](Compatibility-and-Status-Programs#disks-with-their-own-boot-block),
+  the address bits from 2 MiB up are not driven: a pointer past that
+  reaches the lower address, as on the chips. Other programs' pointers
+  reach all of chip memory.
+- **Code.** The translator is told of each row D stores, so a program may
+  blit over its own code, or new values into it.
 
 ## Start and finish
 
@@ -141,9 +155,6 @@ copy:   jsr     _LVOOwnBlitter(a6)
 
 - **Line mode.** A BLTSIZE write with bit 0 of BLTCON1 set does nothing: no
   memory, pointer, BZERO or BLIT changes.
-- **Area fill.** A BLTSIZE write with bit 3 (IFE) or bit 4 (EFE) of BLTCON1
-  set does nothing, as in line mode. FCI, bit 2, alone is no fill: the
-  blit runs as a plain one.
 - **The ECS size registers.** BLTCON0L, BLTSIZV and BLTSIZH are ignored,
   though the Agnus identity is an ECS one.
 - **Time.** A blit takes no cycles from the beam, the bitplanes or the

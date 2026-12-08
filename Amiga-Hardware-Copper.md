@@ -76,7 +76,8 @@ display in place of the Intuition screen.
   one that draws ([Multiple cores](Multiple-Cores#a-program-that-holds-the-display)).
 - **Bitplanes.** With DMAEN and BPLEN set, each line inside the display
   window fetches BPLCON0's 1 to 6 low resolution planes, or 1 to 4 high
-  resolution ones, from DDFSTRT to DDFSTOP, up to 50 words a plane. The
+  resolution ones, from DDFSTRT to DDFSTOP, up to 50 words a plane, a block
+  of 8 colour clocks that DDFSTOP falls inside counted whole. The
   first low resolution pixel lands on position 2 × DDFSTRT + 17, so `$38`
   lines up with DIWSTRT's `$81`; a high resolution one lands 4 pixels
   earlier. BPLCON1 delays the odd and the even planes, each line by the
@@ -86,6 +87,10 @@ display in place of the Intuition screen.
   chips. The modulo is added when the line's fetch ends, so a value a list
   writes during the fetch already counts for that line. A pointer written
   during a fetch misses the words not yet fetched.
+- **Dual playfields.** With BPLCON0's DBLPF, planes 1, 3 and 5 are playfield
+  1, in colours 1 to 7, and planes 2, 4 and 6 playfield 2, in colours 9 to
+  15. A value of 0 is transparent, and the background shows where both are.
+  Where both show, playfield 1 is in front unless BPLCON2's PF2PRI is set.
 - **A start the beam has passed.** A line fetches only if the beam meets
   DDFSTRT on it. A list that writes DDFSTRT to a position already passed
   gets no planes on that line, and the pointers do not move.
@@ -99,14 +104,16 @@ display in place of the Intuition screen.
   sprite shows 16 low resolution pixels from position HSTART + 1, inside the
   display window, in high resolution too. An odd sprite with ATTACH set
   joins the even one before it into 15 colours. BPLCON2's playfield 2 code
-  says which pairs lie in front of the planes; colour 0 of the planes is
-  behind every sprite. A sprite is used again on later lines, or again on
-  the same line when the list moves it, up to 16 starts a line for all
-  eight. A DDFSTRT of `$30` or less costs the last sprites their DMA on the
-  lines that fetch planes. COLOR16 to COLOR31, BPLCON2 and the window's
-  left and right edges count for a line as they are at its first sprite.
-- **Not shown:** super high resolution, hold and modify, extra half bright,
-  dual playfield and sprite collisions.
+  says which pairs lie in front of the planes; with dual playfields each
+  playfield has its own code, and the one that shows at a pixel decides.
+  Colour 0 of the planes is behind every sprite. A sprite is used again on
+  later lines, or again on the same line when the list moves it, up to 16
+  starts a line for all eight. A DDFSTRT of `$30` or less costs the last
+  sprites their DMA on the lines that fetch planes. COLOR16 to COLOR31,
+  BPLCON2's two codes and the window's left and right edges count for a
+  line as they are at its first sprite.
+- **Not shown:** super high resolution, hold and modify, extra half bright
+  and sprite collisions.
 - **PAL or NTSC.** While the program has the display, BEAMCON0's PAL bit
   picks the beam's standard, so a program that sets it on an NTSC machine
   gets 50 frames a second and 256 lines. The system keeps the bit at its
