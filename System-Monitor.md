@@ -9,7 +9,8 @@ over it, shows which task it is, and ends it.
 The monitor runs in the kernel and makes no Amiga library calls, so it
 opens over a program that loops or holds `Forbid` or `Disable`, while the
 machine runs on behind it. It also swaps floppy disks, picks the theme and
-sets the sound volume.
+sets the sound volume; see
+[the pages for those](#disks-themes-volume-and-figures).
 
 **F12** opens and closes it, as do the close gadget and `Escape` from the
 task list. While it is open, the keys and the mouse are the monitor's:
@@ -51,6 +52,11 @@ other task gets a core, yet the monitor opens and names the culprit.
 
 ![A looping program that holds Forbid](images/system-monitor-hung.png)
 
+On four cores, the task marked **F** keeps core 2 and the others stand
+still on theirs.
+
+![A task holding Forbid while the others are paused](images/system-monitor-forbid-cores.png)
+
 - **Suspend** (`S`) holds a task where it is; **Resume**, the same key,
   lets it go on.
 - **End** (`K`) stops the selected program, whatever its state, even one a
@@ -58,7 +64,8 @@ other task gets a core, yet the monitor opens and names the culprit.
   ([Resource tracking](Resource-Tracking)).
 - **End** on a shell stops only the command it runs, a whole script
   included, and the shell stays. At the prompt it closes the shell, as
-  `EndCLI` does.
+  `EndCLI` does. So does a shell window's close gadget, once the running
+  command is done.
 
 Suspend, End and Reboot ask first. **OK** or `Y` goes ahead; `Cancel` or
 any other key leaves things as they are.
@@ -76,7 +83,8 @@ any other key leaves things as they are.
   the exact instruction.
 - **Native** names the native library call the task is in, here `Wait`.
 - **x86 RIP, RSP and RFLAGS** are the processor's own registers for the
-  task.
+  task. For a task on another core they come from that core's last timer
+  tick, at most a millisecond old.
 
 ### Reboot
 
@@ -92,143 +100,28 @@ power-on would.
 ![Three busy tasks on three of four cores](images/system-monitor-cores.png)
 
 Tasks run on all cores. **One core**, or `C`, puts them all on core 0, and
-the box reads `tasks on core 0 only`. **All cores**, or `C` again, spreads
-them. A task that holds `Forbid` or `Disable` moves only once it lets go.
-Hombre starts on all cores at every boot.
+the box reads `tasks on core 0 only`:
+
+![The same tasks sharing core 0](images/system-monitor-one-core.png)
+
+**All cores**, or `C` again, spreads them. A task that holds `Forbid` or
+`Disable` moves only once it lets go. Hombre starts on all cores at every
+boot, and a machine with one core has no such button.
 
 Use it to find out whether a program fails only because tasks run side by
 side ([Multiple cores](Multiple-Cores)).
 
-## Floppy disks
+## Disks, themes, volume and figures
 
-The monitor changes the disks in DF0: to DF3: while Hombre runs. It takes
-the images from the [boot medium](Installation#amiga-disks-on-the-medium)
-(`BOOT:`), from a [USB stick](#usb-sticks) (`USB0:`) or from a hard disk
-partition.
+The rest of what the monitor does is on pages of its own:
 
-1. Select a drive: click it, or press `Tab` and move with the arrow keys.
-2. Press **Insert**, `Enter` or double-click the drive.
-3. Pick `BOOT:`, a `USB` volume or a partition, then open drawers down to
-   the image. **Up** or `Backspace` goes back one level.
-4. Open the `.adf` or `.dms` file.
-
-![Floppy images on a hard disk partition](images/system-monitor-browse.png)
-
-The browser lists drawers, then `.adf` and `.dms` files, up to 256
-entries. The status line names the volume once it is in. Close the monitor
-and the new disk is on the Workbench. **Eject** (`E`) takes the disk out
-of the selected drive; ejecting DF0: asks first.
-
-An image goes in read-only. It must be an ADF, or a DMS archive that
-unpacks to a whole disk, of 4 MiB or less. Otherwise the status line says
-why: `insert: unknown format`, `insert: DMS unpack failed` and the like.
-`disk request waiting: Forbid held` means a task holds `Forbid`: suspend
-or end it. `disk request waiting: DOS list locked` clears once the task
-that holds the DOS list lets go.
-
-To get images onto a partition, add them when you make the disk with
-`mkhdf --add` ([Getting started](Getting-Started#hard-disk-images)), or
-copy them inside Hombre.
-
-### USB sticks
-
-A stick with a FAT16 or FAT32 file system shows up in the same list as
-`USB0:`, `USB1:` and so on, one name for each FAT volume. Plug it in at
-any time: it appears within a second or two and goes when you pull it.
-Hombre copies the image into memory, so the stick can come out once the
-disk is in the drive.
-
-Up to 4 sticks and 8 volumes are kept. exFAT sticks (most of 64 GB and up)
-are not read: format them FAT32. See
-[Supported hardware](Supported-Hardware#usb-storage).
-
-### Disks without a file system
-
-Many games keep no AmigaDOS file system on the disk. Such a disk goes into
-the drive like any other. As on an Amiga, the Workbench shows an icon such
-as `DF1:NDOS` that does not open, `Info` lists the drive as
-`Not a DOS disk`, and file calls fail with `ERROR_NOT_A_DOS_DISK`.
-`trackdisk.device` still reads the disk.
-
-To start such a disk, put it into DF0: and press **Reboot** and `Y`.
-Hombre restarts and runs its
-[boot block](Compatibility-and-Status#disks-with-their-own-boot-block).
-
-## Themes
-
-The monitor has two tabs at the right of its title bar, **System Monitor**
-and **Settings**; keys `1` and `2` pick them. Settings shows the themes,
-each with a small preview. Click one, or step through them with `T` and
-`Shift`+`T` on either tab.
-
-![The Settings tab](images/system-monitor-settings.png)
-
-A theme is the look of the whole system: window frames, title bars, the
-screen bar, menus, requesters, gadgets and the monitor itself. Open
-screens and windows repaint at once. Four themes ship:
-
-- **Hombre**, the default, shown in the other pictures on this page.
-- **Workbench 3.1**, the flat bevels and four colours of AmigaOS 3.1.
-- **OS4**, with blue striped title bars and rounded tabs.
-- **Elementary**, with rounded cards and a blue accent, after elementary
-  OS.
-
-<p align="center">
-  <img src="images/system-monitor-theme-workbench31.png" alt="The monitor in the Workbench 3.1 theme" width="32%">
-  <img src="images/system-monitor-theme-os4.png" alt="The monitor in the OS4 theme" width="32%">
-  <img src="images/system-monitor-theme-elementary.png" alt="The monitor in the Elementary theme" width="32%">
-</p>
-
-The colours of every theme follow the Palette preferences. Window sizes
-and gadget positions are the same in every theme, so programs see no
-difference.
-
-The choice is saved in `ENVARC:Sys/monitor.prefs` and read before anything
-boots. When `ENVARC:` cannot be written, as on a floppy or at the sad
-disk, the monitor says so and the theme lasts until the machine restarts.
-A hard disk needs the `Prefs/Env-Archive` drawer.
-
-[Theme engine](Theme-Engine) tells how to add a theme of your own: a
-folder with a `theme.json`, and no code.
-
-## Sound volume
-
-The slider on the bottom line is the master volume for everything Hombre
-plays. It starts at 40%.
-
-- Drag the knob, click the track, or turn the wheel over the slider.
-- `+` and `-` go up and down to the next ten, in every view of the
-  monitor.
-- **Mute**, a click on the speaker or `M` silences the sound and keeps the
-  level; the same again brings it back.
-
-Without a sound card the line reads `no sound card`.
-
-The setting is saved in `ENVARC:Sys/volume.prefs` as one line,
-`volume=60` or `volume=60 muted`, under the same conditions as the theme.
-**Reboot** hands it to the restarted Hombre in any case.
-
-## Chip set figures
-
-A program that takes the machine over draws on the emulated
-[chip set](Amiga-Hardware). While its picture is shown, Hombre measures
-what that costs, once a second.
-
-**F11** shows the figures in the black border beside or under the picture,
-and hides them again. A picture that fills the screen leaves no border:
-open the monitor with **F12** instead, whose **CPU** box then holds them.
-The serial log gets a `chipset:` line every second.
-
-- `new` is the program's frame rate: frames with a row that changed.
-  `emu` counts the frames the copper emulated, `full` those drawn to their
-  last row and `repl` those replaced by the next one before that.
-- `draw` and `cop` are the microseconds spent drawing and in the copper.
-  `tick` is the longest single run of the display's timer work, and `irq%`
-  the share of core 0 spent in its timer interrupt.
-- `blt` and `bltt` are the words blitted and the microseconds that took.
-- `core` is the core the program's task last ran on.
-
-`make bench-chipset` times the stages of the drawing on the build machine.
+- [Floppy disks and USB sticks](System-Monitor-Disks): put an `.adf` or
+  `.dms` image into DF0: to DF3: from the boot medium, a USB stick or a
+  hard disk partition, eject it, and start a disk that has no file system.
+- [Themes and sound volume](System-Monitor-Settings): the **Settings** tab
+  with the four themes, and the volume slider on the bottom line.
+- [Chip set figures](System-Monitor-Chip-Set-Figures): what **F11** shows
+  while a program draws on the emulated chips.
 
 ## Keys
 

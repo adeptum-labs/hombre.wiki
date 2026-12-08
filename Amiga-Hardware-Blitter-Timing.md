@@ -1,0 +1,72 @@
+# Blitter timing and limits
+
+When a blit of [the blitter](Amiga-Hardware-Blitter) starts and ends, what
+BBUSY shows meanwhile, and what the model leaves out.
+
+## Start and finish
+
+- **From the processor, all at once.** The processor's write of BLTSIZE
+  runs the whole blit in memory before that instruction is done. BBUSY
+  (DMACONR bit 14) still reads 1 for as long as the chips would take: the
+  cycles a word of HRM Table 6-2 for the channels BLTCON0 uses, from 2 for
+  D only to 4 for A, B, C and D, times the words and the lines, or 4 a line
+  in line mode, at the colour clock of the running standard, rounded up to
+  whole microseconds. A 400 line clear of 23 words, D only, reads busy for
+  5 188 µs on PAL.
+- **What the screen shows.** While a program has the display, the picture
+  does not show such a blit all at once. The words it overwrites are kept,
+  and a line the beam fetches reads each as it was until the blitter would
+  have written it: one blit after the other, each word taking its cycles on
+  the bus cycles that bitplane fetch and refresh leave. A game that redraws
+  a buffer still on show, below the beam, looks as it should. The processor
+  sees the blit done at once.
+- **From the copper, a part at a time.** The copper's write of BLTSIZE only
+  starts the blit. Core 0's 1 kHz tick runs it on, whole rows
+  of at most 4 096 words a tick in all, so a 64 by 1 024 word blit takes 16
+  ticks; a tick in which the copper does not run goes on with it too.
+  BBUSY reads 1 until it ends. A processor's write to the blitter
+  meanwhile does not wait for it: a program waits for BBUSY first, as on an
+  Amiga.
+- **DMACON.** BLTEN and DMAEN are not looked at: a blit runs with them off.
+  BLTPRI is only kept.
+- **BZERO.** DMACONR bit 13 is set when every result word of the last blit
+  was 0, with D on or off.
+- **Interrupt request.** A finished blit sets BLIT, bit 6, in INTREQ, until
+  a write to INTREQ clears it. A program that polls INTREQR sees it, and one
+  that enables BLIT gets a
+  [level 3 interrupt](Amiga-Hardware-Interrupts#hardware-interrupts). exec
+  does not call the servers of the BLIT chain.
+- **The copper waits.** The blitter registers lie below `$080`, so the
+  copper needs CDANG to write them. While a blit it started runs, the
+  [copper](Amiga-Hardware-Copper) waits before a MOVE to a blitter
+  register, and at a WAIT or SKIP whose BFD bit, bit 15 of the second word,
+  is clear, until the blit ends.
+
+## OwnBlitter and WaitBlit
+
+`OwnBlitter`, `DisownBlitter` and `WaitBlit` do nothing, though programs
+can patch them as any library function. `WaitBlit` returns at once even
+while a blit the copper started runs; a program that waits for one polls
+BBUSY. There is one blitter for all programs, and a blit runs on the core
+that wrote BLTSIZE without a lock, so `OwnBlitter` does not keep another
+task's register writes out. `QBlit` and `QBSBlit` are not implemented.
+
+## What is missing
+
+- **Line mode.** A BLTSIZE write with bit 0 of BLTCON1 set does nothing: no
+  memory, pointer, BZERO or BLIT changes.
+- **The ECS size registers.** BLTCON0L, BLTSIZV and BLTSIZH are ignored,
+  though the Agnus identity is an ECS one.
+- **Time.** A blit takes no cycles from the beam, the bitplanes or the
+  processor. The processor's blit is done in memory before its next
+  instruction; the modelled pace on screen leaves out the processor's own
+  bus cycles and sprite, audio and disk DMA. BBUSY's time leaves out the DMA it would compete with, BLTPRI and fill
+  mode's extra cycles. BLIT is set when the blit is done in memory, not
+  when BBUSY clears. The copper's blit runs at a pace of its own, not the
+  chip's.
+
+`common/hardware/custom_chips.cpp` passes the blitter the register writes,
+shows BZERO and BBUSY and sets BLIT; `common/hardware/copper.cpp` starts
+the copper's blits and waits for them; `tests/test_blitter.cpp` tests it.
+
+Next: [the CIAs](Amiga-Hardware-CIA).

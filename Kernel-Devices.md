@@ -3,136 +3,113 @@
 No device in Hombre raises an interrupt. Every driver polls: it asks the
 device whether it is done and gives up after a set time. Core 0's timer
 tick does much of that polling, which is why the mouse pointer moves even
-while a program holds `Forbid`.
+while a program holds `Forbid`. The tick comes every millisecond, or every
+10 ms while [the whole machine idles](Scheduler#the-tick-of-core-0).
+
+The display has a page of its own:
+[Display and graphics drivers](Kernel-Display).
 
 ## What is driven
 
 Core 0 looks after input, sound and floppy changes. A disk is read and
-written by the core whose task asks.
+written by the core whose task asks. The PCI bus is scanned on all buses,
+and each device found is logged as a `pci:` line.
 
-- **Disks:** virtio block devices, AHCI (SATA) controllers and NVMe
-  controllers. The AHCI driver takes the controller over from the firmware
-  and resets a link that is down.
-- **USB:** up to four xHCI controllers, for one keyboard, one mouse and
-  mass storage sticks; and up to four EHCI controllers, for high speed
-  sticks in root ports.
-- **PS/2:** the i8042 controller, for a keyboard and a mouse.
-- **Sound:** the first HD Audio controller, 48 kHz stereo. The stream
-  stops after a second of silence and starts again with the next sound.
-- **Display:** the firmware's framebuffer, the Bochs display adapter for
-  changing the resolution, and a GeForce 8600M
-  ([below](#graphics-drivers)).
+- **virtio block devices:** floppies in device slots `0x10` to `0x13`,
+  hard disks in slots `0x18` to `0x1F`. One request at a time, 64 KiB at
+  most.
+- **AHCI controllers:** SATA hard disks. The driver takes the controller
+  over from the firmware and resets a link that is down.
+- **NVMe controllers:** NVMe hard disks.
+- **xHCI controllers,** up to four: one USB keyboard and one USB mouse,
+  and USB mass storage sticks.
+- **EHCI controllers,** up to four: high speed USB mass storage sticks in
+  root ports. Full and low speed devices are left to the companion
+  controller.
+- **The i8042 controller:** a PS/2 keyboard and mouse.
+- **The first HD Audio controller:** 48 kHz stereo sound, written about
+  43 ms ahead of what plays. The stream stops after a second of silence
+  and starts again with the next sound.
 - **The rest:** the local APIC for the timer, the PC's timer chip and CMOS
-  clock for the time, and the serial port for the log.
+  clock for measuring the clock and reading the date, and the serial port
+  for the log.
 
-Every PCI device found is logged as a `pci:` line.
 [Supported hardware](Supported-Hardware) lists what this means for a PC.
 
-A disk or USB driver that waits for a transfer first looks again and again
-for a few hundred microseconds. Then the core halts between looks.
+## Waiting for a device
 
-## Display
+The virtio, AHCI, NVMe, xHCI and EHCI drivers wait for a transfer in two
+steps:
 
-The kernel draws into one linear framebuffer of 32-bit pixels. Three
-things draw, one after the other:
+1. They look again and again for up to 200 µs, or 500 µs for an AHCI
+   command. A short transfer ends in that time, and waking from a halt
+   would cost more.
+2. Then the core halts between looks. Its timer wakes it after 20 µs at
+   first, then twice as long each time, up to 1 ms.
 
-1. **The splash,** a picture inside the kernel file, with a progress bar.
-2. **The Amiga screen.** Intuition tells the kernel which rectangle of the
-   front screen changed. The kernel turns the screen's bitplanes into
-   pixels, scales them into the largest 16:10 area of the framebuffer and
-   draws the mouse pointer on top. While a program has the display, the
-   [copper's lines](Amiga-Hardware-Copper) are drawn instead.
-3. **The system monitor.** While it is open it covers the Amiga screen.
-
-**Programs that write the planes.** A program may write straight into the
-front screen's planes. The kernel keeps a copy of the planes as drawn;
-each tick it compares a part with the copy and draws the rows that
-differ. This covers screens whose shown planes fit 256 KiB.
-
-**Large screens.** A screen larger than its display mode is shown whole
-and scaled to fit; there is no scrolling over it. A screen larger than
-4096 pixels on a side is not drawn.
-
-**The mouse pointer** works like a sprite. The kernel keeps a copy of the
-picture without the pointer; to move it, it puts back the old rectangle
-and draws the new one. The timer tick moves the visible pointer, so it
-follows the mouse even while a task holds `Forbid`. Intuition hears of
-moves, buttons and the wheel through the tasks' regular poll. While an
-input handler is installed, the pointer waits for the poll, because the
-handler may change or swallow the moves.
-
-**Write-combining.** The framebuffer is mapped write-combining where the
-processor allows it. Otherwise the boot log gives the reason after
-`framebuffer: write-combining off`.
-
-### Graphics drivers
-
-At boot the kernel chooses once what scans out the picture and what draws,
-and logs both: `display: g84` and `2d: g84` on a GeForce 8600M, else
-`display: vesa` and `2d: cpu`. On the Bochs VGA adapter of QEMU the kernel
-can also change the resolution, which ScreenMode uses.
-
-On a GeForce 8600M (G84):
-
-- **Display.** The driver takes over the mode the firmware set up and uses
-  the panel's scaler for HOMBRE modes of other sizes. Clocks, panel power
-  and backlight stay as the firmware left them.
-- **Failures.** If the hardware is not as expected, the firmware's mode is
-  kept, and the log holds a dump of the display engine's registers and the
-  reason. When the takeover fails at boot, the log comes up on screen and
-  the boot waits for a key, so it can be photographed.
-- **2D engine.** graphics.library and cybergraphics.library fill, copy and
-  upload in video memory. A self test at boot turns off each operation
-  whose result differs; the processor does those.
-- **Keys.** On a BIOS boot, **Alt** held while the loader picks the
-  display mode starts no GPU driver, and **Ctrl** gives a
-  [careful boot](Installation#a-black-or-wrong-picture-on-a-geforce-8600m)
-  with the 2D engine off. UEFI boots have no such keys.
-
-The G84 drivers have not run on the real chip yet. The screen is still
-drawn by the processor into the picture the display engine shows, and the
-mouse pointer is drawn in software.
+Where interrupts are off, or no timer runs, they spin.
 
 ## Input
 
 ![From a key press to a program](images/kernel-input.svg)
 
-- **USB.** The xHCI driver brings up the first USB keyboard it finds and,
-  with it, the first mouse. Devices behind a hub are not found.
-- **PS/2.** The i8042 driver serves a PC with PS/2 ports, and USB
-  keyboards and mice that the BIOS emulates on them. It runs beside the
-  USB driver, and both feed the same queues. A PC without the controller
-  logs `ps2: no controller` and the boot goes on.
-- **Keys.** Typed characters use the Swedish layout. A held key types
-  once, and the keyboard LEDs are not set.
-- **Where a key goes.** A key for a shell goes to the shell of the active
-  window, or to the shell whose program opened that window.
-- **Log.** The serial log shows `usb:` and `ps2:` lines, such as
-  `ps2: keyboard ok`, `ps2: mouse id 3` and `usb: keyboard lost`.
+- The xHCI driver brings up the first USB keyboard it finds and, with it,
+  the first mouse. Devices behind a hub are not found.
+- Typed characters use the Swedish layout.
+- A key for a shell goes to the shell of the active window, or to the
+  shell whose program opened that window.
+- A lost keyboard is logged as `usb: keyboard lost`. The boot shell shows
+  the line and the kernel halts.
+- USB sticks run on the same controllers, through a Bulk-Only Transport
+  and SCSI layer (`kernel/usb_storage.cpp`). Ports are watched every
+  100 ms, and a removed stick has its disk marked gone before the
+  controller frees the device.
 
-USB sticks run on the same controllers. Ports are watched every 100 ms,
-so a stick can come and go while Hombre runs.
+### PS/2
+
+The i8042 driver (`kernel/ps2.cpp`) serves a PC with PS/2 ports, and USB
+keyboards and mice that the BIOS emulates on them. It runs beside the USB
+driver, and both feed the same queues.
+
+- Every wait is bounded, so a PC with no 8042 logs `ps2: no controller`
+  and the boot goes on.
+- Core 0 polls the controller on its timer tick, 16 bytes at most.
+- The keyboard sends scancode set 1, which becomes the USB report the rest
+  of the system already knows. As on USB, a held key types once and the
+  LEDs are not set.
+- The mouse is asked for a wheel at start-up. A packet is 3 or 4 bytes; a
+  first byte without bit 3 is skipped to find the sync again.
+- The log shows each stage: `ps2: keyboard ok`, `ps2: mouse id 3`,
+  `ps2: self-test failed (0x..)`, `ps2: no keyboard`, `ps2: no mouse`.
 
 ## Disks
 
-- **Floppies.** The kernel reads a floppy whole into memory, unpacks a DMS
-  archive and mounts the volume from the copy. A disk without a volume
-  stays in its drive, and dos reports it as
-  [not a DOS disk](System-Monitor#disks-without-a-file-system). The four
+- **Floppies.** The kernel reads a floppy whole into memory, 8 MiB at
+  most, unpacks a DMS archive and mounts the volume from the copy. A disk
+  without a volume stays in its drive, and dos reports it as
+  [not a DOS disk](System-Monitor-Disks#disks-without-a-file-system). Once
+  a second it reads five sectors of each drive; if they changed, the disk
+  was swapped, and the kernel reads the new one and tells dos. The four
   images are also units 0 to 3 of `trackdisk.device`, read-only, with the
   geometry of an 880 KB disk.
-- **Hard disks.** Up to eight. Each is a small record: how to read, write
-  and flush a 512-byte sector, the size, and whether it is read-only.
-- **The cache.** Each hard disk has a cache of 4096 sectors. A write goes
-  to the disk at once, so the cache never holds anything the disk does
-  not.
+- **Hard disks.** Up to eight, of which four may be virtio. Each is a
+  small record: how to read, write and flush a 512-byte sector, the size,
+  and whether it is read-only. A disk with larger sectors is still seen in
+  512-byte pieces.
+- **The cache.** Each hard disk has a cache of 4096 sectors. Reads fill
+  it, and the sector unused longest makes room. A write goes to the disk
+  at once, so the cache never holds anything the disk does not.
 - **Partitions.** The kernel finds the Amiga partitions and mounts up to
   eight volumes. A partition keeps its own name, or gets `DH0` and on when
-  the name is taken.
+  the name is taken. Volumes with a directory cache mount read-only.
 - **Units.** Each stretch of a disk that belongs to the Amiga becomes a
-  unit of `scsi.device`, through the same cache.
+  unit of `scsi.device`, up to eight, through the same cache.
 - **Log.** The serial log describes the disks and what was found on them
   in `hd<n>:` lines.
+
+dos gives every volume and drive its AmigaDOS name, so `DF0:`,
+`Workbench3.1:`, `SYS:`, `C:` and `RAM:` work in the shell, on the
+Workbench and inside Amiga programs.
 
 ## The system monitor's place
 
@@ -143,14 +120,19 @@ up its core.
 - It sees every keyboard and mouse report first. F12 never reaches the
   Amiga side.
 - It reads the scheduler, the allocators and the drives, and changes
-  nothing. It never waits for the library lock.
-- It paints for at most 250 microseconds a tick.
+  nothing. With several cores it reads them while it can take the library
+  lock, and never waits for it. When another core has held the lock for
+  half a second, it reads only the tasks and their cores.
+- It paints for at most 250 microseconds a tick, 16 rows at a time, and
+  refreshes its numbers every 50 ms.
 - What it cannot do from an interrupt, it asks a task to do: suspend,
-  resume or end a task, list a drawer, insert or eject a disk.
-- Reboot does not wait for a task. The interrupt stops the other cores,
-  the timer and the drivers, copies a fresh kernel over the old one from
-  the image the loader kept, and starts it with a new boot record. The
-  disks in the floppy drives travel with the record. If that cannot be
-  done safely, it resets the PC instead.
+  resume or end a task, run tasks on one core or all, list a drawer,
+  insert or eject a disk.
+- Reboot does not wait for a task: the interrupt restarts Hombre itself.
+  It stops the other cores, the timer and every driver that moves
+  data by itself, copies a fresh kernel over the old one from the image
+  the loader kept, and starts it with a new boot record. The disks in the
+  floppy drives travel with the record. If anything about that cannot be
+  done safely, or Shift+`Y` was pressed, it resets the PC instead.
 
-Next: [Multiple cores](Multiple-Cores).
+Next: [Display and graphics drivers](Kernel-Display).

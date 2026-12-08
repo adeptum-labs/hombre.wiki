@@ -1,0 +1,64 @@
+# The system, display and input
+
+What lies under the programs: the machine, the libraries, sound, disks,
+screens, windows, the keyboard and the mouse.
+
+## The system
+
+- **Memory:** 64 MB chip memory and up to 512 MB fast memory, with 32-bit
+  addresses.
+- **Multitasking:** preemptive, in 4 ms time slices, with as many tasks
+  and DOS processes as memory allows. Signals, message ports, semaphores,
+  devices and software interrupts work across tasks.
+- **Several cores:** tasks run side by side, one on each core. `Forbid`,
+  `Disable` and the AmigaOS locks still exclude other tasks. See
+  [Multiple cores](Multiple-Cores).
+- **Native libraries:** exec, dos, intuition, graphics, layers, gadtools,
+  icon, workbench, utility, keymap, expansion, version and cybergraphics,
+  with the timer, input, console, audio, scsi and trackdisk devices.
+- **Sound:** audio.device with four Paula-style channels, and Paula's
+  registers driven by a program, played through Intel HD Audio.
+- **Clock:** time and date from the PC's real-time clock.
+- **Disk images:** ADF and DMS floppies (uncompressed, SIMPLE and HEAVY2
+  tracks), and hard disk images with an RDB or a bare DOS volume.
+- **File systems:** OFS and FFS, read and written on hard disk partitions
+  with 512 byte blocks. DIRCACHE volumes mount read-only. Long-name
+  volumes (`DOS\6` and `DOS\7`) are not read yet. A writable Ram Disk, and
+  file notification with `StartNotify`.
+- **Drives:** DF0: to DF3:, up to eight hard disk partitions as DH0: and
+  on, and RAM:.
+- **Safety:** a program's files, locks and windows are closed when it
+  ends, and the system monitor can end a hung one and free its memory
+  ([Resource tracking](Resource-Tracking)).
+
+## Display and input
+
+- **Amiga modes:** Low, High and Super-High Res, plain and laced, PAL and
+  NTSC, in up to 256 colours, each scaled to fill the display. The
+  Workbench opens in NTSC High Res Laced, 640x400 in 256 colours. HAM and
+  Extra-Half-Brite modes are known but not drawn as such yet.
+- **HOMBRE modes:** PC and widescreen sizes in 8, 16 and 24-bit with
+  square pixels ([Preferences](Preferences#screen-modes)).
+- **Screens:** the depth gadget sends the front screen to the back. A
+  quiet screen has no title bar. What a program writes straight into the
+  front screen's bitplanes shows too.
+- **Fonts:** topaz and Hasklig are built in; Hasklig is antialiased on
+  256-colour screens. Fonts on disk open as well.
+- **Deep bitmaps:** chunky bitmaps in 256 colours, R5G6B5 and ARGB,
+  through graphics.library and cybergraphics.library.
+- **Pictures:** picture.datatype is native, with PNG, JPEG and 24-bit ILBM
+  datatypes beside it. The Workbench backdrop can be such a picture.
+- **Windows:** drag, live resize, depth, close, menus, requesters,
+  GimmeZeroZero and super bitmap windows.
+- **Gadgets:** Intuition's boolean, string and proportional gadgets, the
+  whole GadTools set, and tabs through a native clicktab.gadget.
+- **BOOPSI:** rootclass, gadgetclass, buttongclass, propgclass,
+  imageclass, frameiclass, sysiclass, icclass, modelclass and pointerclass
+  are native. Classes on disk run as 68000 code.
+- **The Workbench:** programs can register application windows, icons and
+  menu items.
+- **Input:** USB or PS/2 keyboard and mouse with wheel. Programs get raw
+  and vanilla key events and the built-in American keymap. Typed
+  characters follow the Swedish layout. Key repeat is not made yet.
+- **Input handlers:** programs and commodities see, change and swallow
+  key and mouse events through input.device, so commodity hotkeys work.

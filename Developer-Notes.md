@@ -47,6 +47,10 @@ probe script always read `build/`. `make run` and the boot checks open the
 boot image as a snapshot, so `make check` can run while a `make run`
 window is open.
 
+The serial port logs `usb:` and `shell:` lines, each submitted line as
+`shell: line: <text>`, what programs print to a shell, and how each
+command ended, as in `m68k: C:version returned 0`.
+
 ## Host unit tests
 
 ```sh
@@ -56,8 +60,10 @@ make test
 Builds and runs over a hundred test programs under the address and
 undefined behaviour sanitizers. They cover the translator, the libraries,
 the file systems, the DMS unpacker, the shell and the pure logic of the
-kernel drivers. It first checks that no code can call around a patchable
-library function unnoticed. `make test` builds the test disk too, so it
+kernel drivers. First, `check-patching` checks that no code can call
+around a patchable library function unnoticed, and that the register lists
+of those functions match the developer kit's where it is at hand.
+`make test` builds the test disk too, so it
 needs `binutils-m68k-linux-gnu`.
 
 ## Boot checks
@@ -67,95 +73,15 @@ make check
 ```
 
 Boots the image headless on four cores and verifies the messages on the
-serial port: each boot must show every expected marker. It needs `socat`
-for the boots that type on the USB keyboard.
+serial port: each boot must show every expected marker. Further boots type
+at the shell and move the mouse, and others boot the hard cases, such as
+no disk, a missing kernel and kernels that fault on purpose.
 
-The main boot attaches the generated [test disk](#the-test-disk) and
-verifies that the shell runs its `S:Startup-Sequence`. Further boots type
-at the shell and move the mouse. They cover the shell, windows and the
-mouse, tasks and timers, the Workbench, hard disks on virtio, SATA and
-NVMe, a 24-bit screen, input handlers and the system monitor. Others boot
-the hard cases: a blank drive, a corrupt track, no disk, a missing kernel,
-no framebuffer, and kernels that fault on purpose.
-
-Every boot runs `tools/boot_check.sh`, which can type at the shell, send
-mouse events and save the screen. The head of the script describes every
-option.
-
-More targets check one thing each:
-
-- **Cores:** `check-onecore`, `check-smp`, `check-mp` and `check-idle`
-  ([below](#several-cores)).
-- **Boot:** `check-bios` boots the BIOS image under SeaBIOS, and
-  `check-warm` the monitor's Reboot.
-- **USB:** `check-usb-storage`, `check-usb-ehci`, `check-usb-browse` and
-  `check-usb-hotplug`.
-- **The chips:** `check-copper`, `check-sprites` and `check-smc`, a
-  program that writes its own code.
-- **Themes:** `theme-check` and `check-theme-extra`.
-
-### Checking real Workbench disks
-
-```sh
-make check-workbench DISK="path/to/Workbench.dms"
-make check-wbpattern DISK="path/to/Workbench.dms" DISK1="path/to/Extras.dms"
-```
-
-`check-workbench` boots a real Workbench 3.1 disk and verifies that its
-`S:Startup-Sequence` runs through to `EndCLI`. More boots type at the
-shell: the commands, a session of file work on `RAM:`, a second shell, and
-Clock started from the shell and from its icon. `check-wbpattern` picks a
-pattern and a picture in WBPattern and expects them as the Workbench
-backdrop.
-
-More checks take the same `DISK=`: `check-multiview`, `check-copy`,
-`check-datatypes`, `check-image-datatypes`, `check-backdrops` and
-`check-nofastmem`. The markers fit the 3.1 disks only.
-
-### Several cores
-
-```sh
-make check CORES=1
-make check-smp
-make check-mp
-```
-
-- `check-onecore` runs the shell, tasks, timers and the monitor on one
-  core.
-- `check-smp` boots 1, 2, 4 and 8 cores and expects every enabled core to
-  start. A last boot crashes one core and expects the others to stop.
-- `check-mp` runs the test programs below on four cores and more, while
-  the monitor switches between one core and all.
-- `check-idle` verifies that an idle machine seldom takes the library
-  lock.
-
-You can run the same programs by hand from the test disk:
-
-- `run mpbusy a`, then `run mpbusy b` within twenty seconds: on several
-  cores each prints that it ran alongside the other.
-- `mpstress` adds to shared counters with and without protection, and
-  checks that `Forbid` never finds a change of the DOS list half done.
-- `manytest` starts 48 commands at once.
-- `run spintest n` loops for good. Start a few and watch them spread in
-  the system monitor. `run spintest` loops while it holds `Forbid`.
-
-### Host CPU use
-
-```sh
-tools/measure_cpu.sh build 1,4,8 shell busy forbid
-```
-
-Boots the image under KVM with each number of cores, brings the machine
-into each scenario and prints how much of a host thread the emulator uses.
-The head of the script describes the scenarios and options.
-
-### The test disk
-
-The build generates a small Amiga floppy for these checks: an OFS volume
-named `HombreTest`, packed as a DMS archive. Its programs are 68000
-assembly from `tools/m68k/`. `mousetest` opens a window and prints the
-mouse and window events it receives: a handy first program to try with
-`make run`.
+[Boot checks](Developer-Notes-Boot-Checks) lists what each check covers:
+the main boots, [several cores](Developer-Notes-Boot-Checks#several-cores),
+the [test disk](Developer-Notes-Boot-Checks#the-test-disk), real Workbench
+disks, the single-purpose targets and the
+[host CPU measurement](Developer-Notes-Boot-Checks#host-cpu-use).
 
 ## Translator and DMS tests
 
@@ -208,7 +134,7 @@ make clean && make KCXXEXTRA=-DHOMBRE_M68K_TRACE
 ```
 
 The first logs every library call on the serial port, the second every
-translated 68000 block.
+translated 68000 block, with its address and first opcode words.
 
 A library call that Hombre does not have yet logs a line such as
 `gadtools: unimplemented LVO -<n>` and ends the program. That line is the
@@ -216,15 +142,19 @@ to-do list for making a new program run.
 
 ## Host tools
 
-- `adftool` unpacks a DMS archive to an ADF, shows the volume name and
-  file system, lists a directory and prints a file. Given a hard disk
-  image, it reads the first Amiga partition.
-- `mkhdf` makes RDB hard disk images. Each floppy it is given becomes a
-  partition, the first one bootable. `--empty OFS|FFS <name>` adds an
-  empty partition, `--size <MiB>` sets the disk size, and
-  `--add <drive>:<path>=<file>` copies a host file into a partition.
-- `elf2hunk` turns a 68000 ELF file into an Amiga hunk file, and `mkdisk`
-  builds the test disk.
+- `adftool` (`build/tools/adftool`) is a host front end for the kernel's
+  disk image code. It unpacks a DMS archive to an ADF, shows the volume
+  name and file system, lists a directory and prints a file. Given a hard
+  disk image, it reads the first Amiga partition.
+- `mkhdf` (`build/tools/mkhdf`) makes RDB hard disk images. Each floppy it
+  is given becomes a partition holding the floppy's files, the first one
+  bootable. `--empty OFS|FFS <name>` adds an empty partition,
+  `--size <MiB>` grows the last partition to that disk size, and `--gpt4k`
+  puts the disk in a GPT on a disk with 4096 byte sectors.
+  `--add <drive>:<path>=<file>` copies a host file into a partition,
+  creating the drawers of the path.
+- `elf2hunk` turns a 68000 ELF file into an Amiga hunk file. The build
+  uses it for the programs of the test disk, which `mkdisk` builds.
 - `tools/mksplash.py` packs the splash artwork, `assets/splash.jpg`, into
-  `assets/splash.rle`. Run it by hand after changing the artwork. It needs
-  Python with Pillow.
+  `assets/splash.rle`. The build does not call it: run it by hand after
+  changing the artwork. It needs Python with Pillow.

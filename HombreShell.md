@@ -53,7 +53,7 @@ With a Workbench 3.1 disk as the boot disk, these `C:` commands work:
 - **The Workbench:** `LoadWB`.
 
 Other programs may well run too; see
-[Compatibility and status](Compatibility-and-Status#other-programs).
+[Compatibility and status](Compatibility-and-Status-Programs#other-programs).
 
 ## Scripts
 
@@ -79,16 +79,25 @@ level that `Failat` sets. That command prints
 
 ## Keys
 
-**Editing.** Left and Right move the cursor, typing and Backspace insert
-and delete, Enter runs the line. Up and Down bring back the last 16 lines
-entered. **Ctrl+C** breaks the running command, also a program that waits
-for events.
+Editing and history:
 
-**Scrollback.** The window keeps up to 1024 lines, with a scroll bar in
-its right border. Drag the knob, turn the mouse wheel, or use Shift+Up and
-Shift+Down for a line, Page Up and Page Down for a page, and Shift+Home
-and Shift+End for the oldest and newest line. Typing returns to the
-bottom.
+- **Left, Right** move the cursor within the line.
+- **Typing, Backspace** insert and delete at the cursor.
+- **Up, Down** bring back the last 16 lines entered. Down past the newest
+  returns to the line you were typing.
+- **Enter** runs the line.
+- **Ctrl+C** breaks the running command. It also stops a program that
+  waits for events.
+
+The window keeps up to 1024 lines of scrollback, with a proportional
+scroll bar in its right border:
+
+- **Drag the scroll knob** to scroll through the history.
+- **The mouse wheel** over the window scrolls three lines per notch.
+- **Shift+Up, Shift+Down** scroll one line.
+- **Page Up, Page Down** scroll one page.
+- **Shift+Home, Shift+End** jump to the oldest line or back to the newest.
+- **Typing** returns to the bottom.
 
 The keyboard has the Swedish layout;
 [Getting started](Getting-Started#good-to-know) shows where `:` and `/`
@@ -110,57 +119,11 @@ are on a US keyboard.
   corner; the text rewraps. The boot shell opens full screen, so shrink it
   before you move it.
 
-## Console windows: CON: and RAW:
+## Console windows
 
 ![More in its own CON: window](images/more-con-window.png)
 
-A program that opens a name such as `CON:0/0/640/200/Title/CLOSE` gets a
-console.device window of its own on the Workbench screen, as on an Amiga.
-It is not a HombreShell. `RAW:` opens the same window without line
-editing.
-
-```
-1.Workbench3.1:> echo >CON:20/30/300/100/Test/WAIT hello
-1.Workbench3.1:> run SYS:Utilities/More S:Startup-Sequence
-```
-
-- The name is `CON:left/top/width/height/title/options`. Parts may be left
-  out from the right; a missing size reaches the edge of the screen.
-- The options are `CLOSE`, `WAIT`, `AUTO`, `BACKDROP`, `NOBORDER`,
-  `NOSIZE`, `NODRAG`, `NODEPTH` and `INACTIVE`. `SCREEN`, `ALT`, `SIMPLE`
-  and `SMART` are read but change nothing: the window always opens on the
-  default screen.
-- `WAIT` keeps the window open at the last Close until you click its close
-  gadget or press `Ctrl+\`. `AUTO` opens the window at the first read or
-  write.
-- A name that does not parse fails with "bad template". `Lock` of a `CON:`
-  or `RAW:` name fails, so commands that lock their file first, such as
-  `Type`, cannot read from one.
-
-**Typing.** The line edits as in the shell, plus Del, and Ctrl+X to clear
-the line. `Ctrl+\` is end of file, and Ctrl+C to Ctrl+F send the break
-signals to the program that reads the window. A `RAW:` window, or a `CON:`
-window the program switches with `SetMode`, hands every key to the program
-at once, cursor and function keys as CSI sequences.
-
-**For programs.** `Read`, `Write`, `WaitForChar` and `SetMode` work on the
-file handle, and so do DOS packets sent to its handler port.
-`ACTION_DISK_INFO` gives the window and the console's `ConUnit`; More
-sizes its pages from this. A program that puts the port in
-`pr_ConsoleTask` can open `*` for another handle on the window. The window
-understands console.device's CSI sequences: cursor movement, erasing,
-scrolling, colours and styles, and reports of the cursor, the window
-bounds, keys, the close gadget and new sizes.
-
-### Not supported yet
-
-- `More file` typed in a HombreShell window: HombreShell is not a CSI
-  console, so More does not page there. `Run More file` and More started
-  from the Workbench open their own CON: window and work.
-- `NewShell CON:...`. NewShell always opens a HombreShell.
-- Reading keys from a console.device window a program opens itself. Only
-  CON: and RAW: windows read keys.
-- Faint text, the bell and the left and top offsets of the CSI set.
-- Keymaps a program sets: keys follow the built-in keymap.
-- A program that is not in a shell sees `Ctrl+C` in a CON: window only at
-  its next read, write or `WaitForChar` on the window.
+A program that opens a `CON:` or `RAW:` name gets a console.device window
+of its own, as on an Amiga. It is not a HombreShell.
+[Console windows](Console-Windows) covers the names, the options, the keys
+and what is not supported yet.

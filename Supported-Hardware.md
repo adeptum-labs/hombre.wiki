@@ -13,7 +13,8 @@ There is no network support.
 
 QEMU with KVM is the supported way to run Hombre, and `make run` sets it
 up ([Getting started](Getting-Started)). The drivers have been tested
-there. On real PCs Hombre is at an early stage: a PC with the devices
+there. On real PCs Hombre is at an early stage: it boots from a USB stick
+on a laptop, where Toki and the Arte demo run. A PC with the devices
 above has what it needs to start, and its SATA and NVMe disks can hold the
 Amiga partitions Hombre mounts and boots from. See
 [Installation](Installation).
@@ -33,7 +34,7 @@ Amiga partitions Hombre mounts and boots from. See
   Workbench) and up to 512 MB of fast memory ("other mem"), with 32-bit
   addresses as on a 68020 or later Amiga. Of the chip memory, 58 MB can be
   used: 6 MB of addresses belong to the
-  [Amiga hardware](Amiga-Hardware#where-the-hardware-lives).
+  [Amiga hardware](Amiga-Hardware-Address-Map#where-the-hardware-lives).
 - The kernel keeps the rest, at least 64 MB. On a PC with less room, fast
   memory shrinks in 64 MB steps: with 512 MB in the PC, programs get
   320 MB of fast memory.
@@ -58,7 +59,7 @@ Amiga partitions Hombre mounts and boots from. See
   6324W laptop, Hombre drives the display engine and the 2D engine itself.
   **This driver is written from public descriptions of the hardware and
   tested against stand-ins, not yet on the real chip.** See
-  [Devices](Kernel-Devices#graphics-drivers).
+  [Display and graphics drivers](Kernel-Display#graphics-drivers).
 - No other graphics card is driven: the resolution stays as the firmware
   set it, and the processor does all drawing.
 
@@ -94,7 +95,7 @@ Amiga partitions Hombre mounts and boots from. See
   blank disk can be partitioned.
 - **Floppies** are ADF and DMS images, read-only: from the boot medium,
   from a hard disk partition or USB stick through the
-  [system monitor](System-Monitor#floppy-disks), or as virtio block
+  [system monitor](System-Monitor-Disks), or as virtio block
   devices in QEMU. Real floppy drives are not supported.
 
 ### USB storage

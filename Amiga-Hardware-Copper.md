@@ -1,4 +1,4 @@
-# The copper and the display
+# The copper
 
 ![copperbars on an NTSC 320x200 display](images/copperbars-ntsc.png)
 
@@ -6,95 +6,72 @@
 of its own and paints these bars line by line, as Amiga demos do. On
 Hombre the list runs with the beam, and the chip set's display replaces
 the Intuition screen until the left mouse button gives it back.
+`make check-copper` runs it on one and four cores. `spritetest`, also
+on the test disk, moves a [sprite](Amiga-Hardware-Display#sprites) and an attached pair over
+such a display, and `make check-sprites` runs it the same way.
 
 ![The copper and the chip set's display](images/hardware-copper.svg)
 
 ## Taking the display
 
 A program takes the display by pointing COP1LC or COP2LC at a copper list
-of its own in chip memory, with copper DMA on. The system's own list ends
-with a jump to the view's list through COP2LC, as on Kickstart 2.0 and
-later, so a program that only loads COP2LC takes the display too.
+of its own in chip memory and turning copper DMA on. The system's list,
+`gb_copinit`, points the eight sprites at a blank one and ends with a
+COPJMP2 to the view's list, which COP2LC points at, as on Kickstart 2.0
+and later, so a program that only loads COP2LC takes the display too.
 
-While the copper runs a list that is not the system's, Hombre shows the
-chip set's display in place of the Intuition screen.
+While DMAEN and COPEN are set and COP1LC is not the system's list, or
+COP2LC is set and not the view's, Hombre shows the chip set's display in
+place of the Intuition screen.
 
 ## Running the list
 
-- **With the beam.** Core 0's 1 kHz tick runs the list up to the line the
-  beam is on, so a program that changes its list at line 20 changes the
-  lines after it. The tick comes under `Forbid` too. A program that starts
-  a blit or reads the beam position first brings the list up to the beam.
-- **From COP1LC.** Every frame starts at COP1LC. The copper's own writes
-  to COPJMP1 and COPJMP2 jump.
-- **Timing.** Each instruction moves the beam on by 4 colour clocks. A
-  WAIT compares as the chip does.
-- **The end.** `$FFFF,$FFFE` ends the list. A list that loops ends with
-  the frame.
+- **With the beam.** Core 0's 1 kHz tick runs the list up to
+  the line the beam is on, so each instruction reads the list when the
+  chip would, and a program that changes its list at line 20 changes the
+  lines after it. The tick comes under `Forbid()` too. A processor that
+  starts a blit or reads the beam position first brings the list and the
+  bitplane fetches up to the beam.
+- **From COP1LC.** Every frame starts at COP1LC, as the chip restarts
+  there. The copper's own writes to COPJMP1 and COPJMP2 jump; the
+  processor's do nothing that lasts, as they only move the copper within
+  one frame.
+- **Timing.** Each instruction moves the beam on by 4 colour clocks, a WAIT
+  to its place, compared as the chip does: the low 8 bits of the line, bit
+  7 always, the masks of the others.
+- **The end.** `$FFFF,$FFFE` ends the list; a list that loops ends with the
+  frame or after 16 384 instructions.
 - **Registers.** The copper's MOVEs write the registers the processor
-  writes. Below `$080` a MOVE needs COPCON's CDANG bit, as on an ECS
-  Agnus; without it the copper stops for the frame.
-- **Blits.** With CDANG the copper can start a
-  [blit](Amiga-Hardware-Blitter#start-and-finish), and waits for it as on
-  the chips.
+  writes, so the colour a frame ends with starts the next. Below `$080` a
+  MOVE needs CDANG, as on an ECS Agnus.
+- **Blits.** With CDANG the copper can write the
+  [blitter's](Amiga-Hardware-Blitter) registers. Its write of BLTSIZE
+  starts a blit that runs on at most 4 096 words a tick, which keeps the
+  tick short. The copper waits for that blit before a MOVE to a blitter
+  register and at a WAIT or SKIP with BFD clear, as on the chips, and goes
+  on with the beam where it is.
+- **A stop for the frame.** A MOVE below `$080` without CDANG stops the
+  copper for the frame, as does a fetch outside chip memory or from the
+  hardware's addresses.
 
-## What shows
-
-- **The window.** The 200 NTSC or 256 PAL lines from line `$2C`, 320 low
-  resolution pixels wide. A frame with planes or sprites outside that
-  window shows an overscan window of 384 pixels instead. The window is
-  fitted to the framebuffer with square pixels and black beside it.
-- **Bitplanes.** 1 to 6 low resolution planes or 1 to 4 high resolution
-  ones, fetched from DDFSTRT to DDFSTOP on each line of the display
-  window. BPLCON1 scrolls them, and the modulos move the pointers on after
-  each line, so a list reloads the pointers every frame, as on the chips.
-- **Dual playfields.** With BPLCON0's DBLPF the odd planes are playfield 1
-  and the even planes playfield 2. BPLCON2's PF2PRI says which is in
-  front.
-- **Colours.** A line shows the colours set when its fetch starts. COLOR00
-  changes within a line show around the planes.
-- **Sprites.** All eight show, 16 low resolution pixels wide, from sprite
-  DMA or from registers the program or the list writes. An attached pair
-  has 15 colours. BPLCON2 says which pairs lie in front of the planes. A
-  sprite can be used again on later lines. The system's pointer is hidden;
-  a program's own sprites show.
-- **PAL or NTSC.** While the program has the display, BEAMCON0's PAL bit
-  picks the beam's standard, so a program that sets it on an NTSC machine
-  gets 50 frames a second and 256 lines. A program that leaves BEAMCON0
-  alone keeps the system's standard, which also comes back with the
-  display.
-- **Not shown:** super high resolution, hold and modify, extra half bright
-  and sprite collisions.
-
-## How the picture is drawn
-
-Core 0's tick draws the frame as the beam leaves its lines, so a row shows
-about a millisecond after the beam passed it, and only the lines that
-changed since the last frame are drawn. Each tick draws for a bounded
-time, which keeps short what a program on that core loses to it. A frame
-the drawing could not keep up with is finished once the copper ends it.
-
-With more than one core, the program's task runs on another core than the
-one that draws
-([Multiple cores](Multiple-Cores#a-program-that-holds-the-display)). The
-[chip set figures](System-Monitor#chip-set-figures) on F11 show what the
-display costs.
+[The chip set's display](Amiga-Hardware-Display) describes what shows
+while the list runs: the window, the bitplanes, the sprites and how the
+picture is drawn.
 
 ## Back to the screen
 
-When the program points the copper back at the system's lists, or turns
-copper DMA off, the front screen is drawn whole again. GfxBase's
-`gb_LOFlist` holds the view's list, so a program that writes it to COP2LC
-gives the display back, as on an Amiga. `LoadView` does too. A program
+When the program points COP1LC back at `gb_copinit` and COP2LC at the
+view's list, or turns copper DMA off, the front screen is drawn whole
+again. GfxBase's `gb_LOFlist` holds the view's list, so a program that
+writes it to COP2LC gives the display back, as on an Amiga. `LoadView`
+points COP2LC at the view's list too, so a program that restores the
+display with `LoadView` and COP1LC and runs on gives it back. A program
 that ends without doing so, or is ended from the system monitor, gets both
-pointers put back.
+pointed back. With the front screen back, no sprite is left armed and all
+eight point at the blank one.
 
-A [boot block program](Compatibility-and-Status#disks-with-their-own-boot-block)
-owns the machine: its chip set picture stays even while it has the copper
-off.
+A [boot block program](Compatibility-and-Status-Programs#disks-with-their-own-boot-block)
+owns the machine: its chip set picture stays, with the registers as they
+are, even while it has the copper off.
 
-`make check-copper` runs `copperbars` on one and four cores.
-`make check-sprites` does the same with `spritetest`, which moves a sprite
-and an attached pair over such a display.
-
-Next: [the blitter](Amiga-Hardware-Blitter).
+Next: [the chip set's display](Amiga-Hardware-Display).

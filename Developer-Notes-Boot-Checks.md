@@ -1,0 +1,174 @@
+# Boot checks
+
+The boot checks start the whole system in QEMU without a window and read
+what it says on the serial port. The [developer notes](Developer-Notes)
+cover the host tests and the other tools.
+
+```sh
+make check
+```
+
+Boots the image headless and verifies the messages on the serial port:
+each boot must show every expected marker. `make check` needs `socat` for
+the boots that type on the USB keyboard.
+
+The main boot attaches the generated [test disk](#the-test-disk), with
+neither a USB nor a PS/2 controller. It verifies the volume, the root
+directory and the startup sequence read from it, and that the shell runs
+that `S:Startup-Sequence`. A second boot puts the test disk in DF0: and
+DF1: with the other drives empty.
+
+Further boots type at the shell and move the mouse:
+
+- commands, an unknown command and the Swedish letters å, ä and ö;
+- the builtins, command history and line editing;
+- mouse events, and dragging and resizing a window;
+- preemptive tasks, signals and a task that faults;
+- timer.device and `Delay`;
+- `Run` with a background command, and `NewShell`;
+- `LoadWB`, the Workbench and a program started from its icon;
+- shell scrollback with the keyboard and the mouse wheel;
+- hard disks: the test disk as a partition beside the floppy, then booting
+  from it alone, writing a file from the shell and reading it back on the
+  host with `adftool`. The same boot runs with the disk on SATA, on NVMe,
+  on NVMe with 4096 byte sectors, and in a GPT partition of a 4096 byte
+  sector NVMe disk;
+- a 24-bit screen through cybergraphics.library (`cgxtest`);
+- input handlers that change and swallow keys (`inputtest`);
+- the system monitor: opening and closing it, inspecting, suspending and
+  ending a program that loops under `Forbid`, ending programs that damaged
+  their task or left a timer request pending (`crashtest`), browsing for,
+  inserting and ejecting a floppy, and rebooting.
+
+It also boots the hard cases: a drive filled with zero bytes, a test disk
+with a corrupt track, a machine without a disk, a boot with the kernel
+missing, a boot without a framebuffer, and kernels that trigger a page
+fault, a double fault, an unexpected interrupt and a task stack overflow
+onto its guard page, on purpose.
+
+Every boot runs `tools/boot_check.sh`. `--keys` types at the shell and
+`--mouse` sends QEMU monitor commands, separated by `;`, once a marker of
+your choice shows; a `screendump <file>.ppm` among them saves the screen at
+that moment. `--smp <n>` sets the number of cores and `--no-ps2` leaves out
+the PS/2 controller. The head of the script describes every option.
+
+## Several cores
+
+```sh
+make check CORES=1
+make check-smp
+make check-mp
+```
+
+`make check` and the checks that boot real disks give the machine four
+cores; `CORES=<n>` gives it another number, unless a boot names a count of
+its own.
+
+- `check-onecore`, at the end of `make check`, boots one core. The shell
+  runs commands, tasks wake and preempt each other, timer requests end,
+  Ctrl+C breaks a wait, and the monitor holds and ends a spinning command.
+- `check-smp` boots without a disk on 1, 2, 4 and 8 cores, and with 4
+  enabled of 8. Every enabled core starts, its timer ticks, and it sees a
+  changed page mapping. A last boot crashes the third of four cores and
+  expects the others to stop.
+- `check-mp` boots the test disk on four cores: `mpbusy`; `mpstress` while
+  the monitor switches between one core and all; four spinners that move
+  to core 0 and back, also while one holds `Forbid`; the shell running a
+  command beside a spinning `System()` command; `manytest` on four cores
+  and one; `mpstress` on 16 and 32; then `check-idle`.
+- `check-idle` boots 4 and 16 cores with the shell waiting, and expects the
+  library lock taken at most 2500 times a second.
+
+You can run the same programs by hand: `make run` gives the machine four
+cores, `make run SMP=8` or `SMP=1` another number.
+
+- `run mpbusy a`, then `run mpbusy b` within twenty seconds: on several
+  cores they print `mpbusy: A ran alongside B` and `mpbusy: B ran alongside
+  A`.
+- `mpstress` adds to shared counters with and without protection, and
+  checks that `Forbid` never finds a change of the DOS list half done.
+- `manytest` starts 48 commands at once.
+- `run spintest n` loops for good. Start a few and watch them spread in
+  the system monitor.
+- `run spintest` loops while it holds `Forbid`; `run spintest t` holds it
+  for eight seconds, then loops without it.
+- `run spintest s` loops in a command started with `System()`. With `f`
+  instead of `s` it does so under `Forbid`.
+
+[Multiple cores](Multiple-Cores) and [The scheduler](Scheduler) describe
+the design these checks cover.
+
+## The test disk
+
+The build generates a small Amiga floppy for these checks: an OFS volume
+named `HombreTest`, packed as a DMS archive. Its programs are 68000
+assembly from `tools/m68k/`: a `Version`, a `LoadWB`, a test library and
+the test programs, among them `tasktest`, `timertest`, the
+Workbench-started `wbtest`, the `copperbars` and `spritetest` demos and
+those the checks above name.
+
+`mousetest` opens a window and prints the mouse and window events it
+receives: a handy first program to try with `make run`.
+
+## Checking a real Workbench disk
+
+```sh
+make check-workbench DISK="path/to/Workbench.dms"
+```
+
+Boots a real Workbench 3.1 boot disk and verifies its volume and root
+directory, and that its `S:Startup-Sequence` runs through: the assigns,
+`AddDataTypes`, `IPrefs`, `LoadWB` and finally `EndCLI`, which closes the
+boot shell. More boots skip the Startup-Sequence with
+`tools/boot_check.sh --no-startup`, which types Ctrl+D as soon as the
+keyboard is ready, and type at the shell:
+
+- the read-only commands and the builtins;
+- a session that makes, copies, renames, protects, lists and deletes files
+  on `RAM:` and sets an environment variable;
+- a second shell with `Status` and `Break`;
+- `Utilities/Clock` started in the background;
+- `LoadWB`, then Clock started by double-clicking through the Workbench3.1
+  disk and its Utilities drawer.
+
+`DISK=` is required, and the markers fit the 3.1 Workbench disk only.
+
+## More checks
+
+These boot a real Workbench disk given with `DISK=`:
+
+- `check-wbpattern`, with the Extras disk as `DISK1=`, picks a preset and
+  then an IFF picture in WBPattern, and expects each as the Workbench
+  backdrop.
+- `check-multiview` opens and saves a large ILBM with MultiView.
+- `check-copy` copies a marked part of a picture to the clipboard.
+- `check-datatypes` and `check-image-datatypes` list and use Hombre's PNG,
+  JPEG and ILBM24 datatypes.
+- `check-backdrops` sets PNG and ILBM backdrops.
+- `check-nofastmem` runs NoFastMem, whose patches must reach Hombre's own
+  calls.
+
+These need no disk of yours:
+
+- `check-bios` boots the [BIOS image](Boot#try-it-in-qemu) under SeaBIOS,
+  and `check-warm` the monitor's Reboot.
+- `check-usb-storage`, `check-usb-ehci`, `check-usb-browse` and
+  `check-usb-hotplug` cover USB sticks.
+- `check-copper`, `check-sprites` and `check-smc` cover the chip model and
+  a program that writes its own code.
+- `check-patch-selftest` boots a kernel that patches itself through the
+  x86-64 interface.
+- `theme-check` and `check-theme-extra` cover the
+  [themes](Theme-Engine-Build).
+
+## Host CPU use
+
+```sh
+tools/measure_cpu.sh build 1,4,8 shell busy forbid
+```
+
+Boots the image under KVM with each number of cores, brings the machine
+into each scenario and prints how much of a host thread the emulator uses.
+The head of the script describes the scenarios and options.
+
+Back to the [developer notes](Developer-Notes).

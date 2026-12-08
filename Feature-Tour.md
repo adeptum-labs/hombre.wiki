@@ -59,8 +59,13 @@ These Workbench 3.1 items work today:
 
 View By and Format Disk are ghosted, and the Icons menu works on one
 selected icon. **Delete** asks first, and a drawer goes with everything in
-it. **Backdrop** turns the Workbench from a backdrop behind all windows
-into an ordinary window, and back.
+it.
+
+**Backdrop** turns the Workbench from a backdrop behind all windows into
+an ordinary window with a title bar, depth button, size gadget and scroll
+bars, and back.
+
+![The Workbench as an ordinary window](images/backdrop-off.png)
 
 ### Show All Files and Information
 
@@ -98,42 +103,15 @@ same moment, one on each.
 
 ## Preferences
 
-Palette, WBPattern, Input, Font, Pointer, ScreenMode, Overscan and Locale
-from the **Prefs** drawer of the Extras disk run today.
-
 ![Palette Preferences with two colours changed](images/palette.png)
 
-**Palette.** Pick a colour, click in the colour wheel and click **Use**.
-The Workbench closes and opens again in the new colours, drawers where they
-were. The whole system follows: title bars, frames, buttons, sliders and
-menus.
-
-![The Workbench in the new colours](images/palette-applied.png)
-
-**WBPattern.** Pick a preset pattern, or an IFF picture with **Select
-Picture...**, and click **Test** or **Use**. The backdrop changes at once.
-
-![A WBPattern preset as the Workbench backdrop](images/wbpattern.png)
-
-**Input** sets the double-click time. **Font** sets the icon, system and
-screen fonts. **Pointer** edits the mouse pointer.
-
-### Screen modes
+Palette, WBPattern, Input, Font, Pointer, ScreenMode, Overscan and Locale
+from the **Prefs** drawer of the Extras disk run today. A new palette
+recolours the whole system, WBPattern changes the backdrop, and ScreenMode
+offers PC sizes up to 3840x2160 in 8, 16 and 24 bits beside the Amiga's
+own modes. [Preferences and screen modes](Preferences) shows them.
 
 ![The Workbench in HOMBRE:800x600, 24-bit](images/hombre-mode.png)
-
-Beside the Amiga's own PAL and NTSC modes, ScreenMode lists those of the
-HOMBRE monitor: fifteen PC and widescreen sizes from 800x600 to 3840x2160,
-plus the monitor's own size, such as `HOMBRE:1920x1080 (16:9)`. The Colors
-slider picks the depth: up to 256 colours gives 8 bits, up to 65536 gives
-16, more gives 24.
-
-Windows, menus, icons, shadows and antialiased text all draw on 16 and
-24-bit screens, with square pixels. CyberGraphX programs find the modes
-through cybergraphics.library, lock a screen's bitmap and move pixel
-arrays in RGB, ARGB, RGBA, grey and palette formats.
-
-![A CyberGraphX test program's gradient on a 24-bit screen](images/cgxtest.png)
 
 ## The shell
 
@@ -146,7 +124,7 @@ another window. See [HombreShell](HombreShell).
 ## Disks
 
 - **Floppies.** ADF images and DMS archives go straight into DF0: to DF3:.
-  The [system monitor](System-Monitor#floppy-disks) swaps disks while
+  The [system monitor](System-Monitor-Disks) swaps disks while
   Hombre runs.
 - **Hard disks.** Every partition of a Rigid Disk Block (RDB) becomes a
   drive, DH0: and on, with its own icon. OFS and FFS partitions can be
@@ -165,6 +143,8 @@ disks Hombre drives.
 
 The disks are units of `scsi.device`, so HDToolBox from the 3.1 Install
 disk finds them, reads the drive and its partitions, and shows its help.
+
+![The help requester of HDToolBox](images/hdtoolbox-help.png)
 
 **HDToolBox may partition a disk that already has an RDB, a blank disk,
 and an MBR partition of an Amiga type. Disks with any other data stay out
@@ -191,7 +171,7 @@ buttons in one style. The colours come from the Palette preferences. On a
 screen with fewer than 256 colours the windows are drawn flat.
 
 This is the default theme. The system monitor's Settings tab has others,
-among them a plain [Workbench 3.1 look](System-Monitor#themes).
+among them a plain [Workbench 3.1 look](System-Monitor-Settings#themes).
 
 ## Mouse and keyboard
 

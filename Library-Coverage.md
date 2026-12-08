@@ -29,24 +29,35 @@ the 737 functions of the ROM libraries, **72%**.
 
 A call to a function Hombre does not have stops the program and names the
 call in the log
-([Other programs](Compatibility-and-Status#other-programs)).
+([Other programs](Compatibility-and-Status-Programs#other-programs)).
 
 ## What is not in the count
 
-- **Libraries from disk.** The other AmigaOS libraries, such as asl,
-  iffparse, datatypes, locale, commodities, diskfont and the math
-  libraries, are files in `LIBS:`. Hombre loads the copy on your disk and
-  runs it as 68000 code, as an Amiga does. Whether a program that uses one
-  runs depends on the calls the library itself makes.
-- **Devices and resources.** timer.device, input.device, console.device,
-  audio.device, scsi.device, trackdisk.device and battclock.resource are
-  native. console.device's `CDInputHandler` passes events on unchanged.
-  The resources that drive Amiga hardware (battmem, card, cia, disk, misc
-  and potgo) are not provided.
+- **Libraries from disk.** The other AmigaOS 3.9 libraries are files in
+  `LIBS:`, not part of the ROM. Hombre loads the copy on your disk and
+  runs it as 68000 code, as an Amiga does, so they are not missing.
+  Whether a program that uses one runs depends on the calls the library
+  itself makes. With their functions in 3.9, they are aml (58), iffparse
+  (40), commodities and hdwrench (26 each), locale (24), amigaguide and
+  datatypes (18 each), mathieeedoubtrans, mathieeesingtrans and mathtrans
+  (17 each), lowlevel (15), mathieeedoubbas (12), realtime and rexxsyslib
+  (10 each), asl and resource (8 each), diskfont and nonvolatile (7
+  each), bullet (5) and translator (1).
+- **Devices and resources.** Only the functions some of them have besides
+  their I/O commands could be counted. timer.device has its 5,
+  input.device its 1 and battclock.resource its 3. console.device has 1
+  of 2: `CDInputHandler` passes events on unchanged, and `CMD_READ` is
+  served only for [CON: and RAW: windows](Console-Windows).
+  audio.device, scsi.device and trackdisk.device are native too.
+  ramdrive.device comes from disk, in `DEVS:`. The resources that drive
+  Amiga hardware (battmem, card, cia, disk, misc and potgo, 36 functions)
+  are not provided.
 - **Classes.** BOOPSI classes on disk, most of them ReAction gadgets and
-  images, run as 68000 code. picture.datatype and clicktab.gadget are
-  native; clicktab draws its tabs in the current
-  [theme](System-Monitor#themes), and a newer copy on disk replaces it.
+  images, run as 68000 code. Two are native: picture.datatype with its
+  one function, `ObtainEngine`, and clicktab.gadget with its five.
+  clicktab draws its tabs in the current
+  [theme](System-Monitor-Settings#themes), and a newer copy on disk
+  replaces it.
 - **Additions.** version.library, cybergraphics.library and functions from
   later AmigaOS versions, from MorphOS or of Hombre's own.
 
@@ -69,8 +80,9 @@ By area, the functions the native libraries lack:
 - **expansion:** boards and their memory, `MakeDosNode` and `AddDosNode`.
 - **utility:** tag list changes, `CheckDate` and structure packing.
 
-Build with [call tracing](Developer-Notes#tracing) to see what a program
-asks for.
+[Missing library functions](Library-Coverage-Missing) names every one of
+them. Build with [call tracing](Developer-Notes#tracing) to see what a
+program asks for.
 
 ## How the figures were measured
 

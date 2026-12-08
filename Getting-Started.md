@@ -15,12 +15,17 @@ To run Hombre on a real PC instead, see [Installation](Installation).
 
 A Linux PC with KVM, and:
 
-- clang 14 or newer, g++ 12 or newer and GNU make;
-- GNU binutils with the i386pep target, and `binutils-m68k-linux-gnu`;
-- mtools, sgdisk and Python 3;
-- QEMU with KVM, and OVMF at `/usr/share/OVMF`;
-- the Wuffs submodule, which `git submodule update --init` fetches into an
-  existing clone.
+- **clang 14 or newer** builds the UEFI loader, and **GNU binutils with
+  the i386pep target** links it.
+- **g++ 12 or newer** builds the kernel, the BIOS loader and the host
+  tests. **GNU make** runs the build.
+- **`binutils-m68k-linux-gnu`** assembles the 68000 programs of the test
+  disk, for `make run`, `make check` and `make test`.
+- **mtools and sgdisk** build the boot disk image, and **Python 3** packs
+  the themes.
+- **QEMU with KVM, and OVMF at `/usr/share/OVMF`,** run Hombre.
+- **The Wuffs submodule** decodes PNG and JPEG pictures.
+  `git submodule update --init` fetches it into an existing clone.
 
 On Debian or Ubuntu:
 
@@ -29,8 +34,11 @@ sudo apt install clang g++ binutils binutils-m68k-linux-gnu make \
     mtools gdisk qemu-system-x86 ovmf socat
 ```
 
-`socat` is only for the boot checks and the probe script. The
-[developer notes](Developer-Notes) list what the tests need.
+`socat` is only for the boot checks and the probe script, which type on
+the USB keyboard. `xdms` and `unadf` are only for `make test-dms`. The
+[developer notes](Developer-Notes) describe the tests, and
+[Supported hardware](Supported-Hardware) lists what Hombre itself needs
+from the machine.
 
 ## Your Workbench disks
 
@@ -79,7 +87,7 @@ With DF0: empty and no bootable hard disk partition, or with a disk that
 cannot be read or started, Hombre shows a floppy that blinks and sheds a
 tear. The terminal says why. Hombre waits there for a disk in DF0:. Press
 **F12** and insert one with the
-[system monitor](System-Monitor#floppy-disks).
+[system monitor](System-Monitor-Disks).
 
 ## Hard disk images
 

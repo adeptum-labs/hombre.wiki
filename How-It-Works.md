@@ -31,7 +31,7 @@ The shell runs that volume's `S:Startup-Sequence`, which on the Workbench
 shell closes. With no disk it can start, Hombre shows the
 [sad disk](Getting-Started#when-nothing-can-start).
 
-[The kernel](Kernel#from-the-loader-to-the-kernel) has the boot step by
+[The kernel](Kernel#the-hand-off-from-the-loader) has the boot step by
 step.
 
 ## How an Amiga program runs
@@ -58,21 +58,12 @@ so it needs no patches, and no Kickstart ROM is loaded.
 
 ## How fast it is
 
-![SysInfo's speed comparison on a PAL machine](images/sysinfo-speed-pal.png)
-
 Hombre does not interpret 68k code, so a program that spends its time in
 its own code runs at the speed of the host, not of a 68000. SysInfo 4.4's
 speed test reports about 200 000 to 240 000 Dhrystones: hundreds of times
-an A600, and about twelve times a 68040 A4000.
-
-- The CPU line says 68000 at 7.09 MHz because that is what Hombre reports
-  to programs. The translated code does not run at 7 MHz.
-- Libraries are native, so a program that spends its time inside them runs
-  faster still.
-- The numbers vary with the host and its load. Treat them as an order of
-  magnitude.
-- SysInfo measures the processor and memory, not the blitter, the copper
-  or Paula.
+an A600, and about twelve times a 68040 A4000. Libraries are native, so a
+program that spends its time inside them runs faster still.
+[Performance](Performance) shows the figures and how to read them.
 
 ## Multitasking
 
@@ -109,7 +100,7 @@ Programs draw into Amiga-style bitmaps through graphics.library. Intuition
 gives every window its own bitmap and composes the screen from back to
 front, shadows included, into the PC's framebuffer. Even a program that
 writes into the front screen's planes itself is shown:
-[the kernel](Kernel-Devices#display) compares them with what it drew and
+[the kernel](Kernel-Display) compares them with what it drew and
 redraws the rows that changed.
 
 Next: [The kernel](Kernel).
