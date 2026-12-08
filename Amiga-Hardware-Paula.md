@@ -25,8 +25,8 @@ through a mixer of its own; see [the registers](#the-registers).
 - **Rate.** A voice moves colour clock / (period × 48 000) bytes of its
   buffer for each output frame, kept as a 16.16 fixed-point step, at the
   colour clock of the standard the machine runs at when the voice takes
-  its period. Each frame takes the byte the voice is on, with no
-  interpolation. What is left over at the end of a buffer carries into the
+  its period. A frame takes the byte the voice is on; one in which a new
+  byte begins weighs the old and the new by the time each covers. What is left over at the end of a buffer carries into the
   next, so repeats and queued buffers join without a click.
 - **Mixing.** Each sample is multiplied by its volume. Voices 0 and 3 add
   up on the left, 1 and 2 on the right. Each sum is doubled and clamped to
@@ -58,17 +58,28 @@ the audio bits of DMACON, as a tracker replayer drives them:
   It holds the level of the last sample it played, as Paula's output does,
   for up to a tenth of a second, and then stops. So a program that turns
   DMA off and on again to start a note makes no click.
-- **Period and volume** take effect at once; a volume above 64 plays as
-  64.
-- **Output.** The sound card's pump hands what changed to the registers'
-  mixer, which plays ahead of the beam by the card's buffer and is added
-  to audio.device's sound, clamped to 16 bits. Its samples come from chip
-  memory.
+- **Period and volume** need no new block; a volume above 64 plays as 64.
+- **Timing.** Each change is kept with the time the program made it, and
+  played at that time, so the short DMA off that restarts a note stays
+  short. The mixer runs about 2 ms behind the clock, before the card's own
+  buffer. It keeps up to 512 changes; past that the oldest are lost.
+- **Output.** The registers' sound is [filtered](#filters), then added to
+  audio.device's, clamped to 16 bits. Its samples come from chip memory.
 - **Under Forbid** the sound plays on: the card is filled at the end of
   each of the program's time slices, as Paula's DMA and audio.device's
   interrupts go on under Forbid on an Amiga.
 - **At the end.** A program that ends, or is ended from the system
   monitor, with channels on has their DMA turned off.
+
+## Filters
+
+The registers' sound passes the low-pass filters of an Amiga 500;
+audio.device's does not.
+
+- **Always on:** 6 dB an octave from about 4.9 kHz.
+- **The LED filter:** 12 dB an octave from about 3.3 kHz. It is in while
+  bit 1 of CIA-A's port A, `$BFE001`, is low, which on an Amiga lights the
+  power light brightly. It is in from boot until a program sets the bit.
 
 The audio interrupts, ADKCON's modulation and AUDxDAT written by the
 processor are not modelled. The periods count the colour clock of the

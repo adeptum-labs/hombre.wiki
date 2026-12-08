@@ -69,7 +69,8 @@ runs it, as a real Amiga does:
 - A loader of the program's own can read the floppy images through
   [disk DMA](Amiga-Hardware-Custom-Chips#disk-dma).
 - `TRAP`, `ILLEGAL` and the other processor exceptions go to the program's
-  own vectors. A7 is not switched between user and supervisor mode.
+  own vectors. As on a 68000, supervisor and user mode each have a stack
+  pointer of their own.
 - A program may load or unpack new code over old without flushing a cache,
   whether its own instructions, `CopyMem`, trackdisk.device, the disk DMA
   or the blitter write it.
@@ -83,7 +84,8 @@ Input comes from the PC, as for every
 [program that takes the machine over](#programs-that-take-the-machine-over).
 
 This is early. **Toki** can be played. Sanity's **Arte** demo runs
-through, with some small glitches: moving objects may show a step where a
+through, with some small glitches: on one real laptop a small black patch
+shows in the dark red spiral, and moving objects may show a step where a
 new frame meets the old one. Other such disks are untested, there are no
 sprite collisions, and USB gamepads are not read.
 

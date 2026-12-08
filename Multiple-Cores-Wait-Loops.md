@@ -45,10 +45,18 @@ core, such a program's loops spin. Without a program on the display, core
   the first to a branch back to it, whose other branches all leave it,
   such as a menu that waits for one of two flags, or a frame wait that
   looks at two counters. It may load registers from memory and work on
-  them, but not keep a count from one turn to the next, call a
-  subroutine or store to memory. Another core or DMA may write the same
+  them, but not keep a count from one turn to the next or store to
+  memory. Another core or DMA may write the same
   place, which the loop's own store would then no longer write over. It
   may read one hardware register, at one address and size.
+- A loop that calls a subroutine halts too, such as a demo's wait for a
+  frame counter that also asks a routine about the button. Hombre works a
+  turn out on the side, and halts only when it ends with every register and
+  the condition codes as they began. The turn may push to the stack, also
+  to save and restore data and address registers, but store nothing else.
+  It may read one hardware register. The loop itself is at most 16
+  instructions with the call as its first branch; a turn is at most 96
+  instructions, 32 translated blocks and 256 bytes of stack.
 - A loop that writes constants to `INTENA`, as a game does that holds an
   interrupt off around its look at the counters, halts too if a turn
   leaves `INTENA` as it found it and enables nothing on the way that is
@@ -74,7 +82,11 @@ core, such a program's loops spin. Without a program on the display, core
 ### Hardware a loop can wait for
 
 - `VPOSR` or `VHPOSR`, the beam, as a byte, word or long: until the beam
-  reaches a position that ends the loop, or sooner.
+  reaches a position that ends the loop, or sooner. A read that takes
+  in the horizontal position is looked ahead only at the places where the
+  tested bits change: two frames when the loop tests none of the position's
+  low six bits, else 18 lines. A loop that calls a subroutine counts as
+  testing every bit.
 - `DMACONR`, as in a wait for the blitter: until the blit ends. A blit
   that ends within 250 µs is spun for.
 - `INTREQR`: until a request it looks for can come due. A wait that

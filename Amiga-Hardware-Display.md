@@ -62,6 +62,10 @@ BPLCON0's 1 to 6 low resolution planes, or 1 to 4 high resolution ones.
 15. A value of 0 is transparent, and the background shows where both are.
 Where both show, playfield 1 is in front unless BPLCON2's PF2PRI is set.
 
+**Extra half bright.** Six low resolution planes of one playfield, with
+BPLCON0's HAM bit clear, show 64 colours: where plane 6 is set, the colour
+the other five pick shows at half its level.
+
 **Colours.** A line shows the colours set when its fetch starts. COLOR00
 changes within a line show around the planes.
 
@@ -104,8 +108,7 @@ comes back with the display.
 
 ## Not shown
 
-Super high resolution, hold and modify, extra half bright and sprite
-collisions.
+Super high resolution, hold and modify and sprite collisions.
 
 Next: [the blitter](Amiga-Hardware-Blitter), which a copper list can
 start.

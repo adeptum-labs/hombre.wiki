@@ -65,7 +65,13 @@ A program started from a disk's
 [boot block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block)
 owns the machine, so its exceptions go through the 68000's vector table
 instead: a 6-byte frame of SR and pc on its current stack, supervisor
-mode, and `RTE` back. A7 is not banked here either. A vector that is
+mode, and `RTE` back.
+
+Such a program has two stacks, as a 68000 does. A7 is the supervisor stack
+pointer in supervisor mode and the user stack pointer in user mode, so
+exceptions and interrupts taken in user mode stack their frames on the
+supervisor stack, 8 KiB at the start. A program may therefore point its
+user stack pointer at its own data and read it through A7. A vector that is
 missing or odd ends the program as the exception would have. Every other
 task keeps `tc_TrapCode`, even when the table holds vectors.
 
@@ -82,6 +88,8 @@ at A5:
   function's result; Forbid and Disable stay as they were.
 - **USP.** Called in user mode, USP holds A7 as the caller has it once the
   call is over; called in supervisor mode, USP is left alone.
+- **Two stacks.** For a boot block program that calls in user mode, the
+  frame lies on the supervisor stack instead.
 - **Failures.** A frame that would go below the task's stack stops the
   program as a privilege violation, and a function at an odd address or
   outside memory stops it at the fetch, as on a 68000.
@@ -90,7 +98,9 @@ at A5:
 
 `SuperState` puts the caller in supervisor mode on the stack it is on and
 returns that stack, or 0 when it was there already. `UserState` goes back
-to user mode, keeping the interrupt level and the condition codes.
+to user mode, keeping the interrupt level and the condition codes. For a
+boot block program, `SuperState` returns the supervisor stack pointer it
+had, and `UserState` takes it back.
 
 [When something goes wrong](Kernel#when-something-goes-wrong) lists what
 stops a program.

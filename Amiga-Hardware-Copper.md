@@ -39,6 +39,10 @@ place of the Intuition screen.
 - **Timing.** Each instruction moves the beam on by 4 colour clocks, a WAIT
   to its place, compared as the chip does: the low 8 bits of the line, bit
   7 always, the masks of the others.
+- **A late interrupt request.** A MOVE that sets bits in INTREQ is dropped
+  when the beam left its place more than half a frame ago, which happens
+  only when core 0 was held up. Run then, it would come right before the
+  next frame's request.
 - **The end.** `$FFFF,$FFFE` ends the list; a list that loops ends with the
   frame or after 16 384 instructions.
 - **Registers.** The copper's MOVEs write the registers the processor

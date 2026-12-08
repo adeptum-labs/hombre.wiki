@@ -64,8 +64,8 @@ exec's `Cause` runs
   never called.
 - **DMA.** No disk writing. The
   [blitter](Amiga-Hardware-Blitter-Timing#what-is-missing) has no line mode, and
-  the [copper's](Amiga-Hardware-Copper) display shows no hold and modify,
-  extra half bright or sprite collisions.
+  the [copper's](Amiga-Hardware-Copper) display shows no hold and modify
+  or sprite collisions.
   ADKCON's modulation and AUDxDAT are not modelled. Intuition's screens are
   drawn from their own bitmaps, not from the chip registers.
 - **Serial port and pot ports.** SERDATR reports an idle port and POTGOR
@@ -117,7 +117,7 @@ exec's `Cause` runs
 
 The model is in `common/hardware/`, one file a chip: `custom_chips.cpp`,
 `copper.cpp`, `bitplanes.cpp`, `sprites.cpp`, `blitter.cpp`, `cia.cpp`,
-`floppy.cpp`, `paula.cpp` and `paula_mixer.hpp`, with the address decoding
+`floppy.cpp`, `paula.cpp`, `paula_mixer.hpp` and `paula_filter.hpp`, with the address decoding
 in `amiga_hardware.cpp` and the video timing in `video_timing.cpp`.
 `common/m68k_jit.cpp` holds the access routines and the exception exits,
 `common/libs/exec.cpp` the delivery to `tc_TrapCode` and the vertical blank

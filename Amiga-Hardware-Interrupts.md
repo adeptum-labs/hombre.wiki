@@ -36,7 +36,9 @@ INTENA. Hombre delivers levels 1 to 6 to the task that last wrote INTENA:
 - **Entry.** exec checks the handler at the autovector (non-zero, even, in
   memory) and the stack, pushes a 68000 frame, the pc as a long and then
   SR, sets S, clears T, raises the interrupt mask to the level and
-  continues at the handler, which ends with `RTE`.
+  continues at the handler, which ends with `RTE`. A boot block program's
+  frame goes on its
+  [supervisor stack](Amiga-Hardware-Exceptions#a-boot-block-program).
 - **Other programs.** The interrupts never reach another task. A task
   that ends, or is ended, gives INTENA's ownership back with the hardware
   as the system had it: INTENA as before the program first wrote it,
