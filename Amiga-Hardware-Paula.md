@@ -1,4 +1,4 @@
-# The Paula mixer
+# Sound: Paula and audio.device
 
 A tracker replayer that pokes Paula's registers and a program that asks
 audio.device for a sound are played the same way on Hombre: by a mixer
@@ -6,72 +6,54 @@ modelled on Paula's four channels, through the PC's HD Audio card.
 
 ![The Paula mixer](images/hardware-paula.svg)
 
-audio.device (`common/libs/audio_device.cpp`) plays through a four-voice
-mixer, `PaulaMixer` in `common/hardware/paula_mixer.hpp`, one voice for
-each of its channels. A program that writes Paula's registers itself plays
-through a mixer of its own; see [the registers](#the-registers).
+## The mixer
+
+- **Four voices,** each with a period and a volume, as on Paula. Voices 0
+  and 3 play on the left, 1 and 2 on the right.
+- **Rate.** A voice steps through its samples at the colour clock divided
+  by its period, with no interpolation. The colour clock is that of the
+  [video standard](Amiga-Hardware#pal-and-ntsc) the machine runs at.
+- **Output.** 48 000 stereo frames a second in 16 bits. Without a sound
+  card the mixer still runs in real time and drops the frames, so programs
+  that wait for a sound to end go on.
+- **Silence.** After a second without sound the card's stream stops. The
+  next sound starts it again.
+- **Volume.** The [system monitor's volume](System-Monitor#sound-volume)
+  scales everything the card plays.
 
 ## audio.device
 
-- **Buffers.** A `CMD_WRITE` becomes a buffer: `ioa_Data`, `ioa_Length`,
-  `ioa_Period`, `ioa_Volume` and `ioa_Cycles`, where 0 cycles plays it
-  forever. A voice holds the buffer it plays and one queued buffer, which
-  follows without a gap. A buffer shorter than 2 bytes is refused, and an
-  odd length loses its last byte.
-- **Period and volume.** A write with `ADIOF_PERVOL` loads its period and
-  volume when it starts; one without keeps the voice's. `ADCMD_PERVOL`
-  changes them at once, or at the end of the cycle with `ADIOF_SYNCCYCLE`.
-  The period is at least 124 and the volume at most 64.
-- **Rate.** A voice moves colour clock / (period × 48 000) bytes of its
-  buffer for each output frame, kept as a 16.16 fixed-point step, at the
-  colour clock of the standard the machine runs at when the voice takes
-  its period. Each frame takes the byte the voice is on, with no
-  interpolation. What is left over at the end of a buffer carries into the
-  next, so repeats and queued buffers join without a click.
-- **Mixing.** Each sample is multiplied by its volume. Voices 0 and 3 add
-  up on the left, 1 and 2 on the right. Each sum is doubled and clamped to
-  16 bits.
-- **Events.** A buffer that starts, ends a cycle or finishes gives an
-  event, which audio.device turns into replies to the waiting requests.
-  `CMD_STOP` pauses voices, `CMD_START` resumes them, and `ADCMD_FINISH`
+- A `CMD_WRITE` becomes a buffer with its data, length, period, volume and
+  cycles; 0 cycles plays it forever. A voice holds the buffer it plays and
+  one queued buffer, which follows without a gap or a click.
+- `ADCMD_PERVOL` changes period and volume at once, or at the end of the
+  cycle with `ADIOF_SYNCCYCLE`. The period is at least 124 and the volume
+  at most 64.
+- `CMD_STOP` pauses voices, `CMD_START` resumes them, and `ADCMD_FINISH`
   ends a buffer at once or at the end of its cycle.
-- **Output.** 48 000 stereo frames a second, rendered 32 frames at a time
-  as the HD Audio controller asks for them. Without a sound card
-  audio.device still renders in real time and drops the frames, so
-  programs that wait for a sound to end go on.
-- **Silence.** After a second in which audio.device is idle and no Paula
-  channel plays, the card's stream stops. The next sound starts it again.
-- **Volume.** The [system monitor's volume](System-Monitor#sound-volume)
-  scales everything the card plays.
-- **Samples** are read from guest memory as they play.
+- A buffer that starts, ends a cycle or finishes replies to the requests
+  that wait for it.
 
-## The registers
+## Paula's registers
 
-`common/hardware/paula.cpp` keeps AUD0 to AUD3's LC, LEN, PER and VOL and
-the audio bits of DMACON, as a tracker replayer drives them:
+A program that writes AUD0 to AUD3's LC, LEN, PER and VOL and the audio
+bits of DMACON plays through a mixer of its own, added to audio.device's
+sound.
 
 - **DMA on.** A channel whose bit and DMAEN go on copies LC and LEN and
   plays that block once. At the end of every block it takes LC and LEN
   again, so the loop a replayer writes once the block plays follows it. A
   length of 0 is 65 536 words.
-- **DMA off.** Clearing the channel's bit, or DMAEN, stops its fetching.
-  It holds the level of the last sample it played, as Paula's output does,
-  for up to a tenth of a second, and then stops. So a program that turns
-  DMA off and on again to start a note makes no click.
+- **DMA off.** The channel holds the level of the last sample it played
+  for up to a tenth of a second, then stops. So a program that turns DMA
+  off and on again to start a note makes no click.
 - **Period and volume** take effect at once; a volume above 64 plays as
   64.
-- **Output.** The sound card's pump hands what changed to the registers'
-  mixer, which plays ahead of the beam by the card's buffer and is added
-  to audio.device's sound, clamped to 16 bits. Its samples come from chip
-  memory.
-- **Under Forbid** the sound plays on: the card is filled at the end of
-  each of the program's time slices, as Paula's DMA and audio.device's
-  interrupts go on under Forbid on an Amiga.
+- **Under Forbid** the sound plays on, as Paula's DMA does on an Amiga.
 - **At the end.** A program that ends, or is ended from the system
   monitor, with channels on has their DMA turned off.
 
 The audio interrupts, ADKCON's modulation and AUDxDAT written by the
-processor are not modelled. The periods count the colour clock of the
-[video standard](Amiga-Hardware-Video).
+processor are not modelled.
 
-Next: [vertical blank servers](Amiga-Hardware-Vertical-Blank).
+Next: [exceptions and interrupts](Amiga-Hardware-Exceptions).

@@ -33,18 +33,54 @@ anywhere.
   multitasking on all processor cores.
 - **Free software.** GNU General Public License, version 3 or later.
 
-## See it in action
+<p align="center">
+  <img src="images/calculator.png" alt="Calculator from the Extras disk" width="45%">
+  <img src="images/shell.png" alt="HombreShell running Workbench 3.1 commands" width="45%">
+</p>
 
-| | |
-|---|---|
-| ![Calculator from the Extras disk](images/calculator.png) | ![HombreShell running Workbench 3.1 commands](images/shell.png) |
-| Calculator from the AmigaOS 3.1 Extras disk | The 3.1 `C:` commands in HombreShell |
-| ![Palette Preferences](images/palette.png) | ![The Workbench in new colours](images/palette-applied.png) |
-| Palette from the Extras disk | The Workbench in the colours it set |
-| ![HDToolBox with the hard disk](images/hdtoolbox.png) | ![Two HombreShell windows](images/two-shells.png) |
-| HDToolBox from the Install disk, with the hard disk | Two shells side by side |
+Hombre is in early development and moves fast. The
+[Feature tour](Feature-Tour) shows it in screenshots, and
+[Compatibility and status](Compatibility-and-Status) says what runs today.
 
-The [Feature tour](Feature-Tour) has more.
+## Where to read
+
+**See it and run it**
+
+1. [Feature tour](Feature-Tour): the Workbench, programs, Preferences and
+   disks in screenshots.
+2. [Getting started](Getting-Started): build Hombre and boot your own
+   Workbench disks in QEMU.
+3. [Installation](Installation): put Hombre on a USB stick or CD, boot a PC
+   from it and install it to a hard disk.
+4. [Supported hardware](Supported-Hardware): what Hombre needs from a PC.
+
+**Use it**
+
+5. [HombreShell](HombreShell): commands, scripts, keys and console windows.
+6. [System monitor](System-Monitor): F12 shows the machine, ends a hung
+   program, swaps floppies, and sets the theme and the sound volume.
+
+**What runs**
+
+7. [Compatibility and status](Compatibility-and-Status): the programs,
+   disks, screens and hardware that work today, and what comes next.
+8. [Library coverage](Library-Coverage): how much of each AmigaOS library
+   Hombre has.
+
+**How it works inside**
+
+9. [How it works](How-It-Works): the design in three diagrams, and how fast
+   it is.
+10. [The kernel](Kernel) and its [devices](Kernel-Devices): boot, memory,
+    tasks, drivers, display and input.
+11. [Multiple cores](Multiple-Cores): how single-processor Amiga programs
+    stay correct on every core.
+12. [The Amiga hardware](Amiga-Hardware): the chip model that demos and
+    games find.
+13. [Theme engine](Theme-Engine): how themes are built, and how to add one.
+14. [Resource tracking](Resource-Tracking): what Hombre gives back when a
+    program ends.
+15. [Developer notes](Developer-Notes): the source, the tests and the tools.
 
 ## Where it is going
 
@@ -52,35 +88,8 @@ The [Feature tour](Feature-Tour) has more.
 - PowerPC programs, through a second translator beside the 68k one.
 - The MorphOS programming interfaces beside those of AmigaOS.
 - Native software alongside Amiga programs, on the same libraries.
-- Booting on real x86-64 machines. Today Hombre runs under KVM/QEMU.
-
-Hombre is in early development and moves fast.
-[Compatibility and status](Compatibility-and-Status) says what runs today.
-
-## Start here
-
-| Page | Read it to |
-|---|---|
-| [Feature tour](Feature-Tour) | See the Workbench, programs, Preferences, shell and disks in screenshots. |
-| [Getting started](Getting-Started) | Build Hombre and boot your own Workbench disks. |
-| [HombreShell](HombreShell) | Learn the builtins, commands, keys and console windows. |
-| [System monitor](System-Monitor) | Use F12 to watch the machine, end a hung program or swap floppies. |
-| [Compatibility and status](Compatibility-and-Status) | Find out what runs today, with pages on [programs](Compatibility-and-Status-Programs), [the system](Compatibility-and-Status-System), [display and input](Compatibility-and-Status-Display-and-Input) and [programs that drive the chips](Compatibility-and-Status-Amiga-Hardware). |
-| [Library coverage](Library-Coverage) | Count, library by library, the AmigaOS 3.9 functions Hombre has. |
-| [Supported hardware](Supported-Hardware) and [Boot](Boot) | Check what Hombre needs from a PC, and boot it by UEFI or BIOS. |
-| [Installation](Installation) | Make a USB stick or CD, put Amiga disks on it and install to a hard disk. |
-
-How it is built:
-
-| Page | Read it to |
-|---|---|
-| [How it works](How-It-Works) | See the design in three diagrams: the stack, the boot and the translator. |
-| [Performance](Performance) | Read SysInfo's speed test on Hombre. |
-| [The Amiga hardware](Amiga-Hardware) | Meet the chip model that demos and SysInfo find, register by register. |
-| [The kernel](Kernel) | Follow the boot hand-off, memory, faults, [tasks](Kernel-Processor) and [devices](Kernel-Devices). |
-| [Multiple cores](Multiple-Cores) and [The scheduler](Scheduler) | Learn how single-processor Amiga programs stay correct on every core. |
-| [Resource tracking](Resource-Tracking) | See what Hombre gives back when a program ends or is ended. |
-| [Developer notes](Developer-Notes) | Run the tests and boot checks, probe a command and trace it. |
+- More real x86-64 machines. Today Hombre is developed and tested under
+  KVM/QEMU.
 
 ## The name
 

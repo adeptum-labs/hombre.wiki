@@ -3,7 +3,7 @@
 HombreShell is Hombre's native shell, and the first thing that runs on the
 Workbench screen: it opens at boot and runs the boot disk's
 `S:Startup-Sequence`. When that ends without `EndCLI`, or Ctrl+D stops it,
-you get a prompt that shows the CLI number and the current directory:
+you get a prompt with the CLI number and the current directory:
 
 ```
 1.Workbench3.1:>
@@ -17,23 +17,48 @@ The first word of a line is the command, the rest its arguments.
 
 - A **builtin** runs inside the shell.
 - Any other word is looked up in `C:` and the directories on your `Path`,
-  and runs as an Amiga program: `version` runs `C:Version`. An unknown word
-  prints `Unknown command <word>`.
+  and runs as an Amiga program: `version` runs `C:Version`. An unknown
+  word prints `Unknown command <word>`.
 - `$name` is replaced by the variable's value, and a command in backquotes
   by what it prints.
 - `>file`, `>>file` and `<file` write a command's output to a file, append
   it, or read input from one. `>NIL:` throws the output away.
+- `run utilities/clock` starts a program in the background and keeps your
+  prompt.
 
-Start a program in the background to keep your prompt:
+### Builtins
 
-```
-run utilities/clock
-```
+- `Cd`, `Path`, `Prompt`: the current directory, the search path and the
+  prompt.
+- `Echo`, `Ask`: print text, ask a yes or no question.
+- `Set`, `Get`, `UnSet`: local variables, which belong to their shell.
+- `SetEnv`, `GetEnv`, `UnSetEnv`: global variables, which are files in
+  `ENV:`.
+- `Failat`, `Why`: set the return code at which a command counts as
+  failed, and explain why the last one failed.
+- `Run`, `NewShell`, `EndCLI`: start a command in the background, open
+  another shell window, close one.
+- `Resident`: the list of resident commands.
+
+### Commands from the Workbench 3.1 disk
+
+With a Workbench 3.1 disk as the boot disk, these `C:` commands work:
+
+- **Looking around:** `Dir`, `List`, `Type`, `Info`, `Assign`, `Date`,
+  `Which`, `Avail`, `Version`. `Date` shows the PC's real-time clock.
+- **Files,** on `RAM:` and hard disk partitions: `Copy`, `MakeDir`,
+  `Rename`, `Delete`, `Protect`, `Filenote`, `SetDate`.
+- **Processes:** `Status`, `Break`, `Wait`. `Status` lists the processes
+  of every shell, and `Break` reaches a command in another one.
+- **The Workbench:** `LoadWB`.
+
+Other programs may well run too; see
+[Compatibility and status](Compatibility-and-Status#other-programs).
 
 ## Scripts
 
-`Execute <script>` runs a script line by line, as `S:Startup-Sequence` runs
-at boot. Scripts can use:
+`Execute <script>` runs a script line by line, as `S:Startup-Sequence`
+runs at boot. Scripts can use:
 
 - `;` comments;
 - `IF`, `ELSE` and `ENDIF`, with `EXISTS`, `NOT`, `WARN`, `ERROR`, `FAIL`,
@@ -44,54 +69,30 @@ A script stops at Ctrl+D, or when a command's return code reaches the fail
 level that `Failat` sets. That command prints
 `<word> failed returncode <n>`.
 
-## Builtins
+## Disks and variables
 
-The internal commands of the Workbench 3.1 Shell:
-
-| Builtin | What it does |
-|---|---|
-| `Cd` | Shows or changes the current directory. |
-| `Echo` | Prints its arguments. |
-| `Path` | Shows or changes the command search path. |
-| `Why` | Explains why the last command failed. |
-| `Prompt` | Changes the prompt. |
-| `Ask` | Asks a yes or no question. |
-| `Failat` | Sets the return code at which a command counts as failed. |
-| `Set`, `Get`, `UnSet` | Local variables. |
-| `SetEnv`, `GetEnv`, `UnSetEnv` | Global variables. |
-| `Run` | Starts a command in the background. |
-| `NewShell` | Opens another shell window. |
-| `EndCLI` | Closes a shell window opened by `NewShell`. |
-
-## Commands from the Workbench 3.1 disk
-
-With a Workbench 3.1 disk in DF0:, these `C:` commands work:
-
-| Commands | For |
-|---|---|
-| `Dir`, `List`, `Type`, `Info`, `Assign`, `Date`, `Which`, `Avail`, `Version` | Looking around. `Date` shows the PC's real-time clock. |
-| `Copy`, `MakeDir`, `Rename`, `Delete`, `Protect`, `Filenote`, `SetDate` | Files on `RAM:` and on hard disk partitions. |
-| `Status`, `Break`, `Wait` | Processes. `Status` lists those of every shell, and `Break` reaches a command in another one. |
-| `LoadWB` | Starting the Workbench. |
-
-## Disks, the Ram Disk and variables
-
-- Floppies in DF0: to DF3: are read-only; hard disk partitions can be
-  written.
+- Floppies are read-only; hard disk partitions can be written.
 - `RAM:`, the volume **Ram Disk**, is writable and lives in memory, so it
   is empty after a restart.
 - At start, `T:` and `ENV:` are assigned to `RAM:T` and `RAM:Env`, and
   `ENVARC:` is copied into `ENV:`, as the Workbench Startup-Sequence does.
-- Global variables are files in `ENV:`; local variables belong to their
-  shell.
 
-```
-1.Workbench3.1:> setenv editor memacs
-1.Workbench3.1:> getenv editor
-memacs
-1.Workbench3.1:> type env:editor
-memacs
-```
+## Keys
+
+**Editing.** Left and Right move the cursor, typing and Backspace insert
+and delete, Enter runs the line. Up and Down bring back the last 16 lines
+entered. **Ctrl+C** breaks the running command, also a program that waits
+for events.
+
+**Scrollback.** The window keeps up to 1024 lines, with a scroll bar in
+its right border. Drag the knob, turn the mouse wheel, or use Shift+Up and
+Shift+Down for a line, Page Up and Page Down for a page, and Shift+Home
+and Shift+End for the oldest and newest line. Typing returns to the
+bottom.
+
+The keyboard has the Swedish layout;
+[Getting started](Getting-Started#good-to-know) shows where `:` and `/`
+are on a US keyboard.
 
 ## Several shells
 
@@ -100,11 +101,14 @@ memacs
 `NewShell` opens another HombreShell window with its own CLI and prompt.
 
 - The keyboard goes to the active window; click one to make it active.
-- `Ctrl+C` breaks only the command of the active window.
+  `Ctrl+C` breaks only the command of the active window.
 - `EndCLI` closes the shell's window. In the boot shell it leaves the
   Workbench and the other windows running.
 - Up to four shell windows are open at once. Commands started with `Run`
   have no such limit: memory decides.
+- Drag a shell by its title bar and resize it from the bottom-right
+  corner; the text rewraps. The boot shell opens full screen, so shrink it
+  before you move it.
 
 ## Console windows: CON: and RAW:
 
@@ -117,7 +121,6 @@ editing.
 
 ```
 1.Workbench3.1:> echo >CON:20/30/300/100/Test/WAIT hello
-1.Workbench3.1:> Sort CON:300/250/340/100/Sort/CLOSE RAM:sorted
 1.Workbench3.1:> run SYS:Utilities/More S:Startup-Sequence
 ```
 
@@ -128,94 +131,36 @@ editing.
   and `SMART` are read but change nothing: the window always opens on the
   default screen.
 - `WAIT` keeps the window open at the last Close until you click its close
-  gadget or press `Ctrl+\`.
-- `AUTO` opens the window at the first read or write. Its close gadget
-  closes it, and the next read or write opens it again.
+  gadget or press `Ctrl+\`. `AUTO` opens the window at the first read or
+  write.
 - A name that does not parse fails with "bad template". `Lock` of a `CON:`
   or `RAW:` name fails, so commands that lock their file first, such as
   `Type`, cannot read from one.
 
-### Typing into a CON: window
+**Typing.** The line edits as in the shell, plus Del, and Ctrl+X to clear
+the line. `Ctrl+\` is end of file, and Ctrl+C to Ctrl+F send the break
+signals to the program that reads the window. A `RAW:` window, or a `CON:`
+window the program switches with `SetMode`, hands every key to the program
+at once, cursor and function keys as CSI sequences.
 
-The line edits as in the shell, with Left, Right, Backspace and the last
-16 lines on Up and Down, plus:
-
-| Key | Action |
-|---|---|
-| Del | Delete under the cursor. |
-| Ctrl+X | Clear the line. |
-| Enter | Hand the line to the program. |
-| `Ctrl+\` | End of file. The close gadget ends the input too. |
-| Ctrl+C to Ctrl+F | Send the break signal to the program that reads the window. |
-
-A `RAW:` window, or a `CON:` window the program switches with `SetMode`,
-hands every key to the program at once, cursor and function keys as CSI
-sequences.
-
-### What programs get
-
-- The handle's `fh_Type` is the window's handler port. `Read`, `Write`,
-  `WaitForChar` and `SetMode` work on it, and so do packets sent to the
-  port with `DoPkt`, `SendPkt` or `PutMsg`: `ACTION_READ`, `ACTION_WRITE`,
-  `ACTION_WAIT_CHAR`, `ACTION_SCREEN_MODE`, `ACTION_DISK_INFO`,
-  `ACTION_INFO`, `ACTION_CHANGE_SIGNAL` and `ACTION_IS_FILESYSTEM`.
-- `ACTION_DISK_INFO` gives the window in `id_VolumeNode` and the console's
-  `IOStdReq` in `id_InUse`, whose `ConUnit` holds the cursor, size and
-  modes. More sizes its pages from this.
-- A program that puts the port in `pr_ConsoleTask` can open `*` for
-  another handle on the window.
-- The window understands console.device's CSI sequences: cursor movement,
-  erasing, inserting and deleting, scrolling, colours and styles, modes,
-  cursor position and window bounds reports, and raw event reports for
-  keys, the close gadget and new sizes.
+**For programs.** `Read`, `Write`, `WaitForChar` and `SetMode` work on the
+file handle, and so do DOS packets sent to its handler port.
+`ACTION_DISK_INFO` gives the window and the console's `ConUnit`; More
+sizes its pages from this. A program that puts the port in
+`pr_ConsoleTask` can open `*` for another handle on the window. The window
+understands console.device's CSI sequences: cursor movement, erasing,
+scrolling, colours and styles, and reports of the cursor, the window
+bounds, keys, the close gadget and new sizes.
 
 ### Not supported yet
 
-- `More file` typed in a HombreShell window. HombreShell is not a CSI
+- `More file` typed in a HombreShell window: HombreShell is not a CSI
   console, so More does not page there. `Run More file` and More started
   from the Workbench open their own CON: window and work.
 - `NewShell CON:...`. NewShell always opens a HombreShell.
-- A program's own console.device window: `CMD_READ` is not served; only
+- Reading keys from a console.device window a program opens itself. Only
   CON: and RAW: windows read keys.
-- Faint text, the bell, and the left and top offsets (`aSLO`, `aSTO`) of
-  the CSI set.
+- Faint text, the bell and the left and top offsets of the CSI set.
+- Keymaps a program sets: keys follow the built-in keymap.
 - A program that is not in a shell sees `Ctrl+C` in a CON: window only at
   its next read, write or `WaitForChar` on the window.
-- Keys follow the built-in keymap, whatever keymap the program sets.
-
-## Keys
-
-### Editing and history
-
-| Key | Action |
-|---|---|
-| Left, Right | Move the cursor within the line. |
-| Typing, Backspace | Insert and delete at the cursor. |
-| Up, Down | Bring back the last 16 lines entered. Down past the newest returns to the line you were typing. |
-| Enter | Run the line. |
-| Ctrl+C | Break the running command. It also stops a program that waits for events. |
-
-### Scrollback
-
-The window keeps up to 1024 lines, with a proportional scroll bar in its
-right border.
-
-| Input | Action |
-|---|---|
-| Drag the scroll knob | Scroll through the history. |
-| Mouse wheel over the window | Scroll three lines per notch. |
-| Shift+Up, Shift+Down | Scroll one line. |
-| Page Up, Page Down | Scroll one page. |
-| Shift+Home, Shift+End | Jump to the oldest line or back to the newest. |
-| Typing | Returns to the bottom. |
-
-## The window
-
-- Drag the shell by its title bar and resize it live from the bottom-right
-  corner; the text rewraps to the new width.
-- The boot shell opens full screen, so shrink it before you move it. When
-  the Workbench starts, the shell moves to the lower part of the screen by
-  itself.
-- The keyboard has the Swedish layout.
-  [Getting started](Getting-Started#good-to-know) shows how to type `:`
-  and `/` on a US keyboard.
