@@ -47,7 +47,7 @@ The details are on three pages:
   [What is not modelled yet](Amiga-Hardware#what-is-not-modelled-yet)
   lists what is missing.
 - **Real machines.** One laptop boots from a USB stick and runs Toki and
-  the Arte demo; most drivers have been tested in QEMU only.
+  the Arte demo; more machines are to follow.
 - **Writable floppies.** Floppies stay read-only for now.
 - **Native software,** side by side with Amiga programs on the same
   libraries.

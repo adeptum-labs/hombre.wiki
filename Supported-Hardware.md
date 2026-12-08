@@ -12,8 +12,7 @@ There is no network support.
 ## Where it runs
 
 QEMU with KVM is the supported way to run Hombre, and `make run` sets it
-up ([Getting started](Getting-Started)). The drivers have been tested
-there. On real PCs Hombre is at an early stage: it boots from a USB stick
+up ([Getting started](Getting-Started)). On real PCs Hombre is at an early stage: it boots from a USB stick
 on a laptop, where Toki and the Arte demo run. A PC with the devices
 above has what it needs to start, and its SATA and NVMe disks can hold the
 Amiga partitions Hombre mounts and boots from. See
