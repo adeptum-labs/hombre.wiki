@@ -24,15 +24,23 @@ disk, and WBPattern, are covered by boot checks against the real disks.
 **Extras disk**
 
 - **Calculator** (`Tools/Calculator`) and **KeyShow** (`Tools/KeyShow`).
+
+![Calculator from the Extras disk, showing 42](images/calculator.png)
+
 - **The Preferences editors** in `Prefs`: Palette, WBPattern, Input, Font,
   Pointer, ScreenMode, Overscan and Locale. The
   [Preferences](Preferences) page shows them. Locale's countries
   and languages need the Locale disk.
 
+![Palette Preferences with two colours changed](images/palette.png)
+
+
 **Install disk**
 
 - **HDToolBox** (`HDTools/HDToolBox`) lists the hard disks through
   scsi.device, shows their partitions and its help.
+
+![HDToolBox listing the SCSI drive](images/hdtoolbox.png)
 
 The Workbench disk's `S:Startup-Sequence` runs at every boot, through to
 `LoadWB` and `EndCLI`. A command in it that needs a library call Hombre
@@ -60,6 +68,10 @@ the Workbench opens its windows by itself.
 
 [HombreShell](HombreShell) has the Workbench 3.1 shell builtins,
 variables, scripts, history, scrollback and several windows.
+
+![Workbench with the Tools drawer of the Extras disk open](images/workbench-drawers.png)
+
+![Two HombreShell windows, one over the other](images/two-shells.png)
 
 Games, demos and other programs that drive the Amiga's chips themselves,
 such as SysInfo and cracktros, and disks with their own boot block, are on
