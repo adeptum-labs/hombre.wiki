@@ -121,8 +121,7 @@ F12 still opens the system monitor.
 **Lotus Esprit Turbo Challenge** starts from its disk: the cracktro (left
 click leaves it), the attract sequence, the options menu and a race with
 its striped road. The dashboard, made of sprites, shows at the right of the
-road: gear, speed, revs, fuel and position. A full race and the sound are
-not verified. It is a PAL game on what is here an NTSC machine, so expect
+road: gear, speed, revs, fuel and position. It is a PAL game on what is here an NTSC machine, so expect
 it to run about a fifth fast. Its disk also runs a command from AmigaDOS
 1.3 written in BCPL, which Hombre does not run: it says so and returns 5,
 and the script goes on.
@@ -132,8 +131,7 @@ and the script goes on.
   <img src="images/lotus1-race.png" alt="A race in Lotus Esprit Turbo Challenge, with the dashboard" width="48%">
 </p>
 
-**Lotus Turbo Challenge 2** reaches its options menu and a race. A full
-race and the sound are not verified.
+**Lotus Turbo Challenge 2** reaches its options menu and a race.
 
 <p align="center">
   <img src="images/lotus2-options.png" alt="Lotus Turbo Challenge 2's options menu" width="48%">
