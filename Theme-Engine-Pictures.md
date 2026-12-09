@@ -54,6 +54,8 @@ left, top, right and bottom borders that do not stretch), a `min` (the
 smallest width and height it suits) and a `small` (what to draw below
 that size: another picture's name, or `outline:<pen name>`).
 
+![A 5 by 7 picture with two-pixel borders, drawn into a 12 by 10 button: corners copied, edges and middle stretched, and a 4 by 4 box below the smallest size drawn as an outline](images/theme-nine-slice.svg)
+
 A pixel's palette index is a **role**, not a colour:
 
 - 0 leaves the pixel as it is.
@@ -63,6 +65,8 @@ A pixel's palette index is a **role**, not a colour:
 
 The PNG's own palette only makes the file viewable. This is why one
 picture works with any colours.
+
+![A picture's indexes read as roles, the roles as theme pens, the pens placed by the screen's depth and coloured by the theme; one title bar picture shown in the OS4 and Slate colours](images/theme-pixel-colour.svg)
 
 ### Replacing a picture
 

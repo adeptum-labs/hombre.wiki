@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 548" width="840" height="548" role="img" aria-labelledby="t d">
+  <title id="t">How a painter finds and draws a picture</title>
+  <desc id="d">Eight boxes in two rows, joined by arrows. A painter, here os4_face(surface, look, box, state), is given a Look, which holds {depth, theme}: theme = kCurrentTheme (0xFF) is the theme in force, and theme = an id is a monitor preview. pictures(look) reads kThemePictures[id], where an id past kThemePictureCount means 0, and gives a ThemePictures with the members .elementary, .hombre and .os4. The painter takes a NineSlice from it, here .os4.face_normal, and hands it to paint_nine_slice. That reads each role: role 0 is skipped; roles 1 to 24 are the pen 227 + role, by chrome_pen_of_role; roles 25 to 28 are the caller's pens. Each pen goes through look(pen), which is physical_pen(pen, depth) and takes the depth from the Look, and surface.fill is called once per run of one pen. Two looks: Look{8, kCurrentTheme} with OS4 in force reads kThemePictures[2]; a Midnight preview, Look{8, 4}, reads kThemePictures[4], whose bar_active is overrides::midnight::bar_active. The colours are not in Look: they are in the screen's palette, written from the theme by theme_palette.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+  .smallw { font-size: 12px; fill: #E6E8EC; }
+  .monosw { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #E6E8EC; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="546" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">From a painter to the pixels</text>
+  <text x="32" y="70" class="sub">Look carries the depth and the theme; the pictures and the pens follow from them.</text>
+  <rect x="35" y="101" width="160" height="112" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="96" width="160" height="112" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="46" y="120" class="label">Painter</text>
+  <text x="46" y="142" class="monos">os4_face(surface,</text>
+  <text x="60" y="157" class="monos">look, box, state)</text>
+  <text x="46" y="180" class="small">draws a button's face</text>
+  <rect x="219" y="101" width="216" height="112" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="216" y="96" width="216" height="112" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="230" y="120" class="label">Look</text>
+  <text x="230" y="142" class="monos">{depth, theme}</text>
+  <text x="230" y="163" class="small">theme = kCurrentTheme (0xFF):</text>
+  <text x="230" y="178" class="small">the theme in force</text>
+  <text x="230" y="195" class="small">theme = an id: a monitor preview</text>
+  <rect x="459" y="101" width="176" height="112" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="456" y="96" width="176" height="112" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="470" y="120" class="labelg">pictures(look)</text>
+  <text x="470" y="142" class="monos">kThemePictures[id]</text>
+  <text x="470" y="163" class="small">an id past</text>
+  <text x="470" y="178" class="small">kThemePictureCount</text>
+  <text x="470" y="193" class="small">means 0</text>
+  <rect x="659" y="101" width="152" height="112" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="656" y="96" width="152" height="112" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="670" y="120" class="labelg">ThemePictures</text>
+  <text x="670" y="142" class="monos">.elementary</text>
+  <text x="670" y="158" class="monos">.hombre</text>
+  <text x="670" y="174" class="monob">.os4</text>
+  <line x1="194" y1="152" x2="212" y2="152" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <line x1="434" y1="152" x2="452" y2="152" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <line x1="634" y1="152" x2="652" y2="152" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <rect x="661" y="255" width="150" height="104" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="658" y="250" width="150" height="104" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="672" y="274" class="label">NineSlice</text>
+  <text x="672" y="296" class="monos">.os4.face_normal</text>
+  <text x="672" y="317" class="small">5 × 7 roles, with</text>
+  <text x="672" y="332" class="small">its slice and min</text>
+  <rect x="417" y="255" width="224" height="104" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="414" y="250" width="224" height="104" rx="10" fill="url(#dark)"/>
+  <text x="428" y="274" class="labelw">paint_nine_slice</text>
+  <text x="428" y="296" class="smallw">role 0</text>
+  <text x="492" y="296" class="smallw">skip the pixel</text>
+  <text x="428" y="312" class="smallw">1 to 24</text>
+  <text x="492" y="312" class="monosw">chrome_pen_of_role,</text>
+  <text x="492" y="326" class="monosw">227 + role</text>
+  <text x="428" y="343" class="smallw">25 to 28</text>
+  <text x="492" y="343" class="smallw">the caller's pens</text>
+  <rect x="197" y="255" width="200" height="104" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="194" y="250" width="200" height="104" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="208" y="274" class="labelg">look(pen)</text>
+  <text x="208" y="296" class="monos">physical_pen(pen, depth)</text>
+  <text x="208" y="317" class="small">the pen's place on a screen</text>
+  <text x="208" y="332" class="small">of that depth</text>
+  <rect x="35" y="255" width="142" height="104" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="250" width="142" height="104" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="274" class="labelg">surface.fill</text>
+  <text x="46" y="296" class="small">one call per run</text>
+  <text x="46" y="311" class="small">of one pen</text>
+  <line x1="192" y1="302" x2="178" y2="302" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <line x1="412" y1="302" x2="398" y2="302" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <line x1="656" y1="302" x2="642" y2="302" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <line x1="733" y1="210" x2="733" y2="246" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <text x="725" y="233" class="markb" text-anchor="end">one picture</text>
+  <line x1="324" y1="210" x2="324" y2="246" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+  <text x="333" y="233" class="mark">depth</text>
+  <rect x="32" y="372" width="776" height="100" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="394" class="band">TWO LOOKS</text>
+  <text x="46" y="419" class="small">OS4 in force</text>
+  <text x="176" y="419" class="mono">Look{8, kCurrentTheme}</text>
+  <line x1="358" y1="415" x2="380" y2="415" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <text x="392" y="419" class="mono">kThemePictures[2]</text>
+  <line x1="46" y1="429" x2="794" y2="429" stroke="#E6E8EC" stroke-width="1" stroke-linecap="round"/>
+  <text x="46" y="447" class="small">a Midnight preview</text>
+  <text x="176" y="447" class="mono">Look{8, 4}</text>
+  <line x1="358" y1="443" x2="380" y2="443" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <text x="392" y="447" class="mono">kThemePictures[4]</text>
+  <text x="519.53" y="447" xml:space="preserve"><tspan class="small">, whose </tspan><tspan class="monos">bar_active</tspan><tspan class="small"> is</tspan></text>
+  <text x="392" y="463" class="monos">overrides::midnight::bar_active</text>
+  <rect x="32" y="482" width="776" height="42" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="508" class="small">The colours are not in Look: they are in the screen's palette, written from the theme by theme_palette.</text>
+</svg>

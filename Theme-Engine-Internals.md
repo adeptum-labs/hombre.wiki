@@ -40,6 +40,8 @@ so a painter always finds a valid one. `WindowChrome` and `PropChrome` carry
 a `theme` too. The monitor passes the theme of a preview, which is how a
 preview draws its own theme while another is in force.
 
+![A painter passes a Look of depth and theme; the Look picks the theme's picture set and the pen places; paint_nine_slice turns roles into pens and fills runs](images/theme-look.svg)
+
 ## Changing theme at run time
 
 1. The monitor hands the pick to the kernel.
@@ -53,6 +55,8 @@ preview draws its own theme while another is in force.
    skin and the number. Elementary to Midnight redraws; Hombre to a Hombre
    theme with no pictures of its own only recolours.
 4. The theme is written to `ENV:` and `ENVARC:` as its prefs line.
+
+![A theme change going from the monitor through a queued Intuition call to the input task, which recolours every screen and redraws only those whose skin or picture set changes; examples of picture set numbers](images/theme-switch.svg)
 
 At boot the kernel reads the file from the boot volume itself, before any
 68k code runs.

@@ -5,6 +5,8 @@ the theme folders of every theme root into four headers in `build/`. They
 are part of the kernel, so no theme file is read at run time and the theme
 works before any disk is mounted.
 
+![Skin folders, theme folders, the 3.1 defaults and the pen names going through mktheme.py into four headers that are built into the kernel](images/theme-build.svg)
+
 - `theme_list.hpp`: the `Theme` enum, `kThemeCount`, `kDefaultTheme`, and
   the skin, the follow mode and the picture set number of each theme.
 - `theme_names.hpp`: the shown names, prefs names, the prefs lines and the
@@ -16,6 +18,8 @@ works before any disk is mounted.
 
 The tables are `inline constexpr`, so every unit that includes a header sees
 one copy and a pointer to a picture is the same everywhere.
+
+![Midnight's three-pixel bar_active.png as a pixel array and a NineSlice in the generated header, and Midnight's picture set pointing at it in place of Elementary's](images/theme-generated.svg)
 
 The headers are rewritten only when their text changes. `make` runs the
 generator when a theme or skin file or folder, `tools/mktheme.py`, or

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 614" width="840" height="614" role="img" aria-labelledby="t d">
+  <title id="t">Midnight's picture in the generated header</title>
+  <desc id="d">The generated text for Midnight's one picture of its own. The file bar_active.png in tests/fixtures/themes/midnight is 1 pixel wide and 3 high, with the roles 6, 7 and 8, and theme.json names it as "bar_active": {"image": "bar_active.png"}. In chrome_themes.hpp it becomes, in the namespace hombre::chrome::overrides::midnight, the array inline constexpr u8 kBarActivePixels[] = { 6, 7, 8, }; and the table inline constexpr NineSlice bar_active{kBarActivePixels, 1, 3, 0, 0, 0, 0, 1, 1, nullptr, 0};. The values of the table are, in order: the pixels, the width 1, the height 3, the left, top, right and bottom borders 0 0 0 0, the min width and height 1 1, the small picture nullptr and the small pen 0. Slice and min come from the skin's skin.json. Below, kThemePictures[4], Midnight's picture set: its .elementary member takes field, circle11, xmark, depth_button, zoom_button and size_gadget from skins::elementary, bar_active from overrides::midnight::bar_active, and bar_inactive from skins::elementary::bar_inactive; its .hombre member is the Hombre skin's 14 pictures and its .os4 member the OS4 skin's 31. In kThemeInfo, Elementary is {Skin::Elementary, Follow::Shift, 3} and Midnight is {Skin::Elementary, Follow::Shift, 4}: a picture of its own gives Midnight picture set 4.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+  .monosb { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #4A4F57; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="612" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">One picture in the header</text>
+  <text x="32" y="70" class="sub">Midnight's bar_active.png, from make EXTRA_THEMES=tests/fixtures/themes.</text>
+  <rect x="35" y="101" width="776" height="238" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="96" width="776" height="238" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="794" y="116" class="tiny" text-anchor="end">build/chrome_themes.hpp</text>
+  <text x="46" y="120" xml:space="preserve"><tspan class="mono">namespace hombre::chrome::</tspan><tspan class="monob">overrides::midnight</tspan><tspan class="mono"> {</tspan></text>
+  <text x="46" y="154" xml:space="preserve"><tspan class="mono">inline constexpr u8 kBarActivePixels[] = {</tspan></text>
+  <text x="46" y="171" xml:space="preserve"><tspan class="mono">    6,</tspan></text>
+  <text x="46" y="188" xml:space="preserve"><tspan class="mono">    7,</tspan></text>
+  <text x="46" y="205" xml:space="preserve"><tspan class="mono">    8,</tspan></text>
+  <text x="46" y="222" xml:space="preserve"><tspan class="mono">};</tspan></text>
+  <text x="46" y="256" xml:space="preserve"><tspan class="mono">inline constexpr NineSlice </tspan><tspan class="monob">bar_active</tspan><tspan class="mono">{kBarActivePixels, 1, 3, 0, 0, 0, 0, 1, 1, nullptr, 0};</tspan></text>
+  <text x="46" y="316" xml:space="preserve"><tspan class="mono">}  // namespace hombre::chrome::overrides::midnight</tspan></text>
+  <rect x="432" y="138" width="362" height="88" rx="8" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <rect x="446" y="150" width="30" height="20" rx="3" fill="#182240" stroke="#2A2D33" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="461" y="164.4" class="monow" text-anchor="middle">6</text>
+  <rect x="446" y="172" width="30" height="20" rx="3" fill="#131C37" stroke="#2A2D33" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="461" y="186.4" class="monow" text-anchor="middle">7</text>
+  <rect x="446" y="194" width="30" height="20" rx="3" fill="#0E162E" stroke="#2A2D33" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="461" y="208.4" class="monow" text-anchor="middle">8</text>
+  <text x="490" y="164" xml:space="preserve"><tspan class="mono">bar_active.png</tspan><tspan class="small">, 1 × 3</tspan></text>
+  <text x="490" y="181" class="small">in tests/fixtures/themes/midnight</text>
+  <text x="490" y="206" class="monos">"bar_active": {"image": "bar_active.png"}</text>
+  <path d="M106.0,160 H101.0 V209 H106.0" fill="none" stroke="#2F5DA6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="428" y1="184.5" x2="107.01" y2="184.5" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <line x1="331.57" y1="261" x2="450.61" y2="261" stroke="#8E949D" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="391.09" y1="261" x2="389.05" y2="278" stroke="#8E949D" stroke-width="1"/>
+  <text x="389.05" y="290" class="tiny" text-anchor="middle">pixels</text>
+  <line x1="466.61" y1="261" x2="473.11" y2="261" stroke="#8E949D" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="469.86" y1="261" x2="447.78" y2="278" stroke="#8E949D" stroke-width="1"/>
+  <text x="447.78" y="290" class="tiny" text-anchor="middle">width</text>
+  <line x1="489.12" y1="261" x2="495.62" y2="261" stroke="#8E949D" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="492.37" y1="261" x2="487.52" y2="278" stroke="#8E949D" stroke-width="1"/>
+  <text x="487.52" y="290" class="tiny" text-anchor="middle">height</text>
+  <line x1="511.62" y1="261" x2="585.64" y2="261" stroke="#8E949D" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="548.63" y1="261" x2="565.91" y2="278" stroke="#8E949D" stroke-width="1"/>
+  <text x="565.91" y="290" class="tiny" text-anchor="middle">left, top, right, bottom</text>
+  <line x1="601.64" y1="261" x2="630.65" y2="261" stroke="#8E949D" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="616.15" y1="261" x2="638.23" y2="278" stroke="#8E949D" stroke-width="1"/>
+  <text x="638.23" y="290" class="tiny" text-anchor="middle">min</text>
+  <line x1="646.66" y1="261" x2="698.17" y2="261" stroke="#8E949D" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="672.41" y1="261" x2="680.76" y2="278" stroke="#8E949D" stroke-width="1"/>
+  <text x="680.76" y="290" class="tiny" text-anchor="middle">small</text>
+  <line x1="714.17" y1="261" x2="720.68" y2="261" stroke="#8E949D" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="717.42" y1="261" x2="730.66" y2="278" stroke="#8E949D" stroke-width="1"/>
+  <text x="730.66" y="290" class="tiny" text-anchor="middle">small_pen</text>
+  <text x="46" y="290" class="small">slice and min come from the skin's skin.json</text>
+  <rect x="32" y="358" width="776" height="160" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="382" xml:space="preserve"><tspan class="monob" style="fill:#4A4F57">kThemePictures[4]</tspan><tspan class="small">, Midnight's picture set</tspan></text>
+  <text x="46" y="408" class="mono">.elementary</text>
+  <text x="152" y="408" class="monos">field, circle11, xmark,</text>
+  <text x="152" y="423" class="monos">depth_button, zoom_button, size_gadget</text>
+  <line x1="434" y1="404" x2="458" y2="404" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="470" y="408" class="monos">skins::elementary::…</text>
+  <text x="152" y="445" class="monos">bar_active</text>
+  <line x1="434" y1="441" x2="458" y2="441" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <text x="470" y="445" class="monob">overrides::midnight::bar_active</text>
+  <text x="152" y="465" class="monos">bar_inactive</text>
+  <line x1="434" y1="461" x2="458" y2="461" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="470" y="465" class="monos">skins::elementary::bar_inactive</text>
+  <line x1="46" y1="475" x2="794" y2="475" stroke="#E6E8EC" stroke-width="1" stroke-linecap="round"/>
+  <text x="46" y="494" class="mono">.hombre</text>
+  <text x="152" y="494" class="small">the Hombre skin's 14</text>
+  <text x="426" y="494" class="mono">.os4</text>
+  <text x="476" y="494" class="small">the OS4 skin's 31</text>
+  <path d="M742.2,252 H786 V441 H710.6" fill="none" stroke="#2F5DA6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowb)"/>
+  <rect x="32" y="528" width="776" height="62" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="554" class="mono">kThemeInfo</text>
+  <text x="46" y="572" class="tiny">in theme_list.hpp</text>
+  <text x="152" y="554" xml:space="preserve"><tspan class="monos">{Skin::Elementary, Follow::Shift, </tspan><tspan class="monosb">3</tspan><tspan class="monos">},  // elementary</tspan></text>
+  <text x="152" y="572" xml:space="preserve"><tspan class="monos">{Skin::Elementary, Follow::Shift, </tspan><tspan class="monosb" style="fill:#2F5DA6">4</tspan><tspan class="monos">},  // midnight</tspan></text>
+  <text x="794" y="554" class="small" text-anchor="end">a picture of its own gives</text>
+  <text x="794" y="572" class="small" text-anchor="end">Midnight picture set 4</text>
+</svg>
