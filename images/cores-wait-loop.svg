@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-labelledby="t d">
+  <title id="t">How a wait loop halts</title>
+  <desc id="d">Three timelines of a core in a wait loop. A wait on memory spins for 100 microseconds, then halts until the next timer tick, which comes within a millisecond, and sees another core's store there. A wait on the beam or a blit halts at once, is woken 250 microseconds before the moment it waits for and spins for those last microseconds. A wait on a button or a key halts at once and runs the moment the input changes.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 17px; fill: #4A4F57; }
+  .lane { font-size: 16px; font-weight: 700; }
+  .ev { font-size: 15px; font-weight: 700; fill: #9A3330; }
+  .small { font-size: 15px; fill: #4A4F57; }
+  .in { font-size: 15px; font-weight: 700; fill: #6B717A; }
+  .inw { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <pattern id="fast" x="120" y="0" width="8" height="10" patternUnits="userSpaceOnUse">
+    <rect x="3" y="0" width="1.6" height="10" fill="#2A2D33"/>
+  </pattern>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+</defs>
+  
+<defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="418" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="48" class="h1">How a wait loop halts</text>
+  <text x="32" y="78" class="sub">A halted core uses no time. What ends the halt depends on what the loop waits for.</text>
+
+  <text x="32" y="122" class="lane">Memory</text>
+  <text x="32" y="140" class="small">a flag</text>
+  <rect x="200" y="106" width="70" height="38" fill="url(#red)"/>
+  <text x="235" y="131" class="inw" text-anchor="middle">spins</text>
+  <rect x="270" y="106" width="400" height="38" fill="url(#grey)"/>
+  <text x="470" y="131" class="in" text-anchor="middle">halted until the next tick</text>
+  <rect x="670" y="106" width="138" height="38" fill="url(#blue)"/>
+  <text x="739" y="131" class="inw" text-anchor="middle">runs on</text>
+  <line x1="410" y1="96" x2="410" y2="154" stroke="#9A3330" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="410" y="90" class="ev" text-anchor="middle">another core stores</text>
+  <line x1="670" y1="96" x2="670" y2="154" stroke="#4A4F57" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="670" y="90" class="small" text-anchor="middle">tick</text>
+  <text x="235" y="168" class="small" text-anchor="middle">100 µs</text>
+  <text x="540" y="168" class="small" text-anchor="middle">seen up to 1 ms late</text>
+
+  <text x="32" y="242" class="lane">Beam, blit</text>
+  <text x="32" y="260" class="small">or timer</text>
+  <rect x="200" y="226" width="440" height="38" fill="url(#grey)"/>
+  <text x="420" y="251" class="in" text-anchor="middle">halted at once</text>
+  <rect x="640" y="226" width="30" height="38" fill="url(#red)"/>
+  <rect x="670" y="226" width="138" height="38" fill="url(#blue)"/>
+  <text x="739" y="251" class="inw" text-anchor="middle">runs on</text>
+  <line x1="640" y1="216" x2="640" y2="274" stroke="#4A4F57" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="640" y="210" class="small" text-anchor="end" dx="-6">timer wake</text>
+  <line x1="670" y1="216" x2="670" y2="274" stroke="#9A3330" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="676" y="210" class="ev">the beam is there</text>
+  <text x="655" y="288" class="small" text-anchor="middle">250 µs: spins</text>
+
+  <text x="32" y="362" class="lane">Input</text>
+  <text x="32" y="380" class="small">button, key</text>
+  <rect x="200" y="346" width="470" height="38" fill="url(#grey)"/>
+  <text x="435" y="371" class="in" text-anchor="middle">halted at once</text>
+  <rect x="670" y="346" width="138" height="38" fill="url(#blue)"/>
+  <text x="739" y="371" class="inw" text-anchor="middle">runs on</text>
+  <line x1="670" y1="336" x2="670" y2="394" stroke="#9A3330" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="670" y="330" class="ev" text-anchor="middle">the input changes</text>
+</svg>

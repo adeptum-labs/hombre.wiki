@@ -5,9 +5,6 @@ code. This page counts how much of each it has, against the functions the
 developer kit for AmigaOS 3.9 lists. Each function's code was read to
 decide.
 
-The figures are for commit `057625a` of 30 November 2026; exec.library was
-counted again at `67a41a5` and graphics.library at `8742bde`.
-
 | Library | Implemented | Functions in 3.9 | Coverage |
 |---|---:|---:|---:|
 | gadtools.library | 19 | 19 | 100% |
