@@ -73,7 +73,7 @@ exec's `Cause` runs
   and CIA-A's SDR receives only the keyboard.
 - **Input for other programs.** JOY0DAT, JOY1DAT, the fire buttons and the
   keyboard through CIA-A follow the PC's input only for a program that
-  [has taken the machine](Compatibility-and-Status-Programs#programs-that-take-the-machine-over), as a boot block
+  [has taken the machine](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over), as a boot block
   program. Other programs read the left and right mouse buttons there, and
   nothing else.
 - **The clock chip.** The battery-backed clock at `$DC0000` reads 0.

@@ -74,7 +74,7 @@ that ends without doing so, or is ended from the system monitor, gets both
 pointed back. With the front screen back, no sprite is left armed and all
 eight point at the blank one.
 
-A [boot block program](Compatibility-and-Status-Programs#disks-with-their-own-boot-block)
+A [boot block program](Compatibility-and-Status-Amiga-Hardware#disks-with-their-own-boot-block)
 owns the machine: its chip set picture stays, with the registers as they
 are, even while it has the copper off.
 

@@ -111,7 +111,7 @@ switches one of [Paula's output filters](Amiga-Hardware-Paula#filters).
 
 ## The keyboard
 
-A [program that has taken the machine](Compatibility-and-Status-Programs#programs-that-take-the-machine-over)
+A [program that has taken the machine](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over)
 reads the keyboard as an Amiga's keyboard sends it: each key as a raw key
 code, rotated left one bit and inverted, in CIA-A's SDR, with ICR bit 3
 set until the byte is read. A change of CRA's serial mode bit, the

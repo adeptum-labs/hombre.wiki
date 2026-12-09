@@ -1,6 +1,6 @@
 # Programs that run
 
-What runs today, from the AmigaOS 3.1 disks and beyond. It is part of
+What runs today under AmigaOS, from the 3.1 disks and beyond. It is part of
 [Compatibility and status](Compatibility-and-Status).
 
 ## Programs from the AmigaOS 3.1 disks
@@ -47,86 +47,6 @@ shell. The [probe script](Developer-Notes#the-probe-script) shows this at
 a glance. Programs written in BCPL, as some AmigaDOS 1.3 commands are, do
 not run: Hombre says so and returns 5.
 
-## Disks with their own boot block
-
-Many games come on a disk with no file system, only a boot block. Hombre
-runs it, as a real Amiga does:
-
-- DF0: counts as boot priority 5, so only a bootable hard disk partition
-  with a higher priority boots instead. A disk in DF0: that cannot boot is
-  passed over for a hard disk.
-- The program starts on a PAL machine and owns the first megabyte. There is
-  no DOS and no Workbench.
-- In exec's `MemList` it sees only the free end of fast memory. The
-  system's own data lies below it
-  ([address map](Amiga-Hardware-Address-Map)).
-- The boot block gets an open trackdisk.device request in A1 and SysBase in
-  A6. Returning 0 with an address in A0 goes on there.
-- DF0: to DF3: hold the disks given at boot. Swap them while the program
-  runs with the [system monitor](System-Monitor-Disks) (F12), from
-  images on a hard disk. A drive shows the change to the program, as a real
-  one does.
-- A loader of the program's own can read the floppy images through
-  [disk DMA](Amiga-Hardware-Custom-Chips#disk-dma).
-- `TRAP`, `ILLEGAL` and the other processor exceptions go to the program's
-  own vectors. As on a 68000, supervisor and user mode each have a stack
-  pointer of their own.
-- A program may load or unpack new code over old without flushing a cache,
-  whether its own instructions, `CopyMem`, trackdisk.device, the disk DMA
-  or the blitter write it.
-- The [blitter's pointers](Amiga-Hardware-Blitter#the-data-path) wrap at
-  2 MiB, as on the chips.
-- When it ends, or stops on something Hombre does not do yet, the
-  [sad disk](Getting-Started#when-nothing-can-start) stays and the serial
-  log says why.
-
-Input comes from the PC, as for every
-[program that takes the machine over](#programs-that-take-the-machine-over).
-
-This is early. **Toki** can be played. Sanity's **Arte** demo runs
-through, with some small glitches: on one real laptop a small black patch
-shows in the dark red spiral, and moving objects may show a step where a
-new frame meets the old one. Other such disks are untested, there are no
-sprite collisions, and USB gamepads are not read.
-
-Arte on Hombre:
-
-<p align="center">
-  <img src="images/arte-corridor.png" alt="Arte's corridor, textured floor and ceiling" width="32%">
-  <img src="images/arte-portrait.png" alt="Arte's portrait picture" width="32%">
-  <img src="images/arte-planet.png" alt="Arte's textured planet" width="32%">
-</p>
-<p align="center">
-  <img src="images/arte-star-tunnel.png" alt="Arte's star tunnel" width="32%">
-  <img src="images/arte-plasma.png" alt="Arte's sine plasma" width="32%">
-  <img src="images/arte-vector.png" alt="One of Arte's vector scenes" width="32%">
-</p>
-
-## Programs that take the machine over
-
-A game started from AmigaDOS can drive the chips itself. It gets its
-interrupts, and while it runs its own copper list or has the level 2
-vector, the PC's input goes to the chips instead of to intuition:
-
-- **Joystick in port 2:** the cursor keys; fire is Right Ctrl or Space.
-- **Mouse in port 1:** the mouse.
-- **Keyboard, through CIA-A:** the keyboard, with a level 2 interrupt for
-  the program that enables it.
-
-F12 still opens the system monitor.
-
-**Lotus Esprit Turbo Challenge** starts from its disk: the cracktro (left
-click leaves it), the attract sequence, the options menu and a race with
-its striped road. The dashboard, made of sprites, shows at the right of the
-road: gear, speed, revs, fuel and position. A full race and the sound are
-not verified. It is a PAL game on what is here an NTSC machine, so expect
-it to run about a fifth fast. Its disk also runs a command from AmigaDOS
-1.3 written in BCPL, which Hombre does not run: it says so and returns 5,
-and the script goes on.
-
-**Lotus Turbo Challenge 2** reaches its options menu and a race. A full
-race and the sound are not verified.
-
 ## The Workbench and the shell
 
 The [Feature tour](Feature-Tour#the-workbench) shows the Workbench desktop:
@@ -141,6 +61,6 @@ the Workbench opens its windows by itself.
 [HombreShell](HombreShell) has the Workbench 3.1 shell builtins,
 variables, scripts, history, scrollback and several windows.
 
-Programs that drive the Amiga's chips themselves, such as SysInfo and
-cracktros, are on
+Games, demos and other programs that drive the Amiga's chips themselves,
+such as SysInfo and cracktros, and disks with their own boot block, are on
 [Programs on the Amiga hardware](Compatibility-and-Status-Amiga-Hardware).

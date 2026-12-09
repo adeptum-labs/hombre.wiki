@@ -26,13 +26,13 @@ game from its own boot block.
 The details are on three pages:
 
 - [Programs that run](Compatibility-and-Status-Programs): the AmigaOS 3.1
-  programs and commands, other programs, boot block disks and games that
-  take the machine over.
+  programs and commands, other programs, the Workbench and the shell.
 - [The system, display and input](Compatibility-and-Status-System):
   memory, multitasking, libraries, sound, disks, screens, windows and
   input.
 - [Programs on the Amiga hardware](Compatibility-and-Status-Amiga-Hardware):
-  what programs that drive the chips find, with screenshots.
+  games, demos and cracktros that drive the chips, boot block disks, and
+  what the model gives them, with screenshots.
 
 ## What comes next
 

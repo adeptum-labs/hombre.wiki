@@ -62,7 +62,7 @@ lies on the task's own stack.
 ## A boot block program
 
 A program started from a disk's
-[boot block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block)
+[boot block](Compatibility-and-Status-Amiga-Hardware#disks-with-their-own-boot-block)
 owns the machine, so its exceptions go through the 68000's vector table
 instead: a 6-byte frame of SR and pc on its current stack, supervisor
 mode, and `RTE` back.

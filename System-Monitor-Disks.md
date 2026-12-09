@@ -89,7 +89,7 @@ The disk cannot be formatted: floppies are read-only.
 ## Restarting with a disk in DF0:
 
 To start a disk from its
-[boot block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block),
+[boot block](Compatibility-and-Status-Amiga-Hardware#disks-with-their-own-boot-block),
 put it into DF0: and press **Reboot** and `Y`. Hombre restarts and boots
 from that disk.
 

@@ -71,7 +71,7 @@ Offsets are from `$DFF000`. All are write-only and read as 0.
   hardware's addresses included, gives 0, and a write there reaches
   nothing. The pointers move all the same.
 - **Wrap.** For a
-  [boot block program](Compatibility-and-Status-Programs#disks-with-their-own-boot-block),
+  [boot block program](Compatibility-and-Status-Amiga-Hardware#disks-with-their-own-boot-block),
   the address bits from 2 MiB up are not driven: a pointer past that
   reaches the lower address, as on the chips. Other programs' pointers
   reach all of chip memory.

@@ -97,7 +97,7 @@ core, such a program's loops spin. Without a program on the display, core
   an input changes. A wait that depends on the floppy lines spins.
 - `POTGOR`, `JOY0DAT`, `JOY1DAT`: until an input changes. `JOY0DAT` and
   `JOY1DAT` spin for a program that has not
-  [taken the machine](Compatibility-and-Status-Programs#programs-that-take-the-machine-over).
+  [taken the machine](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over).
 
 A loop that reads any other hardware register spins.
 

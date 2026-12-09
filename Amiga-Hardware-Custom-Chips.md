@@ -19,7 +19,7 @@ write is stored for the [copper](Amiga-Hardware-Copper), the
   position in the low byte.
 - `$00A` JOY0DAT: the mouse counters, Y in the high byte and X in the low,
   for a
-  [program that has taken the machine](Compatibility-and-Status-Programs#programs-that-take-the-machine-over);
+  [program that has taken the machine](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over);
   else 0.
 - `$00C` JOY1DAT: the joystick in port 2, from the cursor keys, for such a
   program; else 0.
@@ -96,7 +96,7 @@ shows how an access is cut into words.
 ## Disk DMA
 
 A program that starts from a disk's
-[boot block](Compatibility-and-Status-Programs#disks-with-their-own-boot-block)
+[boot block](Compatibility-and-Status-Amiga-Hardware#disks-with-their-own-boot-block)
 has the four floppy drives to itself, as a game's own loader expects.
 
 - CIA-B port B selects a drive, starts its motor, picks the side and steps
