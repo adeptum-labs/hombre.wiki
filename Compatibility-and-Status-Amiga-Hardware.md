@@ -21,7 +21,7 @@ those chips shows it.
   figures.
 - Cracktros such as these, from the shell or the Workbench. They want a
   PAL machine: pick a `PAL:` mode in ScreenMode first.
-- From their own [boot block](#disks-with-their-own-boot-block): Toki,
+- From their own [boot block](#disks-with-their-own-boot-block): Toki, Gravity Force,
   Alcatraz's Odyssey demo and Sanity's Arte demo, with some glitches.
 - From the shell, as [far as a race](#programs-that-take-the-machine-over):
   Lotus Esprit Turbo Challenge and Lotus Turbo Challenge 2.
@@ -65,8 +65,16 @@ Input comes from the PC, as for every
 This is early. **Toki** can be played. Sanity's **Arte** demo runs
 through, with some small glitches: on one real laptop a small black patch
 shows in the dark red spiral, and moving objects may show a step where a
-new frame meets the old one. Other such disks are untested, there are no
-sprite collisions, and USB gamepads are not read.
+new frame meets the old one. **Gravity Force** loads and plays in its
+mission, race and dogfight modes, ships dying on the cave walls as they
+should. Other such disks are untested, and USB gamepads are not read.
+
+Gravity Force on Hombre, its menu and a race:
+
+<p align="center">
+  <img src="images/gravity-force-menu.png" alt="Gravity Force's menu" width="48%">
+  <img src="images/gravity-force-race.png" alt="A race in Gravity Force" width="48%">
+</p>
 
 Toki on Hombre, its first stage:
 
@@ -147,12 +155,14 @@ in front:
 - A copper that can take the display over, with the background colour,
   sprites and low and high resolution bitplanes, scrolled, in overscan, as
   dual playfields and in extra half bright.
-- Floppy disk DMA, reading, for a boot block program.
+- Sprite collisions: `CLXCON` and `CLXDAT`.
+- Floppy disk DMA, reading, for a boot block program, with the index
+  pulse a track loader waits for.
 - Processor exceptions, delivered to a program's own trap handler,
   `tc_TrapCode`, and ended with `RTE`. See
   [Processor exceptions](Amiga-Hardware-Exceptions).
 
-There is no hold and modify, no sprite collisions, no other interrupts
+There is no hold and modify, no other interrupts
 and no other DMA yet.
 [What is not modelled yet](Amiga-Hardware#what-is-not-modelled-yet) lists
 the rest, and [The Amiga hardware](Amiga-Hardware) describes how the model

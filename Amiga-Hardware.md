@@ -66,8 +66,7 @@ exec's `Cause` runs
   never called.
 - **DMA.** No disk writing. The
   [blitter](Amiga-Hardware-Blitter-Timing#what-is-missing) has no line mode, and
-  the [copper's](Amiga-Hardware-Copper) display shows no hold and modify
-  or sprite collisions.
+  the [copper's](Amiga-Hardware-Copper) display shows no hold and modify.
   ADKCON's modulation and AUDxDAT are not modelled. Intuition's screens are
   drawn from their own bitmaps, not from the chip registers.
 - **Serial port and pot ports.** SERDATR reports an idle port and POTGOR

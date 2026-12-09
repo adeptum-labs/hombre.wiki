@@ -109,6 +109,12 @@ the joystick's fire button, Right Ctrl or Space. CIA-A's bits 2 to 5 give
 a boot block program the floppy lines. CIA-A's bit 1, the power light's,
 switches one of [Paula's output filters](Amiga-Hardware-Paula#filters).
 
+A processor access to a CIA waits for the E clock, about 1.4 µs a cycle,
+so a loop that gives up after so many reads of a port waits as long as it
+does on an Amiga, however fast the processor is. CIA-B's `FLG` bit rises
+once for each turn of the disk, five times a second, while the motor runs
+and a disk is in: a track loader waits for it.
+
 ## The keyboard
 
 A [program that has taken the machine](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over)

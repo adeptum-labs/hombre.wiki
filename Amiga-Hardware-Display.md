@@ -110,9 +110,20 @@ BEAMCON0 alone keeps that even when the standard changed as it took the
 display. Exec and graphics.library are not told. The system's standard
 comes back with the display.
 
+## Sprite collisions
+
+`CLXCON` picks the planes and sprites that count, and a read of `CLXDAT`
+returns what the lines the beam has passed found, then clears it. Sprite
+pairs, the odd and even planes, and the planes against each other are
+compared line by line, in single and dual playfield, low and high
+resolution. Nothing collides in the border or on a line without planes.
+Lines are compared only once a program has read `CLXDAT`, so a program
+that never does pays nothing, and a loop that polls it is never taken
+for an idle one.
+
 ## Not shown
 
-Super high resolution, hold and modify and sprite collisions.
+Super high resolution and hold and modify.
 
 Next: [the blitter](Amiga-Hardware-Blitter), which a copper list can
 start.
