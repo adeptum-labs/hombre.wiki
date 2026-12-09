@@ -11,6 +11,8 @@ the vectors `$08` to `$BC` name a system handler in the ROM range, and the
 autovectors `$64` to `$7C` name stubs there that acknowledge their level
 and return, for a program that chains to the old vector.
 
+![From an interrupt request to a handler](images/hardware-interrupt-levels.svg)
+
 A program that takes the machine over, as a game or demo does, puts its own handlers at the autovectors and enables what it wants in
 INTENA. Hombre delivers levels 1 to 6 to the task that last wrote INTENA:
 
@@ -52,6 +54,8 @@ beside a program's level 3 handler, which on an Amiga would have replaced
 them.
 
 ## Vertical blank servers
+
+![The start of a frame and the vertical blank servers](images/hardware-vblank.svg)
 
 SysInfo times its speed test by counting frames with a vertical blank
 server, while it holds `Forbid`. On Hombre no interrupt runs the server

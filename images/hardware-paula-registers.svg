@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 580" width="840" height="580" role="img" aria-labelledby="t d">
+  <title id="t">How a program's Paula channels reach the card</title>
+  <desc id="d">Top row, left to right. A program writes the registers of AUD0 to AUD3 at $DFF0A0: LC, LEN, PER and VOL, and DMACON's AUD0EN to AUD3EN. Each change is kept with its time, up to 512 of them. The mixer plays them about 2 ms behind the clock, with samples from chip memory. Its sound passes the filters: always 6 dB an octave from about 4.9 kHz, and the LED filter of 12 dB an octave from about 3.3 kHz while bit 1 of $BFE001 is low. It is then added to audio.device's sound, clamped to 16 bits, and goes to the HD Audio card as 48 000 stereo frames a second. Below, one channel in time. DMA on copies LC and LEN and the block plays; at the end of the block LC and LEN are taken again, which is the loop; DMA off makes the channel hold its last level for up to 0.1 s, and then it stops. A second timeline shows DMA going on again within the hold: the new note starts with no click. LEN 0 is 65 536 words and a volume above 64 plays as 64. Audio interrupts, ADKCON's modulation and AUDxDAT written by the processor are not modelled.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="578" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">Paula's registers</text>
+  <text x="32" y="70" class="sub">What a tracker replayer writes, played at the time it wrote it.</text>
+  <rect x="35" y="103" width="140" height="132" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="98" width="140" height="132" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="46" y="122" class="label">AUD0 to AUD3</text>
+  <text x="46" y="140" class="monos">$DFF0A0</text>
+  <text x="46" y="164" class="mono">LC</text>
+  <text x="90" y="164" class="mono">LEN</text>
+  <text x="46" y="182" class="mono">PER</text>
+  <text x="90" y="182" class="mono">VOL</text>
+  <text x="46" y="204" class="monos">DMACON</text>
+  <text x="46" y="219" class="monos">AUD0EN to AUD3EN</text>
+  <line x1="173" y1="164" x2="185" y2="164" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="195" y="103" width="114" height="132" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="192" y="98" width="114" height="132" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="206" y="122" class="labelg">Changes</text>
+  <text x="206" y="144" class="small">each with its</text>
+  <text x="206" y="160" class="small">time; up to 512</text>
+  <line x1="307" y1="164" x2="319" y2="164" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="329" y="103" width="130" height="132" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="326" y="98" width="130" height="132" rx="10" fill="url(#dark)"/>
+  <text x="340" y="122" class="labelw">Mixer</text>
+  <text x="340" y="144" class="small" style="fill:#E6E8EC">about 2 ms behind</text>
+  <text x="340" y="160" class="small" style="fill:#E6E8EC">the clock; samples</text>
+  <text x="340" y="176" class="small" style="fill:#E6E8EC">from chip memory</text>
+  <line x1="457" y1="164" x2="469" y2="164" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="479" y="103" width="170" height="132" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="476" y="98" width="170" height="132" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <text x="490" y="122" class="labelr">Filters</text>
+  <text x="490" y="144" class="small">always: 6 dB an octave</text>
+  <text x="490" y="160" class="small">from about 4.9 kHz</text>
+  <text x="490" y="176" class="small">LED: 12 dB an octave from</text>
+  <text x="490" y="192" class="small">about 3.3 kHz, while</text>
+  <text x="490" y="208" class="small">$BFE001 bit 1 is low</text>
+  <line x1="647" y1="126" x2="659" y2="126" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="669" y="103" width="142" height="56" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="666" y="98" width="142" height="56" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="680" y="122" class="labelg">+ audio.device</text>
+  <text x="680" y="140" class="small">clamped to 16 bits</text>
+  <line x1="737" y1="155" x2="737" y2="167" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="669" y="179" width="142" height="56" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="666" y="174" width="142" height="56" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="680" y="198" class="label">HD Audio</text>
+  <text x="680" y="216" class="small">48 000 stereo frames</text>
+  <text x="32" y="272" class="band">ONE CHANNEL</text>
+  <text x="32" y="313" class="axisl">A note and its loop,</text>
+  <text x="32" y="328" class="axisl">then DMA off</text>
+  <rect x="170" y="300" width="30" height="30" rx="4" fill="#FFFFFF" stroke="#8E949D" stroke-width="1.2" fill-opacity="0.6" stroke-dasharray="6 4"/>
+  <rect x="200" y="300" width="150" height="30" rx="4" fill="url(#blue)"/>
+  <text x="275" y="320" class="labelw" text-anchor="middle">block plays</text>
+  <rect x="350" y="300" width="150" height="30" rx="4" fill="url(#blue)"/>
+  <text x="425" y="320" class="labelw" text-anchor="middle">plays again</text>
+  <rect x="500" y="300" width="160" height="30" rx="4" fill="url(#grey)"/>
+  <text x="580" y="320" class="labelg" text-anchor="middle">holds its last level</text>
+  <rect x="660" y="300" width="148" height="30" rx="4" fill="#FFFFFF" stroke="#8E949D" stroke-width="1.2" fill-opacity="0.6" stroke-dasharray="6 4"/>
+  <text x="734" y="320" class="ghost" text-anchor="middle">stopped</text>
+  <line x1="200" y1="292" x2="200" y2="300" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="200" y1="330" x2="200" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="200" y="364" class="markr" text-anchor="middle">DMA on</text>
+  <text x="200" y="380" class="monos" text-anchor="middle">LC and LEN copied</text>
+  <line x1="350" y1="292" x2="350" y2="300" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="350" y1="330" x2="350" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="350" y="364" class="markr" text-anchor="middle">end of block</text>
+  <text x="350" y="380" class="monos" text-anchor="middle">LC and LEN taken again</text>
+  <line x1="500" y1="292" x2="500" y2="300" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="500" y1="330" x2="500" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="500" y="364" class="markr" text-anchor="middle">DMA off</text>
+  <line x1="660" y1="292" x2="660" y2="300" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="660" y1="330" x2="660" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="660" y="364" class="markr" text-anchor="middle">stops</text>
+  <text x="660" y="380" class="monos" text-anchor="middle">up to 0.1 s later</text>
+  <text x="32" y="423" class="axisl">DMA off and on</text>
+  <text x="32" y="438" class="axisl">again for a new note</text>
+  <rect x="170" y="410" width="330" height="30" rx="4" fill="url(#blue)"/>
+  <text x="335" y="430" class="labelw" text-anchor="middle">block plays</text>
+  <rect x="500" y="410" width="90" height="30" rx="4" fill="url(#grey)"/>
+  <text x="545" y="430" class="labelg" text-anchor="middle">holds</text>
+  <rect x="590" y="410" width="218" height="30" rx="4" fill="url(#blue)"/>
+  <text x="699" y="430" class="labelw" text-anchor="middle">new block plays</text>
+  <line x1="500" y1="402" x2="500" y2="410" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="500" y1="440" x2="500" y2="456" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="500" y="474" class="markr" text-anchor="middle">DMA off</text>
+  <line x1="590" y1="402" x2="590" y2="410" stroke="#9A3330" stroke-width="1.4"/>
+  <line x1="590" y1="440" x2="590" y2="456" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="582" y="474" class="markr">DMA on within the hold</text>
+  <text x="582" y="490" class="monos">the note starts with no click</text>
+  <text x="32" y="490" class="small">LEN 0 is 65 536 words; a volume above 64 plays as 64.</text>
+  <rect x="32" y="514" width="776" height="42" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="539" class="small">Audio interrupts, ADKCON's modulation and AUDxDAT written by the processor are not modelled.</text>
+</svg>

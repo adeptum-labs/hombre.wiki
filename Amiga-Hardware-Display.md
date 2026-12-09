@@ -8,6 +8,8 @@ the sprites over it. **F11** shows what that
 
 ## The window
 
+![The display window in a PAL frame](images/hardware-display-window.svg)
+
 - The normal window is the 200 NTSC or 256 PAL lines from line `$2C`, 320
   low resolution pixels wide from position `$81`.
 - A frame with planes or sprites outside that window shows the overscan
@@ -65,6 +67,8 @@ Where both show, playfield 1 is in front unless BPLCON2's PF2PRI is set.
 **Extra half bright.** Six low resolution planes of one playfield, with
 BPLCON0's HAM bit clear, show 64 colours: where plane 6 is set, the colour
 the other five pick shows at half its level.
+
+![How a pixel picks its colour](images/hardware-pixel-colour.svg)
 
 **Colours.** A line shows the colours set when its fetch starts. COLOR00
 changes within a line show around the planes.

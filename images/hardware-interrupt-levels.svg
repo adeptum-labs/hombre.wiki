@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" width="840" height="600" role="img" aria-labelledby="t d">
+  <title id="t">From an interrupt request to a handler</title>
+  <desc id="d">The 16 bits of INTREQ and INTENA. Bit 15 is SET/CLR and bit 14 is INTEN, the master bit, in INTENA only. The others are requests, grouped by the level they ask for and the autovector that level enters: EXTER, bit 13, is level 6 at $78; DSKSYN and RBF, bits 12 and 11, level 5 at $74; AUD3 to AUD0, bits 10 to 7, level 4 at $70; BLIT, VERTB and COPER, bits 6 to 4, level 3 at $6C; PORTS, bit 3, level 2 at $68; SOFT, DSKBLK and TBE, bits 2 to 0, level 1 at $64. The hardware raises EXTER for CIA-B, DSKSYN, BLIT after each blit, VERTB each frame, PORTS for CIA-A and DSKBLK; RBF, AUD0 to AUD3, COPER, SOFT and TBE are set only by a write to INTREQ. A request reaches a handler in four steps: its request and enable bits and INTEN are set; its level is above the mask in SR and the task is not in Disable(); the highest level goes first; exec pushes a frame of the pc as a long and then SR, sets S, clears T, raises the mask to the level and continues at the handler the autovector names, which ends with RTE. At power-on INTENA is $602C: INTEN, EXTER, VERTB, PORTS and SOFT. The interrupt goes to the task that last wrote INTENA, before its next block of code, and VERTB enters level 3 once a frame.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="598" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">Interrupt levels</text>
+  <text x="32" y="70" class="sub">INTREQ and INTENA bits, grouped by the level they ask for.</text>
+  <text x="782" y="120" class="axis" text-anchor="middle">0</text>
+  <rect x="759.5" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="782" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">TBE</text>
+  <text x="733.5" y="120" class="axis" text-anchor="middle">1</text>
+  <rect x="711" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
+  <text x="733.5" y="149" class="monow" text-anchor="middle" style="font-size:10px">DSKBLK</text>
+  <text x="685" y="120" class="axis" text-anchor="middle">2</text>
+  <rect x="662.5" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="685" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">SOFT</text>
+  <text x="636.5" y="120" class="axis" text-anchor="middle">3</text>
+  <rect x="614" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
+  <text x="636.5" y="149" class="monow" text-anchor="middle" style="font-size:10px">PORTS</text>
+  <text x="588" y="120" class="axis" text-anchor="middle">4</text>
+  <rect x="565.5" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="588" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">COPER</text>
+  <text x="539.5" y="120" class="axis" text-anchor="middle">5</text>
+  <rect x="517" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
+  <text x="539.5" y="149" class="monow" text-anchor="middle" style="font-size:10px">VERTB</text>
+  <text x="491" y="120" class="axis" text-anchor="middle">6</text>
+  <rect x="468.5" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
+  <text x="491" y="149" class="monow" text-anchor="middle" style="font-size:10px">BLIT</text>
+  <text x="442.5" y="120" class="axis" text-anchor="middle">7</text>
+  <rect x="420" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="442.5" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">AUD0</text>
+  <text x="394" y="120" class="axis" text-anchor="middle">8</text>
+  <rect x="371.5" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="394" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">AUD1</text>
+  <text x="345.5" y="120" class="axis" text-anchor="middle">9</text>
+  <rect x="323" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="345.5" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">AUD2</text>
+  <text x="297" y="120" class="axis" text-anchor="middle">10</text>
+  <rect x="274.5" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="297" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">AUD3</text>
+  <text x="248.5" y="120" class="axis" text-anchor="middle">11</text>
+  <rect x="226" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="248.5" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">RBF</text>
+  <text x="200" y="120" class="axis" text-anchor="middle">12</text>
+  <rect x="177.5" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
+  <text x="200" y="149" class="monow" text-anchor="middle" style="font-size:10px">DSKSYN</text>
+  <text x="151.5" y="120" class="axis" text-anchor="middle">13</text>
+  <rect x="129" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
+  <text x="151.5" y="149" class="monow" text-anchor="middle" style="font-size:10px">EXTER</text>
+  <text x="103" y="120" class="axis" text-anchor="middle">14</text>
+  <rect x="80.5" y="128" width="45" height="34" rx="4" fill="url(#dark)"/>
+  <text x="103" y="149" class="monow" text-anchor="middle" style="font-size:10px">INTEN</text>
+  <text x="54.5" y="120" class="axis" text-anchor="middle">15</text>
+  <rect x="32" y="128" width="45" height="34" rx="4" fill="url(#dark)"/>
+  <text x="54.5" y="149" class="monow" text-anchor="middle" style="font-size:10px">SET/CLR</text>
+  <path d="M129,170 v8 H174 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="151.5" y1="178" x2="151.5" y2="188" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="151.5" y="204" class="labelg" text-anchor="middle">level 6</text>
+  <text x="151.5" y="220" class="monos" text-anchor="middle">$78</text>
+  <path d="M177.5,170 v8 H271 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="224.2" y1="178" x2="224.2" y2="188" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="224.2" y="204" class="labelg" text-anchor="middle">level 5</text>
+  <text x="224.2" y="220" class="monos" text-anchor="middle">$74</text>
+  <path d="M274.5,170 v8 H465 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="369.8" y1="178" x2="369.8" y2="188" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="369.8" y="204" class="labelg" text-anchor="middle">level 4</text>
+  <text x="369.8" y="220" class="monos" text-anchor="middle">$70</text>
+  <path d="M468.5,170 v8 H610.5 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="539.5" y1="178" x2="539.5" y2="188" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="539.5" y="204" class="labelg" text-anchor="middle">level 3</text>
+  <text x="539.5" y="220" class="monos" text-anchor="middle">$6C</text>
+  <path d="M614,170 v8 H659 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="636.5" y1="178" x2="636.5" y2="188" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="636.5" y="204" class="labelg" text-anchor="middle">level 2</text>
+  <text x="636.5" y="220" class="monos" text-anchor="middle">$68</text>
+  <path d="M662.5,170 v8 H804.5 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="733.5" y1="178" x2="733.5" y2="188" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="733.5" y="204" class="labelg" text-anchor="middle">level 1</text>
+  <text x="733.5" y="220" class="monos" text-anchor="middle">$64</text>
+  <path d="M80.5,170 v8 H125.5 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="103" y1="178" x2="103" y2="188" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="103" y="204" class="labelg" text-anchor="middle">master</text>
+  <text x="103" y="220" class="tiny" text-anchor="middle" style="font-size:10.5px">INTENA only</text>
+  <rect x="32" y="264" width="22" height="14" rx="3" fill="url(#red)"/>
+  <text x="62" y="276" class="small"><tspan class="labelr">raised by the hardware:</tspan> EXTER for CIA-B, DSKSYN, BLIT after each blit, VERTB each frame, PORTS for CIA-A, DSKBLK</text>
+  <rect x="32" y="288" width="22" height="14" rx="3" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="62" y="300" class="small"><tspan class="labelg">set only by a write to INTREQ:</tspan> RBF, AUD0 to AUD3, COPER, SOFT, TBE</text>
+  <text x="32" y="344" class="band">FROM A REQUEST TO THE HANDLER</text>
+  <rect x="35" y="363" width="166" height="108" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="358" width="166" height="108" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <circle cx="56" cy="383" r="11" fill="url(#red)"/>
+  <text x="56" y="387" class="num" text-anchor="middle">1</text>
+  <text x="76" y="387" class="labelr">Asked for</text>
+  <text x="46" y="412" class="small">request and enable set,</text>
+  <text x="46" y="428" class="small">INTEN set</text>
+  <line x1="199" y1="412" x2="213" y2="412" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
+  <rect x="223" y="363" width="170" height="108" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="220" y="358" width="170" height="108" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <circle cx="244" cy="383" r="11" fill="url(#red)"/>
+  <text x="244" y="387" class="num" text-anchor="middle">2</text>
+  <text x="264" y="387" class="labelr">Not held off</text>
+  <text x="234" y="412" class="small">level above the SR mask,</text>
+  <text x="234" y="428" class="small">not in Disable()</text>
+  <line x1="391" y1="412" x2="405" y2="412" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
+  <rect x="415" y="363" width="150" height="108" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="412" y="358" width="150" height="108" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <circle cx="436" cy="383" r="11" fill="url(#red)"/>
+  <text x="436" y="387" class="num" text-anchor="middle">3</text>
+  <text x="456" y="387" class="labelr">In turn</text>
+  <text x="426" y="412" class="small">highest level first</text>
+  <line x1="563" y1="412" x2="577" y2="412" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
+  <rect x="587" y="363" width="224" height="108" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="584" y="358" width="224" height="108" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <circle cx="608" cy="383" r="11" fill="url(#blue)"/>
+  <text x="608" y="387" class="num" text-anchor="middle">4</text>
+  <text x="628" y="387" class="label">The handler</text>
+  <text x="598" y="412" class="small">frame: pc long, then SR;</text>
+  <text x="598" y="428" class="small">S set, T clear, mask = level;</text>
+  <text x="598" y="444" class="small">the handler at the autovector,</text>
+  <text x="598" y="460" class="small">which ends with RTE</text>
+  <text x="32" y="500" class="small">INTENA at power-on: <tspan class="monos">$602C</tspan> = INTEN, EXTER, VERTB, PORTS, SOFT.</text>
+  <rect x="32" y="522" width="776" height="42" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="547" class="small">Delivered to the task that last wrote INTENA, before its next block of code. VERTB enters level 3 once a frame.</text>
+</svg>

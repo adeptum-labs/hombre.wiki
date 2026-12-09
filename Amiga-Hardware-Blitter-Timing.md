@@ -5,6 +5,8 @@ BBUSY shows meanwhile, and what the model leaves out.
 
 ## Start and finish
 
+![When a blit is done and when BBUSY clears](images/hardware-blit-timing.svg)
+
 - **From the processor, all at once.** The processor's write of BLTSIZE
   runs the whole blit in memory before that instruction is done. BBUSY
   (DMACONR bit 14) still reads 1 for as long as the chips would take: the

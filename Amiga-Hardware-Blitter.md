@@ -78,6 +78,8 @@ Offsets are from `$DFF000`. All are write-only and read as 0.
 - **Code.** The translator is told of each row D stores, so a program may
   blit over its own code, or new values into it.
 
+![How the blitter fills a row](images/hardware-blitter-fill.svg)
+
 ## A copy
 
 A copy of 64 lines of 320 pixels, one bitplane, both rectangles in chip

@@ -61,6 +61,8 @@ lies on the task's own stack.
 
 ## A boot block program
 
+![A boot block program's two stacks](images/hardware-boot-block-stacks.svg)
+
 A program started from a disk's
 [boot block](Compatibility-and-Status-Amiga-Hardware#disks-with-their-own-boot-block)
 owns the machine, so its exceptions go through the 68000's vector table

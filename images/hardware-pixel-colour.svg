@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 620" width="840" height="620" role="img" aria-labelledby="t d">
+  <title id="t">How a pixel picks its colour</title>
+  <desc id="d">Four cases, each for one pixel. One playfield of 1 to 5 planes: the plane bits are an index with plane 1 as bit 0; planes 5 to 1 holding 1 0 1 1 0 give index 22 and the pixel shows COLOR22. Dual playfield, with DBLPF set in BPLCON0: planes 5, 3 and 1 holding 0 1 1 give playfield 1 the value 3 and COLOR03; planes 6, 4 and 2 holding 1 0 1 give playfield 2 the value 5 and COLOR13, which is 8 + 5. A value of 0 is transparent, and where both show, playfield 1 is in front unless PF2PRI is set in BPLCON2. Extra half bright, six low resolution planes with HAM clear: planes 5 to 1 holding 0 0 1 0 1 pick COLOR05, here $F80; plane 6 is set, so the pixel shows it at half its level, $740. Sprites: sprite n with a value of 1 to 3 shows COLOR(16 + 4 x (n / 2) + value), so sprite 2 with value 3 shows COLOR23, and an attached pair has 4 bits and shows COLOR17 to COLOR31. Pair p lies in front of a playfield when p is below BPLCON2's code, and colour 0 of the planes is behind every sprite.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="618" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">From plane bits to a colour</text>
+  <text x="32" y="70" class="sub">One pixel, with the bits each plane gives it.</text>
+  <rect x="32" y="92" width="776" height="90" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="114" class="band">ONE PLAYFIELD, 1 TO 5 PLANES</text>
+  <text x="162" y="132" class="axis" text-anchor="end">plane</text>
+  <text x="187.5" y="132" class="axis" text-anchor="middle">5</text>
+  <rect x="174" y="138" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="187.5" y="160" class="monow" text-anchor="middle">1</text>
+  <text x="217.5" y="132" class="axis" text-anchor="middle">4</text>
+  <rect x="204" y="138" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="217.5" y="160" class="mono" text-anchor="middle">0</text>
+  <text x="247.5" y="132" class="axis" text-anchor="middle">3</text>
+  <rect x="234" y="138" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="247.5" y="160" class="monow" text-anchor="middle">1</text>
+  <text x="277.5" y="132" class="axis" text-anchor="middle">2</text>
+  <rect x="264" y="138" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="277.5" y="160" class="monow" text-anchor="middle">1</text>
+  <text x="307.5" y="132" class="axis" text-anchor="middle">1</text>
+  <rect x="294" y="138" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="307.5" y="160" class="mono" text-anchor="middle">0</text>
+  <text x="336" y="160" class="labelg">index 22</text>
+  <line x1="408" y1="155" x2="452" y2="155" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="462" y="138" width="40" height="34" rx="6" fill="#2FA39A" stroke="#2A2D33" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="514" y="160" class="mono">COLOR22</text>
+  <text x="632" y="160" class="small">plane 1 is bit 0 of the index</text>
+  <rect x="32" y="190" width="776" height="144" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="212" class="band">DUAL PLAYFIELD (BPLCON0 DBLPF)</text>
+  <text x="132" y="230" class="axis" text-anchor="end">plane</text>
+  <text x="187.5" y="230" class="axis" text-anchor="middle">5</text>
+  <rect x="174" y="236" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="187.5" y="258" class="mono" text-anchor="middle">0</text>
+  <text x="247.5" y="230" class="axis" text-anchor="middle">3</text>
+  <rect x="234" y="236" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="247.5" y="258" class="monow" text-anchor="middle">1</text>
+  <text x="307.5" y="230" class="axis" text-anchor="middle">1</text>
+  <rect x="294" y="236" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="307.5" y="258" class="monow" text-anchor="middle">1</text>
+  <text x="46" y="258" class="label">playfield 1</text>
+  <text x="336" y="258" class="labelg">value 3</text>
+  <line x1="408" y1="253" x2="452" y2="253" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="462" y="236" width="40" height="34" rx="6" fill="#4F86D9" stroke="#2A2D33" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="514" y="258" class="mono">COLOR03</text>
+  <text x="157.5" y="284" class="axis" text-anchor="middle">6</text>
+  <rect x="144" y="290" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="157.5" y="312" class="monow" text-anchor="middle">1</text>
+  <text x="217.5" y="284" class="axis" text-anchor="middle">4</text>
+  <rect x="204" y="290" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="217.5" y="312" class="mono" text-anchor="middle">0</text>
+  <text x="277.5" y="284" class="axis" text-anchor="middle">2</text>
+  <rect x="264" y="290" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="277.5" y="312" class="monow" text-anchor="middle">1</text>
+  <text x="46" y="312" class="label">playfield 2</text>
+  <text x="336" y="312" class="labelg">value 5</text>
+  <line x1="408" y1="307" x2="452" y2="307" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="462" y="290" width="40" height="34" rx="6" fill="#D9534F" stroke="#2A2D33" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="514" y="306" class="mono">COLOR13</text>
+  <text x="514" y="321" class="monos">8 + 5</text>
+  <text x="632" y="252" class="small">value 0 is transparent;</text>
+  <text x="632" y="268" class="small">where both show, playfield 1</text>
+  <text x="632" y="284" class="small">is in front unless BPLCON2's</text>
+  <text x="632" y="300" class="small">PF2PRI is set</text>
+  <rect x="32" y="342" width="776" height="134" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="364" class="band">EXTRA HALF BRIGHT, 6 LOW RESOLUTION PLANES, HAM CLEAR</text>
+  <text x="132" y="382" class="axis" text-anchor="end">plane</text>
+  <text x="157.5" y="382" class="axis" text-anchor="middle">6</text>
+  <rect x="144" y="388" width="27" height="34" rx="4" fill="url(#red)"/>
+  <text x="157.5" y="410" class="monow" text-anchor="middle">1</text>
+  <text x="187.5" y="382" class="axis" text-anchor="middle">5</text>
+  <rect x="174" y="388" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="187.5" y="410" class="mono" text-anchor="middle">0</text>
+  <text x="217.5" y="382" class="axis" text-anchor="middle">4</text>
+  <rect x="204" y="388" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="217.5" y="410" class="mono" text-anchor="middle">0</text>
+  <text x="247.5" y="382" class="axis" text-anchor="middle">3</text>
+  <rect x="234" y="388" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="247.5" y="410" class="monow" text-anchor="middle">1</text>
+  <text x="277.5" y="382" class="axis" text-anchor="middle">2</text>
+  <rect x="264" y="388" width="27" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="277.5" y="410" class="mono" text-anchor="middle">0</text>
+  <text x="307.5" y="382" class="axis" text-anchor="middle">1</text>
+  <rect x="294" y="388" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="307.5" y="410" class="monow" text-anchor="middle">1</text>
+  <text x="336" y="410" class="labelg">index 5</text>
+  <line x1="408" y1="405" x2="452" y2="405" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="462" y="388" width="40" height="34" rx="6" fill="#FF8800" stroke="#2A2D33" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="514" y="404" class="mono">COLOR05</text>
+  <text x="514" y="419" class="monos">$F80</text>
+  <path d="M157.5,422 V449 H452" fill="none" stroke="#9A3330" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrowr)"/>
+  <text x="170" y="443" class="markr">plane 6 is set: half the level</text>
+  <rect x="462" y="432" width="40" height="34" rx="6" fill="#774400" stroke="#2A2D33" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="514" y="454" class="mono">$740</text>
+  <text x="632" y="404" class="small">where plane 6 is set, the</text>
+  <text x="632" y="420" class="small">colour the other five pick</text>
+  <text x="632" y="436" class="small">shows at half its level</text>
+  <rect x="32" y="484" width="776" height="116" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="506" class="band">SPRITES</text>
+  <text x="46" y="540" class="label">sprite 2</text>
+  <text x="252" y="540" class="small" text-anchor="end">its two bits</text>
+  <rect x="264" y="518" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="277.5" y="540" class="monow" text-anchor="middle">1</text>
+  <rect x="294" y="518" width="27" height="34" rx="4" fill="url(#blue)"/>
+  <text x="307.5" y="540" class="monow" text-anchor="middle">1</text>
+  <text x="336" y="540" class="labelg">value 3</text>
+  <line x1="408" y1="535" x2="452" y2="535" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="462" y="518" width="40" height="34" rx="6" fill="#8E6BC9" stroke="#2A2D33" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="514" y="534" class="mono">COLOR23</text>
+  <text x="514" y="549" class="monos">16 + 4 × 1 + 3</text>
+  <text x="46" y="572" class="small">sprite n, value 1 to 3: <tspan class="monos">COLOR(16 + 4 × (n / 2) + value)</tspan></text>
+  <text x="46" y="589" class="small">an attached pair, 4 bits: <tspan class="monos">COLOR17</tspan> to <tspan class="monos">COLOR31</tspan></text>
+  <text x="632" y="514" class="small">pair p lies in front of a</text>
+  <text x="632" y="530" class="small">playfield when p is below</text>
+  <text x="632" y="546" class="small">BPLCON2's code; colour 0 of</text>
+  <text x="632" y="562" class="small">the planes is behind every</text>
+  <text x="632" y="578" class="small">sprite</text>
+</svg>

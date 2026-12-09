@@ -47,6 +47,8 @@ through a mixer of its own; see [the registers](#the-registers).
 
 ## The registers
 
+![How a program's Paula channels reach the card](images/hardware-paula-registers.svg)
+
 `common/hardware/paula.cpp` keeps AUD0 to AUD3's LC, LEN, PER and VOL and
 the audio bits of DMACON, as a tracker replayer drives them:
 

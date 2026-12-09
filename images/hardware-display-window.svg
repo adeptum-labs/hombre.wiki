@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" width="840" height="600" role="img" aria-labelledby="t d">
+  <title id="t">The display window in a PAL frame</title>
+  <desc id="d">A PAL frame of 313 lines, lines 0 to 312, with positions in low resolution pixels along each line. The normal window is 320 pixels wide, from position $81 to $1C1, and 256 lines high, from line $2C to $12B; on NTSC it is 200 lines from $2C. The overscan window around it is 384 pixels wide, from position $58 to $1D8, and runs from line $1A to $137 on PAL, or $15 to $105 on NTSC. Sprite DMA fetches the sprite control words on line 25, or 20 on NTSC, just above the overscan window. Below the frame, one line's bitplane fetch in low resolution: 20 words a plane in blocks of 8 colour clocks, from DDFSTRT $38 to the block DDFSTOP $D0 names. The first pixel is shown at position 2 x DDFSTRT + 17 = $81, the left edge of the normal window; in high resolution it is 4 pixels earlier. A frame with planes or sprites outside the normal window shows the overscan one until the program gives the display back, and the window is fitted to the framebuffer with square pixels.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="598" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">The display window</text>
+  <text x="32" y="70" class="sub">A PAL frame of 313 lines, positions in low resolution pixels.</text>
+  <text x="172" y="91" class="monor" text-anchor="middle">$58</text>
+  <text x="556" y="91" class="monor" text-anchor="middle">$1D8</text>
+  <text x="364" y="91" class="labelr" text-anchor="middle">384 pixels</text>
+  <line x1="324" y1="87" x2="192" y2="87" stroke="#9A3330" stroke-width="1.2" marker-end="url(#arrowr)"/>
+  <line x1="404" y1="87" x2="536" y2="87" stroke="#9A3330" stroke-width="1.2" marker-end="url(#arrowr)"/>
+  <text x="213" y="107" class="monob" text-anchor="middle">$81</text>
+  <text x="533" y="107" class="monob" text-anchor="middle">$1C1</text>
+  <text x="373" y="107" class="label" text-anchor="middle">320 pixels</text>
+  <line x1="333" y1="103" x2="233" y2="103" stroke="#2F5DA6" stroke-width="1.2" marker-end="url(#arrowb)"/>
+  <line x1="413" y1="103" x2="513" y2="103" stroke="#2F5DA6" stroke-width="1.2" marker-end="url(#arrowb)"/>
+  <line x1="172" y1="95" x2="172" y2="114" stroke="#9A3330" stroke-width="1.2"/>
+  <line x1="556" y1="95" x2="556" y2="114" stroke="#9A3330" stroke-width="1.2"/>
+  <rect x="84" y="114" width="496" height="294.2" rx="3" fill="#E6E8EC" stroke="#B8BEC7" stroke-width="1.2"/>
+  <rect x="172" y="138.4" width="384" height="268.8" fill="#FBECEB" stroke="#E0605A" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="213" y="155.4" width="320" height="240.6" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.5"/>
+  <line x1="84" y1="136.5" x2="334" y2="136.5" stroke="#9A3330" stroke-width="1.4"/>
+  <text x="94" y="129.5" class="markr">sprite control words, line 25 (NTSC 20)</text>
+  <text x="182" y="151.4" class="labelr" style="font-size:11.5px">overscan window</text>
+  <text x="373" y="271.7" class="label" text-anchor="middle">normal window</text>
+  <text x="373" y="289.7" class="small" text-anchor="middle">320 by 256 pixels</text>
+  <line x1="79" y1="114" x2="84" y2="114" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="75" y="118" class="axis" text-anchor="end">line 0</text>
+  <line x1="79" y1="155.4" x2="84" y2="155.4" stroke="#2F5DA6" stroke-width="1.2"/>
+  <text x="75" y="159.4" class="monob" text-anchor="end">$2C</text>
+  <line x1="79" y1="396" x2="84" y2="396" stroke="#2F5DA6" stroke-width="1.2"/>
+  <text x="75" y="394" class="monob" text-anchor="end">$12B</text>
+  <line x1="79" y1="408.2" x2="84" y2="408.2" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="75" y="413.2" class="axis" text-anchor="end">line 312</text>
+  <line x1="580" y1="138.4" x2="585" y2="138.4" stroke="#9A3330" stroke-width="1.2"/>
+  <text x="589" y="142.4" class="monor">$1A</text>
+  <line x1="580" y1="407.3" x2="585" y2="407.3" stroke="#9A3330" stroke-width="1.2"/>
+  <text x="589" y="411.3" class="monor">$137</text>
+  <rect x="640" y="150" width="20" height="13" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.5"/>
+  <text x="668" y="161" class="label">Normal window</text>
+  <text x="640" y="182" class="small">320 pixels from $81</text>
+  <text x="640" y="199" class="small">256 lines from $2C</text>
+  <text x="640" y="216" class="small">NTSC: 200 lines from $2C</text>
+  <rect x="640" y="250" width="20" height="13" fill="#FBECEB" stroke="#E0605A" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="668" y="261" class="labelr">Overscan window</text>
+  <text x="640" y="282" class="small">384 pixels from $58</text>
+  <text x="640" y="299" class="small">lines $1A to $137</text>
+  <text x="640" y="316" class="small">NTSC: lines $15 to $105</text>
+  <line x1="213" y1="396" x2="213" y2="432" stroke="#2F5DA6" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="533" y1="396" x2="533" y2="432" stroke="#2F5DA6" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="213" y="432" width="320" height="22" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="373" y="447" class="label" text-anchor="middle">320 pixels</text>
+  <rect x="196" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="212" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="228" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="244" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="260" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="276" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="292" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="308" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="324" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="340" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="356" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="372" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="388" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="404" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="420" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="436" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="452" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="468" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="484" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <rect x="500" y="464" width="14.5" height="26" rx="2" fill="url(#blue)"/>
+  <line x1="196" y1="464" x2="213" y2="454" stroke="#8E949D" stroke-width="1.2"/>
+  <line x1="514.5" y1="464" x2="533" y2="454" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="203" y="447" class="axisl" text-anchor="end">shown</text>
+  <text x="186" y="481" class="axisl" text-anchor="end">fetched</text>
+  <text x="545" y="447" class="small">first pixel at 2 × DDFSTRT + 17 = $81</text>
+  <text x="526" y="481" class="small">20 words a plane, in blocks of 8 colour clocks</text>
+  <line x1="196" y1="490" x2="196" y2="500" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="196" y="514" class="monos" text-anchor="middle">DDFSTRT $38</text>
+  <line x1="500" y1="490" x2="500" y2="500" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="500" y="514" class="monos" text-anchor="middle">DDFSTOP $D0</text>
+  <text x="348" y="514" class="small" text-anchor="middle">high resolution: 4 pixels earlier</text>
+  <rect x="32" y="526" width="776" height="50" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="546" class="small">A frame with planes or sprites outside the normal window shows the overscan one until the program gives the display back.</text>
+  <text x="46" y="564" class="small">The window is fitted to the framebuffer with square pixels.</text>
+</svg>
