@@ -6,6 +6,11 @@ is pure data. It is a folder with a `theme.json` and, if you want, a few
 small PNG pictures. Drop the folder into `themes/`, run `make`, and the
 theme is in the system. No C++, no Python and no test changes.
 
+![The top of the system monitor in the OS4 theme above and in the Elementary theme below](images/theme-monitor-themes.png)
+
+*The same system monitor in OS4 and in Elementary: the title bar, the
+tabs, the frames, the buttons and the scroller all follow the theme.*
+
 The details are on pages of their own:
 
 - [theme.json reference](Theme-Engine-Reference): every key, the follow
@@ -131,6 +136,8 @@ Midnight is Elementary with dark bars and a picture of its own.
      pixels have the roles 6, 7 and 8, which are `kActiveBar5` to
      `kActiveBar7`, so the title bar's face uses the three darkest steps
      of the bar. Elementary's own picture uses 1, 2 and 3, the lightest.
+
+   ![Midnight's theme.json beside the shown name, the prefs line, the place in the list, what it takes from Elementary, and a Midnight window](images/theme-midnight-json.svg)
 
 3. Check it:
 

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" width="840" height="520" role="img" aria-labelledby="t d">
+  <title id="t">One change of FillPen under the three follow modes</title>
+  <desc id="d">The Palette preferences change FillPen from #6688BB, the 3.1 default, to #CC7733; all other pens stay at the 3.1 defaults. Three bands show the eight steps of the active title bar, kActiveBar0 to kActiveBar7, before and after the change. Under pens, the mode of Hombre, the steps are computed from FillPen, lightened 30 % to darkened 30 %: #94ACCF #89A1C4 #7E96B9 #738BAE #6880A4 #5D7599 #526A8E #475F83 become #DBA070 #D09565 #C58A5A #BA7F4F #B07445 #A5693A #9A5E2F #8F5324; the theme's own colours are not used while there are pens to follow. Under shift, the mode of OS4, the theme's colours #C4D9F5 #ABC7EE #92B4E6 #79A0DB #5E8ACB #527EC0 #4671B4 #2D5193 are used as they are before the change, and after it they are shifted and tinted by how far the pens are from the 3.1 defaults: #E2D4CC #D9BFB1 #CFAA94 #C59475 #DC792B #D16D1F #C56013 #A44000. Under fixed, the mode of the example theme Slate, the colours are always the theme's, #C3CCDA #AAB6C8 #91A0B7 #788AA6 #6A7F9F #637896 #5C7090 #2D3E58, with no legibility correction. All this is on a screen that follows the preferences. A pens theme on a screen with nothing to follow uses its own colours: Hombre's bar is then #6D9BE0 to #2F5DA6.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="518" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">One Palette change, three follow modes</text>
+  <text x="32" y="70" class="sub">The eight steps of the active title bar, kActiveBar0 to kActiveBar7, before and after FillPen changes.</text>
+  <rect x="32" y="92" width="776" height="48" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <rect x="46" y="103" width="39" height="26" rx="4" fill="#6688BB" stroke="#8E949D" stroke-width="1"/>
+  <text x="95" y="114" xml:space="preserve"><tspan class="labelg">FillPen  </tspan><tspan class="mono">#6688BB</tspan></text>
+  <text x="95" y="130" class="small">the 3.1 default</text>
+  <rect x="450" y="103" width="39" height="26" rx="4" fill="#CC7733" stroke="#8E949D" stroke-width="1"/>
+  <text x="499" y="114" xml:space="preserve"><tspan class="labelg">FillPen  </tspan><tspan class="mono">#CC7733</tspan></text>
+  <text x="499" y="130" class="small">changed in Palette</text>
+  <path d="M392,116 L438,116" fill="none" stroke="#4A4F57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="794" y="114" class="small" text-anchor="end">all other pens stay</text>
+  <text x="794" y="130" class="small" text-anchor="end">at the 3.1 defaults</text>
+  <rect x="32" y="148" width="776" height="94" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="169" class="monob">pens</text>
+  <text x="86" y="169" class="small">Hombre</text>
+  <text x="386" y="169" class="axis" text-anchor="end">before</text>
+  <text x="790" y="169" class="axis" text-anchor="end">after</text>
+  <rect x="46" y="178" width="39" height="26" rx="4" fill="#94ACCF" stroke="#8E949D" stroke-width="1"/>
+  <text x="65.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">94ACCF</text>
+  <rect x="89" y="178" width="39" height="26" rx="4" fill="#89A1C4" stroke="#8E949D" stroke-width="1"/>
+  <text x="108.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">89A1C4</text>
+  <rect x="132" y="178" width="39" height="26" rx="4" fill="#7E96B9" stroke="#8E949D" stroke-width="1"/>
+  <text x="151.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">7E96B9</text>
+  <rect x="175" y="178" width="39" height="26" rx="4" fill="#738BAE" stroke="#8E949D" stroke-width="1"/>
+  <text x="194.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">738BAE</text>
+  <rect x="218" y="178" width="39" height="26" rx="4" fill="#6880A4" stroke="#8E949D" stroke-width="1"/>
+  <text x="237.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">6880A4</text>
+  <rect x="261" y="178" width="39" height="26" rx="4" fill="#5D7599" stroke="#8E949D" stroke-width="1"/>
+  <text x="280.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">5D7599</text>
+  <rect x="304" y="178" width="39" height="26" rx="4" fill="#526A8E" stroke="#8E949D" stroke-width="1"/>
+  <text x="323.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">526A8E</text>
+  <rect x="347" y="178" width="39" height="26" rx="4" fill="#475F83" stroke="#8E949D" stroke-width="1"/>
+  <text x="366.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">475F83</text>
+  <rect x="450" y="178" width="39" height="26" rx="4" fill="#DBA070" stroke="#8E949D" stroke-width="1"/>
+  <text x="469.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">DBA070</text>
+  <rect x="493" y="178" width="39" height="26" rx="4" fill="#D09565" stroke="#8E949D" stroke-width="1"/>
+  <text x="512.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">D09565</text>
+  <rect x="536" y="178" width="39" height="26" rx="4" fill="#C58A5A" stroke="#8E949D" stroke-width="1"/>
+  <text x="555.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">C58A5A</text>
+  <rect x="579" y="178" width="39" height="26" rx="4" fill="#BA7F4F" stroke="#8E949D" stroke-width="1"/>
+  <text x="598.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">BA7F4F</text>
+  <rect x="622" y="178" width="39" height="26" rx="4" fill="#B07445" stroke="#8E949D" stroke-width="1"/>
+  <text x="641.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">B07445</text>
+  <rect x="665" y="178" width="39" height="26" rx="4" fill="#A5693A" stroke="#8E949D" stroke-width="1"/>
+  <text x="684.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">A5693A</text>
+  <rect x="708" y="178" width="39" height="26" rx="4" fill="#9A5E2F" stroke="#8E949D" stroke-width="1"/>
+  <text x="727.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">9A5E2F</text>
+  <rect x="751" y="178" width="39" height="26" rx="4" fill="#8F5324" stroke="#8E949D" stroke-width="1"/>
+  <text x="770.5" y="217" class="monos" text-anchor="middle" style="font-size:10.5px;">8F5324</text>
+  <path d="M392,191 L438,191" fill="none" stroke="#2F5DA6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <text x="46" y="234" class="small">computed from FillPen, lightened 30 % to darkened 30 %; the theme's own colours are not used while there are pens to follow</text>
+  <rect x="32" y="250" width="776" height="94" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="271" class="monob">shift</text>
+  <text x="93.5" y="271" class="small">OS4</text>
+  <text x="386" y="271" class="axis" text-anchor="end">before</text>
+  <text x="790" y="271" class="axis" text-anchor="end">after</text>
+  <rect x="46" y="280" width="39" height="26" rx="4" fill="#C4D9F5" stroke="#8E949D" stroke-width="1"/>
+  <text x="65.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">C4D9F5</text>
+  <rect x="89" y="280" width="39" height="26" rx="4" fill="#ABC7EE" stroke="#8E949D" stroke-width="1"/>
+  <text x="108.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">ABC7EE</text>
+  <rect x="132" y="280" width="39" height="26" rx="4" fill="#92B4E6" stroke="#8E949D" stroke-width="1"/>
+  <text x="151.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">92B4E6</text>
+  <rect x="175" y="280" width="39" height="26" rx="4" fill="#79A0DB" stroke="#8E949D" stroke-width="1"/>
+  <text x="194.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">79A0DB</text>
+  <rect x="218" y="280" width="39" height="26" rx="4" fill="#5E8ACB" stroke="#8E949D" stroke-width="1"/>
+  <text x="237.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">5E8ACB</text>
+  <rect x="261" y="280" width="39" height="26" rx="4" fill="#527EC0" stroke="#8E949D" stroke-width="1"/>
+  <text x="280.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">527EC0</text>
+  <rect x="304" y="280" width="39" height="26" rx="4" fill="#4671B4" stroke="#8E949D" stroke-width="1"/>
+  <text x="323.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">4671B4</text>
+  <rect x="347" y="280" width="39" height="26" rx="4" fill="#2D5193" stroke="#8E949D" stroke-width="1"/>
+  <text x="366.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">2D5193</text>
+  <rect x="450" y="280" width="39" height="26" rx="4" fill="#E2D4CC" stroke="#8E949D" stroke-width="1"/>
+  <text x="469.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">E2D4CC</text>
+  <rect x="493" y="280" width="39" height="26" rx="4" fill="#D9BFB1" stroke="#8E949D" stroke-width="1"/>
+  <text x="512.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">D9BFB1</text>
+  <rect x="536" y="280" width="39" height="26" rx="4" fill="#CFAA94" stroke="#8E949D" stroke-width="1"/>
+  <text x="555.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">CFAA94</text>
+  <rect x="579" y="280" width="39" height="26" rx="4" fill="#C59475" stroke="#8E949D" stroke-width="1"/>
+  <text x="598.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">C59475</text>
+  <rect x="622" y="280" width="39" height="26" rx="4" fill="#DC792B" stroke="#8E949D" stroke-width="1"/>
+  <text x="641.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">DC792B</text>
+  <rect x="665" y="280" width="39" height="26" rx="4" fill="#D16D1F" stroke="#8E949D" stroke-width="1"/>
+  <text x="684.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">D16D1F</text>
+  <rect x="708" y="280" width="39" height="26" rx="4" fill="#C56013" stroke="#8E949D" stroke-width="1"/>
+  <text x="727.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">C56013</text>
+  <rect x="751" y="280" width="39" height="26" rx="4" fill="#A44000" stroke="#8E949D" stroke-width="1"/>
+  <text x="770.5" y="319" class="monos" text-anchor="middle" style="font-size:10.5px;">A44000</text>
+  <path d="M392,293 L438,293" fill="none" stroke="#2F5DA6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <text x="46" y="336" class="small">before, the theme's colours as they are; after, shifted and tinted by how far the pens are from the 3.1 defaults</text>
+  <rect x="32" y="352" width="776" height="94" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="373" class="monob">fixed</text>
+  <text x="93.5" y="373" class="small">Slate, an example theme</text>
+  <text x="386" y="373" class="axis" text-anchor="end">before</text>
+  <text x="790" y="373" class="axis" text-anchor="end">after</text>
+  <rect x="46" y="382" width="39" height="26" rx="4" fill="#C3CCDA" stroke="#8E949D" stroke-width="1"/>
+  <text x="65.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">C3CCDA</text>
+  <rect x="89" y="382" width="39" height="26" rx="4" fill="#AAB6C8" stroke="#8E949D" stroke-width="1"/>
+  <text x="108.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">AAB6C8</text>
+  <rect x="132" y="382" width="39" height="26" rx="4" fill="#91A0B7" stroke="#8E949D" stroke-width="1"/>
+  <text x="151.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">91A0B7</text>
+  <rect x="175" y="382" width="39" height="26" rx="4" fill="#788AA6" stroke="#8E949D" stroke-width="1"/>
+  <text x="194.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">788AA6</text>
+  <rect x="218" y="382" width="39" height="26" rx="4" fill="#6A7F9F" stroke="#8E949D" stroke-width="1"/>
+  <text x="237.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">6A7F9F</text>
+  <rect x="261" y="382" width="39" height="26" rx="4" fill="#637896" stroke="#8E949D" stroke-width="1"/>
+  <text x="280.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">637896</text>
+  <rect x="304" y="382" width="39" height="26" rx="4" fill="#5C7090" stroke="#8E949D" stroke-width="1"/>
+  <text x="323.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">5C7090</text>
+  <rect x="347" y="382" width="39" height="26" rx="4" fill="#2D3E58" stroke="#8E949D" stroke-width="1"/>
+  <text x="366.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">2D3E58</text>
+  <rect x="450" y="382" width="39" height="26" rx="4" fill="#C3CCDA" stroke="#8E949D" stroke-width="1"/>
+  <text x="469.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">C3CCDA</text>
+  <rect x="493" y="382" width="39" height="26" rx="4" fill="#AAB6C8" stroke="#8E949D" stroke-width="1"/>
+  <text x="512.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">AAB6C8</text>
+  <rect x="536" y="382" width="39" height="26" rx="4" fill="#91A0B7" stroke="#8E949D" stroke-width="1"/>
+  <text x="555.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">91A0B7</text>
+  <rect x="579" y="382" width="39" height="26" rx="4" fill="#788AA6" stroke="#8E949D" stroke-width="1"/>
+  <text x="598.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">788AA6</text>
+  <rect x="622" y="382" width="39" height="26" rx="4" fill="#6A7F9F" stroke="#8E949D" stroke-width="1"/>
+  <text x="641.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">6A7F9F</text>
+  <rect x="665" y="382" width="39" height="26" rx="4" fill="#637896" stroke="#8E949D" stroke-width="1"/>
+  <text x="684.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">637896</text>
+  <rect x="708" y="382" width="39" height="26" rx="4" fill="#5C7090" stroke="#8E949D" stroke-width="1"/>
+  <text x="727.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">5C7090</text>
+  <rect x="751" y="382" width="39" height="26" rx="4" fill="#2D3E58" stroke="#8E949D" stroke-width="1"/>
+  <text x="770.5" y="421" class="monos" text-anchor="middle" style="font-size:10.5px;">2D3E58</text>
+  <path d="M392,395 L438,395" fill="none" stroke="#2F5DA6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb)"/>
+  <text x="46" y="438" class="small">always the theme's colours; no legibility correction</text>
+  <rect x="32" y="454" width="776" height="52" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="476" class="small">On a screen that follows the preferences. A pens theme on a screen with nothing to follow uses its own colours:</text>
+  <text x="46" y="492" class="small">Hombre's bar is then #6D9BE0 to #2F5DA6.</text>
+</svg>

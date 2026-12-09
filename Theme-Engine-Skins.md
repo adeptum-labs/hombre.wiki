@@ -37,6 +37,8 @@ A picture is a small indexed PNG, drawn as a nine-slice picture. The sizes
 below are in pixels, width by height. A theme can replace any of them with
 a picture of the same size.
 
+![An active Hombre window enlarged, each part labelled with the picture that draws it: bar_active, button_body, close_glyph, zoom_normal, depth_normal, grip_horizontal and size_gadget, and the parts drawn by program](images/theme-hombre-window.svg)
+
 **Hombre** (14 pictures, in `skins/hombre`)
 
 Title bars `bar_active` (1x8) and `bar_inactive` (1x6), one pixel per step
@@ -62,11 +64,13 @@ smallest size. The raised face of a gadget in three states, `face_normal`,
 without a paper pen. `field` and `field_plain` (5x5), `sunken` and
 `sunken_plain` (3x3). Knobs: `knob_x` and `knob_x_held` (3x5), `knob_y` and
 `knob_y_held` (5x3), `knob_bevel` (5x5), `knob_grip_x` (5x3) and
-`knob_grip_y` (3x5). The sheets of the depth and zoom buttons,
-`sheet_normal` and `sheet_pressed`, and their `_small` forms (4x4).
+`knob_grip_y` (3x5). The sheet of the close button, `sheet_normal` and
+`sheet_pressed`, and their `_small` forms (4x4).
 `depth_normal`, `depth_pressed`, `zoom_normal`, `zoom_pressed` and
 `size_gadget` (7x7 each). `tab_strip` (1x3), the strip under a row of
 tabs.
+
+![An enlarged OS4 window with buttons in three states, a field, a check box and a slider, each part labelled with its picture; the slider knob is knob_x with knob_bevel and knob_grip_x drawn over it](images/theme-os4-parts.svg)
 
 The picture files are in `skins/<skin>/`, and their sizes, slices and
 smallest sizes are in that skin's `skin.json`.

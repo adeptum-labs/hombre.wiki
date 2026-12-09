@@ -37,6 +37,8 @@ preferences. `follow` says what the theme does about them.
   are. The preferences are ignored, on screens and in the monitor, and the
   legibility corrections are skipped.
 
+![The eight active title bar colours before and after FillPen changes from #6688BB to #CC7733: recomputed under pens, shifted under shift, unchanged under fixed](images/theme-follow.svg)
+
 A skin lists the modes it allows; the first is the default. Asking for
 another is an error. The generator prints a warning, not an error, when a
 `fixed` theme has a title ink whose brightness is within 96 (of 255) of
@@ -53,6 +55,8 @@ the average of its bar, because `fixed` has no safeguard for it.
 - the **picture overrides** of the base, when both themes have the same
   skin.
 - the **skin**, if the theme names none.
+
+![The 32 pens of Midnight filled from its own colours and, where it sets none, from Elementary; and Workbench 3.1 taking Hombre's window colours with the screen bar and menu left to the pens](images/theme-base.svg)
 
 Not inherited: `name`, `prefs`, `aliases`, `enum`, `order`, `default` and
 `follow`. A base may have a base. A chain that returns to its start is an
