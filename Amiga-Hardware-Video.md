@@ -67,7 +67,7 @@ whatever the standard.
 
 ## Changing without a jump
 
-![The beam position follows the clock](images/hardware-beam.svg)
+![A change of standard starts a new epoch](images/hardware-standard-change.svg)
 
 Nothing ticks in the background. The time comes from the kernel's clock:
 microseconds since boot, the same on every core and never going back. What
@@ -98,6 +98,8 @@ and every reader takes the time before it reads the epoch, so no reader
 pairs a time after a change with the epoch before it.
 
 ## The beam position
+
+![The beam position follows the clock](images/hardware-beam.svg)
 
 The beam position is the line and the colour clock in it, worked out from
 the [video timing](#changing-without-a-jump) on every read. A program that

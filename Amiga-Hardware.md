@@ -21,6 +21,8 @@ vertical blank server. Its line rate, frame rate and E clock follow the
 
 ## The pages
 
+![The parts of the Amiga hardware model](images/hardware-overview.svg)
+
 - [Address map and accesses](Amiga-Hardware-Address-Map): where the
   hardware lies, the path of an access, several cores, and what reads as
   zero.

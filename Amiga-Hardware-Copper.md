@@ -14,6 +14,8 @@ such a display, and `make check-sprites` runs it the same way.
 
 ## Taking the display
 
+![How a program's copper list takes the display](images/hardware-copper-lists.svg)
+
 A program takes the display by pointing COP1LC or COP2LC at a copper list
 of its own in chip memory and turning copper DMA on. The system's list,
 `gb_copinit`, points the eight sprites at a blank one and ends with a
@@ -25,6 +27,8 @@ COP2LC is set and not the view's, Hombre shows the chip set's display in
 place of the Intuition screen.
 
 ## Running the list
+
+![The copper's three instructions](images/hardware-copper-instructions.svg)
 
 - **With the beam.** Core 0's 1 kHz tick runs the list up to
   the line the beam is on, so each instruction reads the list when the

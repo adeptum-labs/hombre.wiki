@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" width="840" height="600" role="img" aria-labelledby="t d">
+  <title id="t">The copper's three instructions</title>
+  <desc id="d">Each copper instruction is two words, and bit 0 of the first word and of the second tells the three apart. MOVE has bit 0 of the first word 0: bits 15 to 9 are unused, bits 8 to 1 are the register, $000 to $1FE, and the second word is the value; $0180,$0F00 sets COLOR00 to $0F00. WAIT has bit 0 of the first word 1 and of the second 0: the first word holds bits 7 to 0 of the line in bits 15 to 8 and bits 7 to 1 of the colour clock in bits 7 to 1; the second word holds BFD in bit 15, the enables of line bits 6 to 0 in bits 14 to 8 and the colour clock enables in bits 7 to 1; $2C07,$FFFE waits for line $2C. SKIP is as WAIT with bit 0 of the second word 1, and skips the next instruction when the beam is at or past the place. Line bit 7 has no enable and is always compared. Each instruction takes 4 colour clocks, and the copper wakes 2 after the beam reaches its WAIT. With BFD clear, while a blit the copper started runs, the copper waits for the blit too. A MOVE below $080 needs CDANG, COPCON bit 1, else the copper stops for the frame. $FFFF,$FFFE ends the list; a list ends with the frame or after 16 384 instructions.</desc>
+  <style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
+  .h1 { font-size: 22px; font-weight: 700; }
+  .sub { font-size: 14px; fill: #4A4F57; }
+  .title { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .body { font-size: 13px; }
+  .small { font-size: 12px; fill: #4A4F57; }
+  .tiny { font-size: 11px; fill: #4A4F57; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #2A2D33; }
+  .monos { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #4A4F57; }
+  .monow { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; fill: #FFFFFF; font-weight: 700; }
+  .monob { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .monor { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .label { font-size: 12.5px; font-weight: 700; fill: #2F5DA6; }
+  .labelr { font-size: 12.5px; font-weight: 700; fill: #9A3330; }
+  .labelg { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .labelw { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .ghost { font-size: 12.5px; font-weight: 700; fill: #6B717A; }
+  .band { font-size: 12px; font-weight: 700; fill: #8E949D; letter-spacing: 1.5px; }
+  .axis { font-size: 12px; fill: #6B717A; }
+  .axisl { font-size: 12.5px; font-weight: 700; fill: #4A4F57; }
+  .mark { font-size: 12px; font-weight: 700; fill: #6B717A; }
+  .markb { font-size: 12px; font-weight: 700; fill: #2F5DA6; }
+  .markr { font-size: 12px; font-weight: 700; fill: #9A3330; }
+</style>
+  <defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6D9BE0"/><stop offset="1" stop-color="#2F5DA6"/>
+  </linearGradient>
+  <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#BFC3CA"/>
+  </linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5B616B"/><stop offset="1" stop-color="#2A2D33"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E0605A"/><stop offset="1" stop-color="#9A3330"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EEF1F5"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#4A4F57"/>
+  </marker>
+  <marker id="arrowb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#2F5DA6"/>
+  </marker>
+  <marker id="arrowr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
+  </marker>
+</defs>
+  <rect x="1" y="1" width="838" height="598" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <text x="32" y="46" class="h1">MOVE, WAIT and SKIP</text>
+  <text x="32" y="70" class="sub">Two words each. Bit 0 of the first word and of the second tells them apart.</text>
+  <text x="84" y="108" class="band">FIRST WORD</text>
+  <text x="456" y="108" class="band">SECOND WORD</text>
+  <text x="32" y="152" class="mono" style="font-weight:700;font-size:13.5px">MOVE</text>
+  <rect x="84" y="134" width="20" height="26" rx="4" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="94" y="128" class="axis" text-anchor="middle" style="font-size:10px">15</text>
+  <rect x="106" y="134" width="20" height="26" rx="4" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="116" y="128" class="axis" text-anchor="middle" style="font-size:10px">14</text>
+  <rect x="128" y="134" width="20" height="26" rx="4" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="138" y="128" class="axis" text-anchor="middle" style="font-size:10px">13</text>
+  <rect x="150" y="134" width="20" height="26" rx="4" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="160" y="128" class="axis" text-anchor="middle" style="font-size:10px">12</text>
+  <rect x="172" y="134" width="20" height="26" rx="4" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="182" y="128" class="axis" text-anchor="middle" style="font-size:10px">11</text>
+  <rect x="194" y="134" width="20" height="26" rx="4" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="204" y="128" class="axis" text-anchor="middle" style="font-size:10px">10</text>
+  <rect x="216" y="134" width="20" height="26" rx="4" fill="#FFFFFF" fill-opacity="0.6" stroke="#8E949D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="226" y="128" class="axis" text-anchor="middle" style="font-size:10px">9</text>
+  <rect x="238" y="134" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="248" y="128" class="axis" text-anchor="middle" style="font-size:10px">8</text>
+  <rect x="260" y="134" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="270" y="128" class="axis" text-anchor="middle" style="font-size:10px">7</text>
+  <rect x="282" y="134" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="292" y="128" class="axis" text-anchor="middle" style="font-size:10px">6</text>
+  <rect x="304" y="134" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="314" y="128" class="axis" text-anchor="middle" style="font-size:10px">5</text>
+  <rect x="326" y="134" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="336" y="128" class="axis" text-anchor="middle" style="font-size:10px">4</text>
+  <rect x="348" y="134" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="358" y="128" class="axis" text-anchor="middle" style="font-size:10px">3</text>
+  <rect x="370" y="134" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="380" y="128" class="axis" text-anchor="middle" style="font-size:10px">2</text>
+  <rect x="392" y="134" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="402" y="128" class="axis" text-anchor="middle" style="font-size:10px">1</text>
+  <rect x="414" y="134" width="20" height="26" rx="4" fill="url(#red)"/>
+  <text x="424" y="128" class="axis" text-anchor="middle" style="font-size:10px">0</text>
+  <text x="424" y="151.5" class="monow" text-anchor="middle">0</text>
+  <rect x="456" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="466" y="128" class="axis" text-anchor="middle" style="font-size:10px">15</text>
+  <rect x="478" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="488" y="128" class="axis" text-anchor="middle" style="font-size:10px">14</text>
+  <rect x="500" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="510" y="128" class="axis" text-anchor="middle" style="font-size:10px">13</text>
+  <rect x="522" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="532" y="128" class="axis" text-anchor="middle" style="font-size:10px">12</text>
+  <rect x="544" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="554" y="128" class="axis" text-anchor="middle" style="font-size:10px">11</text>
+  <rect x="566" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="576" y="128" class="axis" text-anchor="middle" style="font-size:10px">10</text>
+  <rect x="588" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="598" y="128" class="axis" text-anchor="middle" style="font-size:10px">9</text>
+  <rect x="610" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="620" y="128" class="axis" text-anchor="middle" style="font-size:10px">8</text>
+  <rect x="632" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="642" y="128" class="axis" text-anchor="middle" style="font-size:10px">7</text>
+  <rect x="654" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="664" y="128" class="axis" text-anchor="middle" style="font-size:10px">6</text>
+  <rect x="676" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="686" y="128" class="axis" text-anchor="middle" style="font-size:10px">5</text>
+  <rect x="698" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="708" y="128" class="axis" text-anchor="middle" style="font-size:10px">4</text>
+  <rect x="720" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="730" y="128" class="axis" text-anchor="middle" style="font-size:10px">3</text>
+  <rect x="742" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="752" y="128" class="axis" text-anchor="middle" style="font-size:10px">2</text>
+  <rect x="764" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="774" y="128" class="axis" text-anchor="middle" style="font-size:10px">1</text>
+  <rect x="786" y="134" width="20" height="26" rx="4" fill="url(#grey)"/>
+  <text x="796" y="128" class="axis" text-anchor="middle" style="font-size:10px">0</text>
+  <path d="M84,166 v8 H236 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="160" y1="174" x2="160" y2="184" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="160" y="199" class="ghost" text-anchor="middle">unused</text>
+  <path d="M238,166 v8 H412 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="325" y1="174" x2="325" y2="184" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="325" y="199" class="label" text-anchor="middle">register, $000 to $1FE</text>
+  <path d="M456,166 v8 H806 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="631" y1="174" x2="631" y2="184" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="631" y="199" class="labelg" text-anchor="middle">the value</text>
+  <text x="84" y="219" class="mono">$0180,$0F00</text>
+  <text x="180" y="219" class="small">COLOR00 = $0F00</text>
+  <text x="32" y="270" class="mono" style="font-weight:700;font-size:13.5px">WAIT</text>
+  <rect x="84" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="94" y="246" class="axis" text-anchor="middle" style="font-size:10px">15</text>
+  <rect x="106" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="116" y="246" class="axis" text-anchor="middle" style="font-size:10px">14</text>
+  <rect x="128" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="138" y="246" class="axis" text-anchor="middle" style="font-size:10px">13</text>
+  <rect x="150" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="160" y="246" class="axis" text-anchor="middle" style="font-size:10px">12</text>
+  <rect x="172" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="182" y="246" class="axis" text-anchor="middle" style="font-size:10px">11</text>
+  <rect x="194" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="204" y="246" class="axis" text-anchor="middle" style="font-size:10px">10</text>
+  <rect x="216" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="226" y="246" class="axis" text-anchor="middle" style="font-size:10px">9</text>
+  <rect x="238" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="248" y="246" class="axis" text-anchor="middle" style="font-size:10px">8</text>
+  <rect x="260" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="270" y="246" class="axis" text-anchor="middle" style="font-size:10px">7</text>
+  <rect x="282" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="292" y="246" class="axis" text-anchor="middle" style="font-size:10px">6</text>
+  <rect x="304" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="314" y="246" class="axis" text-anchor="middle" style="font-size:10px">5</text>
+  <rect x="326" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="336" y="246" class="axis" text-anchor="middle" style="font-size:10px">4</text>
+  <rect x="348" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="358" y="246" class="axis" text-anchor="middle" style="font-size:10px">3</text>
+  <rect x="370" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="380" y="246" class="axis" text-anchor="middle" style="font-size:10px">2</text>
+  <rect x="392" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="402" y="246" class="axis" text-anchor="middle" style="font-size:10px">1</text>
+  <rect x="414" y="252" width="20" height="26" rx="4" fill="url(#red)"/>
+  <text x="424" y="246" class="axis" text-anchor="middle" style="font-size:10px">0</text>
+  <text x="424" y="269.5" class="monow" text-anchor="middle">1</text>
+  <rect x="456" y="252" width="20" height="26" rx="4" fill="url(#red)"/>
+  <text x="466" y="246" class="axis" text-anchor="middle" style="font-size:10px">15</text>
+  <rect x="478" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="488" y="246" class="axis" text-anchor="middle" style="font-size:10px">14</text>
+  <rect x="500" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="510" y="246" class="axis" text-anchor="middle" style="font-size:10px">13</text>
+  <rect x="522" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="532" y="246" class="axis" text-anchor="middle" style="font-size:10px">12</text>
+  <rect x="544" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="554" y="246" class="axis" text-anchor="middle" style="font-size:10px">11</text>
+  <rect x="566" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="576" y="246" class="axis" text-anchor="middle" style="font-size:10px">10</text>
+  <rect x="588" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="598" y="246" class="axis" text-anchor="middle" style="font-size:10px">9</text>
+  <rect x="610" y="252" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="620" y="246" class="axis" text-anchor="middle" style="font-size:10px">8</text>
+  <rect x="632" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="642" y="246" class="axis" text-anchor="middle" style="font-size:10px">7</text>
+  <rect x="654" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="664" y="246" class="axis" text-anchor="middle" style="font-size:10px">6</text>
+  <rect x="676" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="686" y="246" class="axis" text-anchor="middle" style="font-size:10px">5</text>
+  <rect x="698" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="708" y="246" class="axis" text-anchor="middle" style="font-size:10px">4</text>
+  <rect x="720" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="730" y="246" class="axis" text-anchor="middle" style="font-size:10px">3</text>
+  <rect x="742" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="752" y="246" class="axis" text-anchor="middle" style="font-size:10px">2</text>
+  <rect x="764" y="252" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="774" y="246" class="axis" text-anchor="middle" style="font-size:10px">1</text>
+  <rect x="786" y="252" width="20" height="26" rx="4" fill="url(#red)"/>
+  <text x="796" y="246" class="axis" text-anchor="middle" style="font-size:10px">0</text>
+  <text x="796" y="269.5" class="monow" text-anchor="middle">0</text>
+  <path d="M84,284 v8 H258 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="171" y1="292" x2="171" y2="302" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="171" y="317" class="label" text-anchor="middle">line, bits 7 to 0</text>
+  <path d="M260,284 v8 H412 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="336" y1="292" x2="336" y2="302" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="336" y="317" class="label" text-anchor="middle">colour clock, bits 7 to 1</text>
+  <path d="M456,284 v8 H476 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="466" y1="292" x2="466" y2="318" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="466" y="333" class="labelr" text-anchor="middle">BFD</text>
+  <path d="M478,284 v8 H630 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="554" y1="292" x2="554" y2="302" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="554" y="317" class="label" text-anchor="middle">line enables, bits 6 to 0</text>
+  <path d="M632,284 v8 H784 v-8" fill="none" stroke="#8E949D" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="708" y1="292" x2="708" y2="302" stroke="#8E949D" stroke-width="1.2"/>
+  <text x="708" y="317" class="label" text-anchor="middle">colour clock enables</text>
+  <text x="84" y="337" class="mono">$2C07,$FFFE</text>
+  <text x="180" y="337" class="small">wait for line $2C</text>
+  <text x="32" y="388" class="mono" style="font-weight:700;font-size:13.5px">SKIP</text>
+  <rect x="84" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="94" y="364" class="axis" text-anchor="middle" style="font-size:10px">15</text>
+  <rect x="106" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="116" y="364" class="axis" text-anchor="middle" style="font-size:10px">14</text>
+  <rect x="128" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="138" y="364" class="axis" text-anchor="middle" style="font-size:10px">13</text>
+  <rect x="150" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="160" y="364" class="axis" text-anchor="middle" style="font-size:10px">12</text>
+  <rect x="172" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="182" y="364" class="axis" text-anchor="middle" style="font-size:10px">11</text>
+  <rect x="194" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="204" y="364" class="axis" text-anchor="middle" style="font-size:10px">10</text>
+  <rect x="216" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="226" y="364" class="axis" text-anchor="middle" style="font-size:10px">9</text>
+  <rect x="238" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="248" y="364" class="axis" text-anchor="middle" style="font-size:10px">8</text>
+  <rect x="260" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="270" y="364" class="axis" text-anchor="middle" style="font-size:10px">7</text>
+  <rect x="282" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="292" y="364" class="axis" text-anchor="middle" style="font-size:10px">6</text>
+  <rect x="304" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="314" y="364" class="axis" text-anchor="middle" style="font-size:10px">5</text>
+  <rect x="326" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="336" y="364" class="axis" text-anchor="middle" style="font-size:10px">4</text>
+  <rect x="348" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="358" y="364" class="axis" text-anchor="middle" style="font-size:10px">3</text>
+  <rect x="370" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="380" y="364" class="axis" text-anchor="middle" style="font-size:10px">2</text>
+  <rect x="392" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="402" y="364" class="axis" text-anchor="middle" style="font-size:10px">1</text>
+  <rect x="414" y="370" width="20" height="26" rx="4" fill="url(#red)"/>
+  <text x="424" y="364" class="axis" text-anchor="middle" style="font-size:10px">0</text>
+  <text x="424" y="387.5" class="monow" text-anchor="middle">1</text>
+  <rect x="456" y="370" width="20" height="26" rx="4" fill="url(#red)"/>
+  <text x="466" y="364" class="axis" text-anchor="middle" style="font-size:10px">15</text>
+  <rect x="478" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="488" y="364" class="axis" text-anchor="middle" style="font-size:10px">14</text>
+  <rect x="500" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="510" y="364" class="axis" text-anchor="middle" style="font-size:10px">13</text>
+  <rect x="522" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="532" y="364" class="axis" text-anchor="middle" style="font-size:10px">12</text>
+  <rect x="544" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="554" y="364" class="axis" text-anchor="middle" style="font-size:10px">11</text>
+  <rect x="566" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="576" y="364" class="axis" text-anchor="middle" style="font-size:10px">10</text>
+  <rect x="588" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="598" y="364" class="axis" text-anchor="middle" style="font-size:10px">9</text>
+  <rect x="610" y="370" width="20" height="26" rx="4" fill="url(#blue)"/>
+  <text x="620" y="364" class="axis" text-anchor="middle" style="font-size:10px">8</text>
+  <rect x="632" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="642" y="364" class="axis" text-anchor="middle" style="font-size:10px">7</text>
+  <rect x="654" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="664" y="364" class="axis" text-anchor="middle" style="font-size:10px">6</text>
+  <rect x="676" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="686" y="364" class="axis" text-anchor="middle" style="font-size:10px">5</text>
+  <rect x="698" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="708" y="364" class="axis" text-anchor="middle" style="font-size:10px">4</text>
+  <rect x="720" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="730" y="364" class="axis" text-anchor="middle" style="font-size:10px">3</text>
+  <rect x="742" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="752" y="364" class="axis" text-anchor="middle" style="font-size:10px">2</text>
+  <rect x="764" y="370" width="20" height="26" rx="4" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="774" y="364" class="axis" text-anchor="middle" style="font-size:10px">1</text>
+  <rect x="786" y="370" width="20" height="26" rx="4" fill="url(#red)"/>
+  <text x="796" y="364" class="axis" text-anchor="middle" style="font-size:10px">0</text>
+  <text x="796" y="387.5" class="monow" text-anchor="middle">1</text>
+  <text x="84" y="418" class="small">as WAIT, with bit 0 of the second word 1: skips the next instruction when the beam is at or past the place</text>
+  <rect x="32" y="438" width="382" height="44" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="464" class="small">Line bit 7 has no enable: it is always compared.</text>
+  <rect x="426" y="438" width="382" height="44" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="440" y="456" class="small">Each instruction takes 4 colour clocks; the copper wakes 2</text>
+  <text x="440" y="472" class="small">after the beam reaches its WAIT.</text>
+  <rect x="32" y="488" width="382" height="44" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="506" class="small">BFD clear while a blit the copper started runs: wait for</text>
+  <text x="46" y="522" class="small">the blit too.</text>
+  <rect x="426" y="488" width="382" height="44" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="440" y="506" class="small">A MOVE below $080 needs CDANG (COPCON bit 1), else the</text>
+  <text x="440" y="522" class="small">copper stops for the frame.</text>
+  <rect x="32" y="538" width="776" height="32" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="558" class="small">$FFFF,$FFFE ends the list; a list ends with the frame or after 16 384 instructions.</text>
+</svg>

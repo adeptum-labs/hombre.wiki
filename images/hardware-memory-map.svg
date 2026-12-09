@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" width="840" height="600" role="img" aria-labelledby="t d">
   <title id="t">The Amiga hardware in the guest address space</title>
-  <desc id="d">Guest memory from address 0: 64 KiB Hombre keeps, chip memory up to $9FFFFF, the hardware range from $A00000 to $FFFFFF, chip memory again from $1000000 to $45FFFFF and fast memory from $4600000. Inside the hardware range the CIAs answer from $A00000 to $BFFFFF and the custom chips from $DFF000 to $DFFFFF; the rest reads as zero.</desc>
+  <desc id="d">Guest memory from address 0: the first megabyte left to programs, chip memory from $100000 to $9FFFFF, the hardware range from $A00000 to $FFFFFF, chip memory again from $1000000 to $45FFFFF and fast memory from $4600000. Inside the hardware range the CIAs answer from $A00000 to $BFFFFF and the custom chips from $DFF000 to $DFFFFF; the rest reads as zero.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -61,13 +61,13 @@
   <text x="472" y="112" class="band">INSIDE $A00000 TO $FFFFFF</text>
   <rect x="35" y="129" width="380" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="32" y="124" width="380" height="62" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="46" y="147" class="labelg">Kept by Hombre</text>
+  <text x="46" y="147" class="labelg">Left to programs</text>
   <text x="398" y="147" class="monos" text-anchor="end">$00000000</text>
-  <text x="46" y="169" class="small">The first 64 KiB are never given out.</text>
+  <text x="46" y="169" class="small">The first megabyte, for programs that write there.</text>
   <rect x="35" y="207" width="380" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="32" y="202" width="380" height="62" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
   <text x="46" y="225" class="label">Chip memory</text>
-  <text x="398" y="225" class="monos" text-anchor="end">$00010000</text>
+  <text x="398" y="225" class="monos" text-anchor="end">$00100000</text>
   <text x="46" y="247" class="small">The first chip region, up to $9FFFFF.</text>
   <rect x="35" y="285" width="380" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="32" y="280" width="380" height="62" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
@@ -114,6 +114,6 @@
   <text x="472" y="476" class="small">An access that starts in this range goes to the model.</text>
   <rect x="32" y="506" width="776" height="72" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
   <text x="46" y="530" class="small">exec builds chip memory as two regions around the hardware, so AllocMem never returns an address</text>
-  <text x="46" y="548" class="small">in it. All of the 64 MiB of chip memory can be allocated. Addresses are 32 bits wide: the</text>
-  <text x="46" y="566" class="small">hardware is not repeated higher up, and $FFBFE001 is not a CIA.</text>
+  <text x="46" y="548" class="small">in it. All of the 64 MiB of chip memory but the first megabyte can be allocated. Addresses are</text>
+  <text x="46" y="566" class="small">32 bits wide: the hardware is not repeated higher up, and $FFBFE001 is not a CIA.</text>
 </svg>

@@ -69,6 +69,8 @@ write is stored for the [copper](Amiga-Hardware-Copper), the
 
 ## What else to know
 
+![Setting and clearing DMACON's bits](images/hardware-set-clear.svg)
+
 - **Reads of 0.** All other registers read as 0 and ignore writes. So does
   a read register that is written, or a write register that is read, as on
   the chips.
@@ -94,6 +96,8 @@ write is stored for the [copper](Amiga-Hardware-Copper), the
 shows how an access is cut into words.
 
 ## Disk DMA
+
+![Reading a track with disk DMA](images/hardware-disk-dma.svg)
 
 A program that starts from a disk's
 [boot block](Compatibility-and-Status-Amiga-Hardware#disks-with-their-own-boot-block)
