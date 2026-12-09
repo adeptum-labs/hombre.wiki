@@ -6,9 +6,9 @@ order. They are the to-do list for the next programs.
 **utility.library:** FilterTagChanges, CheckDate, ApplyTagChanges,
 PackStructureTags, UnpackStructureTags.
 
-**dos.library:** AbortPkt, LockRecord, LockRecords, UnLockRecord,
+**dos.library:** LockRecord, LockRecords, UnLockRecord,
 UnLockRecords, ReadLink, MakeLink, Format,
-Relabel, Inhibit, InternalLoadSeg, InternalUnLoadSeg, AddSegment,
+InternalLoadSeg, InternalUnLoadSeg, AddSegment,
 RemSegment, CliInitNewcli, CliInitRun. Present but not counted: SetVBuf
 and FindSegment.
 

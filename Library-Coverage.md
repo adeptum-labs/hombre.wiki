@@ -10,7 +10,7 @@ decide.
 | gadtools.library | 19 | 19 | 100% |
 | keymap.library | 4 | 4 | 100% |
 | utility.library | 33 | 38 | 87% |
-| dos.library | 136 | 154 | 88% |
+| dos.library | 139 | 154 | 90% |
 | exec.library | 105 | 125 | 84% |
 | intuition.library | 94 | 123 | 76% |
 | graphics.library | 107 | 162 | 66% |
@@ -18,10 +18,10 @@ decide.
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **531** | **713** | **74%** |
+| **All eleven** | **534** | **713** | **75%** |
 
 Two more ROM libraries, mathffp.library and mathieeesingbas.library with
-12 functions each, have no native version yet. With them Hombre has 531 of
+12 functions each, have no native version yet. With them Hombre has 534 of
 the 737 functions of the ROM libraries, **72%**.
 
 A call to a function Hombre does not have stops the program and names the
@@ -69,8 +69,7 @@ By area, the functions the native libraries lack:
   double-menu requesters, the public screen list and help control.
 - **layers:** moving, sizing, scrolling and reordering layers, hook layers
   and `BeginUpdate`.
-- **dos:** record locking, links, `Format`, `Relabel`, `Inhibit` and the segment
-  list.
+- **dos:** record locking, links, `Format` and the segment list.
 - **exec:** `SetIntVector`, `SetExcept`, `Procure`, `Vacate`,
   `ColdReboot`, memory handlers and the AVL tree functions of version 45.
 - **icon** and **workbench:** the version 44 functions.
