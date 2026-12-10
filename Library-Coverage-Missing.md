@@ -3,8 +3,8 @@
 The functions of each native library Hombre does not implement, in vector
 order. They are the to-do list for the next programs.
 
-**utility.library:** FilterTagChanges, CheckDate, ApplyTagChanges,
-PackStructureTags, UnpackStructureTags.
+**utility.library:** FilterTagChanges, ApplyTagChanges, PackStructureTags,
+UnpackStructureTags.
 
 **dos.library:** LockRecord, LockRecords, UnLockRecord,
 UnLockRecords, ReadLink, MakeLink, Format,
@@ -21,7 +21,7 @@ ScreenPosition, LendMenus, TimedDisplayAlert, HelpControl. Present but not
 counted: DisplayBeep, SetWindowPointerA and SetPrefs.
 
 **exec.library:** InitCode, FindResident, SetIntVector, SetExcept,
-Procure, Vacate, ColdReboot, AddMemHandler, RemMemHandler,
+ColdReboot, AddMemHandler, RemMemHandler,
 ObtainQuickVector and the ten AVL tree functions of version 45
 (AVL_AddNode to AVL_FindLastNode).
 

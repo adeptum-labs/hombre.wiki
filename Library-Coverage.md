@@ -9,20 +9,21 @@ decide.
 |---|---:|---:|---:|
 | gadtools.library | 19 | 19 | 100% |
 | keymap.library | 4 | 4 | 100% |
-| utility.library | 33 | 38 | 87% |
+| utility.library | 34 | 38 | 89% |
 | dos.library | 139 | 154 | 90% |
-| exec.library | 105 | 125 | 84% |
+| exec.library | 107 | 125 | 86% |
 | intuition.library | 94 | 123 | 76% |
 | graphics.library | 107 | 162 | 66% |
 | icon.library | 9 | 21 | 43% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **534** | **713** | **75%** |
+| **All eleven** | **537** | **713** | **75%** |
 
-Two more ROM libraries, mathffp.library and mathieeesingbas.library with
-12 functions each, have no native version yet. With them Hombre has 534 of
-the 737 functions of the ROM libraries, **72%**.
+Two more ROM libraries have 12 functions each: mathieeesingbas.library,
+which Hombre has in full, and mathffp.library, which has no native version
+yet. With them Hombre has 549 of the 737 functions of the ROM libraries,
+**74%**.
 
 A call to a function Hombre does not have stops the program and names the
 call in the log
@@ -70,11 +71,11 @@ By area, the functions the native libraries lack:
 - **layers:** moving, sizing, scrolling and reordering layers, hook layers
   and `BeginUpdate`.
 - **dos:** record locking, links, `Format` and the segment list.
-- **exec:** `SetIntVector`, `SetExcept`, `Procure`, `Vacate`,
-  `ColdReboot`, memory handlers and the AVL tree functions of version 45.
+- **exec:** `SetIntVector`, `SetExcept`, `ColdReboot`, memory handlers
+  and the AVL tree functions of version 45.
 - **icon** and **workbench:** the version 44 functions.
 - **expansion:** boards and their memory, `MakeDosNode` and `AddDosNode`.
-- **utility:** tag list changes, `CheckDate` and structure packing.
+- **utility:** tag list changes and structure packing.
 
 [Missing library functions](Library-Coverage-Missing) names every one of
 them. Build with [call tracing](Developer-Notes#tracing) to see what a

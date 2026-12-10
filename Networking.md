@@ -23,5 +23,32 @@ There is no WiFi yet.
 
 Hombre has its own `bsdsocket.library`, so there is no TCP/IP stack to
 install. Programs can make TCP and UDP sockets, connect, listen, send,
-receive, wait with `WaitSelect` and look up host names. Web browsers and IRC
-clients have not been tried yet.
+receive, wait with `WaitSelect` and look up host names.
+
+AmiSSL and the AWeb browser work, over http and https. IRC clients have not
+been tried; they need MUI.
+
+![AWeb showing aminet.net over https](images/aweb.png)
+
+## Setting up AWeb
+
+Hombre ships none of these. Put them on your disk:
+
+- **AWeb** 3.6, in a drawer assigned as `AWeb:`.
+- **AmiSSL** 6, assigned as `AmiSSL:`. AWeb 3.6 also needs the library from
+  AmiSSL 5, `amissl_v362.library`, in `LIBS:AmiSSL/`.
+- The **ReAction** gadget classes AWeb uses, from ClassAct 3.3 or from your
+  own AmigaOS 3.2 or 3.9.
+- From your **Workbench** disk: `mathieeedoubbas.library`,
+  `mathieeedoubtrans.library`, `locale.library`, `datatypes.library` and the
+  datatypes.
+
+Then, in your startup script:
+
+    Assign LIBS: SYS:Classes ADD
+    Assign AmiSSL: SYS:AmiSSL
+    Assign AWeb: SYS:AWeb
+    AddDataTypes REFRESH QUIET
+
+Set the time zone in the Locale preferences to match the machine's clock, or
+AmiSSL may call a new certificate "not yet valid".
