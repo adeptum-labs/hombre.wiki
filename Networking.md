@@ -23,5 +23,5 @@ There is no WiFi yet.
 
 Hombre has its own `bsdsocket.library`, so there is no TCP/IP stack to
 install. It is still being built: programs can open it, make TCP and UDP
-sockets, connect, listen, send and receive. `WaitSelect` and host name
+sockets, connect, listen, send, receive and wait with `WaitSelect`. Host name
 lookups are not there yet, so web browsers and IRC clients do not work yet.
