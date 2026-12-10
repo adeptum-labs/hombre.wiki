@@ -65,10 +65,11 @@ its parts, and the sidebar shows them all.
    modes.
 6. [HombreShell](HombreShell): commands, scripts and keys, and the
    [console windows](Console-Windows) of other programs.
-7. [System monitor](System-Monitor): F12 shows the machine and ends a hung
+7. [System screen](System-Monitor): F12 shows the machine and ends a hung
    program. It also swaps [floppies](System-Monitor-Disks), sets the
    [theme and the sound volume](System-Monitor-Settings) and shows the
-   [chip set figures](System-Monitor-Chip-Set-Figures).
+   [chip set figures](System-Monitor-Chip-Set-Figures). Its network
+   settings are under [Networking](Networking).
 
 **What runs**
 

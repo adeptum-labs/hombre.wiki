@@ -7,7 +7,8 @@ processor and a handful of common devices.
 In short: an x86-64 processor with up to 32 cores, UEFI or a legacy BIOS,
 a framebuffer from the firmware, a USB (xHCI) or PS/2 keyboard and mouse,
 disks on SATA (AHCI), NVMe, virtio or USB, and Intel HD Audio for sound.
-There is no network support.
+Wired [networking](Networking) works on virtio-net and has a driver for
+the Broadcom BCM5787M.
 
 ## Where it runs
 

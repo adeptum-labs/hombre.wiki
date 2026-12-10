@@ -150,7 +150,7 @@ disk finds them, reads the drive and its partitions, and shows its help.
 and an MBR partition of an Amiga type. Disks with any other data stay out
 of its reach.** New partitions mount after a restart.
 
-## System monitor
+## System screen
 
 ![The system monitor](images/system-monitor.png)
 
@@ -158,7 +158,8 @@ Press **F12** at any time. The monitor runs in the kernel, outside the
 Amiga system, so it opens even over a program that hangs the Amiga side,
 and ends that program. It also shows the load of each core, memory and the
 tasks, swaps floppies, picks the theme and sets the sound volume. See
-[System monitor](System-Monitor).
+[System screen](System-Monitor), and [Networking](Networking) for its
+Network tab.
 
 ## The window look
 

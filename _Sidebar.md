@@ -16,10 +16,11 @@
 - [Preferences](Preferences)
 - [HombreShell](HombreShell)
     - [Console windows](Console-Windows)
-- [System monitor](System-Monitor)
+- [System screen](System-Monitor)
     - [Floppies and USB sticks](System-Monitor-Disks)
     - [Themes and volume](System-Monitor-Settings)
     - [Chip set figures](System-Monitor-Chip-Set-Figures)
+- [Networking](Networking)
 
 ### What runs
 

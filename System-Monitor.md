@@ -1,8 +1,10 @@
-# System monitor
+# System screen
 
 A program has taken `Forbid` and loops forever. On an Amiga that is the
-end of the session. On Hombre, press **F12**: the system monitor opens
-over it, shows which task it is, and ends it.
+end of the session. On Hombre, press **F12**: the System screen opens
+over it. Its **System Monitor** tab shows which task it is, and ends it.
+The other tabs are [Settings](System-Monitor-Settings) and
+[Network](Networking).
 
 ![The system monitor with Workbench selected](images/system-monitor.png)
 
@@ -134,7 +136,7 @@ double-click does what `Enter` does. The wheel scrolls the list.
 - `S` suspends or resumes, `K` ends, `R` reboots, `E` ejects.
 - `C` puts the tasks on one core, or on all.
 - `+`, `-` and `M` set and mute the sound volume.
-- `1` and `2` pick the tab; `T` and `Shift`+`T` pick the theme.
+- `1`, `2` and `3` pick the tab; `T` and `Shift`+`T` pick the theme.
 - `Backspace` goes to the parent drawer. `Escape` goes back, and from the
   task list closes the monitor.
 
