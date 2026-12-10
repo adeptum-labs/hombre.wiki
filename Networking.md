@@ -22,6 +22,6 @@ There is no WiFi yet.
 ## Amiga programs
 
 Hombre has its own `bsdsocket.library`, so there is no TCP/IP stack to
-install. It is still being built: programs can open it, make TCP and UDP
-sockets, connect, listen, send, receive and wait with `WaitSelect`. Host name
-lookups are not there yet, so web browsers and IRC clients do not work yet.
+install. Programs can make TCP and UDP sockets, connect, listen, send,
+receive, wait with `WaitSelect` and look up host names. Web browsers and IRC
+clients have not been tried yet.
