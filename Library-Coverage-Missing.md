@@ -13,11 +13,10 @@ RemSegment, CliInitNewcli, CliInitRun. Present but not counted: SetVBuf
 and FindSegment.
 
 **intuition.library:** OpenIntuition, Intuition, ClearDMRequest,
-DisplayAlert, MoveScreen, SetDMRequest, ShowTitle, ViewAddress,
-ViewPortAddress, WBenchToBack, WBenchToFront, BuildSysRequest, MoveWindowInFrontOf, SetEditHook,
+DisplayAlert, SetDMRequest, ShowTitle, ViewAddress,
+ViewPortAddress, BuildSysRequest, MoveWindowInFrontOf, SetEditHook,
 SetMouseQueue, NextPubScreen, SetPubScreenModes, PointInImage,
-AllocScreenBuffer, FreeScreenBuffer, ChangeScreenBuffer, ScreenDepth,
-ScreenPosition, LendMenus, TimedDisplayAlert, HelpControl. Present but not
+LendMenus, TimedDisplayAlert, HelpControl. Present but not
 counted: DisplayBeep, SetWindowPointerA and SetPrefs.
 
 **exec.library:** InitCode, FindResident, SetIntVector, SetExcept,
@@ -33,8 +32,8 @@ WaitBOVP, GetSprite, FreeSprite, ChangeSprite, MoveSprite,
 FreeVPortCopLists, FreeCopList, FreeCprList, ScrollVPort,
 UCopperListInit, FreeGBuffers, XorRegionRegion, SetRGB4CM, GfxNew,
 GfxFree, GfxAssociate, BitMapScale, ScalerDiv, GfxLookUp, FontExtent,
-CalcIVG, AttachPalExtra, GetExtSpriteA, CoerceMode, ChangeVPBitMap,
-AllocDBufInfo, FreeDBufInfo, AllocSpriteDataA, ChangeExtSpriteA,
+CalcIVG, AttachPalExtra, GetExtSpriteA, CoerceMode,
+AllocSpriteDataA, ChangeExtSpriteA,
 FreeSpriteData. Most of them are the GELs, sprites, the copper, views and
 the blitter queue.
 

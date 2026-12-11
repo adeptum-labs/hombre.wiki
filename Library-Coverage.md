@@ -12,18 +12,18 @@ decide.
 | utility.library | 34 | 38 | 89% |
 | dos.library | 139 | 154 | 90% |
 | exec.library | 107 | 125 | 86% |
-| intuition.library | 94 | 123 | 76% |
-| graphics.library | 107 | 162 | 66% |
+| intuition.library | 102 | 123 | 83% |
+| graphics.library | 110 | 162 | 68% |
 | icon.library | 9 | 21 | 43% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **537** | **713** | **75%** |
+| **All eleven** | **548** | **713** | **77%** |
 
 Two more ROM libraries have 12 functions each: mathieeesingbas.library,
 which Hombre has in full, and mathffp.library, which has no native version
-yet. With them Hombre has 549 of the 737 functions of the ROM libraries,
-**74%**.
+yet. With them Hombre has 560 of the 737 functions of the ROM libraries,
+**76%**.
 
 A call to a function Hombre does not have stops the program and names the
 call in the log
@@ -64,10 +64,9 @@ call in the log
 By area, the functions the native libraries lack:
 
 - **graphics:** the GELs (bobs, virtual sprites, animation), sprites,
-  views and user copper lists, the blitter queue, bitmap scaling and
-  double buffering.
-- **intuition:** screen buffers, moving and ordering screens, alerts,
-  double-menu requesters, the public screen list and help control.
+  views and user copper lists, the blitter queue and bitmap scaling.
+- **intuition:** alerts, double-menu requesters, the public screen list
+  and help control.
 - **layers:** moving, sizing, scrolling and reordering layers, hook layers
   and `BeginUpdate`.
 - **dos:** record locking, links, `Format` and the segment list.
