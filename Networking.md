@@ -9,21 +9,43 @@ itself. Press **F12** and pick the **Network** tab to see it, or press `3`.
 - **Automatic** or **Manual** picks DHCP or your own address, netmask,
   gateway and DNS server (`a`). `Tab` steps through the fields, **Apply**
   or `Enter` takes them.
-- The settings last until the machine is switched off.
+- The settings are kept on a writable boot stick. Without one, they last
+  until the machine is switched off.
 
 ## Network cards
 
 - virtio-net, as in QEMU.
 - Broadcom BCM5787M, found in laptops of the Core 2 era. This driver is not
   yet confirmed on real hardware.
+- Intel 4965AGN, a WiFi card.
 
-There is no WiFi yet.
+## WiFi
+
+Hombre drives the Intel 4965AGN on 2.4 GHz, with open and WPA2-Personal
+networks.
+
+Press **F12**, pick the **Network** tab and press `w` to switch the radio
+on. Press `n` to look for networks, then Up and Down to pick one; `Enter`
+joins an open network, and a WPA2 one asks for its password first. `r`
+searches again, and **Forget network** drops the joined one.
+
+When there is a writable boot stick, the joined network is kept on it.
+What the stick holds is the key derived from the password, not the
+password itself, so anyone with the stick can join that network.
+
+`l` on the tab saves the log to the boot stick as `HOMBRE.LOG`, to read
+after a card that stops.
+
+Hombre cannot join WPA3-only networks, networks that require management
+frame protection, networks with mixed TKIP, enterprise networks, 5 GHz
+networks, or 802.11n.
 
 ## Amiga programs
 
 Hombre has its own `bsdsocket.library`, so there is no TCP/IP stack to
 install. Programs can make TCP and UDP sockets, connect, listen, send,
-receive, wait with `WaitSelect` and look up host names.
+receive, wait with `WaitSelect` and look up host names. Hombre answers
+pings, but has no `ping` command of its own.
 
 AmiSSL and the AWeb browser work, over http and https. IRC clients have not
 been tried; they need MUI.
