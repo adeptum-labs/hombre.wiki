@@ -1,0 +1,115 @@
+# Development link
+
+With the development link, a PC drives a running Hombre over the network:
+run a program you just built, put a floppy image in a drive, read the log
+or try a new kernel, without carrying a stick between the machines. The PC
+side is one Python script, `tools/devlink.py`. The link is off until you
+switch it on, and it serves only PCs you have paired.
+
+## Turning it on
+
+Hombre needs a [network](Networking). Press **F12**, pick the **Network**
+tab (`3`), press `d` for the Dev link page and `o` to switch it on. It
+listens on TCP port 6510.
+
+The PC needs Python 3 and its `cryptography` package.
+
+## Pairing
+
+1. On the Dev link page, press `p`. Pairing stays open for two minutes.
+
+   ![The Dev link page with pairing open](images/devlink-pairing.png)
+
+2. On the PC, give Hombre's address, which the Network tab shows:
+
+       python3 tools/devlink.py pair <address>
+
+3. Both sides now show a six-digit code. If they match, press `y` on
+   Hombre and answer `y` on the PC.
+
+   ![The pairing code on Hombre](images/devlink-code.png)
+
+The paired PC is now listed on the page, with a fingerprint of its key.
+
+![A paired PC in the list](images/devlink-paired.png)
+
+The PC makes its key pair the first time and keeps it, with the list of
+paired machines, in `~/.config/hombre` (`%APPDATA%\hombre` on Windows,
+`~/Library/Application Support/hombre` on macOS). `--name` sets what
+Hombre calls the PC and `--host-name` what the PC calls Hombre; `--host`,
+put before the command, picks one when you have paired several. Hombre
+keeps its own key, the paired PCs and the on switch on a writable boot
+stick.
+
+To remove a PC, select it with Up and Down and press `r`.
+
+## Commands
+
+    devlink.py ping                      # is it there, and which kernel
+    devlink.py run hello                 # send a program and run it
+    devlink.py run C:Version             # run a program already there
+    devlink.py put notes.txt RAM:notes   # send a file
+    devlink.py insert game.adf           # put a disk in DF0:
+    devlink.py insert extras.adz DF1:
+    devlink.py eject DF1:
+    devlink.py log -f                    # follow the log, Ctrl+C ends
+    devlink.py boot build/KERNEL.ELF     # try a kernel once
+    devlink.py install build/KERNEL.ELF  # keep it on the boot stick
+    devlink.py save                      # keep the running kernel
+    devlink.py save --clear              # back to KERNEL.ELF
+    devlink.py reboot                    # restart Hombre
+    devlink.py reboot --reset            # reset the whole machine
+
+`devlink.py <command> --help` says more about each.
+
+**Programs.** `run` takes a file on the PC, which it sends to `RAM:` first,
+or a path on Hombre. Arguments follow the program. The output comes back
+to the terminal and the tool exits with the program's return code. Ctrl+C
+sends the program a break; a second Ctrl+C leaves the tool. `put` writes
+to `RAM:<name>` unless you give another place.
+
+**Floppy images.** `insert` takes ADF images and ADZ and DMS archives, for
+DF0: to DF3: (`0` to `3` work too). It replaces the disk in the drive. The
+image stays in memory only.
+
+**Kernels.** Hombre checks a kernel as the boot loader would and refuses
+one that fails. `boot` restarts into it and writes nothing, so the next
+reset brings back the kernel on the stick. `install` writes it to
+`HOMBRE.KRN`, which starts instead of `KERNEL.ELF` from the next boot on.
+`KERNEL.ELF` is never touched: hold Shift, or press a key when the loader
+offers it, to start it.
+
+At the [sad disk](Getting-Started#when-nothing-can-start), `insert` of a
+bootable disk in DF0: boots it, and `run` starts the system without a
+disk. Close the System screen first if it is open.
+
+## After a crash
+
+When the kernel fails, every task stops, but the link stays up if it was on.
+F12 still opens the System screen, which says **STOPPED** and why.
+
+![The System screen after a failure](images/devlink-stopped.png)
+
+`log`, `boot`, `reboot` and `ping` still work, so you can read what
+happened, start a fixed kernel and carry on without touching the machine.
+The other commands are refused, and nothing is written to a disk.
+
+## With QEMU
+
+Give the machine a network card and forward the port:
+
+    -nic none -netdev user,id=net0,hostfwd=tcp::16510-:6510
+    -device virtio-net-pci,disable-legacy=on,netdev=net0
+
+Then pair with `127.0.0.1:16510`. Add a writable boot stick to keep the
+pairing from one boot to the next.
+
+## Limits
+
+- One connection at a time, and up to four paired PCs.
+- `put`, `run` and kernels take files up to 12 MiB, floppy images up to
+  4 MiB.
+- Paths are at most 255 printable ASCII characters, arguments 511.
+- The traffic is encrypted, but anyone who holds a paired PC's key file can
+  run programs and kernels on the machine. The boot stick holds Hombre's own
+  key.

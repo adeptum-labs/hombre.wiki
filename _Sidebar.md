@@ -21,6 +21,7 @@
     - [Themes and volume](System-Monitor-Settings)
     - [Chip set figures](System-Monitor-Chip-Set-Figures)
 - [Networking](Networking)
+    - [Development link](Development-Link)
 
 ### What runs
 

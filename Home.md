@@ -69,7 +69,9 @@ its parts, and the sidebar shows them all.
    program. It also swaps [floppies](System-Monitor-Disks), sets the
    [theme and the sound volume](System-Monitor-Settings) and shows the
    [chip set figures](System-Monitor-Chip-Set-Figures). Its network
-   settings are under [Networking](Networking).
+   settings are under [Networking](Networking). With the
+   [development link](Development-Link), a PC drives Hombre over the
+   network.
 
 **What runs**
 
