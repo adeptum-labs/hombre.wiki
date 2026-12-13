@@ -20,6 +20,8 @@ and each device found is logged as a `pci:` line.
   most.
 - **AHCI controllers:** SATA hard disks. The driver takes the controller
   over from the firmware and resets a link that is down.
+- **IDE controllers:** ATA hard disks by programmed I/O, on real IDE
+  controllers and SATA ones left in IDE mode.
 - **NVMe controllers:** NVMe hard disks.
 - **xHCI controllers,** up to four: one USB keyboard and one USB mouse,
   and USB mass storage sticks.

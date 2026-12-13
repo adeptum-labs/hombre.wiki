@@ -25,8 +25,9 @@ the same `KERNEL.ELF` and hand it the same BootInfo.
 ## Firmware settings
 
 - **UEFI:** Secure Boot off, the stick first in the boot order.
-- **BIOS:** SATA mode AHCI (not IDE or RAID), legacy USB support on, the
-  stick first in the boot order.
+- **BIOS:** SATA mode AHCI where there is a choice (IDE works, more
+  slowly; RAID does not), legacy USB support on, the stick first in the
+  boot order.
 - **Worked example, HP Compaq dc7900 / 7900 Elite** (BIOS only): F10 for
   the setup. Storage, Storage Options, SATA Emulation: AHCI. Advanced,
   Device Options (on some versions Security, USB Security): legacy USB
@@ -103,8 +104,7 @@ has the details.
 - A USB keyboard or mouse works only on an xHCI controller, or through the
   BIOS's PS/2 emulation. There is no UHCI or OHCI driver, and the EHCI
   driver reads sticks only.
-- No IDE-mode SATA: set the controller to AHCI. The log says so when it
-  finds one in IDE mode.
+- IDE disks are driven by programmed I/O, without DMA.
 
 Next: [the kernel](Kernel#the-hand-off-from-the-loader) takes over from
 the loader.

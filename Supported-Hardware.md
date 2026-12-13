@@ -81,9 +81,9 @@ Amiga partitions Hombre mounts and boots from. See
 
 ## Disks
 
-- **Hard disks**, up to eight: SATA disks on an AHCI controller, NVMe
-  drives and virtio block devices. ATAPI drives and port multipliers are
-  skipped, and a controller in IDE mode is not driven.
+- **Hard disks**, up to eight: SATA disks on an AHCI controller, ATA
+  disks on an IDE controller or a SATA one in IDE mode, NVMe drives and
+  virtio block devices. ATAPI drives and port multipliers are skipped.
 - 512 and 4096 byte sectors both work. Amiga software always sees 512
   byte blocks.
 - **Amiga partitions** are found as an Amiga, or a PC with AROS or

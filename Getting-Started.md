@@ -118,8 +118,8 @@ monitor can insert later.
   RDB-partitioned disk or a bare DOS volume, formats WinUAE uses as well.
 - **Hombre writes to the image file.** `HDF_SNAPSHOT=1` keeps every write
   in QEMU and leaves the file as it was.
-- `HDF_BUS=ahci` puts the disks on a SATA controller, `HDF_BUS=nvme` on
-  NVMe. `HDF_SECTOR=4096` gives the NVMe disks 4096 byte sectors.
+- `HDF_BUS=ahci` puts the disks on a SATA controller, `HDF_BUS=ide` on an
+  IDE one, `HDF_BUS=nvme` on NVMe. `HDF_SECTOR=4096` gives the NVMe disks 4096 byte sectors.
 - With a floppy in DF0: and a bootable partition, the higher boot priority
   wins. The floppy counts as 5.
 - `build/tools/adftool ls dh0.hdf` and `adftool cat dh0.hdf <file>` read

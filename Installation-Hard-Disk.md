@@ -104,11 +104,7 @@ medium.
 
 ## A disk controller in IDE mode
 
-A machine whose disk controller is in IDE (compatibility) mode boots and
-installs, because the BIOS reads and writes the disk for the loader. Once
-Hombre itself runs, it does not drive such a controller, so the installed
-disk is not a volume there: the `BOOT:` disks work, but nothing can be
-saved on it. Switch the controller to AHCI in the BIOS setup when it has
-the option. The log says so when it finds a controller in IDE mode.
+A SATA controller left in IDE mode works too: Hombre drives it with
+programmed I/O, more slowly than in AHCI mode.
 
 Next: [Supported hardware](Supported-Hardware) lists what Hombre drives.
