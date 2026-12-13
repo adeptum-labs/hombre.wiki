@@ -75,6 +75,16 @@ tabs.
 The picture files are in `skins/<skin>/`, and their sizes, slices and
 smallest sizes are in that skin's `skin.json`.
 
+## Toolbar icons
+
+Each skin draws the six buttons of a drawer's toolbar with its own icons:
+parent, view as icons, view as list, new drawer, Information and Delete.
+
+![The six toolbar icons of each skin, enlarged, one row each for Classic, Hombre, OS4 and Elementary](images/toolbar-icons.png)
+
+They are the PNGs in `skins/<skin>/toolbar/`, built into the kernel. Their
+colours are drawn in the nearest the screen's palette holds.
+
 ## What a theme can and cannot change
 
 A theme can:

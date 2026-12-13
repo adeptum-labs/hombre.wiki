@@ -34,6 +34,13 @@ prompt. Type `loadwb` there to start the Workbench yourself.
 - **Windows.** Drag a window by its title bar, resize it live from the
   bottom-right corner, and bring it forward or send it back with the depth
   button.
+- **List view.** **Window > View By** shows a drawer as icons, or as a list
+  by name, date, size or type.
+- **Toolbar.** **Window > Toolbar** gives a drawer window buttons for its
+  parent, both views, a new drawer, Information and Delete. It is off until
+  picked, and **Snapshot** keeps it with the drawer.
+
+![A drawer shown as a list, with its toolbar](images/workbench-list-view.png)
 
 Floppies are read-only. Snapshot, Rename, Delete and whatever else changes
 a disk work on hard disk partitions and the Ram Disk.
@@ -52,12 +59,13 @@ These Workbench 3.1 items work today:
 - **Workbench:** Backdrop, Execute Command..., Redraw All, Update All, Last
   Message, About..., Quit.
 - **Window:** New Drawer, Open Parent, Close, Update, Select Contents,
-  Clean Up, Snapshot (Window, All), Show (Only Icons, All Files).
+  Clean Up, Snapshot (Window, All), Show (Only Icons, All Files), View By
+  (Icon, Name, Date, Size, Type), Toolbar.
 - **Icons:** Open, Copy, Rename..., Information..., Snapshot, Unsnapshot,
   Leave Out, Put Away, Delete..., Empty Trash.
 - **Tools:** ResetWB.
 
-View By and Format Disk are ghosted, and the Icons menu works on one
+Format Disk is ghosted, and the Icons menu works on one
 selected icon. **Delete** asks first, and a drawer goes with everything in
 it.
 
