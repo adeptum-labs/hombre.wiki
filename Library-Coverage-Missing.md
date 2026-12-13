@@ -19,7 +19,7 @@ SetMouseQueue, NextPubScreen, SetPubScreenModes, PointInImage,
 LendMenus, TimedDisplayAlert, HelpControl. Present but not
 counted: DisplayBeep, SetWindowPointerA and SetPrefs.
 
-**exec.library:** InitCode, SetIntVector, SetExcept, ColdReboot,
+**exec.library:** InitCode, SetExcept, ColdReboot,
 ObtainQuickVector and the ten AVL tree functions of version 45
 (AVL_AddNode to AVL_FindLastNode).
 

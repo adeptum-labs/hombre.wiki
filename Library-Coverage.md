@@ -11,18 +11,18 @@ decide.
 | keymap.library | 4 | 4 | 100% |
 | utility.library | 34 | 38 | 89% |
 | dos.library | 139 | 154 | 90% |
-| exec.library | 110 | 125 | 88% |
+| exec.library | 111 | 125 | 89% |
 | intuition.library | 102 | 123 | 83% |
 | icon.library | 17 | 21 | 81% |
 | graphics.library | 113 | 162 | 70% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **562** | **713** | **79%** |
+| **All eleven** | **563** | **713** | **79%** |
 
 Two more ROM libraries have 12 functions each: mathieeesingbas.library,
 which Hombre has in full, and mathffp.library, which has no native version
-yet. With them Hombre has 574 of the 737 functions of the ROM libraries,
+yet. With them Hombre has 575 of the 737 functions of the ROM libraries,
 **78%**.
 
 A call to a function Hombre does not have stops the program and names the
@@ -70,7 +70,7 @@ By area, the functions the native libraries lack:
 - **layers:** moving, sizing, scrolling and reordering layers, hook layers
   and `BeginUpdate`.
 - **dos:** record locking, links, `Format` and the segment list.
-- **exec:** `SetIntVector`, `SetExcept`, `ColdReboot` and the AVL tree
+- **exec:** `SetExcept`, `ColdReboot` and the AVL tree
   functions of version 45.
 - **workbench:** the version 44 functions.
 - **expansion:** boards and their memory, `MakeDosNode` and `AddDosNode`.

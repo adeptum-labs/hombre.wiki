@@ -39,6 +39,7 @@ The first word of a line is the command, the rest its arguments.
 - `Run`, `NewShell`, `EndCLI`: start a command in the background, open
   another shell window, close one.
 - `Resident`: the list of resident commands.
+- `Stack`: show or set the stack size commands run on.
 
 ### Commands from the Workbench 3.1 disk
 
