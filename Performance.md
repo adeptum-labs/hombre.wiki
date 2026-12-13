@@ -31,9 +31,10 @@ the translated code on a modern host.
 
 ## How to read the figures
 
-- **The machine is not a 68000.** The CPU line says 68000 at 7.09 MHz
-  because that is what Hombre reports to programs. The translated code
-  does not run at 7 MHz.
+- **The machine is not a 68k.** The CPU line names the processor Hombre
+  reports to programs, picked on the
+  [Hardware tab](System-Monitor#hardware). The translated code does not run
+  at that processor's speed.
 - **SysInfo times itself with the vertical blank.** It counts frames with a
   vertical blank server and repeats the loop with more work when it ended
   too soon to measure. The frames come from the machine's own clock, and

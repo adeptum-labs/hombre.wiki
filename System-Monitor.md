@@ -3,8 +3,8 @@
 A program has taken `Forbid` and loops forever. On an Amiga that is the
 end of the session. On Hombre, press **F12**: the System screen opens
 over it. Its **System Monitor** tab shows which task it is, and ends it.
-The other tabs are [Settings](System-Monitor-Settings) and
-[Network](Networking).
+The other tabs are [Settings](System-Monitor-Settings),
+[Network](Networking) and [Hardware](#hardware).
 
 ![The system monitor with Workbench selected](images/system-monitor.png)
 
@@ -125,6 +125,22 @@ The rest of what the monitor does is on pages of its own:
 - [Chip set figures](System-Monitor-Chip-Set-Figures): what **F11** shows
   while a program draws on the emulated chips.
 
+## Hardware
+
+The **Hardware** tab picks the processor and chip set programs find.
+
+![The Hardware tab](images/system-hardware-tab.png)
+
+- **Processor:** 68000, 68020 or Auto. Auto gives a boot block disk a
+  68000 and AmigaDOS a 68020.
+- **Chip set:** OCS, ECS, AGA or Hombre. ECS is the default. Screens in
+  Amiga display modes keep to what the chip set can show; the Workbench
+  screen and the HOMBRE modes do not. Hombre reports itself to programs as
+  AGA. The AGA chips themselves are not emulated yet.
+
+A choice takes effect at the next start: reboot, or start a boot block
+disk. It is saved in `ENVARC:Sys/hardware.prefs`.
+
 ## Keys
 
 A click selects a task, an entry or a drive, or presses a button; a
@@ -136,7 +152,9 @@ double-click does what `Enter` does. The wheel scrolls the list.
 - `S` suspends or resumes, `K` ends, `R` reboots, `E` ejects.
 - `C` puts the tasks on one core, or on all.
 - `+`, `-` and `M` set and mute the sound volume.
-- `1`, `2` and `3` pick the tab; `T` and `Shift`+`T` pick the theme.
+- `1` to `4` pick the tab; `T` and `Shift`+`T` pick the theme.
+- On the Hardware tab, `p` and `Shift`+`p` step the processor, `c` and
+  `Shift`+`c` the chip set.
 - `Backspace` goes to the parent drawer. `Escape` goes back, and from the
   task list closes the monitor.
 

@@ -1,7 +1,7 @@
 # The Amiga hardware
 
 Hombre has no Amiga chips, yet SysInfo finds an ECS Agnus, an ECS Denise
-and a 68000, and a cracktro can take the display over with its own copper
+and a 68020, or what the [Hardware tab](System-Monitor#hardware) picks, and a cracktro can take the display over with its own copper
 list. Most programs ask the system for everything; some poll the beam,
 read a CIA's time of day counter, probe the processor with a trap handler
 or drive the chips outright. Hombre answers them with a model of the
@@ -9,7 +9,7 @@ hardware, written in C++ in `common/hardware/`.
 
 ![SysInfo 4.4 on Hombre](images/sysinfo-hardware.png)
 
-SysInfo finds the chips through their registers and the 68000 through its
+SysInfo finds the chips through their registers and the processor through its
 trap handler. It reports "CLOCK FOUND" because battclock.resource gives it
 a clock, set from the PC's at boot, and times its speed test with a
 vertical blank server. Its line rate, frame rate and E clock follow the
