@@ -10,7 +10,8 @@ game from its own boot block.
 - **Programs:** those of the AmigaOS 3.1 Workbench, Extras and Install
   disks listed on [Programs that run](Compatibility-and-Status-Programs),
   and the `C:` commands. Others may well run.
-- **Processor:** 68000 programs, translated to x86-64, on up to 32 cores.
+- **Processor:** 68000 and 68020 programs, translated to x86-64, on up to
+  32 cores. A disk with its own boot block gets a plain 68000.
 - **Libraries:** most Kickstart ROM libraries are native. A 68000 library
   in `LIBS:` runs like a program. See [Library coverage](Library-Coverage).
 - **Disks:** ADF, DMS and HDF images, and real SATA, NVMe and USB disks.
@@ -39,7 +40,8 @@ The details are on three pages:
 - **More programs.** Every library call added lets more software run.
 - **More of the Workbench.** View By and Format Disk are still ghosted,
   and the Icons menu works on one icon at a time.
-- **More of the 680x0 family.** The translator covers the 68000 today.
+- **More of the 680x0 family.** The translator covers the 68000 and
+  68020 today.
 - **PowerPC programs and MorphOS interfaces.** A PowerPC translator beside
   the 68k one is planned. Hombre itself stays an x86-64 operating system.
 - **More of the Amiga hardware:** the rest of the custom chips and

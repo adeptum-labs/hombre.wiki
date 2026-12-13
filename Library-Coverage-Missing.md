@@ -19,19 +19,17 @@ SetMouseQueue, NextPubScreen, SetPubScreenModes, PointInImage,
 LendMenus, TimedDisplayAlert, HelpControl. Present but not
 counted: DisplayBeep, SetWindowPointerA and SetPrefs.
 
-**exec.library:** InitCode, FindResident, SetIntVector, SetExcept,
-ColdReboot, AddMemHandler, RemMemHandler,
+**exec.library:** InitCode, SetIntVector, SetExcept, ColdReboot,
 ObtainQuickVector and the ten AVL tree functions of version 45
 (AVL_AddNode to AVL_FindLastNode).
 
-**graphics.library:** ClearEOL, AddBob, AddVSprite, DoCollision,
-DrawGList, InitGels, InitMasks, RemIBob, RemVSprite, SetCollision,
-SortGList, AddAnimOb, Animate, GetGBuffers, InitGMasks, InitVPort, MrgCop,
-MakeVPort, QBlit, QBSBlit, BltPattern, InitView, CBump, CMove, CWait,
-WaitBOVP, GetSprite, FreeSprite, ChangeSprite, MoveSprite,
-FreeVPortCopLists, FreeCopList, FreeCprList, ScrollVPort,
-UCopperListInit, FreeGBuffers, XorRegionRegion, SetRGB4CM, GfxNew,
-GfxFree, GfxAssociate, BitMapScale, ScalerDiv, GfxLookUp, FontExtent,
+**graphics.library:** AddBob, AddVSprite, DoCollision, DrawGList,
+InitGels, InitMasks, RemIBob, RemVSprite, SetCollision, SortGList,
+AddAnimOb, Animate, GetGBuffers, InitGMasks, InitVPort, MrgCop, MakeVPort,
+QBlit, QBSBlit, BltPattern, InitView, CBump, CMove, CWait, GetSprite,
+FreeSprite, ChangeSprite, MoveSprite, FreeVPortCopLists, FreeCopList,
+FreeCprList, ScrollVPort, UCopperListInit, FreeGBuffers, XorRegionRegion,
+GfxNew, GfxFree, GfxAssociate, BitMapScale, ScalerDiv, GfxLookUp, FontExtent,
 CalcIVG, AttachPalExtra, GetExtSpriteA, CoerceMode,
 AllocSpriteDataA, ChangeExtSpriteA,
 FreeSpriteData. Most of them are the GELs, sprites, the copper, views and
