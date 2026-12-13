@@ -35,10 +35,8 @@ AllocSpriteDataA, ChangeExtSpriteA,
 FreeSpriteData. Most of them are the GELs, sprites, the copper, views and
 the blitter queue.
 
-**icon.library:** DupDiskObjectA, IconControlA, DrawIconStateA,
-GetIconRectangleA, NewDiskObject, GetIconTagList, PutIconTagList,
-LayoutIconA, ChangeToSelectedIconColor, the version 44 functions. Present
-but not counted: AddFreeList, FreeFreeList and PutDefDiskObject.
+**icon.library:** none. Present but not counted: AddFreeList,
+FreeFreeList, PutDefDiskObject and LayoutIconA.
 
 **workbench.library:** OpenWorkbenchObjectA, CloseWorkbenchObjectA,
 WorkbenchControlA, AddAppWindowDropZoneA, RemoveAppWindowDropZone,

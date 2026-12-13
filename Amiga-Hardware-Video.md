@@ -62,8 +62,9 @@ What a program reads to tell the machine follows the standard:
 
 A MonitorInfo gives the numbers `graphics/monitor.h` documents for the
 standard monitors, 262 or 312 lines of 226 colour clocks, rather than the
-beam's own 263 or 313 lines of 227. `AttnFlags` stays 0, a plain 68000,
-whatever the standard.
+beam's own 263 or 313 lines of 227. `AttnFlags` does not follow the
+standard: it names a 68010 and a 68020, and is 0 for a disk with its own
+boot block, which gets a plain 68000.
 
 ## Changing without a jump
 

@@ -13,17 +13,17 @@ decide.
 | dos.library | 139 | 154 | 90% |
 | exec.library | 110 | 125 | 88% |
 | intuition.library | 102 | 123 | 83% |
+| icon.library | 17 | 21 | 81% |
 | graphics.library | 113 | 162 | 70% |
-| icon.library | 9 | 21 | 43% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **554** | **713** | **78%** |
+| **All eleven** | **562** | **713** | **79%** |
 
 Two more ROM libraries have 12 functions each: mathieeesingbas.library,
 which Hombre has in full, and mathffp.library, which has no native version
-yet. With them Hombre has 566 of the 737 functions of the ROM libraries,
-**77%**.
+yet. With them Hombre has 574 of the 737 functions of the ROM libraries,
+**78%**.
 
 A call to a function Hombre does not have stops the program and names the
 call in the log
@@ -43,13 +43,13 @@ call in the log
   each), bullet (5) and translator (1).
 - **Devices and resources.** Only the functions some of them have besides
   their I/O commands could be counted. timer.device has its 5,
-  input.device its 1 and battclock.resource its 3. console.device has 1
-  of 2: `CDInputHandler` passes events on unchanged, and `CMD_READ` is
-  served only for [CON: and RAW: windows](Console-Windows).
-  audio.device, scsi.device and trackdisk.device are native too.
-  ramdrive.device comes from disk, in `DEVS:`. The resources that drive
-  Amiga hardware (battmem, card, cia, disk, misc and potgo, 36 functions)
-  are not provided.
+  input.device its 1, battclock.resource its 3, and ciaa.resource and
+  ciab.resource their 4. console.device has 1 of 2: `CDInputHandler`
+  passes events on unchanged, and `CMD_READ` is served only for
+  [CON: and RAW: windows](Console-Windows). audio.device, scsi.device and
+  trackdisk.device are native too. ramdrive.device comes from disk, in
+  `DEVS:`. The other resources that drive Amiga hardware (battmem, card,
+  disk, misc and potgo, 32 functions) are not provided.
 - **Classes.** BOOPSI classes on disk, most of them ReAction gadgets and
   images, run as 68000 code. Two are native: picture.datatype with its
   one function, `ObtainEngine`, and clicktab.gadget with its five.
@@ -72,7 +72,7 @@ By area, the functions the native libraries lack:
 - **dos:** record locking, links, `Format` and the segment list.
 - **exec:** `SetIntVector`, `SetExcept`, `ColdReboot` and the AVL tree
   functions of version 45.
-- **icon** and **workbench:** the version 44 functions.
+- **workbench:** the version 44 functions.
 - **expansion:** boards and their memory, `MakeDosNode` and `AddDosNode`.
 - **utility:** tag list changes and structure packing.
 
