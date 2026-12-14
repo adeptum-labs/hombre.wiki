@@ -45,7 +45,7 @@ To remove a PC, select it with Up and Down and press `r`.
 
 ## Commands
 
-    devlink.py ping                      # is it there, and which kernel
+    devlink.py ping                      # is it there, which kernel and commit
     devlink.py run hello                 # send a program and run it
     devlink.py run C:Version             # run a program already there
     devlink.py put notes.txt RAM:notes   # send a file
