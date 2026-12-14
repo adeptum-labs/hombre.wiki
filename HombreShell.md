@@ -72,7 +72,8 @@ level that `Failat` sets. That command prints
 
 ## Disks and variables
 
-- Floppies are read-only; hard disk partitions can be written.
+- Hard disk partitions can be written, and so can floppies that are
+  [not write-protected](System-Monitor-Disks#writing-to-floppies).
 - `RAM:`, the volume **Ram Disk**, is writable and lives in memory, so it
   is empty after a restart.
 - At start, `T:` and `ENV:` are assigned to `RAM:T` and `RAM:Env`, and

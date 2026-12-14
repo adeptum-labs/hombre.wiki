@@ -42,8 +42,9 @@ prompt. Type `loadwb` there to start the Workbench yourself.
 
 ![A drawer shown as a list, with its toolbar](images/workbench-list-view.png)
 
-Floppies are read-only. Snapshot, Rename, Delete and whatever else changes
-a disk work on hard disk partitions and the Ram Disk.
+Snapshot, Rename, Delete and whatever else changes a disk work on hard disk
+partitions, the Ram Disk and floppies that are
+[not write-protected](System-Monitor-Disks#writing-to-floppies).
 
 ### Menus
 
@@ -65,9 +66,14 @@ These Workbench 3.1 items work today:
   Leave Out, Put Away, Delete..., Empty Trash.
 - **Tools:** ResetWB.
 
-Format Disk is ghosted, and the Icons menu works on one
-selected icon. **Delete** asks first, and a drawer goes with everything in
-it.
+The **Icons** items act on every icon selected in the active window, picked
+with Shift-click, a drag box or list rows. An item is ghosted unless it can
+act on all of them, and the whole menu is ghosted while nothing is
+selected. **Rename** and **Information** go through the icons one after
+another. **Delete** asks once, naming how many files and drawers go, and a
+drawer goes with everything in it. Delete and Leave Out do not take the
+Trashcan. **Format Disk** is offered for a floppy or partition but does not
+format yet.
 
 **Backdrop** turns the Workbench from a backdrop behind all windows into
 an ordinary window with a title bar, depth button, size gadget and scroll
@@ -133,7 +139,9 @@ another window. See [HombreShell](HombreShell).
 
 - **Floppies.** ADF images and DMS archives go straight into DF0: to DF3:.
   The [system monitor](System-Monitor-Disks) swaps disks while
-  Hombre runs.
+  Hombre runs. What is written to an ADF is
+  [saved into it](System-Monitor-Disks#writing-to-floppies) where Hombre can
+  safely write the file.
 - **Hard disks.** Every partition of a Rigid Disk Block (RDB) becomes a
   drive, DH0: and on, with its own icon. OFS and FFS partitions can be
   written, and Hombre boots from one when DF0: is empty.

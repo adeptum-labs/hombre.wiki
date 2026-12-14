@@ -46,7 +46,9 @@ runs it, as a real Amiga does:
   images on a hard disk. A drive shows the change to the program, as a real
   one does.
 - A loader of the program's own can read the floppy images through
-  [disk DMA](Amiga-Hardware-Custom-Chips#disk-dma).
+  [disk DMA](Amiga-Hardware-Custom-Chips#disk-dma), and write them when the
+  disk is [not write-protected](System-Monitor-Disks#writing-to-floppies),
+  as with high score tables and saved games kept in AmigaDOS sectors.
 - `TRAP`, `ILLEGAL` and the other processor exceptions go to the program's
   own vectors. As on a 68000, supervisor and user mode each have a stack
   pointer of their own.
@@ -149,13 +151,14 @@ in front:
 - Interrupt levels 1 to 6, for the program that takes them over, with the
   keyboard, mouse and joystick on the chips.
 - The blitter's area mode, fills included.
-- Paula's four channels, driven through the registers.
+- Paula's four channels, driven through the registers, with their
+  [audio interrupts](Amiga-Hardware-Paula#audio-interrupts).
 - A copper that can take the display over, with the background colour,
   sprites and low and high resolution bitplanes, scrolled, in overscan, as
   dual playfields and in extra half bright.
 - Sprite collisions: `CLXCON` and `CLXDAT`.
-- Floppy disk DMA, reading, for a boot block program, with the index
-  pulse a track loader waits for.
+- Floppy disk DMA, reading and writing, for a boot block program, with the
+  index pulse a track loader waits for.
 - Processor exceptions, delivered to a program's own trap handler,
   `tc_TrapCode`, and ended with `RTE`. See
   [Processor exceptions](Amiga-Hardware-Exceptions).

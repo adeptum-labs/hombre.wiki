@@ -15,8 +15,8 @@ game from its own boot block.
 - **Libraries:** most Kickstart ROM libraries are native. A 68000 library
   in `LIBS:` runs like a program. See [Library coverage](Library-Coverage).
 - **Disks:** ADF, DMS and HDF images, and real SATA, IDE, NVMe and USB disks.
-  OFS and FFS, read and written on hard disk partitions, read-only on
-  floppies.
+  OFS and FFS, read and written on hard disk partitions and on
+  [floppy images that can be saved](System-Monitor-Disks#writing-to-floppies).
 - **Screens:** every standard PAL and NTSC mode up to 256 colours, and PC
   and widescreen modes up to 3840x2160 in 24-bit.
 - **Amiga hardware:** a first part of an ECS machine, for programs that
@@ -38,8 +38,9 @@ The details are on three pages:
 ## What comes next
 
 - **More programs.** Every library call added lets more software run.
-- **More of the Workbench.** Format Disk is still ghosted,
-  and the Icons menu works on one icon at a time.
+- **More of the Workbench.** Format Disk does not format yet, and the Icons
+  menu acts on the icons selected in one window, where Workbench 3.1 also
+  takes those selected in others.
 - **More of the 680x0 family.** The translator covers the 68000 and
   68020 today.
 - **PowerPC programs and MorphOS interfaces.** A PowerPC translator beside
@@ -50,7 +51,6 @@ The details are on three pages:
   lists what is missing.
 - **Real machines.** One laptop boots from a USB stick and runs Toki and
   the Arte demo; more machines are to follow.
-- **Writable floppies.** Floppies stay read-only for now.
 - **Native software,** side by side with Amiga programs on the same
   libraries.
 

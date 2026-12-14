@@ -23,7 +23,8 @@ anywhere.
   the PC. A program that calls the system runs native code from that
   moment on.
 - **Real Amiga disks.** ADF and DMS floppy images in DF0: to DF3:, and
-  writable Amiga hard disk partitions you can boot from.
+  writable Amiga hard disk partitions you can boot from. What you write to
+  an ADF can be saved into it.
 - **A Workbench you already know.** Drawers, icons, menus and the 3.1
   Preferences editors, with shaded windows, soft shadows and antialiased
   text.

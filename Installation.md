@@ -49,8 +49,11 @@ xorriso -as cdrecord -v dev=/dev/sr0 build/hombre.iso
 ### Amiga disks on the medium
 
 Both loaders read the `.adf` and `.dms` files in the top folder of the
-boot partition into memory, and Hombre offers them as the read-only drive
-`BOOT:`.
+boot partition into memory, and Hombre offers them as the drive `BOOT:`.
+What is written to an ADF from there is
+[saved into the file](System-Monitor-Disks#writing-to-floppies) when the
+boot volume can be written, as on a USB stick; from a CD it is
+write-protected.
 
 - **USB stick:** copy the files into the stick's top folder from any
   computer, or give them to the build with `DISKS=`. A path with spaces

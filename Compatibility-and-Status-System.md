@@ -17,12 +17,16 @@ screens, windows, the keyboard and the mouse.
   icon, workbench, utility, keymap, expansion, version and cybergraphics,
   with the timer, input, console, audio, scsi and trackdisk devices.
 - **Sound:** audio.device with four Paula-style channels, and Paula's
-  registers driven by a program, played through Intel HD Audio.
+  registers driven by a program, with their audio interrupts, played
+  through Intel HD Audio.
 - **Clock:** time and date from the PC's real-time clock.
 - **Disk images:** ADF and DMS floppies (uncompressed, SIMPLE and HEAVY2
   tracks), and hard disk images with an RDB or a bare DOS volume.
 - **File systems:** OFS and FFS, read and written on hard disk partitions
-  with 512 byte blocks. DIRCACHE volumes mount read-only. Long-name
+  with 512 byte blocks and on
+  [floppy images that can be saved](System-Monitor-Disks#writing-to-floppies),
+  which dos `Format` can also format. DIRCACHE volumes mount read-only.
+  Long-name
   volumes (`DOS\6` and `DOS\7`) are not read yet. A writable Ram Disk, and
   file notification with `StartNotify`.
 - **Drives:** DF0: to DF3:, up to eight hard disk partitions as DH0: and

@@ -64,7 +64,10 @@ make run DISK="Workbench.dms" DISK1="Extras.dms"
 
 - `DISK=` is the floppy in **DF0:**, the boot disk. `DISK1=` to `DISK3=`
   are **DF1:** to **DF3:**. A path may contain spaces.
-- Floppies are read-only: your images are never changed.
+- `make run` gives these disks to the machine read-only, so they are
+  write-protected and your images are never changed. An ADF inserted from a
+  hard disk partition, a USB stick or `BOOT:`
+  [can be written](System-Monitor-Disks#writing-to-floppies).
 - The machine has four cores. `SMP=` sets another number.
 - `make` alone builds the boot image, `build/hombre.img`, without starting
   it.

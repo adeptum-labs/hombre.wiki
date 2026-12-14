@@ -90,10 +90,20 @@ driver, and both feed the same queues.
   most, unpacks a DMS archive and mounts the volume from the copy. A disk
   without a volume stays in its drive, and dos reports it as
   [not a DOS disk](System-Monitor-Disks#disks-without-a-file-system). Once
-  a second it reads five sectors of each drive; if they changed, the disk
+  a second it reads seven sectors of each drive; if they changed, the disk
   was swapped, and the kernel reads the new one and tells dos. The four
-  images are also units 0 to 3 of `trackdisk.device`, read-only, with the
-  geometry of an 880 KB disk.
+  images are also units 0 to 3 of `trackdisk.device`, with 80 cylinders and
+  two heads.
+- **Floppy writes.** dos, `trackdisk.device` and disk DMA change the image
+  in memory, and each sector is saved to the image's file or drive: to the
+  file first and to memory only once that took it, except for disk DMA,
+  which is saved from memory at the next poll. Only the image's own data is
+  overwritten; no FAT, directory entry or file header of the volume that
+  holds the file changes. A partition file is checked again once it has been
+  read, and one that changed meanwhile is not saved to; neither is a FAT
+  file whose chain gives a sector twice. A drive's own device is compared
+  again before the first write after each poll and flush, so a write never
+  goes onto a disk the host swapped in.
 - **Hard disks.** Up to eight, of which four may be virtio. Each is a
   small record: how to read, write and flush a 512-byte sector, the size,
   and whether it is read-only. A disk with larger sectors is still seen in

@@ -23,8 +23,10 @@ INTENA. Hombre delivers levels 1 to 6 to the task that last wrote INTENA:
   tick's run of the copper and blitter, or at the 1 kHz tick. A program
   halted in a
   [wait loop](Multiple-Cores-Wait-Loops#a-program-that-waits-in-a-loop) is woken for
-  its next timed interrupt. A system stub left at an autovector is never
-  entered by itself.
+  its next timed interrupt. A program with its own handler at the level 4
+  autovector is also woken by the processor's timer when the next of
+  Paula's [audio requests](Amiga-Hardware-Paula#audio-interrupts) comes. A
+  system stub left at an autovector is never entered by itself.
 - **Held off.** Not while the task is in `Disable()`, which on an Amiga
   turns INTENA's master bit off, or while the mask holds the level off. A
   program that enables a request and disables it again within one block

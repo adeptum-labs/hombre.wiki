@@ -145,7 +145,8 @@ to-do list for making a new program run.
 - `adftool` (`build/tools/adftool`) is a host front end for the kernel's
   disk image code. It unpacks a DMS archive to an ADF, shows the volume
   name and file system, lists a directory and prints a file. Given a hard
-  disk image, it reads the first Amiga partition.
+  disk image, it reads the first Amiga partition. `format` makes an empty
+  880 KB floppy image.
 - `mkhdf` (`build/tools/mkhdf`) makes RDB hard disk images. Each floppy it
   is given becomes a partition holding the floppy's files, the first one
   bootable. `--empty OFS|FFS <name>` adds an empty partition,

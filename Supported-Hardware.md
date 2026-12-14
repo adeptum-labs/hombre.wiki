@@ -93,10 +93,12 @@ Amiga partitions Hombre mounts and boots from. See
 - **A disk or partition without an Amiga RDB is never written.** HDToolBox
   sees only the Amiga partitions of a disk with a PC partition table; a
   blank disk can be partitioned.
-- **Floppies** are ADF and DMS images, read-only: from the boot medium,
-  from a hard disk partition or USB stick through the
+- **Floppies** are ADF and DMS images: from the boot medium, from a hard
+  disk partition or USB stick through the
   [system monitor](System-Monitor-Disks), or as virtio block
-  devices in QEMU. Real floppy drives are not supported.
+  devices in QEMU. Writes to an ADF are
+  [saved](System-Monitor-Disks#writing-to-floppies) where that is safe.
+  Real floppy drives are not supported.
 
 ### USB storage
 
@@ -104,8 +106,10 @@ Amiga partitions Hombre mounts and boots from. See
   (USB 2.0) controllers, read and write.
 - A stick that holds an Amiga RDB at boot is a hard disk like any other.
 - Every FAT16 or FAT32 stick, present at boot or plugged in later, can be
-  browsed from the system monitor as `USB0:` and on, read-only. A stick
-  plugged in after boot is not mounted as an Amiga volume.
+  browsed from the system monitor as `USB0:` and on. Browsing writes
+  nothing; only a floppy image in a drive
+  [is saved](System-Monitor-Disks#writing-to-floppies) back into its file.
+  A stick plugged in after boot is not mounted as an Amiga volume.
 - Not supported: sticks behind a hub or on UHCI or OHCI ports, and exFAT.
 - A stick that does not answer costs up to a few seconds at boot before it
   is skipped.

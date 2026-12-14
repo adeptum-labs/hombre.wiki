@@ -33,14 +33,16 @@ write is stored for the [copper](Amiga-Hardware-Copper), the
 - `$01E` INTREQR: the bits INTREQ set, bits 0 to 14. The hardware sets bit
   5, VERTB, from the start of each frame and bit 6, BLIT, after each blit,
   both until INTREQ clears them; bit 3, PORTS, while CIA-A requests; bit
-  13, EXTER, while CIA-B does; and the disk's DSKBLK and DSKSYN.
+  13, EXTER, while CIA-B does; bits 7 to 10, AUD0 to AUD3, for
+  [Paula's channels](Amiga-Hardware-Paula#audio-interrupts); and the disk's
+  DSKBLK and DSKSYN.
 - `$07C` DENISEID: always `$00FC`.
 
 ## Write registers
 
 - `$020` to `$024` DSKPTH, DSKPTL, DSKLEN: the [disk DMA](#disk-dma)
-  pointer and length; the second write of DSKLEN starts a read. `$07E`
-  DSKSYNC is the sync word it waits for.
+  pointer and length; the second write of DSKLEN starts a read or a write.
+  `$07E` DSKSYNC is the sync word a read waits for.
 - `$02E` COPCON: kept; bit 1, CDANG, lets the copper write the registers
   below `$080`.
 - `$040` to `$074`, the BLT registers: kept for the
@@ -54,7 +56,7 @@ write is stored for the [copper](Amiga-Hardware-Copper), the
 - `$096` DMACON: with bit 15 set, bits 0 to 10 of the value are set; with
   bit 15 clear, they are cleared. `$09A` INTENA, `$09C` INTREQ and `$09E`
   ADKCON work the same, for bits 0 to 14.
-- `$0A0` to `$0D8` AUD0 to AUD3 LC, LEN, PER, VOL: drive
+- `$0A0` to `$0DA` AUD0 to AUD3 LC, LEN, PER, VOL and DAT: drive
   [Paula's channels](Amiga-Hardware-Paula#the-registers).
 - `$0E0` to `$0F6` BPL1PT to BPL6PT: kept, a high and a low word each; the
   bitplane DMA moves them on.
@@ -110,10 +112,17 @@ has the four floppy drives to itself, as a game's own loader expects.
 - DSKPT, DSKLEN, DSKSYNC and ADKCON's WORDSYNC read it into chip memory,
   with DMAEN and DSKEN set. As on the Amiga, the second write of DSKLEN
   starts the read.
+- With bit 14 of DSKLEN set the transfer is a write. The sectors in the MFM
+  whose header and data checksums hold go into the image of the selected
+  drive, for the track under the head, while its motor runs, and are then
+  [saved](System-Monitor-Disks#writing-to-floppies). The rest of what was
+  written is dropped.
+- A write-protected disk holds the write protect line low and keeps its
+  contents.
 - DSKBLK is requested after 2 microseconds a word, about the time the
   drive takes. DSKSYN marks the sync word. DSKBYTR says only whether a
   transfer runs.
-- The disks are read-only, and a copper write of DSKLEN starts nothing.
+- A copper write of DSKLEN starts nothing.
 
 Next: [the copper](Amiga-Hardware-Copper), which writes these registers
 for a program a frame at a time.

@@ -154,8 +154,12 @@ These need no disk of yours:
   and `check-warm` the monitor's Reboot.
 - `check-usb-storage`, `check-usb-ehci`, `check-usb-browse` and
   `check-usb-hotplug` cover USB sticks.
-- `check-copper`, `check-sprites` and `check-smc` cover the chip model and
-  a program that writes its own code.
+- `check-copper`, `check-sprites`, `check-smc` and `check-audio` cover the
+  chip model, Paula's audio interrupts and a program that writes its own
+  code. `make check` runs `check-audio` too.
+- `check-floppy-write` writes floppies from the shell, on a drive of their
+  own, a partition, a USB stick and the boot stick, and reads the images
+  back on the host. `make check` runs it too.
 - `check-patch-selftest` boots a kernel that patches itself through the
   x86-64 interface.
 - `theme-check` and `check-theme-extra` cover the

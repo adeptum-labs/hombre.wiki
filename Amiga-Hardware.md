@@ -47,7 +47,7 @@ vertical blank server. Its line rate, frame rate and E clock follow the
   handlers, the vertical blank servers and software interrupts.
 
 The DMA modelled is the copper, the bitplanes, the sprites, the blitter's
-area mode, Paula's channels and floppy disk reads. A program that takes the
+area mode, Paula's channels and floppy disk reads and writes. A program that takes the
 machine over gets
 [interrupt levels 1 to 6](Amiga-Hardware-Interrupts#hardware-interrupts);
 exec's `Cause` runs
@@ -59,15 +59,15 @@ exec's `Cause` runs
   pin, and the alarm is never compared.
 - **Interrupts.** Requests are looked at between blocks of translated
   code and at the 1 kHz tick, not at the moment they are raised, and the
-  copper only moves at the tick. Paula's audio interrupts are not made.
+  copper only moves at the tick.
   exec calls the
   [vertical blank servers](Amiga-Hardware-Interrupts#vertical-blank-servers) once a frame by
   itself, beside a program's level 3 handler; the other server chains are
   never called.
-- **DMA.** No disk writing. The
+- **DMA.** The
   [blitter](Amiga-Hardware-Blitter-Timing#what-is-missing) has no line mode, and
   the [copper's](Amiga-Hardware-Copper) display shows no hold and modify.
-  ADKCON's modulation and AUDxDAT are not modelled. Intuition's screens are
+  ADKCON's modulation is not modelled. Intuition's screens are
   drawn from their own bitmaps, not from the chip registers.
 - **Serial port and pot ports.** SERDATR reports an idle port and POTGOR
   only the right mouse button. Nothing is sent or received through SERDAT,

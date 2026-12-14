@@ -7,7 +7,7 @@ order. They are the to-do list for the next programs.
 UnpackStructureTags.
 
 **dos.library:** LockRecord, LockRecords, UnLockRecord,
-UnLockRecords, ReadLink, MakeLink, Format,
+UnLockRecords, ReadLink, MakeLink,
 InternalLoadSeg, InternalUnLoadSeg, AddSegment,
 RemSegment, CliInitNewcli, CliInitRun. Present but not counted: SetVBuf
 and FindSegment.

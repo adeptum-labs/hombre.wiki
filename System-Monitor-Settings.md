@@ -45,7 +45,7 @@ one of your own: a folder with a `theme.json`, and no code.
 The theme is written to `ENV:Sys/monitor.prefs` and
 `ENVARC:Sys/monitor.prefs`. At the next start it is read from the disk
 before anything boots, so the sad disk shows it too. When `ENVARC:` cannot
-be written, as on a floppy or at the sad disk, the monitor says
+be written, as on a write-protected floppy or at the sad disk, the monitor says
 `Theme cannot be saved: ENVARC: is not available` and the theme lasts
 until the machine restarts. A hard disk needs the `Prefs/Env-Archive`
 drawer.

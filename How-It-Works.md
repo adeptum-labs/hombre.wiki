@@ -87,7 +87,9 @@ All other accesses only pay for a range check. See
 ## Disks and volumes
 
 The kernel reads each floppy image whole, unpacks a DMS archive, and
-mounts the OFS or FFS volume inside, read-only. On hard disks it finds the
+mounts the OFS or FFS volume inside. Writes to an ADF are
+[saved into its file](System-Monitor-Disks#writing-to-floppies) where that
+is safe; other disks are write-protected. On hard disks it finds the
 Amiga partitions and makes each a drive, DH0: and on, read and written
 through a block cache. The same disks are units of `scsi.device`, so
 HDToolBox sees them as an Amiga sees a SCSI disk. dos gives every volume

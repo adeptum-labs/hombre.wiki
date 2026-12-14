@@ -49,8 +49,8 @@ through a mixer of its own; see [the registers](#the-registers).
 
 ![How a program's Paula channels reach the card](images/hardware-paula-registers.svg)
 
-`common/hardware/paula.cpp` keeps AUD0 to AUD3's LC, LEN, PER and VOL and
-the audio bits of DMACON, as a tracker replayer drives them:
+`common/hardware/paula.cpp` keeps AUD0 to AUD3's LC, LEN, PER, VOL and DAT
+and the audio bits of DMACON, as a tracker replayer drives them:
 
 - **DMA on.** A channel whose bit and DMAEN go on copies LC and LEN and
   plays that block once. At the end of every block it takes LC and LEN
@@ -73,6 +73,35 @@ the audio bits of DMACON, as a tracker replayer drives them:
 - **At the end.** A program that ends, or is ended from the system
   monitor, with channels on has their DMA turned off.
 
+## Audio interrupts
+
+Each channel asks for its interrupt, AUD0 to AUD3 in INTREQ at level 4, as
+Paula does:
+
+- **When.** With DMA on, as the first word of a block is fetched, within a
+  line of the write to DMACON, and then each time the channel takes LC and
+  LEN again at the end of a block. A block lasts its length in bytes times
+  its period, in colour clocks of the
+  [video standard](Amiga-Hardware-Video). A new period moves the end of the
+  block that plays.
+- **Chaining.** A handler that writes LC and LEN when its request comes
+  sets the block after the one that just started, as on an Amiga, so
+  replayers and games that chain samples from the interrupt work.
+- **Raised.** A request that has come counts at once, and is set in INTREQ
+  when a register is read or the interrupt is delivered, as the blitter's
+  is. A write to INTREQ that clears the bit before then leaves the request,
+  so a handler that the host made late still gets its call.
+- **Delivered** to a program's own level 4 handler, or to the handlers
+  `SetIntVector` put in place, as
+  [interrupts](Amiga-Hardware-Interrupts#hardware-interrupts) tells. For a
+  program with its own handler the processor's timer is set to the next
+  request, so the handler is entered as the block starts and not at the
+  next tick.
+- **AUDxDAT.** With the channel's DMA off, a word written to AUDxDAT of an
+  idle channel whose request is clear plays, and asks for the next one at
+  once. At the end of each word the channel plays the newest word written
+  if the last request was acknowledged, and stops if it was not.
+
 ## Filters
 
 The registers' sound passes the low-pass filters of an Amiga 500;
@@ -83,8 +112,7 @@ audio.device's does not.
   bit 1 of CIA-A's port A, `$BFE001`, is low, which on an Amiga lights the
   power light brightly. It is in from boot until a program sets the bit.
 
-The audio interrupts, ADKCON's modulation and AUDxDAT written by the
-processor are not modelled. The periods count the colour clock of the
-[video standard](Amiga-Hardware-Video).
+ADKCON's modulation is not modelled. The periods count the colour clock of
+the [video standard](Amiga-Hardware-Video).
 
 Next: [processor exceptions](Amiga-Hardware-Exceptions).
