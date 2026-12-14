@@ -38,7 +38,7 @@ The details are on three pages:
 ## What comes next
 
 - **More programs.** Every library call added lets more software run.
-- **More of the Workbench.** View By and Format Disk are still ghosted,
+- **More of the Workbench.** Format Disk is still ghosted,
   and the Icons menu works on one icon at a time.
 - **More of the 680x0 family.** The translator covers the 68000 and
   68020 today.
