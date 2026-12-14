@@ -30,7 +30,7 @@ Further boots type at the shell and move the mouse:
 - shell scrollback with the keyboard and the mouse wheel;
 - hard disks: the test disk as a partition beside the floppy, then booting
   from it alone, writing a file from the shell and reading it back on the
-  host with `adftool`. The same boot runs with the disk on SATA, on NVMe,
+  host with `adftool`. The same boot runs with the disk on SATA, on IDE, on NVMe,
   on NVMe with 4096 byte sectors, and in a GPT partition of a 4096 byte
   sector NVMe disk;
 - a 24-bit screen through cybergraphics.library (`cgxtest`);

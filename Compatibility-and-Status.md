@@ -14,7 +14,7 @@ game from its own boot block.
   32 cores. A disk with its own boot block gets a plain 68000.
 - **Libraries:** most Kickstart ROM libraries are native. A 68000 library
   in `LIBS:` runs like a program. See [Library coverage](Library-Coverage).
-- **Disks:** ADF, DMS and HDF images, and real SATA, NVMe and USB disks.
+- **Disks:** ADF, DMS and HDF images, and real SATA, IDE, NVMe and USB disks.
   OFS and FFS, read and written on hard disk partitions, read-only on
   floppies.
 - **Screens:** every standard PAL and NTSC mode up to 256 colours, and PC

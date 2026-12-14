@@ -70,7 +70,7 @@ later shows up in the monitor as
 ## Boot and use the disks
 
 Set the firmware up first:
-[Secure Boot off, or SATA mode AHCI and legacy USB on](Boot#firmware-settings).
+[Secure Boot off, or legacy USB on and, where offered, SATA mode AHCI](Boot#firmware-settings).
 Then start the PC from the medium; `F12` or `Esc` at power-on usually
 opens a boot menu. Hombre finds no Amiga disk to boot and shows the sad
 disk. Open the [system monitor](System-Monitor) with `F12`:

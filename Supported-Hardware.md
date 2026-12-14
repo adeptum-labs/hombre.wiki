@@ -6,7 +6,7 @@ processor and a handful of common devices.
 
 In short: an x86-64 processor with up to 32 cores, UEFI or a legacy BIOS,
 a framebuffer from the firmware, a USB (xHCI) or PS/2 keyboard and mouse,
-disks on SATA (AHCI), NVMe, virtio or USB, and Intel HD Audio for sound.
+disks on SATA, IDE, NVMe, virtio or USB, and Intel HD Audio for sound.
 Wired [networking](Networking) works on virtio-net and has a driver for
 the Broadcom BCM5787M.
 
@@ -15,7 +15,7 @@ the Broadcom BCM5787M.
 QEMU with KVM is the supported way to run Hombre, and `make run` sets it
 up ([Getting started](Getting-Started)). On real PCs Hombre is at an early stage: it boots from a USB stick
 on a laptop, where Toki and the Arte demo run. A PC with the devices
-above has what it needs to start, and its SATA and NVMe disks can hold the
+above has what it needs to start, and its SATA, IDE and NVMe disks can hold the
 Amiga partitions Hombre mounts and boots from. See
 [Installation](Installation).
 
@@ -124,7 +124,7 @@ Amiga partitions Hombre mounts and boots from. See
 
 `make run` starts a `q35` machine with `-cpu host,-pdpe1gb`, four cores
 (`SMP=<n>` sets another number), 1 GiB of memory and OVMF firmware. Disks
-are `virtio-blk-pci`, or SATA or NVMe for hard disks
+are `virtio-blk-pci`, or SATA, IDE or NVMe for hard disks
 ([Getting started](Getting-Started#hard-disk-images)). Input is a
 `qemu-xhci` controller with `usb-kbd` and `usb-mouse`, and sound an
 `ich9-intel-hda` controller.
