@@ -164,6 +164,10 @@ These need no disk of yours:
   through the CIA, waits for ready and reads the track by disk DMA, on one
   and four processors, then once more at Normal floppy speed after a
   restart. `make check` runs it too.
+- `check-alerttest` runs a shell program that hides and shows a screen's
+  title bar over a backdrop window, asks for the window's ViewPort and
+  answers a recovery alert with the left button, on one and four
+  processors. `make check` runs it too.
 - `check-hardware` picks each processor, chip set and floppy speed on the
   Hardware tab and restarts. The serial log shows `hardware: Auto, ECS,
   Turbo, ...` with the choice and where it came from, and `m68k: processor`,

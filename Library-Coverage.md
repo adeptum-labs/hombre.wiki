@@ -12,18 +12,18 @@ decide.
 | utility.library | 34 | 38 | 89% |
 | dos.library | 140 | 154 | 91% |
 | exec.library | 111 | 125 | 89% |
-| intuition.library | 102 | 123 | 83% |
+| intuition.library | 105 | 123 | 85% |
 | icon.library | 17 | 21 | 81% |
 | graphics.library | 113 | 162 | 70% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **564** | **713** | **79%** |
+| **All eleven** | **567** | **713** | **80%** |
 
 Two more ROM libraries have 12 functions each: mathieeesingbas.library,
 which Hombre has in full, and mathffp.library, which has no native version
-yet. With them Hombre has 576 of the 737 functions of the ROM libraries,
-**78%**.
+yet. With them Hombre has 579 of the 737 functions of the ROM libraries,
+**79%**.
 
 A call to a function Hombre does not have stops the program and names the
 call in the log
@@ -65,8 +65,8 @@ By area, the functions the native libraries lack:
 
 - **graphics:** the GELs (bobs, virtual sprites, animation), sprites,
   views and user copper lists, the blitter queue and bitmap scaling.
-- **intuition:** alerts, double-menu requesters, the public screen list
-  and help control.
+- **intuition:** timed alerts, double-menu requesters, the public screen
+  list and help control.
 - **layers:** moving, sizing, scrolling and reordering layers, hook layers
   and `BeginUpdate`.
 - **dos:** record locking, links and the segment list.

@@ -45,7 +45,14 @@ screens, windows, the keyboard and the mouse.
   square pixels ([Preferences](Preferences#screen-modes)).
 - **Screens:** the depth gadget sends the front screen to the back. A
   quiet screen has no title bar. What a program writes straight into the
-  front screen's bitplanes shows too.
+  front screen's bitplanes shows too. A screen's title bar shows in front
+  of its backdrop windows until the program hides it with `ShowTitle`.
+  `DisplayAlert` shows an alert alone on a black display, amber when the
+  system can recover and red for a dead end. The first press of the left
+  or right button ends it and the alert takes all other input meanwhile.
+  A recovery alert holds its caller until then: the left button makes
+  `DisplayAlert` return TRUE, the right button FALSE. A dead end returns
+  FALSE at once. A second alert while one is up returns FALSE.
 - **Fonts:** topaz and Hasklig are built in; Hasklig is antialiased on
   256-colour screens. Fonts on disk open as well.
 - **Deep bitmaps:** chunky bitmaps in 256 colours, R5G6B5 and ARGB,
