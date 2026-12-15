@@ -162,7 +162,12 @@ These need no disk of yours:
   back on the host. `make check` runs it too.
 - `check-tracktest` runs a shell program that steps a drive to track 0
   through the CIA, waits for ready and reads the track by disk DMA, on one
-  and four processors. `make check` runs it too.
+  and four processors, then once more at Normal floppy speed after a
+  restart. `make check` runs it too.
+- `check-hardware` picks each processor, chip set and floppy speed on the
+  Hardware tab and restarts. The serial log shows `hardware: Auto, ECS,
+  Turbo, ...` with the choice and where it came from, and `m68k: processor`,
+  `m68k: chip set` and `m68k: floppy Normal` or `Turbo` for what runs.
 - `check-patch-selftest` boots a kernel that patches itself through the
   x86-64 interface.
 - `theme-check` and `check-theme-extra` cover the

@@ -120,9 +120,26 @@ has the four floppy drives to itself, as a game's own loader expects.
 - A write-protected disk holds the write protect line low and keeps its
   contents.
 - DSKBLK is requested after 2 microseconds a word, about the time the
-  drive takes. DSKSYN marks the sync word. DSKBYTR says only whether a
+  drive takes, in Normal speed (see [floppy speed](#floppy-speed)). DSKSYN marks the sync word. DSKBYTR says only whether a
   transfer runs.
 - A copper write of DSKLEN starts nothing.
+
+### Floppy speed
+
+The [Hardware tab](System-Monitor#hardware) sets the speed of the floppy
+drives, Normal or Turbo, Turbo by default; the choice applies from the next
+start.
+
+- **Normal** is the real drive: a disk turns in 200 ms, and a loader that
+  reads 600 sectors takes about 11 seconds.
+- **Turbo** turns the disk 6 times faster, a revolution in about 33 ms,
+  and the same loader takes about 2 seconds. The index pulse, the words
+  passing the head, the sync search and DSKBLK all run 6 times faster
+  together, so a loader sees a drive that is simply quicker.
+
+The CIA timers and the beam keep their real speed in both modes, and a head
+step is instant in both. Some loaders and copy protections rely on real
+timing; Normal is there for them.
 
 Next: [the copper](Amiga-Hardware-Copper), which writes these registers
 for a program a frame at a time.

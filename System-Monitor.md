@@ -127,7 +127,8 @@ The rest of what the monitor does is on pages of its own:
 
 ## Hardware
 
-The **Hardware** tab picks the processor and chip set programs find.
+The **Hardware** tab picks the processor and chip set programs find, and the
+speed of the floppy drives.
 
 ![The Hardware tab](images/system-hardware-tab.png)
 
@@ -137,9 +138,14 @@ The **Hardware** tab picks the processor and chip set programs find.
   Amiga display modes keep to what the chip set can show; the Workbench
   screen and the HOMBRE modes do not. Hombre reports itself to programs as
   AGA. The AGA chips themselves are not emulated yet.
+- **Floppy speed:** Normal or Turbo, Turbo by default. Turbo turns a disk
+  6 times faster than a real drive, so a loader finishes sooner. Normal is
+  the real drive speed, for the loaders and copy protections that rely on
+  real timing. See [floppy speed](Amiga-Hardware-Custom-Chips#floppy-speed).
 
 A choice takes effect at the next start: reboot, or start a boot block
-disk. It is saved in `ENVARC:Sys/hardware.prefs`.
+disk. It is saved in `ENVARC:Sys/hardware.prefs`, one line such as
+`cpu=auto chipset=ecs floppy=turbo`. A file without `floppy=` means Turbo.
 
 ## Keys
 
@@ -154,7 +160,7 @@ double-click does what `Enter` does. The wheel scrolls the list.
 - `+`, `-` and `M` set and mute the sound volume.
 - `1` to `4` pick the tab; `T` and `Shift`+`T` pick the theme.
 - On the Hardware tab, `p` and `Shift`+`p` step the processor, `c` and
-  `Shift`+`c` the chip set.
+  `Shift`+`c` the chip set, and `f` or `F` flips the floppy speed.
 - `Backspace` goes to the parent drawer. `Escape` goes back, and from the
   task list closes the monitor.
 
