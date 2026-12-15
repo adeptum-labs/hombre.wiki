@@ -29,6 +29,18 @@ on. Press `n` to look for networks, then Up and Down to pick one; `Enter`
 joins an open network, and a WPA2 one asks for its password first. `r`
 searches again, and **Forget network** drops the joined one.
 
+![The list of WiFi networks](images/wifi-networks.png)
+
+The networks found, with signal, channel and security.
+
+![The password field under the list of networks](images/wifi-password.png)
+
+A WPA2 network asks for its password. **Show** reveals what is typed.
+
+![The Network tab with WiFi connected](images/wifi-connected.png)
+
+Connected: the address, the signal strength and the channel.
+
 When there is a writable boot stick, the joined network is kept on it.
 What the stick holds is the key derived from the password, not the
 password itself, so anyone with the stick can join that network.
