@@ -160,6 +160,9 @@ These need no disk of yours:
 - `check-floppy-write` writes floppies from the shell, on a drive of their
   own, a partition, a USB stick and the boot stick, and reads the images
   back on the host. `make check` runs it too.
+- `check-tracktest` runs a shell program that steps a drive to track 0
+  through the CIA, waits for ready and reads the track by disk DMA, on one
+  and four processors. `make check` runs it too.
 - `check-patch-selftest` boots a kernel that patches itself through the
   x86-64 interface.
 - `theme-check` and `check-theme-extra` cover the

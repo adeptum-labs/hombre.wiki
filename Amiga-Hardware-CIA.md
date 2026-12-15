@@ -106,7 +106,7 @@ sets it from the newest mouse report, USB or PS/2, so a program that polls
 `$BFE001` under `Forbid()` sees the click and its release, however long
 the `Forbid()` lasts. For a program that has taken the machine, bit 7 is
 the joystick's fire button, Right Ctrl or Space. CIA-A's bits 2 to 5 give
-a boot block program the floppy lines. CIA-A's bit 1, the power light's,
+a program the floppy lines. CIA-A's bit 1, the power light's,
 switches one of [Paula's output filters](Amiga-Hardware-Paula#filters).
 
 A processor access to a CIA waits for the E clock, about 1.4 µs a cycle,

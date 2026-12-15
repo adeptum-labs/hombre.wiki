@@ -156,8 +156,9 @@ in front:
   sprites and low and high resolution bitplanes, scrolled, in overscan, as
   dual playfields and in extra half bright.
 - Sprite collisions: `CLXCON` and `CLXDAT`.
-- Floppy disk DMA, reading and writing, for a boot block program, with the
-  index pulse a track loader waits for.
+- Floppy disk DMA, reading and writing, for a boot block program or a
+  program started from AmigaDOS that loads by the hardware, with the index
+  pulse a track loader waits for.
 - Processor exceptions, delivered to a program's own trap handler,
   `tc_TrapCode`, and ended with `RTE`. See
   [Processor exceptions](Amiga-Hardware-Exceptions).
