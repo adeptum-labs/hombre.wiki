@@ -52,8 +52,12 @@ on.
 Other programs may well run. One that needs a library call Hombre does not
 have yet is stopped, the call is named in the log, and you are back at the
 shell. The [probe script](Developer-Notes#the-probe-script) shows this at
-a glance. Programs written in BCPL, as some AmigaDOS 1.3 commands are, do
-not run: Hombre says so and returns 5.
+a glance.
+
+Programs written in BCPL, as many AmigaDOS 1.x commands are, run through
+the same environment Kickstart provides for them. `Ed`, `Run`, `NewCLI` and
+`NewShell` from 1.x do not yet, nor do BCPL handlers: such a command says
+which BCPL global it asked for and returns 5.
 
 ## The Workbench and the shell
 

@@ -125,8 +125,7 @@ click leaves it), the attract sequence, the options menu and a race with
 its striped road. The dashboard, made of sprites, shows at the right of the
 road: gear, speed, revs, fuel and position. It is a PAL game on what is here an NTSC machine, so expect
 it to run about a fifth fast. Its disk also runs a command from AmigaDOS
-1.3 written in BCPL, which Hombre does not run: it says so and returns 5,
-and the script goes on.
+1.3 written in BCPL.
 
 <p align="center">
   <img src="images/lotus1-options.png" alt="Lotus Esprit Turbo Challenge's options menu" width="48%">
