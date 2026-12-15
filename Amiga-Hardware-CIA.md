@@ -105,7 +105,8 @@ CIA-A's bit 6 is low while the left mouse button is held. Core 0's tick
 sets it from the newest mouse report, USB or PS/2, so a program that polls
 `$BFE001` under `Forbid()` sees the click and its release, however long
 the `Forbid()` lasts. For a program that has taken the machine, bit 7 is
-the joystick's fire button, Right Ctrl or Space. CIA-A's bits 2 to 5 give
+the joystick's fire button, Right Ctrl or Space, unless the
+[keyboard joystick](System-Monitor#hardware) is off. CIA-A's bits 2 to 5 give
 a program the floppy lines. CIA-A's bit 1, the power light's,
 switches one of [Paula's output filters](Amiga-Hardware-Paula#filters).
 
@@ -123,6 +124,10 @@ code, rotated left one bit and inverted, in CIA-A's SDR, with ICR bit 3
 set until the byte is read. A change of CRA's serial mode bit, the
 handshake, takes the next byte from a queue of 64. Other programs get
 their keys from input.device; their SDR is only kept.
+
+Once a program reads the joystick, the cursor keys, Space and Right Ctrl
+send no key codes, as an Amiga's joystick sends none, unless the
+[keyboard joystick](System-Monitor#hardware) is off.
 
 ## The interrupt mask
 

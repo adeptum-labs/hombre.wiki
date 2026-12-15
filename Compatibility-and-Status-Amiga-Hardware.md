@@ -113,7 +113,11 @@ A game started from AmigaDOS can drive the chips itself. It gets its
 interrupts, and while it runs its own copper list or has the level 2
 vector, the PC's input goes to the chips instead of to intuition:
 
-- **Joystick in port 2:** the cursor keys; fire is Right Ctrl or Space.
+- **Joystick in port 2:** the cursor keys; fire is Right Ctrl or Space. Once
+  the program reads the joystick, these keys are the joystick alone and are
+  no longer sent to it as keys. The
+  [Hardware tab](System-Monitor#hardware) can switch the keyboard joystick
+  off: they are then only keys, and port 2 is idle.
 - **Mouse in port 1:** the mouse.
 - **Keyboard, through CIA-A:** the keyboard, with a level 2 interrupt for
   the program that enables it.

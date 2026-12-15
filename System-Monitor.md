@@ -127,8 +127,8 @@ The rest of what the monitor does is on pages of its own:
 
 ## Hardware
 
-The **Hardware** tab picks the processor and chip set programs find, and the
-speed of the floppy drives.
+The **Hardware** tab picks the processor and chip set programs find, the
+speed of the floppy drives, and whether keys work as a joystick.
 
 ![The Hardware tab](images/system-hardware-tab.png)
 
@@ -143,9 +143,21 @@ speed of the floppy drives.
   the real drive speed, for the loaders and copy protections that rely on
   real timing. See [floppy speed](Amiga-Hardware-Custom-Chips#floppy-speed).
 
-A choice takes effect at the next start: reboot, or start a boot block
-disk. It is saved in `ENVARC:Sys/hardware.prefs`, one line such as
-`cpu=auto chipset=ecs floppy=turbo`. A file without `floppy=` means Turbo.
+- **Keyboard joystick:** On or Off, On by default. When on, the cursor
+  keys, Space and Right Ctrl are the joystick in port 2 for a
+  [program that has taken the machine](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over).
+  Once it reads the joystick, they are the joystick alone and are no longer
+  sent to it as keys. When off, they are only keys of the keyboard and port
+  2 is idle.
+
+Each group is tagged with when its choice applies. Processor, chip set and
+floppy speed say **At the next start**: reboot, or start a boot block disk.
+The keyboard joystick says **At once**.
+
+The choices are saved in `ENVARC:Sys/hardware.prefs`, one line such as
+`cpu=auto chipset=ecs floppy=turbo joystick=on`, and are kept over a
+restart. A file without `floppy=` means Turbo, and one without `joystick=`
+means On.
 
 ## Keys
 
@@ -160,7 +172,8 @@ double-click does what `Enter` does. The wheel scrolls the list.
 - `+`, `-` and `M` set and mute the sound volume.
 - `1` to `4` pick the tab; `T` and `Shift`+`T` pick the theme.
 - On the Hardware tab, `p` and `Shift`+`p` step the processor, `c` and
-  `Shift`+`c` the chip set, and `f` or `F` flips the floppy speed.
+  `Shift`+`c` the chip set, `f` or `F` flips the floppy speed, and `j` or
+  `J` the keyboard joystick.
 - `Backspace` goes to the parent drawer. `Escape` goes back, and from the
   task list closes the monitor.
 

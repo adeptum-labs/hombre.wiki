@@ -47,6 +47,8 @@ Which loops count:
 Only a task's own code halts, never code a library calls back, and never a
 loop that stores to a hardware register other than `INTENA`.
 
+Up to 255 loops that only wait can halt the core. A further one spins.
+
 ### Hardware a loop can wait for
 
 - `VPOSR`, `VHPOSR`, the beam: until it reaches a position that ends the

@@ -168,10 +168,11 @@ These need no disk of yours:
   title bar over a backdrop window, asks for the window's ViewPort and
   answers a recovery alert with the left button, on one and four
   processors. `make check` runs it too.
-- `check-hardware` picks each processor, chip set and floppy speed on the
-  Hardware tab and restarts. The serial log shows `hardware: Auto, ECS,
-  Turbo, ...` with the choice and where it came from, and `m68k: processor`,
-  `m68k: chip set` and `m68k: floppy Normal` or `Turbo` for what runs.
+- `check-hardware` picks each processor, chip set and floppy speed, and the
+  keyboard joystick off, on the Hardware tab and restarts. The serial log
+  shows `hardware: Auto, ECS, Turbo, On, ...` with the choice and where it
+  came from, and `m68k: processor`, `m68k: chip set`, `m68k: floppy Normal`
+  or `Turbo` and `m68k: joystick On` or `Off` for what runs.
 - `check-patch-selftest` boots a kernel that patches itself through the
   x86-64 interface.
 - `theme-check` and `check-theme-extra` cover the

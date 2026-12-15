@@ -22,7 +22,8 @@ write is stored for the [copper](Amiga-Hardware-Copper), the
   [program that has taken the machine](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over);
   else 0.
 - `$00C` JOY1DAT: the joystick in port 2, from the cursor keys, for such a
-  program; else 0.
+  program; else 0, and 0 too while the
+  [keyboard joystick](System-Monitor#hardware) is off.
 - `$010` ADKCONR: the bits ADKCON set, bits 0 to 14.
 - `$016` POTGOR: `$FF00`, with bit 10 clear while the right mouse button
   is down.
