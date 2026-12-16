@@ -96,7 +96,9 @@ driver, and both feed the same queues.
   a second it reads seven sectors of each drive; if they changed, the disk
   was swapped, and the kernel reads the new one and tells dos. The four
   images are also units 0 to 3 of `trackdisk.device`, with 80 cylinders and
-  two heads. Drives turn a disk at the real speed or 6 times faster, as the
+  two heads. Each unit counts the disks put in and taken out, which
+  `TD_CHANGENUM` reports and the `ETD_` commands check. Drives turn a disk
+  at the real speed or 6 times faster, as the
   [Hardware tab](System-Monitor#hardware) picks; head steps are instant.
 - **Floppy writes.** dos, `trackdisk.device` and disk DMA change the image
   in memory, and each sector is saved to the image's file or drive: to the

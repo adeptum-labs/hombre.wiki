@@ -156,10 +156,12 @@ Each group is tagged with when its choice applies. Processor, chip set and
 floppy speed say **At the next start**: reboot, or start a boot block disk.
 The keyboard joystick says **At once**.
 
-The choices are saved in `ENVARC:Sys/hardware.prefs`, one line such as
-`cpu=auto chipset=ecs floppy=turbo joystick=on`, and are kept over a
-restart. A file without `floppy=` means Turbo, and one without `joystick=`
-means On.
+The choices are kept over a restart. They are saved in `HOMBRE.CFG` on the
+boot volume as the entry `monitor.hardware`, such as
+`cpu=auto chipset=ecs floppy=turbo joystick=on`
+([where the choices are kept](System-Monitor-Settings#where-the-choices-are-kept)).
+A value without `floppy=` means Turbo, and one without `joystick=` means
+On.
 
 ## Keys
 

@@ -34,6 +34,10 @@ screens, windows, the keyboard and the mouse.
   Long-name
   volumes (`DOS\6` and `DOS\7`) are not read yet. A writable Ram Disk, and
   file notification with `StartNotify`.
+- **trackdisk.device:** `TD_CHANGENUM` counts each disk put into or taken
+  out of a drive. The extended `ETD_` commands fail with
+  `TDERR_DiskChanged` when the count has passed the one in the request, and
+  `ETD_READ` returns empty sector labels.
 - **Drives:** DF0: to DF3:, up to eight hard disk partitions as DH0: and
   on, and RAM:.
 - **Safety:** a program's files, locks and windows are closed when it
@@ -58,6 +62,13 @@ screens, windows, the keyboard and the mouse.
   A recovery alert holds its caller until then: the left button makes
   `DisplayAlert` return TRUE, the right button FALSE. A dead end returns
   FALSE at once. A second alert while one is up returns FALSE.
+- **Drawing into a backdrop window:** as on an Amiga, a borderless backdrop
+  window on a planar screen of its own draws into the screen's bitmap, so
+  what a program writes into the planes of the window's bitmap shows. This
+  does not apply on the Workbench screen or a deep screen, to
+  GimmeZeroZero and super bitmap windows, or once the screen has screen
+  buffers. One limit: where another window, the title bar or a menu covers
+  the window, reading through it gives what is on screen there.
 - **Fonts:** topaz and Hasklig are built in; Hasklig is antialiased on
   256-colour screens. Fonts on disk open as well.
 - **Deep bitmaps:** chunky bitmaps in 256 colours, R5G6B5 and ARGB,

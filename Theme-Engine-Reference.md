@@ -5,8 +5,8 @@ Every key of a `theme.json`, for a [theme](Theme-Engine) of your own:
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `name` | string | required | The name shown under the preview. 1 to 16 characters, printable ASCII or Latin-1. |
-| `prefs` | string | the folder name | The name after `theme=` in `monitor.prefs`. 1 to 24 characters from `a-z`, `0-9`, `_` and `-`, starting with a letter or digit. |
-| `aliases` | list of strings | `[]` | More names read from `monitor.prefs`, under the same rules as `prefs`. |
+| `prefs` | string | the folder name | The value of `monitor.theme` in `HOMBRE.CFG`. 1 to 24 characters from `a-z`, `0-9`, `_` and `-`, starting with a letter or digit. |
+| `aliases` | list of strings | `[]` | More names read as that value, under the same rules as `prefs`. |
 | `enum` | string | the folder name with a capital first letter | The C++ name `chrome::Theme::<enum>`. A C++ identifier that is not a keyword, unique without regard to case. |
 | `order` | integer | 1000 | Place in the list, 0 to 9999. |
 | `default` | boolean | `false` | Marks the default theme. Exactly one theme has it. |
@@ -69,8 +69,8 @@ Exactly one theme has `"default": true`. It always has id 0, whatever its
 `order`, so a zero-initialised theme is the default. The others follow in
 order of `order`, then folder name. The shipped orders are Hombre 10,
 Workbench 3.1 20, OS4 30 and Elementary 40. A theme with no `order` has
-1000. The default theme is the one used when `monitor.prefs` is missing or
-names nothing known.
+1000. The default theme is the one used when no theme is saved or the saved name
+is unknown.
 
 ## Limits and errors
 

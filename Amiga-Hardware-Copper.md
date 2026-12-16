@@ -40,6 +40,11 @@ place of the Intuition screen.
   there. The copper's own writes to COPJMP1 and COPJMP2 jump; the
   processor's do nothing that lasts, as they only move the copper within
   one frame.
+- **Before the vertical blank.** The tick may start the copper's frame up to
+  a millisecond after the beam did, so a program's
+  [vertical blank interrupt](Amiga-Hardware-Interrupts#hardware-interrupts)
+  waits for it. Games that rewrite their copper list in that interrupt
+  would otherwise show wrong frames.
 - **Timing.** Each instruction moves the beam on by 4 colour clocks, a WAIT
   to its place, compared as the chip does: the low 8 bits of the line, bit
   7 always, the masks of the others.

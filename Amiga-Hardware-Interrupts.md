@@ -37,6 +37,14 @@ INTENA. Hombre delivers levels 1 to 6 to the task that last wrote INTENA:
   write to INTREQ that clears VERTB ends the request until the next
   frame; one that leaves it set is still entered only once a frame, where
   a 68000 would take it again at once.
+- **After the copper.** On the chips the copper starts its list again as a
+  frame begins and runs the moves at its top before the processor can take
+  the vertical blank. While a program's
+  [copper list](Amiga-Hardware-Copper#running-the-list) runs, Hombre holds
+  the program's vertical blank until the copper has started the frame, at
+  most 1.25 ms. So a handler that rewrites the list or its bitplane
+  pointers acts after the copper read them. Lower levels wait with it; a
+  higher level still comes in.
 - **Entry.** exec checks the handler at the autovector (non-zero, even, in
   memory) and the stack, pushes a 68000 frame, the pc as a long and then
   SR, sets S, clears T, raises the interrupt mask to the level and

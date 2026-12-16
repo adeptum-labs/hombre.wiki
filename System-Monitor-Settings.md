@@ -40,15 +40,32 @@ programs see no difference.
 [Theme engine](Theme-Engine) tells how themes are built and how to add
 one of your own: a folder with a `theme.json`, and no code.
 
-### Where the choice is kept
+### Where the choices are kept
 
-The theme is written to `ENV:Sys/monitor.prefs` and
-`ENVARC:Sys/monitor.prefs`. At the next start it is read from the disk
-before anything boots, so the sad disk shows it too. When `ENVARC:` cannot
-be written, as on a write-protected floppy or at the sad disk, the monitor says
-`Theme cannot be saved: ENVARC: is not available` and the theme lasts
-until the machine restarts. A hard disk needs the `Prefs/Env-Archive`
-drawer.
+The theme, the volume and the [hardware choices](System-Monitor#hardware)
+are saved in `HOMBRE.CFG` on the boot volume, the file that also holds the
+[network settings](Networking). They are its entries `monitor.theme`,
+`monitor.volume` and `monitor.hardware`. So they stay whichever disk
+starts, and a pick made at the sad disk or during a boot block game is
+saved too. The theme and hardware choices are saved at once, the volume
+about a second after its last change.
+
+The Settings and Hardware tabs say how this stands:
+
+- `Settings are kept on the boot medium.`
+- `Settings last until the machine is switched off.` when the boot volume
+  is missing or cannot be written. The choices then hold for the session
+  only. **Reboot** hands on the volume and the hardware choices, but not
+  the theme.
+- `Saving the settings on the boot medium failed.`
+
+`make run` opens the boot image as a snapshot, so nothing saved there is
+kept from one QEMU run to the next.
+
+Older versions kept each choice in a file of its own, `monitor.prefs`,
+`volume.prefs` and `hardware.prefs` in `ENVARC:Sys`. Hombre reads such a
+file only while `HOMBRE.CFG` has no entry for that choice, then saves what
+it read there. It no longer writes these files.
 
 ## Sound volume
 
@@ -71,22 +88,18 @@ reads `no sound card` and the keys do nothing.
 ### What is kept
 
 **Reboot** hands the level and the mute to the restarted Hombre, from a
-boot block game too.
-
-To last over a power-off or a reset of the machine, the setting is saved
-to `ENV:Sys/volume.prefs` and `ENVARC:Sys/volume.prefs` about a second
-after the last change. The file is one line, `volume=60`, or
-`volume=60 muted`. As with the theme, a hard disk needs the
-`Prefs/Env-Archive` drawer. On a floppy that cannot be written, nothing
-is saved and the serial log says so once. A boot block game saves nothing.
+boot block game too. To last over a power-off or a reset of the machine,
+they are [saved in `HOMBRE.CFG`](#where-the-choices-are-kept).
 
 At start Hombre takes the first of these:
 
 1. the setting a **Reboot** handed on,
-2. the saved `volume.prefs`,
-3. 40%, not muted.
+2. the `monitor.volume` entry,
+3. an older `volume.prefs`,
+4. 40%, not muted.
 
-The file is read from the disk the system starts from. When a boot block
-starts or nothing can boot, the first hard disk partition that has it is
-used, then the first floppy. A file whose first line is not of that form
-counts as missing.
+An older file is read from the disk the system starts from. When a boot
+block starts or nothing can boot, the first hard disk partition that has it
+is used, then the first floppy. A file whose first line is not
+`volume=60` or `volume=60 muted`, with a level of your own, counts as
+missing.

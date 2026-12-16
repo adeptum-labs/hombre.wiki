@@ -54,18 +54,18 @@ arrow keys do the same on the Settings tab. They wrap around from the last
 theme to the first, and the page follows the theme, so the selected
 preview is always on show.
 
-The choice is one line in `ENVARC:Sys/monitor.prefs`:
+The choice is saved as the entry `monitor.theme` in `HOMBRE.CFG` on the
+boot volume
+([where the choices are kept](System-Monitor-Settings#where-the-choices-are-kept)).
+Its value is the theme's prefs name, such as `os4`. A theme can also be
+known by older names, its **aliases**, so a choice saved before a theme was
+renamed still works. The monitor itself always saves the prefs name. An
+unknown name means the default theme, and that is no error.
 
-```
-theme=os4
-```
-
-The name after `theme=` is the theme's prefs name. Case does not matter,
-spaces, tabs and a final CR are ignored, and only the first line is read.
-A theme can also be known by older names, its **aliases**, so a prefs file
-written before a theme was renamed still works. The monitor itself always
-writes the prefs name. A line you write yourself takes effect at the next
-boot. An unknown name means the default theme, and that is no error.
+`HOMBRE.CFG` is a checksummed file, not one to edit by hand. An older
+`ENVARC:Sys/monitor.prefs`, one line `theme=os4`, is still read while
+`HOMBRE.CFG` has no theme entry. Case does not matter there, spaces, tabs
+and a final CR are ignored, and only the first line is read.
 
 Programs need nothing to be themed. Windows, gadtools and BOOPSI gadgets,
 menus, requesters and `sysiclass` images follow the theme, and their sizes
@@ -119,8 +119,8 @@ Midnight is Elementary with dark bars and a picture of its own.
    a sample of it.
 
    - `name` is the text under the preview, and `prefs` and `aliases` are
-     what `monitor.prefs` may say. `midnite` is read too, but the monitor
-     writes `midnight`.
+     what `monitor.theme` may say. `midnite` is read too, but the monitor
+     saves `midnight`.
    - `order` places Midnight after Elementary (order 40) and before Dusk
      (order 60).
    - `base` makes Midnight inherit from Elementary: its skin, the colours

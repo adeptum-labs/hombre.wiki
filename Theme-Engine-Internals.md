@@ -54,12 +54,14 @@ preview draws its own theme while another is in force.
    have the same number, and `chrome_differs(from, to, depth)` compares the
    skin and the number. Elementary to Midnight redraws; Hombre to a Hombre
    theme with no pictures of its own only recolours.
-4. The theme is written to `ENV:` and `ENVARC:` as its prefs line.
+4. The theme is saved as the `monitor.theme` entry of `HOMBRE.CFG` on the
+   boot volume, from the kernel's poll and not through dos.
 
 ![A theme change going from the monitor through a queued Intuition call to the input task, which recolours every screen and redraws only those whose skin or picture set changes; examples of picture set numbers](images/theme-switch.svg)
 
-At boot the kernel reads the file from the boot volume itself, before any
-68k code runs.
+At boot the kernel takes the entry before any 68k code runs. Only when
+there is none does it read an older `Prefs/Env-Archive/Sys/monitor.prefs`
+from a disk, and then saves that theme as the entry.
 
 ## The monitor
 

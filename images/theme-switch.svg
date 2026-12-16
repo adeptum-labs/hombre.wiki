@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 632" width="840" height="632" role="img" aria-labelledby="t d">
   <title id="t">What happens when the theme changes</title>
-  <desc id="d">Five numbered steps and a table. 1, the monitor: a preview is clicked, or T is pressed. 2, Intuition::set_theme queues the change (ask_later), as the caller may have interrupted a program while it draws. 3, the input task runs retheme_now: chrome::set_theme, new colours on every screen Intuition draws, and Workbench is told. 4, per screen, chrome_differs(old, new, depth) decides: if yes, the screen bar, window frames, gadgets and requesters are drawn again; if no, the screen is only recoloured. 5, the theme is saved as theme=&lt;prefs&gt; to ENV:Sys/monitor.prefs and ENVARC:Sys/monitor.prefs. Picture sets, from kThemeInfo in a build with the example themes: hombre 0, workbench31 1, os4 2, elementary 3, midnight 4, dusk 0, slate 2. Elementary to Midnight: same skin, set 3 to 4, a redraw. Hombre to Dusk: same skin, set 0 to 0, only a recolour. OS4 to Slate: same skin, set 2 to 2, only a recolour. Hombre to Workbench 3.1: skin hombre to classic, a redraw. chrome_differs is skin_of(from) != skin_of(to), or, from 5 planes up, another picture set. Below 5 planes every theme is Classic, so a change there only recolours. At boot the kernel reads Prefs/Env-Archive/Sys/monitor.prefs from the boot volume.</desc>
+  <desc id="d">Five numbered steps and a table. 1, the monitor: a preview is clicked, or T is pressed. 2, Intuition::set_theme queues the change (ask_later), as the caller may have interrupted a program while it draws. 3, the input task runs retheme_now: chrome::set_theme, new colours on every screen Intuition draws, and Workbench is told. 4, per screen, chrome_differs(old, new, depth) decides: if yes, the screen bar, window frames, gadgets and requesters are drawn again; if no, the screen is only recoloured. 5, the theme is saved as monitor.theme=&lt;prefs&gt; in HOMBRE.CFG on the boot volume. Picture sets, from kThemeInfo in a build with the example themes: hombre 0, workbench31 1, os4 2, elementary 3, midnight 4, dusk 0, slate 2. Elementary to Midnight: same skin, set 3 to 4, a redraw. Hombre to Dusk: same skin, set 0 to 0, only a recolour. OS4 to Slate: same skin, set 2 to 2, only a recolour. Hombre to Workbench 3.1: skin hombre to classic, a redraw. chrome_differs is skin_of(from) != skin_of(to), or, from 5 planes up, another picture set. Below 5 planes every theme is Classic, so a change there only recolours. At boot the kernel takes this entry; without one it reads an older monitor.prefs from a disk.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -129,9 +129,9 @@
   <circle cx="598" cy="238" r="9" fill="#4A4F57" opacity="0.55"/>
   <text x="598" y="242.5" class="num" text-anchor="middle">5</text>
   <text x="614" y="243" class="titled">Saved</text>
-  <text x="596" y="276" class="mono">theme=&lt;prefs&gt;</text>
-  <text x="596" y="298" class="body">to ENV:Sys/monitor.prefs</text>
-  <text x="596" y="316" class="body">and ENVARC:Sys/monitor.prefs</text>
+  <text x="596" y="276" class="mono">monitor.theme=&lt;prefs&gt;</text>
+  <text x="596" y="298" class="body">in HOMBRE.CFG on the</text>
+  <text x="596" y="316" class="body">boot volume</text>
   <path d="M565,290.0 H575" fill="none" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
   <path d="M654.0,203 V212 H296.0 V217" fill="none" stroke="#2F5DA6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowb)"/>
   <rect x="32" y="374" width="776" height="162" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
@@ -187,5 +187,5 @@
   <rect x="32" y="546" width="776" height="62" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
   <text x="46" y="567" class="small">chrome_differs is skin_of(from) != skin_of(to), or, from 5 planes up, another picture set.</text>
   <text x="46" y="583" class="small">Below 5 planes every theme is Classic, so a change there only recolours.</text>
-  <text x="46" y="599" class="small">At boot the kernel reads Prefs/Env-Archive/Sys/monitor.prefs from the boot volume.</text>
+  <text x="46" y="599" class="small">At boot the kernel takes this entry; without one it reads an older monitor.prefs from a disk.</text>
 </svg>

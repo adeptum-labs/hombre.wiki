@@ -61,6 +61,10 @@ which BCPL global it asked for and returns 5.
 
 ## The Workbench and the shell
 
+`LoadWB` from Kickstart 1.x disks looks for the `workbench.task` resident
+in ROM rather than calling workbench.library. Hombre has that resident, so
+the 1.2 and 1.3 forms of the command start Hombre's Workbench.
+
 The [Feature tour](Feature-Tour#the-workbench) shows the Workbench desktop:
 disk and drawer windows, drag and drop, Snapshot, the menus, Information
 and the backdrop. Programs can also register application windows, icons
