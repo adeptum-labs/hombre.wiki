@@ -93,7 +93,7 @@
   <text x="46" y="549" class="small">Nothing is mapped. An access here stops the kernel.</text>
   <rect x="482" y="124" width="326" height="46" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
   <text x="496" y="144" class="labelr">Amiga memory</text>
-  <text x="496" y="161" class="small">64 MiB chip, up to 512 MiB fast, in one run</text>
+  <text x="496" y="161" class="small">64 MiB chip, up to 1914 MiB fast, 2 MiB blocks</text>
   <rect x="482" y="182" width="326" height="46" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
   <text x="496" y="202" class="label">Kernel heap</text>
   <text x="496" y="219" class="small">grows by 2 MiB or more, never shrinks</text>

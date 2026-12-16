@@ -5,8 +5,8 @@ screens, windows, the keyboard and the mouse.
 
 ## The system
 
-- **Memory:** 64 MB chip memory and up to 512 MB fast memory, with 32-bit
-  addresses.
+- **Memory:** 64 MB chip memory and up to 1914 MB fast memory, all the PC
+  can spare, with 32-bit addresses below 2 GB.
 - **Multitasking:** preemptive, in 4 ms time slices, with as many tasks
   and DOS processes as memory allows. Signals, message ports, semaphores,
   devices and software interrupts work across tasks.

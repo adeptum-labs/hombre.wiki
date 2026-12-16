@@ -87,17 +87,20 @@ Several allocators hand memory out:
 
 ### Amiga memory
 
-Amiga memory is one run of physical pages, and a program's address is an
-offset into it.
+Amiga memory is one window of guest addresses, laid over whole 2 MiB
+blocks of physical memory taken from the top down; a program's address is
+an offset into the window.
 
-- Chip memory is the first 64 MiB. Fast memory follows, up to 512 MiB.
-- The kernel keeps the rest of the PC's memory, at least 64 MiB, for the
+- Chip memory is the first 64 MiB. Fast memory follows, up to 1914 MiB, so
+  that every address stays below 2 GiB.
+- The kernel keeps 64 MiB below 4 GiB, plus the display's shadow, for the
   translator's code, the task stacks, the disk images and the driver
-  buffers. On a PC with less room, fast memory shrinks in steps of 64 MiB,
-  down to none.
-- The first 64 KiB hold the 68000 vectors, two small stubs and the stack
-  exec starts on. Free memory begins at `0x10000`.
-- Translated code checks every access against the size of the run, so a
+  buffers; the guest takes the rest. Allocations that may fail stop 16 MiB
+  short, which stays for those that may not.
+- The first megabyte holds the 68000 vectors, two small stubs and the
+  stack exec starts on, and is otherwise left to programs. Free memory
+  begins at `0x100000`.
+- Translated code checks every access against the size of the window, so a
   program cannot read or write outside Amiga memory.
 
 The [address map](Amiga-Hardware-Address-Map#where-the-hardware-lives)
