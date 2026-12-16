@@ -68,7 +68,9 @@ write is stored for the [copper](Amiga-Hardware-Copper), the
   CTL disarms the sprite, one of DATA arms it.
 - `$180` to `$1BE` COLOR00 to COLOR31: kept, 12 bits each.
 - `$1DC` BEAMCON0: kept; bit 5, PAL, picks the standard while a program
-  has the display.
+  has the display. A
+  [display window past the NTSC frame](Amiga-Hardware-Display#pal-or-ntsc)
+  picks PAL without it.
 
 ## What else to know
 

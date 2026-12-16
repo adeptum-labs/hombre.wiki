@@ -29,6 +29,9 @@ and each device found is logged as a `pci:` line.
   root ports. Full and low speed devices are left to the companion
   controller.
 - **The i8042 controller:** a PS/2 keyboard and mouse.
+- **Network cards** ([Networking](Networking)): virtio-net or the Broadcom
+  BCM5787M by cable, and the Intel 4965AGN or Wi-Fi 6 AX200 for WiFi. The
+  AX200 driver has not yet been tried on a real card.
 - **The first HD Audio controller:** 48 kHz stereo sound, written about
   43 ms ahead of what plays. The stream stops after a second of silence
   and starts again with the next sound.

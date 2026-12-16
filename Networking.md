@@ -18,11 +18,23 @@ itself. Press **F12** and pick the **Network** tab to see it, or press `3`.
 - Broadcom BCM5787M, found in laptops of the Core 2 era. This driver is not
   yet confirmed on real hardware.
 - Intel 4965AGN, a WiFi card.
+- Intel Wi-Fi 6 AX200 (PCI 8086:2723), a WiFi card. This driver has **not
+  yet been tried on a real card**.
 
 ## WiFi
 
-Hombre drives the Intel 4965AGN on 2.4 GHz, with open and WPA2-Personal
-networks.
+Hombre joins open and WPA2-Personal networks with two cards:
+
+| Card | Bands | Rates |
+|---|---|---|
+| Intel 4965AGN | 2.4 GHz | 802.11b and g |
+| Intel Wi-Fi 6 AX200 | 2.4 and 5 GHz | 802.11a, b and g |
+
+Neither does 802.11n, and the AX200 no 802.11ac or ax either.
+
+**The AX200 driver has not yet been tried on a real card.** It is tested
+against a software model of the card, so expect it to fail somewhere on the
+first one.
 
 Press **F12**, pick the **Network** tab and press `w` to switch the radio
 on. Press `n` to look for networks, then Up and Down to pick one; `Enter`
@@ -49,8 +61,29 @@ password itself, so anyone with the stick can join that network.
 after a card that stops.
 
 Hombre cannot join WPA3-only networks, networks that require management
-frame protection, networks with mixed TKIP, enterprise networks, 5 GHz
-networks, or 802.11n.
+frame protection, networks with mixed TKIP or enterprise networks. With the
+4965 it cannot join 5 GHz networks either.
+
+### The AX200
+
+- The driver is polled from the timer tick and uses no interrupts.
+- The card says which channels it may use, for the world at large rather
+  than for one country.
+- When the card stops answering, Hombre restarts it. After three restarts
+  within a minute it gives up on the card.
+- The driver's own steps are logged, and so reach `HOMBRE.LOG`, only by the
+  trace image, `make build/hombre-iwntrace.img`.
+
+### Firmware and credits
+
+The boot images carry Intel's firmware for both cards, unmodified and under
+Intel's licence, in `firmware`. The AX200 runs `iwlwifi-cc-a0-77.ucode`.
+
+- The AX200 driver is ported from OpenBSD's `iwx` (ISC, and Intel's
+  BSD-3-Clause). Its notices are in `NOTICE.iwx`, which the images carry in
+  `firmware` too.
+- Parts of the 4965 driver are ported from OpenBSD's `iwn` (ISC, Damien
+  Bergamini), and the AES code from OpenBSD (MIT, Thomas Pornin).
 
 ## Amiga programs
 

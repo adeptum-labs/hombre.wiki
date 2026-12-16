@@ -8,7 +8,9 @@ In short: an x86-64 processor with up to 32 cores, UEFI or a legacy BIOS,
 a framebuffer from the firmware, a USB (xHCI) or PS/2 keyboard and mouse,
 disks on SATA, IDE, NVMe, virtio or USB, and Intel HD Audio for sound.
 Wired [networking](Networking) works on virtio-net and has a driver for
-the Broadcom BCM5787M.
+the Broadcom BCM5787M. [WiFi](Networking#wifi) has drivers for the Intel
+4965AGN (2.4 GHz) and the Intel Wi-Fi 6 AX200 (8086:2723, 2.4 and 5 GHz).
+**The AX200 driver has not yet been tried on a real card.**
 
 ## Where it runs
 

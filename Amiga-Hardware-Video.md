@@ -35,7 +35,9 @@ screen opens in front, comes to the front, or the front one closes.
   standard the machine has.
 
 While a program shows a copper list of its own, BEAMCON0's PAL bit picks
-the standard instead, and the screen's comes back with the display; see
+the standard instead, and so does a
+[display window past the NTSC frame](Amiga-Hardware-Display#pal-or-ntsc).
+The screen's standard comes back with the display; see
 [the copper](Amiga-Hardware-Copper).
 
 The default monitor is the machine's own, and a screen keeps the monitor

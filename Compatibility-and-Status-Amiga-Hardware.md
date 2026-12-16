@@ -20,7 +20,9 @@ those chips shows it.
 - SysInfo 4.4, its speed test included. [Performance](Performance) has its
   figures.
 - Cracktros such as these, from the shell or the Workbench. They want a
-  PAL machine: pick a `PAL:` mode in ScreenMode first.
+  PAL machine. One whose display window reaches past the NTSC frame
+  [gets it by itself](Amiga-Hardware-Display#pal-or-ntsc); for others, pick
+  a `PAL:` mode in ScreenMode first.
 - From their own [boot block](#disks-with-their-own-boot-block): Toki, Gravity Force,
   Alcatraz's Odyssey demo and Sanity's Arte demo, with some glitches.
 - From the shell, as [far as a race](#programs-that-take-the-machine-over):
@@ -31,6 +33,10 @@ those chips shows it.
 Many games come on a disk with no file system, only a boot block. Hombre
 runs it, as a real Amiga does:
 
+- A disk that also mounts as a volume starts from its boot block too when
+  the boot block holds code with a valid checksum, never mentions
+  `dos.library`, and the disk has no `S/Startup-Sequence`. Game loaders are
+  made like that.
 - DF0: counts as boot priority 5, so only a bootable hard disk partition
   with a higher priority boots instead. A disk in DF0: that cannot boot is
   passed over for a hard disk.

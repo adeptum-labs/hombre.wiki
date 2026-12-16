@@ -16,6 +16,9 @@ screens, windows, the keyboard and the mouse.
 - **Native libraries:** exec, dos, intuition, graphics, layers, gadtools,
   icon, workbench, utility, keymap, expansion, version and cybergraphics,
   with the timer, input, console, audio, scsi and trackdisk devices.
+  Behind exec.library, ExecBase's library list starts with expansion,
+  graphics, layers and intuition, as on Kickstart 1.3, for old programs
+  that take the second library after exec for graphics.library.
 - **Sound:** audio.device with four Paula-style channels, and Paula's
   registers driven by a program, with their audio interrupts, played
   through Intel HD Audio.

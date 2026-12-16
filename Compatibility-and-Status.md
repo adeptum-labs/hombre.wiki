@@ -21,6 +21,9 @@ game from its own boot block.
   and widescreen modes up to 3840x2160 in 24-bit.
 - **Amiga hardware:** a first part of an ECS machine, for programs that
   drive the chips themselves.
+- **Network:** wired and [WiFi](Networking#wifi), with a
+  `bsdsocket.library` of Hombre's own. The driver for the Intel Wi-Fi 6
+  AX200 has not yet been tried on a real card.
 - **Where it runs:** QEMU with KVM. See
   [Supported hardware](Supported-Hardware).
 

@@ -110,6 +110,13 @@ BEAMCON0 alone keeps that even when the standard changed as it took the
 display. Exec and graphics.library are not told. The system's standard
 comes back with the display.
 
+Older programs made for PAL never write BEAMCON0. So on an NTSC machine a
+display window whose `DIWSTOP` stops past the 263 lines of an NTSC frame
+makes the machine PAL too, under the OCS chip set as well. It stays PAL,
+whatever window the program opens next, until the program gives the display
+back or picks a standard with BEAMCON0 itself. A program from an AmigaDOS
+disk then shows its whole picture, as on a PAL Amiga.
+
 ## Sprite collisions
 
 `CLXCON` picks the planes and sprites that count, and a read of `CLXDAT`

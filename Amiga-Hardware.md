@@ -17,7 +17,8 @@ vertical blank server. Its line rate, frame rate and E clock follow the
 
 - **NTSC,** as here: 15.72 kHz, 60 Hz, E clock 715 909 Hz.
 - **PAL,** after ScreenMode has put the Workbench in a PAL mode: 15.60 kHz,
-  50 Hz, E clock 709 379 Hz.
+  50 Hz, E clock 709 379 Hz. A program that has the display can also
+  [pick PAL itself](Amiga-Hardware-Display#pal-or-ntsc).
 
 ## The pages
 
