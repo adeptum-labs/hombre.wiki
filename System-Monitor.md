@@ -29,6 +29,8 @@ disk starts as if it had been in the drive at power-on.
 - **MEM** shows free and total `chip` and `fast` memory of the Amiga
   programs, the `kernel` heap, the `free` physical memory no one has
   taken, and the room for translated `code`.
+  On a PC with [memory above 2 GB](High-Memory), the pool counts as taken
+  there, however little of it is in use.
 - **Tasks** lists every task with its state, priority, core and share of
   processor time. The share is of one core, so two busy tasks on two cores
   both read 100.

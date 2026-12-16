@@ -57,7 +57,9 @@ call in the log
   [theme](System-Monitor-Settings#themes), and a newer copy on disk
   replaces it.
 - **Additions.** version.library, cybergraphics.library and functions from
-  later AmigaOS versions, from MorphOS or of Hombre's own.
+  later AmigaOS versions, from MorphOS or of Hombre's own. Among Hombre's
+  own are the seven [private memory](Private-Memory) functions of exec
+  60.1.
 
 ## What is missing
 

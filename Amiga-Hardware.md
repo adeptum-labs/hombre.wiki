@@ -86,7 +86,7 @@ exec's `Cause` runs
   find.
 - **The Kickstart ROM.** The 512 KiB at `$F80000` show a ROM header and
   exec's ID string, so programs that read the system's version from the
-  ROM find 60.0; writes are ignored. The rest is empty: the libraries are
+  ROM find 60.1; writes are ignored. The rest is empty: the libraries are
   native code, not a ROM image.
 - **Instruction fetches and native code.** Only data accesses of translated
   68000 code reach the model. Code run from the range, Hombre's libraries

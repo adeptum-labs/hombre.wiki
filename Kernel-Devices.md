@@ -112,8 +112,9 @@ driver, and both feed the same queues.
   small record: how to read, write and flush a 512-byte sector, the size,
   and whether it is read-only. A disk with larger sectors is still seen in
   512-byte pieces.
-- **The cache.** Each hard disk has a cache of 4096 sectors. Reads fill
-  it, and the sector unused longest makes room. A write goes to the disk
+- **The cache.** Each hard disk has a cache of 4096 sectors, or a much
+  larger one on a PC with
+  [memory above 2 GB](High-Memory#disk-caches). Reads fill it, and the sector unused longest makes room. A write goes to the disk
   at once, so the cache never holds anything the disk does not.
 - **Partitions.** The kernel finds the Amiga partitions and mounts up to
   eight volumes. A partition keeps its own name, or gets `DH0` and on when

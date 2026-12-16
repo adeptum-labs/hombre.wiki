@@ -40,7 +40,9 @@ Amiga partitions Hombre mounts and boots from. See
   [Amiga hardware](Amiga-Hardware-Address-Map#where-the-hardware-lives).
 - The kernel keeps about 100 MB. With 1 GB in the PC programs get about
   800 MB of fast memory, with 2 GB about 1.8 GB, with 3 GB or more
-  1914 MB. Memory beyond that stays unused for now.
+  1914 MB. Memory beyond that holds the Ram Disk, larger disk caches and
+  [private memory](Private-Memory) for programs that ask, see
+  [Memory above 2 GB](High-Memory).
 - 16 and 24-bit screens live in fast memory. A mode whose screen would
   take more than a quarter of it is not offered.
 - 68000 programs that keep flags in the top byte of a pointer do not run,

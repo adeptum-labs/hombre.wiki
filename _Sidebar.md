@@ -14,6 +14,8 @@
 ### Use
 
 - [Preferences](Preferences)
+- [Memory above 2 GB](High-Memory)
+    - [Private memory](Private-Memory)
 - [HombreShell](HombreShell)
     - [Console windows](Console-Windows)
 - [System screen](System-Monitor)

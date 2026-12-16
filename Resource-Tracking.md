@@ -33,6 +33,9 @@ A program that ends by itself keeps its memory on purpose: Amiga programs
 leave blocks behind that others go on using. Only **End** frees them,
 because a program killed in the middle of its work cannot clean up.
 
+[Private memory](Private-Memory) always comes back, however the program
+ends.
+
 Either way, the copper, the interrupts and Paula's channels a program took
 over are given back, and a Workbench it closed and left closed opens
 again.

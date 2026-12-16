@@ -29,7 +29,9 @@ and `kHardwareEnd` in `common/hardware/address_map.hpp`):
 Guest memory is one window: 64 MiB of chip memory from address 0, then
 fast memory up to `$7BFFFFFF` (1914 MiB), as much as the PC can spare.
 Every address stays below `$80000000`, with the video window after the
-RAM; `$80000000` and up stay free for expansion boards.
+RAM. From `$80000000` to `$EFFFFFFF` shows a program's
+[private memory](Private-Memory), for the programs that have it; the
+256 MiB from `$F0000000` stay free for expansion boards.
 
 - **The range is not memory.** It lies inside the chip area, so the area
   ends 6 MiB further up, at `$45FFFFF`, and fast memory starts at

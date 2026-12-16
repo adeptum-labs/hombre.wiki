@@ -61,10 +61,13 @@ Startup-Sequence and then halts.
 
 ![The kernel's memory map](images/kernel-memory-map.svg)
 
-One set of page tables serves the kernel, the libraries and every program,
-on every core. The loader builds the kernel window and the direct map; the
-kernel adds the windows for task stacks, translated code and device
-registers.
+The kernel, the libraries and every program share one address space. The
+loader builds the kernel window and the direct map; the kernel adds the
+windows for task stacks, translated code and device registers. On a PC that
+offers [private memory](Private-Memory), each core that runs tasks has a
+top table of its own, which differs only in what the guest sees above 2 GiB: the
+window of the program the core last ran. An unmap flushes only the cores
+that show that window.
 
 Several allocators hand memory out:
 
@@ -74,6 +77,9 @@ Several allocators hand memory out:
 - **The kernel heap** serves `new`: first fit over a free list. It grows
   by 2 MiB or more from the page allocator and never gives pages back.
   When it is empty the kernel halts.
+- **The high pool** is the free memory past the guest, in whole 2 MiB
+  blocks, taken at boot. `RAM:`, the disk caches and private memory share
+  it ([Memory above 2 GB](High-Memory)).
 - **The device mapper** hands out addresses for device registers, 16 pages
   of 2 MiB, never unmapped.
 - **exec** serves `AllocMem` from free lists inside Amiga memory, as on an
@@ -101,7 +107,10 @@ an offset into the window.
   stack exec starts on, and is otherwise left to programs. Free memory
   begins at `0x100000`.
 - Translated code checks every access against the size of the window, so a
-  program cannot read or write outside Amiga memory.
+  program cannot read or write outside Amiga memory. For a program with
+  [private memory](Private-Memory) the limit is `0xF0000000`, and an
+  address with nothing mapped faults. Either ends the program with a bus
+  error.
 
 The [address map](Amiga-Hardware-Address-Map#where-the-hardware-lives)
 says where the Amiga hardware's addresses lie in it.

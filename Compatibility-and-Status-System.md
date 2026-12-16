@@ -6,7 +6,9 @@ screens, windows, the keyboard and the mouse.
 ## The system
 
 - **Memory:** 64 MB chip memory and up to 1914 MB fast memory, all the PC
-  can spare, with 32-bit addresses below 2 GB.
+  can spare, with 32-bit addresses below 2 GB. On a PC with more, the rest
+  holds the Ram Disk and disk caches, and programs written for it can have
+  [private memory](Private-Memory) there ([more](High-Memory)).
 - **Multitasking:** preemptive, in 4 ms time slices, with as many tasks
   and DOS processes as memory allows. Signals, message ports, semaphores,
   devices and software interrupts work across tasks.

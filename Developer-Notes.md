@@ -22,6 +22,9 @@ was missing.
   chrome.
 - `common/hardware/`: the model of the [Amiga hardware](Amiga-Hardware).
 - `common/image/`: picture decoding for the datatypes, through Wuffs.
+- `sdk/`: headers and the FD file for programs that call Hombre's own
+  functions, such as [private memory](Private-Memory). They are under the
+  MIT licence.
 - `themes/`, `skins/`: the [themes and skins](Theme-Engine).
 - `tests/`: the host unit tests, one program per `test_*.cpp`.
 - `tools/`: build and check scripts, the test disk's 68000 programs, and

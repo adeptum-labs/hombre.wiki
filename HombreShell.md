@@ -75,7 +75,9 @@ level that `Failat` sets. That command prints
 - Hard disk partitions can be written, and so can floppies that are
   [not write-protected](System-Monitor-Disks#writing-to-floppies).
 - `RAM:`, the volume **Ram Disk**, is writable and lives in memory, so it
-  is empty after a restart.
+  is empty after a restart. On a PC with
+  [memory above 2 GB](High-Memory#the-ram-disk) its files do not take fast
+  memory.
 - At start, `T:` and `ENV:` are assigned to `RAM:T` and `RAM:Env`, and
   `ENVARC:` is copied into `ENV:`, as the Workbench Startup-Sequence does.
 
