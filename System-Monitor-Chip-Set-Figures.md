@@ -30,7 +30,7 @@ opened. The serial log gets a `chipset:` line every second.
 | `vpos` | `vpos` | Reads of `VPOSR` and `VHPOSR`. |
 | `core` | `core` | Core the program's task last ran on. |
 | `wide`, `high` | `320x256` | Window shown, in low resolution pixels and lines. |
-| `hres` | `hires`, `lores` | 1 for a high resolution picture. |
+| `hres` | `hires`, `lores` | 1 for a high or super high resolution picture. |
 
 The serial log alone has `late` and its `us`: the
 [wait loop](Multiple-Cores-Wait-Loops#a-program-that-waits-in-a-loop)
