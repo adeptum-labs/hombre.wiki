@@ -26,6 +26,10 @@ was missing.
   functions, such as [private memory](Private-Memory). They are under the
   MIT licence.
 - `themes/`, `skins/`: the [themes and skins](Theme-Engine).
+- `third_party/`: code from others, under their own licences: lwIP and
+  the OpenBSD wireless code for the [network](Networking), Monocypher and
+  Wuffs.
+- `firmware/`: the firmware files the Intel WiFi cards load.
 - `tests/`: the host unit tests, one program per `test_*.cpp`.
 - `tools/`: build and check scripts, the test disk's 68000 programs, and
   the [host tools](#host-tools).
