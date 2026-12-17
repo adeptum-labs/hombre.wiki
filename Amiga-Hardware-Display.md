@@ -161,9 +161,15 @@ All eight show.
 
 ## PAL or NTSC
 
+The machine starts as a PAL one under every chip set, so a program that
+takes the display gets 50 frames a second and 256 lines, unless an NTSC
+screen at the front has made the machine NTSC
+([which standard](Amiga-Hardware-Video#which-standard)).
+
 While the program has the display, BEAMCON0's PAL bit picks the beam's
-standard, so a program that sets it on an NTSC machine gets 50 frames a
-second and 256 lines.
+standard: a program that clears it gets 60 frames a second and 200 lines,
+and one that sets it on an NTSC machine gets PAL. The OCS chip set has no
+BEAMCON0, and a write of it picks nothing there.
 
 The system keeps the bit at its own standard. A bit still as the system
 last wrote it follows the system's standard, so a program that leaves
@@ -171,9 +177,10 @@ BEAMCON0 alone keeps that even when the standard changed as it took the
 display. Exec and graphics.library are not told. The system's standard
 comes back with the display.
 
-Older programs made for PAL never write BEAMCON0. So on an NTSC machine a
-display window whose `DIWSTOP` stops past the 263 lines of an NTSC frame
-makes the machine PAL too, under the OCS chip set as well. It stays PAL,
+Older programs made for PAL never write BEAMCON0. So on a machine that an
+NTSC screen has made NTSC, a display window that stops past the 263 lines
+of an NTSC frame makes the machine PAL too, under the OCS chip set as
+well. It stays PAL,
 whatever window the program opens next, until the program gives the display
 back or picks a standard with BEAMCON0 itself. A program from an AmigaDOS
 disk then shows its whole picture, as on a PAL Amiga.
