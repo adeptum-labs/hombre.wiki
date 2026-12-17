@@ -118,27 +118,30 @@ holds vectors.
 exec's `Supervisor` enters supervisor mode the same way, for the function
 at A5:
 
-- **Entry.** It replaces the return address on A7 with a frame of the
-  caller's SR and that address, sets S, clears T and continues at the
-  function.
+- **Entry.** It takes the return address off A7 and stacks a frame of the
+  caller's SR and that address, 6 bytes on a 68000 and 8 on a 68020, sets
+  S, clears T and continues at the function.
 - **Return.** The function ends with `RTE`, which returns to the caller
   with its SR as it was and A7 as after an `RTS`. The registers are the
   function's result; Forbid and Disable stay as they were.
 - **USP.** Called in user mode, USP holds A7 as the caller has it once the
   call is over; called in supervisor mode, USP is left alone.
-- **Two stacks.** For a boot block program that calls in user mode, the
-  frame lies on the supervisor stack instead.
-- **Failures.** A frame that would go below the task's stack stops the
-  program as a privilege violation, and a function at an odd address or
-  outside memory stops it at the fetch, as on a 68000.
+- **Two stacks.** Called in user mode, the frame lies on the task's
+  [supervisor stack](#the-supervisor-stack). Called in supervisor mode, or
+  by a task that could get no supervisor stack, it lies where the return
+  address was and reaches below it.
+- **Failures.** A frame that would go below the supervisor stack or the
+  task's stack stops the program as a privilege violation, and a function
+  at an odd address or outside memory stops it at the fetch, as on a 68000.
 - **Exceptions inside.** An exception inside the function, such as `MOVEC`
   on a 68000, goes to `tc_TrapCode` as above.
 
 `SuperState` puts the caller in supervisor mode on the stack it is on and
-returns that stack, or 0 when it was there already. `UserState` goes back
-to user mode, keeping the interrupt level and the condition codes. For a
-boot block program, `SuperState` returns the supervisor stack pointer it
-had, and `UserState` takes it back.
+returns the task's supervisor stack pointer, or 0 when it was in
+supervisor mode already. A task that could get no supervisor stack gets
+the stack it is on instead. `UserState` goes back to user mode, keeping
+the interrupt level and the condition codes, and takes the supervisor
+stack pointer back.
 
 [When something goes wrong](Kernel#when-something-goes-wrong) lists what
 stops a program.
