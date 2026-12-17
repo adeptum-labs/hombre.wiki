@@ -74,17 +74,21 @@ starts on one stack in user mode.
 
 - **Return.** The handler takes the vector number off with
   `ADDQ.L #4,SP` and returns with `RTE`, which pops SR and then the pc,
-  adds 6 to A7 and keeps the SR bits a 68000 has (`$A71F`). In user mode
-  `RTE` is a privilege violation.
+  adds 6 to A7 and keeps the SR bits a 68000 has (`$A71F`). A 68020's
+  `RTE` reads the format word first, adds 8 or 12 to A7 and keeps
+  `$F71F`. An `RTE` that clears S goes back to the user stack. In user
+  mode `RTE` is a privilege violation.
 - **exec's handler.** A task added without a handler of its own gets exec's
   in `tc_TrapCode`, which ExecBase also holds in `TaskTrapCode`. It stops
   the program the way the exception would have without a handler.
 - **Passing on.** A program's handler can pass an exception on by jumping
   to exec's with the frame as it found it.
 - **A taken vector.** When a program has put its own handler in the
-  exception's vector, the exception goes there instead, as on a 68000: a
-  6-byte frame of SR and pc, and `RTE` back. The system's vectors are put
-  back when the program ends.
+  exception's vector, the exception goes there instead, as on the
+  processor: its frame with no vector number, 6 bytes of SR and pc on a
+  68000, and `RTE` back. A 68020 finds the table at VBR. The frame goes on
+  the same stack as above. The system's vectors are put back when the
+  program ends.
 - **No frame.** A task whose `tc_TrapCode` is still exec's, or is 0, gets
   no frame: it is stopped at once.
 
