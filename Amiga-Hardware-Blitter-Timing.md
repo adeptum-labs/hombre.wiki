@@ -63,10 +63,16 @@ BBUSY shows meanwhile, and what the model leaves out.
 
 ## OwnBlitter and WaitBlit
 
-`OwnBlitter`, `DisownBlitter` and `WaitBlit` do nothing, though programs
-can patch them as any library function. `WaitBlit` returns at once even
-while a blit the copper started runs; a program that waits for one polls
-BBUSY. There is one blitter for all programs, and a blit runs on the core
+`OwnBlitter` and `DisownBlitter` do nothing, though programs can patch
+them, and `WaitBlit`, as any library function.
+
+`WaitBlit` waits only for the rows of a big blit that a processor's write
+left to the tick. It sleeps a millisecond at a time until they are done.
+Otherwise it returns at once, also while BBUSY still shows the chips' time
+and while a blit the copper started runs; a program that waits for those
+polls BBUSY.
+
+There is one blitter for all programs, and a blit runs on the core
 that wrote BLTSIZE without a lock, so `OwnBlitter` does not keep another
 task's register writes out. `QBlit` and `QBSBlit` are not implemented.
 
