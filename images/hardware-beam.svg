@@ -107,5 +107,5 @@
   <circle cx="442" cy="468" r="5" fill="#9A3330" stroke="#FFFFFF" stroke-width="1.5"/>
   <text x="454" y="490" class="markr">32 µs in: 113 = $71</text>
   <text x="788" y="434" class="mark" text-anchor="end">last step: 223</text>
-  <text x="32" y="600" class="small">At line 300, 32 µs in: VPOSR = $A001, VHPOSR = $2C71. A long read at $DFF004 gets both from one reading of the clock.</text>
+  <text x="32" y="600" class="small">At line 300, 32 µs in, with ECS chips: VPOSR = $A001, VHPOSR = $2C71. A long read at $DFF004 gets both from one reading of the clock.</text>
 </svg>
