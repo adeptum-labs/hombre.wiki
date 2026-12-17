@@ -20,20 +20,23 @@ in the same 176-byte frame and calls one dispatcher, with interrupts off.
 - **Breakpoint (3):** logged, then the kernel returns. The boot uses it to
   test the IDT.
 - **Non-maskable interrupt, double fault, machine check (2, 8, 18):** each
-  on a stack of its own. The kernel prints the registers and halts. A
-  non-maskable interrupt sent by a core that has crashed halts without a
-  word.
-- **Other exceptions,** such as a page fault: the kernel prints the
-  registers and halts.
+  on a stack of its own. The kernel prints the registers and
+  [stops the machine](Kernel#when-something-goes-wrong). A non-maskable
+  interrupt sent by a core that has crashed halts the core without a word.
+  One sent by a core that watches another's timer tells where a core with
+  interrupts off is, and stops the machine when it has hung.
+- **Other exceptions,** such as a page fault: one that translated code
+  causes on Amiga memory ends only the program, with a bus error. Anywhere
+  else the kernel prints the registers and stops the machine.
 - **Timer (`0x40`):** on a stack of its own. Handles the tick, see
   [Tasks](#tasks), or ends a halt early, see [Time](#time).
-- **Wake-up (`0xC0`) and flush request (`0xE0`) from another core:** end a
-  halt, or drop old page translations.
-- **Any other vector:** `unexpected interrupt`, and the kernel halts.
+- **Wake-up (`0xC0`) and flush request (`0xE0`) from another core:** on a
+  stack they share. They end a halt, or drop old page translations.
+- **Any other vector:** `unexpected interrupt`, and the machine stops.
 
-Before a core prints its registers and halts, it stops all the others with
-a non-maskable interrupt. The timer has a stack of its own so that its work
-takes no room from the task it interrupts.
+Before a core prints its registers and stops the machine, it stops all the
+others with a non-maskable interrupt. The timer has a stack of its own so
+that its work takes no room from the task it interrupts.
 
 ## Time
 
