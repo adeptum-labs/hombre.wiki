@@ -46,11 +46,13 @@ INTENA. Hombre delivers levels 1 to 6 to the task that last wrote INTENA:
   pointers acts after the copper read them. Lower levels wait with it; a
   higher level still comes in.
 - **Entry.** exec checks the handler at the autovector (non-zero, even, in
-  memory) and the stack, pushes a 68000 frame, the pc as a long and then
-  SR, sets S, clears T, raises the interrupt mask to the level and
-  continues at the handler, which ends with `RTE`. A boot block program's
-  frame goes on its
-  [supervisor stack](Amiga-Hardware-Exceptions#a-boot-block-program).
+  memory) and the stack, pushes the processor's frame, the pc as a long
+  and then SR on a 68000 and two bytes more on a 68020, sets S, clears T,
+  raises the interrupt mask to the level and continues at the handler,
+  which ends with `RTE`. A 68020 finds the autovectors at VBR. An
+  interrupt taken in user mode stacks its frame on the task's
+  [supervisor stack](Amiga-Hardware-Exceptions#the-supervisor-stack),
+  never below the program's user stack pointer.
 - **Other programs.** The interrupts never reach another task. A task
   that ends, or is ended, gives INTENA's ownership back with the hardware
   as the system had it: INTENA as before the program first wrote it,
