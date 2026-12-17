@@ -30,18 +30,45 @@ libraries.
 
 When one of these exceptions happens, exec:
 
-1. Checks that the task has a handler of its own, that A7 is even, and that
-   the 10 bytes below A7 are guest memory. When A7 lies inside the task's
-   stack, the 10 bytes must too, so a handler that faults again stops at
-   the bottom of the stack instead of running down through memory.
-2. Saves A7 in USP when the task was in user mode.
-3. Pushes the frame: the pc as a long, SR as a word, then the vector
-   number as a long, which ends up at the new A7.
-4. Sets the S bit, clears the T bit, leaves the interrupt mask as it was,
+1. Checks that the task has a handler of its own.
+2. Picks the stack. An exception taken in user mode goes on the task's
+   supervisor stack, which exec gives the task the first time; one taken
+   in supervisor mode goes below A7.
+3. Checks that the stack is even and that the bytes of the frame are guest
+   memory. A frame that would reach below the supervisor stack, or below
+   the task's own stack when A7 lies inside that, is refused, so a handler
+   that faults again stops at the bottom of the stack instead of running
+   down through memory.
+4. Saves A7 in USP when the task was in user mode.
+5. Pushes the processor's frame, then the vector number as a long, which
+   ends up at the new A7.
+6. Sets the S bit, clears the T bit, leaves the interrupt mask as it was,
    and continues at `tc_TrapCode`.
 
-A7 is not banked: there is no separate supervisor stack, and the frame
-lies on the task's own stack.
+The frame above the vector number is the processor's own:
+
+| Processor | Frame | Bytes with the number |
+|---|---|---|
+| 68000 | SR as a word, the pc as a long | 10 |
+| 68020 | SR, the pc, and a word of format 0 and the vector's offset | 12 |
+| 68020, vectors 5, 6 and 7 | SR, the pc, a word of format 2 and the offset, and the address of the instruction as a long | 16 |
+
+### The supervisor stack
+
+A task starts on one stack, with the same A7 in both modes. The first time
+it enters supervisor mode from user mode, through `tc_TrapCode`, a vector
+or an autovector of its own, `Supervisor` or `SuperState`, exec gives it a
+supervisor stack, and from then on A7 is banked as on a 68000: the
+supervisor stack pointer in supervisor mode and the user stack pointer in
+user mode. Exceptions and interrupts taken in user mode therefore never
+write below the user stack pointer, which a program may point at its own
+data.
+
+The supervisor stack is as large as the task's own stack and at least
+8 KiB; when memory is short it is 8 KiB. A task that can get none stays on
+one stack, and its frames go below A7. The stack is freed when the task
+ends. An AmigaDOS command's is freed as the command ends, so the next one
+starts on one stack in user mode.
 
 ## The handler
 
