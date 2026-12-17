@@ -41,7 +41,9 @@ that its work takes no room from the task it interrupts.
 ## Time
 
 - **The clock** is the time stamp counter, measured at boot against the
-  PC's timer chip. A rate outside 100 MHz to 10 GHz is refused. The
+  PC's timer chip. Where that gives no rate, the HPET, the ACPI timer and
+  the rate the processor reports are tried in turn. A rate outside 100 MHz
+  to 10 GHz is refused. The
   kernel's delays and the Amiga timers count microseconds on it. Where the
   counters of the cores differ, the kernel keeps the clock from going
   backwards.
