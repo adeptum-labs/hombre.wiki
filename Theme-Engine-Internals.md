@@ -133,7 +133,11 @@ draw, is a new skin and needs code.
    painters read as a strip of chrome pens), and the PNGs next to it. A skin with
    no pictures, as Classic, has `"elements": {}`. The folder name follows
    the rule for theme folders. A skin gets a member in `ThemePictures` of
-   its folder name, and a `<Name>Pictures` struct from its elements.
+   its folder name, and a `<Name>Pictures` struct from its elements. For
+   [toolbar icons](Theme-Engine-Skins#toolbar-icons) of its own, the skin has
+   a `toolbar` folder with exactly the six indexed PNGs `parent`,
+   `view_icons`, `view_list`, `new_drawer`, `information` and `delete`, 16
+   by 16 pixels each. Without the folder its toolbar buttons have no icons.
 2. Add the value to `enum class Skin` in `common/libs/chrome_theme.hpp`,
    with its answers in `has_rounded_corners`, `has_shadow`, `has_backdrop`,
    `smooths_text` and the corner insets.
@@ -146,10 +150,13 @@ draw, is a new skin and needs code.
    - `chrome.cpp`, `chrome.hpp`: gadget and frame painting.
    - `chrome_paint.cpp`: the window frame, title bar and knobs.
    - `chrome_skins.cpp`: the shared shapes of OS4 and Elementary.
-   - `gadtools.cpp`, `clicktab.cpp`, `sysimage.cpp`: gadtools gadgets, tabs
-     and system images.
-   - `intuition.cpp`: windows and their gadgets.
-   - `workbench.hpp`: the Workbench drawing.
+   - `gadtools/gadtools_render.cpp`, `clicktab/clicktab.cpp`,
+     `sysimage.cpp`: gadtools gadgets, tabs and system images.
+   - `intuition/`: windows, their gadgets, images, menus and requesters, in
+     `intuition_theme.cpp`, `intuition_compose.cpp`, `intuition_windows.cpp`,
+     `intuition_boopsi.cpp`, `intuition_images.cpp`, `intuition_menus.cpp`
+     and `intuition_requesters.cpp`.
+   - `workbench/workbench.hpp`: the Workbench drawing.
    - `common/bitmap_surface.hpp`: the monitor's pens, with the extended pens
      and the ramps of smoothed text.
    - `common/monitor_paint.hpp`: the painter of the monitor and its previews,
