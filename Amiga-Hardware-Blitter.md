@@ -93,6 +93,32 @@ Offsets are from `$DFF000`. All are write-only and read as 0.
 
 ![How the blitter fills a row](images/hardware-blitter-fill.svg)
 
+## Lines
+
+With bit 0 of BLTCON1 set, a write of BLTSIZE draws a line. Its height is
+the number of pixels, and its width is not used.
+
+- **A pixel.** Each pixel reads the word at BLTCPT as C. A is BLTADAT
+  through both masks, shifted right by BLTCON0's shift, and B is all ones
+  or all zeros, by one bit of BLTBDAT, the pattern. The minterm's word is
+  written back: the first pixel's to BLTDPT, each later one's to the word
+  it read.
+- **The error term.** BLTAPT holds it. While SIGN is clear, BLTAMOD is
+  added and the pixel takes the sometimes step and the always step; while
+  it is set, BLTBMOD is added and the pixel takes the always step alone.
+  SIGN then follows bit 15 of the sum.
+- **The octant.** SUD, SUL and AUL say which way each step goes, as in HRM
+  Table 6-3. A step across moves the shift by one, and BLTCPT a word on as
+  the shift wraps. A step to another row adds or subtracts BLTCMOD.
+- **The pattern.** B's shift counts down a pixel at a time, so the 16 bits
+  of BLTBDAT repeat along the line.
+- **One pixel a row.** With SING only the first pixel of each row is set,
+  for the outlines the area fill needs.
+- **After the line.** The pointers, both shifts and SIGN stay as the line
+  leaves them, so the next BLTSIZE draws on from there. BLTCON0's channel
+  bits are not looked at. BZERO, chip memory and the wrap work as for a
+  blit.
+
 ## A copy
 
 A copy of 64 lines of 320 pixels, one bitplane, both rectangles in chip
