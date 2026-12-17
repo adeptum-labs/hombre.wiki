@@ -140,7 +140,7 @@
   <text x="582" y="356" class="body">prompt. LoadWB brings up</text>
   <text x="582" y="374" class="body">the Workbench.</text>
   <rect x="582" y="398" width="170" height="26" rx="13" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1"/>
-  <text x="667.0" y="415.5" class="label" text-anchor="middle">640x400, 256 colours</text>
+  <text x="667.0" y="415.5" class="label" text-anchor="middle">640x512, 256 colours</text>
   <path d="M277,170.0 H295" fill="none" stroke="#4A4F57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <path d="M545,170.0 H563" fill="none" stroke="#4A4F57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <path d="M277,362.0 H295" fill="none" stroke="#4A4F57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
