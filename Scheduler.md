@@ -55,6 +55,7 @@ these hold:
 - No sound plays, and the sound card's stream has stopped.
 - The system monitor is closed.
 - No key is held, and no input came for half a second.
+- The network has been still for half a second.
 - No sleeping task or timer request is due within 11 ms.
 
 The fast tick comes back as soon as core 0's halt ends. Input that comes
