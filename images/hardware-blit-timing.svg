@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 580" width="840" height="580" role="img" aria-labelledby="t d">
   <title id="t">When a blit is done and when BBUSY clears</title>
-  <desc id="d">Two timelines. From the processor: a MOVE.W to BLTSIZE starts a blit of 400 lines of 23 words, D only. Memory holds the whole result before the next instruction. BBUSY, DMACONR bit 14, stays set for 5 188 microseconds: 400 x 23 x 2 = 18 400 colour clocks at 3 546 895 Hz. BLIT, INTREQ bit 6, is set at the start and stays set until a write to INTREQ clears it. The screen shows the blit a part at a time: a line the beam fetches shows each word as the blitter would have written it. From the copper: a copper MOVE to BLTSIZE, which needs CDANG, starts a blit of 64 x 1 024 words. Core 0's tick runs it on 1 ms apart, 4 096 words a tick, so memory fills over 16 ticks; BBUSY is set for all 16 and BLIT is set at the end. Meanwhile the copper waits before a MOVE to a blitter register and at a WAIT or SKIP with BFD clear. Cycles a word: 2; B adds 1, C and D together add 1 and A is free, so 2 for D only and 4 for A, B, C and D; line mode counts 4 a line.</desc>
+  <desc id="d">Two timelines. From the processor: a MOVE.W to BLTSIZE starts a blit of 400 lines of 23 words, D only. Memory holds the whole result before the next instruction. BBUSY, DMACONR bit 14, stays set for 5 188 microseconds: 400 x 23 x 2 = 18 400 colour clocks at 3 546 895 Hz. BLIT, INTREQ bit 6, is set as BBUSY clears and stays set until a write to INTREQ clears it. The screen shows the blit a part at a time: a line the beam fetches shows each word as the blitter would have written it. From the copper: a copper MOVE to BLTSIZE, which needs CDANG, starts a blit of 64 x 1 024 words. Core 0's tick runs it on 1 ms apart, 4 096 words a tick, so memory fills over 16 ticks; BBUSY is set for all 16 and BLIT is set at the end. Meanwhile the copper waits before a MOVE to a blitter register and at a WAIT or SKIP with BFD clear. Cycles a word: 2; B adds 1, C and D together add 1 and A is free, so 2 for D only and 4 for A, B, C and D; a line counts 4 a pixel.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -72,8 +72,9 @@
   <text x="242" y="155" class="small">done before the next instruction</text>
   <rect x="222" y="172" width="468" height="30" rx="4" fill="url(#blue)"/>
   <text x="456" y="192" class="labelw" text-anchor="middle">5 188 µs: 400 × 23 × 2 = 18 400 colour clocks at 3 546 895 Hz</text>
-  <rect x="222" y="208" width="586" height="30" rx="4" fill="url(#grey)"/>
-  <text x="236" y="228" class="labelg">set, until a write to INTREQ clears it</text>
+  <rect x="690" y="208" width="118" height="30" rx="4" fill="url(#grey)"/>
+  <text x="749" y="228" class="labelg" text-anchor="middle">set</text>
+  <text x="680" y="227" class="small" text-anchor="end">set as BBUSY clears, until a write to INTREQ clears it</text>
   <rect x="222" y="244" width="586" height="30" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
   <path d="M222,274 L730,244 H804 a4,4 0 0 1 4,4 v22 a4,4 0 0 1 -4,4 Z" fill="url(#blue)"/>
   <text x="236" y="257" class="tiny">still the old words</text>
@@ -139,5 +140,5 @@
   <text x="222" y="511" class="small">the copper waits before a MOVE to a blitter register and at a WAIT or SKIP with BFD clear</text>
   <rect x="32" y="522" width="776" height="36" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
   <text x="46" y="545" class="band">CYCLES A WORD</text>
-  <text x="186" y="545" class="small">2; B adds 1, C and D together add 1, A is free: 2 for D only, 4 for A, B, C and D. Line mode 4 a line.</text>
+  <text x="186" y="545" class="small">2; B adds 1, C and D together add 1, A is free: 2 for D only, 4 for A, B, C and D. A line: 4 a pixel.</text>
 </svg>
