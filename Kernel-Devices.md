@@ -58,8 +58,9 @@ Where interrupts are off, or no timer runs, they spin.
 
 ![From a key press to a program](images/kernel-input.svg)
 
-- The xHCI driver brings up the first USB keyboard it finds and, with it,
-  the first mouse. Devices behind a hub are not found.
+- The xHCI driver brings up every USB keyboard and mouse it finds, in a
+  root port or behind a USB 2 hub, and all of them feed the same queues.
+  One plugged in later is brought up too.
 - Typed characters use the Swedish layout.
 - A key for a shell goes to the shell of the active window, or to the
   shell whose program opened that window.
