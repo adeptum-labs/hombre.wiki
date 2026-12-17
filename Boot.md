@@ -73,8 +73,9 @@ tables, starting the kernel. Where the
 
 **The UEFI loader** prints a line on screen and COM1, then stops.
 
-**No keyboard.** Without a USB or PS/2 keyboard Hombre says so on the
-screen and the boot ends. See
+**No keyboard.** On a PC with an xHCI controller the shell waits for a USB
+keyboard to be plugged in. With no keyboard and no xHCI controller to plug
+one into, Hombre says so on the screen and the boot ends. See
 [Supported hardware](Supported-Hardware#keyboard-and-mouse).
 
 ### A black or wrong picture on a GeForce 8600M
