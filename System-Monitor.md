@@ -119,9 +119,10 @@ side ([Multiple cores](Multiple-Cores)).
 
 The rest of what the monitor does is on pages of its own:
 
-- [Floppy disks and USB sticks](System-Monitor-Disks): put an `.adf` or
-  `.dms` image into DF0: to DF3: from the boot medium, a USB stick or a
-  hard disk partition, eject it, and start a disk that has no file system.
+- [Floppy disks and USB sticks](System-Monitor-Disks): put an `.adf`,
+  `.adz` or `.dms` image into DF0: to DF3: from the boot medium, a USB
+  stick or a hard disk partition, eject it, and start a disk that has no
+  file system.
 - [Themes and sound volume](System-Monitor-Settings): the **Settings** tab
   with the four themes, and the volume slider on the bottom line.
 - [Chip set figures](System-Monitor-Chip-Set-Figures): what **F11** shows
