@@ -7,7 +7,7 @@ switch, without a jump in any count. This page shows how.
 
 ## PAL and NTSC
 
-The numbers of both ECS standards are in `common/hardware/chipset.hpp`:
+The numbers of both standards are in `common/hardware/chipset.hpp`:
 
 | | PAL | NTSC |
 |---|---|---|
@@ -18,8 +18,17 @@ The numbers of both ECS standards are in `common/hardware/chipset.hpp`:
 | Length of a frame | 20 031.9 µs, 49.92 a second | 16 715.1 µs on average, 59.83 a second |
 | Lines a second | 15 625 | 15 734 |
 | E clock | 709 379 Hz | 715 909 Hz |
-| Agnus identity (VPOSR bits 8 to 14) | `$20` | `$30` |
-| Denise identity (DENISEID) | `$FC` | `$FC` |
+
+The chips name themselves by the chip set the
+[Hardware tab](System-Monitor#hardware) picked. The Agnus or Alice
+identity is in VPOSR bits 8 to 14, the Denise or Lisa identity in
+DENISEID:
+
+| Chip set | Agnus, PAL | Agnus, NTSC | Denise |
+|---|---|---|---|
+| OCS | `$00` | `$10` | none: the read gives `$FFFF` |
+| ECS | `$20` | `$30` | `$FC` |
+| AGA and Hombre | `$23` | `$33` | `$F8` |
 
 Every frame is a long one, as in a display that is not laced: there are no
 short frames, and every frame reports the long frame bit.
