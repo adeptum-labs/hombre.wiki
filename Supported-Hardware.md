@@ -83,18 +83,23 @@ Some parts have so far run only in QEMU, not on a real PC:
 
 ## Keyboard and mouse
 
-- USB keyboard and mouse on an xHCI (USB 3) controller, through the HID
+- USB keyboards and mice on an xHCI (USB 3) controller, through the HID
   boot protocol that practically every keyboard and mouse supports. The
-  wheel works.
+  wheel works. Every keyboard and mouse found is used, a receiver that is
+  both included, and one plugged in after boot or pulled out and put back
+  is taken on.
 - PS/2 keyboards and mice work through the 8042 controller. On a PC with
   legacy USB support, the BIOS shows USB keyboards and mice as PS/2.
-- Plug devices in directly: those behind a USB hub are not found.
+- Keyboards and mice behind a USB 2 hub on an xHCI controller are found,
+  at boot and when plugged in later, with up to eight hubs on a
+  controller.
 - There is no keyboard driver for the older USB controllers (UHCI, OHCI,
   EHCI). On a PC without xHCI use a PS/2 keyboard. A USB keyboard that the
   BIOS emulates as PS/2 may stop working once Hombre takes an EHCI
   controller over from the BIOS.
-- Without a keyboard Hombre cannot take input. It says so on the screen
-  and the boot ends.
+- Without a keyboard Hombre cannot take input. On a PC with an xHCI
+  controller the shell waits for one to be plugged in. Otherwise Hombre
+  says so on the screen and the boot ends.
 - The keyboard layout is Swedish.
 
 ## Disks
