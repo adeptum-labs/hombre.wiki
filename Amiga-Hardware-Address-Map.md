@@ -23,8 +23,9 @@ and `kHardwareEnd` in `common/hardware/address_map.hpp`):
   too.
 - `$E00000`–`$F7FFFF`: nothing. Reads are 0, writes are ignored.
 - `$F80000`–`$FFFFFF`: the
-  [ROM header](Amiga-Hardware#what-is-not-modelled-yet) and exec's ID
-  string; the rest is empty. Writes are ignored.
+  [ROM header](Amiga-Hardware#what-is-not-modelled-yet), exec's ID
+  string and the system's exception handlers, in the first 256 bytes; the
+  rest is empty. Writes are ignored.
 
 Guest memory is one window: 64 MiB of chip memory from address 0, then
 fast memory up to `$7BFFFFFF` (1914 MiB), as much as the PC can spare.
