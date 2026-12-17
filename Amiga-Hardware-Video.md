@@ -1,9 +1,9 @@
 # Video standard and beam
 
-Hombre is a PAL machine one moment and an NTSC machine the next: the
-standard follows the screen in front. Bring a PAL screen forward and the
-beam, the frame rate, the CIA counters and the E clock all switch, without
-a jump in any count. This page shows how.
+Hombre starts as a PAL machine and can be an NTSC machine the next
+moment: the standard follows the screen in front. Bring an NTSC screen
+forward and the beam, the frame rate, the CIA counters and the E clock all
+switch, without a jump in any count. This page shows how.
 
 ## PAL and NTSC
 
