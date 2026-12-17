@@ -7,8 +7,9 @@ an Amiga.
 
 ![The data path of a blit](images/hardware-blitter.svg)
 
-The blitter copies and combines rectangles of words in chip memory. Hombre
-has its area mode, fills included, `Blitter` in
+The blitter copies and combines rectangles of words in chip memory and
+draws lines. Hombre has its area mode, fills included, its
+[line mode](#lines) and an ECS Agnus's big blits, `Blitter` in
 `common/hardware/blitter.cpp`, for
 programs that write its registers and for the
 [copper](Amiga-Hardware-Copper). Hombre's own drawing does not use it:
