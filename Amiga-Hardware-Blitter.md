@@ -3,7 +3,8 @@
 On Hombre a program's blit is done before the instruction that started it
 has finished, yet BBUSY stays set for as long as a real blitter would take.
 A program that times its frame by its blits runs at the speed it does on
-an Amiga.
+an Amiga. Only a big blit of more than 65 536 words
+[runs on after it](Amiga-Hardware-Blitter-Timing#start-and-finish).
 
 ![The data path of a blit](images/hardware-blitter.svg)
 
