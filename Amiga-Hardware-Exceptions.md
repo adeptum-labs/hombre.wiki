@@ -13,12 +13,13 @@ handlers, the vertical blank servers and software interrupts.
 
 | Vector | Cause | pc stacked |
 |---|---|---|
-| 4 | `ILLEGAL` and opcodes the 68000 does not have | the instruction |
+| 4 | `ILLEGAL` and opcodes the processor does not have | the instruction |
 | 5 | Division by zero | the next instruction |
-| 6 | `CHK` out of bounds | the next instruction |
-| 7 | `TRAPV` with V set | the next instruction |
+| 6 | `CHK` out of bounds, and a 68020's `CHK2` | the next instruction |
+| 7 | `TRAPV` with V set, and a 68020's `TRAPcc` | the next instruction |
 | 8 | A privileged instruction in user mode, `RTE` included | the instruction |
 | 11 | A line F opcode | the instruction |
+| 14 | A 68020's `RTE` from a frame of a format other than 0 and 2 | the instruction |
 | 32 to 47 | `TRAP #0` to `TRAP #15` | the next instruction |
 
 Bus errors and address errors never reach the handler: they stop the
