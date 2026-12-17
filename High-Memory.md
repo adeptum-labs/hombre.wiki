@@ -26,15 +26,36 @@ pool only if that gives it at least 64 MB. The serial log says which:
 The three uses share the pool. What one of them holds, the others cannot
 have.
 
+## How much is free
+
+[`Avail`](HombreShell#avail) shows the pool on a machine that has one:
+
+- The **`high`** row is the pool: what is still free, what is in use and
+  its size.
+- The **`all`** row adds the pool to chip and fast memory.
+- **`High memory in use`** splits the used part between the Ram Disk, the
+  disk caches and private memory.
+
+The `chip`, `fast` and `total` rows are what `AllocMem` can give, as on an
+Amiga. The pool is never part of them, and exec's `AvailMem` does not
+count it either.
+
+The Workbench title bar counts the free part of the pool in its
+[`other mem`](Supported-Hardware#memory) figure. So that figure, and the
+`high` and `all` rows, drop as `RAM:` fills, as a program takes private
+memory, and with the disk caches.
+
 ## The Ram Disk
 
 With a pool, `RAM:` keeps its files in it instead of in fast memory:
 
-- Writing to `RAM:` no longer lowers the free memory that `Avail` and the
-  Workbench show.
+- Writing to `RAM:` does not lower the chip and fast memory that programs
+  can allocate. It lowers the free
+  [high memory](#how-much-is-free) instead, page by page.
 - A file grows where it is and is never copied as it grows.
 - The Ram Disk can hold as much as the pool has left. One file is still
-  under 4 GB, and there are 1023 files and drawers at most.
+  under 4 GB. The number of files and drawers has no limit but memory;
+  names are at most 30 characters and comments 79.
 - Without a pool it uses fast memory, as before.
 
 It is empty after a restart, as before.
