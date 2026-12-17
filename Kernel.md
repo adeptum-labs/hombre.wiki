@@ -80,8 +80,8 @@ Several allocators hand memory out:
 - **The high pool** is the free memory past the guest, in whole 2 MiB
   blocks, taken at boot. `RAM:`, the disk caches and private memory share
   it ([Memory above 2 GB](High-Memory)).
-- **The device mapper** hands out addresses for device registers, 16 pages
-  of 2 MiB, never unmapped.
+- **The device mapper** hands out addresses for device registers and video
+  memory, 64 pages of 2 MiB, never unmapped.
 - **exec** serves `AllocMem` from free lists inside Amiga memory, as on an
   Amiga: first fit, fast memory before chip. `MEMF_REVERSE` fits from the
   top, as display planes do.
