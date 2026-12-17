@@ -156,8 +156,9 @@ Some parts have so far run only in QEMU, not on a real PC:
 (`SMP=<n>` sets another number), 1 GiB of memory and OVMF firmware. Disks
 are `virtio-blk-pci`, or SATA, IDE or NVMe for hard disks
 ([Getting started](Getting-Started#hard-disk-images)). Input is a
-`qemu-xhci` controller with `usb-kbd` and `usb-mouse`, and sound an
-`ich9-intel-hda` controller.
+`qemu-xhci` controller with `usb-kbd` and `usb-mouse`, sound an
+`ich9-intel-hda` controller, and the network a `virtio-net-pci` card on
+QEMU's user-mode network.
 
 Sound goes to PulseAudio or PipeWire. `make run AUDIODEV=alsa` (or `sdl`,
 or `none` for silence) picks another QEMU backend. `-pdpe1gb` hides 1 GiB
