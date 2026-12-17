@@ -133,8 +133,11 @@ pass one, the call usually ends the program with a bus error. `DoIO` and `SendIO
 - One program can hold as much as the pool has. Stores, the
   [Ram Disk](High-Memory#the-ram-disk) and the disk caches share it, so
   ask `PrivateInfo` for `pi_PoolUnits` and expect 0 from the functions.
+- From the shell, [`Avail`](HombreShell#avail) shows the pool: what is
+  free, the largest block and the largest store a program could get now,
+  and what all programs hold.
 - Nothing counts the programs that have private memory, or their stores
   and allocations: memory alone limits them. Hombre takes the memory for
   its own records of them as they are made, so on a nearly full machine
   `AllocPrivate` and `CreatePrivateStore` can return 0 while the pool
-  still has units left.
+  still has units left. A call that returns 0 has taken nothing.
