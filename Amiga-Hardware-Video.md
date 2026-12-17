@@ -44,20 +44,24 @@ screen opens in front, comes to the front, or the front one closes.
   standard the machine has.
 
 While a program shows a copper list of its own, BEAMCON0's PAL bit picks
-the standard instead, and so does a
-[display window past the NTSC frame](Amiga-Hardware-Display#pal-or-ntsc).
-The screen's standard comes back with the display; see
-[the copper](Amiga-Hardware-Copper).
+the standard instead: a program that clears the bit makes the machine
+NTSC. The OCS chips have no BEAMCON0, so there a program cannot pick. A
+[display window past the NTSC frame](Amiga-Hardware-Display#pal-or-ntsc)
+makes an NTSC machine PAL on every chip set. The screen's standard comes
+back with the display; see [the copper](Amiga-Hardware-Copper).
 
 The default monitor is the machine's own, and a screen keeps the monitor
 it was opened with:
 
-- **At boot** Hombre is an NTSC machine, so the Workbench opens with 200 or
-  400 lines until ScreenMode picks a PAL mode.
+- **At boot** Hombre is a PAL machine, whatever boots and on every chip
+  set. The Workbench opens as `PAL:High Res Laced`, 640 × 512, and BEAMCON0
+  comes out of reset with its PAL bit set.
 - **While the machine is a PAL one**, a screen that names no monitor or the
   default one, such as SysInfo's, is a PAL screen with 256 or 512 lines.
   The default monitor's modes are listed with those sizes and with names
   such as `PAL:High Res`.
+- **Once an NTSC screen has made the machine NTSC**, the default monitor's
+  modes have 200 or 400 lines again.
 
 What a program reads to tell the machine follows the standard:
 
