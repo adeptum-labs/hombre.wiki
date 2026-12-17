@@ -60,20 +60,21 @@ task's register writes out. `QBlit` and `QBSBlit` are not implemented.
 
 ## What is missing
 
-- **Line mode.** A BLTSIZE write with bit 0 of BLTCON1 set does nothing: no
-  memory, pointer, BZERO or BLIT changes.
-- **The ECS size registers.** BLTCON0L, BLTSIZV and BLTSIZH are ignored,
-  though the Agnus identity is an ECS one.
+- **DOFF.** Bit 7 of BLTCON1, with which ECS chips turn D's writes off, is
+  not looked at.
+- **Lines on the screen.** The beam does not see a line being drawn: its
+  pixels show at once.
 - **Time.** A blit takes no cycles from the beam, the bitplanes or the
   processor. The processor's blit is done in memory before its next
   instruction; the modelled pace on screen leaves out the processor's own
   bus cycles and sprite, audio and disk DMA. BBUSY's time leaves out the DMA it would compete with, BLTPRI and fill
-  mode's extra cycles. BLIT is set when the blit is done in memory, not
-  when BBUSY clears. The copper's blit runs at a pace of its own, not the
-  chip's.
+  mode's extra cycles. The copper's blit runs at a pace of its own, not the
+  chip's, and its BLIT request comes when it is done in memory.
 
 `common/hardware/custom_chips.cpp` passes the blitter the register writes,
 shows BZERO and BBUSY and sets BLIT; `common/hardware/copper.cpp` starts
-the copper's blits and waits for them; `tests/test_blitter.cpp` tests it.
+the copper's blits and waits for them; `common/hardware/blit_shadow.cpp`
+keeps the words the beam still sees; `tests/test_blitter.cpp` and
+`tests/test_blit_shadow.cpp` test them.
 
 Next: [the CIAs](Amiga-Hardware-CIA).
