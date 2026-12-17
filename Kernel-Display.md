@@ -11,14 +11,18 @@ clipped to it. Three things draw, one after the other:
 2. **The Amiga screen.** Intuition tells the kernel which rectangle of the
    front screen changed. The kernel turns the screen's bitplanes into
    pixels, scales them into the largest 16:10 area of the framebuffer and
-   draws the mouse pointer on top. While a program has the display, the
-   [copper's lines](Amiga-Hardware-Copper) are drawn instead.
+   draws the mouse pointer on top. A deep screen, which has a colour of
+   its own in every pixel, has square pixels: it fills as much of the
+   framebuffer as its shape allows, with black beside it. While a program
+   has the display, the [copper's lines](Amiga-Hardware-Copper) are drawn
+   instead.
 3. **The system monitor.** While it is open it covers the Amiga screen,
    which draws nothing.
 
 A program may write straight into the front screen's planes. The kernel
 keeps a copy of the planes as drawn; each tick, core 0 compares about
-4 KiB with it and draws up to eight rows that differ. This
+4 KiB with it and draws the rows that differ, at least one and up to about
+32768 pixels of the display. This
 covers screens whose shown planes fit 256 KiB. The compare pauses while
 Intuition composes in the front screen's planes, so that a window being
 moved or sized does not show half built.
@@ -27,7 +31,7 @@ A screen larger than its display mode, as a viewer's own screen for a
 large picture is, is shown whole and scaled to fit; there is no scrolling
 over it. A screen larger than 4096 pixels on a side is not drawn. On the
 Bochs display adapter the kernel can change the resolution, which ScreenMode
-uses.
+uses; a deep screen then gets a display of its own size.
 
 ## Graphics drivers
 
