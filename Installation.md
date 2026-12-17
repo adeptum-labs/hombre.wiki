@@ -16,11 +16,14 @@ Build the image that fits the PC:
   `build/hombre.img` for a USB stick. It can install.
 - **A PC with a legacy BIOS:** `make image-bios` builds
   `build/hombre-bios.img` for a USB stick. It can install.
+- **One stick for both:** `make image-stick` builds
+  `build/hombre-stick.img`, the BIOS image with the UEFI loader added, so
+  it boots under either firmware.
 - **Either, with a CD or DVD drive:** `make iso` builds `build/hombre.iso`,
   which holds both. It can install only when booted through the BIOS.
 
 Firmware that offers both ways, as most PCs from 2012 on do, can use
-either stick image. A stick image is 64 MiB.
+any of the stick images. A stick image is 64 MiB.
 
 ## Make the medium
 
