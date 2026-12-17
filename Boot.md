@@ -63,10 +63,13 @@ is loaded. A `!` and a letter mean it stopped:
 
 **BIOS stage 2** logs `bios: <step>` before each step: checking the
 processor, enabling the A20 line, reading the memory map, opening the boot
-disk, reading KERNEL.ELF, loading the kernel, finding the ACPI tables,
-choosing a display mode, building the page tables, starting the kernel. On
-a failure it prints `bios: error: <why>`, then
-`bios: stopped while <step>`, in red.
+disk, reading KERNEL.ELF, loading the kernel, reading the boot files,
+finding the ACPI tables, choosing a display mode, building the page
+tables, starting the kernel. Where the
+[development link](Development-Link) has saved a newer kernel as
+`HOMBRE.KRN`, both loaders read that file first and fall back on
+`KERNEL.ELF` when it is not valid. On a failure stage 2 prints
+`bios: error: <why>`, then `bios: stopped while <step>`, in red.
 
 **The UEFI loader** prints a line on screen and COM1, then stops.
 
