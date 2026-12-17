@@ -22,6 +22,27 @@ vertical blank server. Its line rate, frame rate and E clock follow the
   display can also
   [pick the standard itself](Amiga-Hardware-Display#pal-or-ntsc).
 
+## The chip set
+
+The model answers as one of four chip sets, picked on the
+[Hardware tab](System-Monitor#hardware) and taken at the next start. Each
+has everything of the ones before it:
+
+- **OCS:** the original Agnus and Denise. Six bitplanes and 32 colours of
+  12 bits. There is no BEAMCON0, and DENISEID reads `$FFFF`.
+- **ECS,** the default: BEAMCON0, DIWHIGH, BRDRBLNK for a black border,
+  and the blitter's big blits through BLTSIZV and BLTSIZH.
+- **AGA:** Alice and Lisa. A palette of 256 colours of 24 bits, BPLCON3,
+  BPLCON4 and FMODE, seven and eight bitplanes fetched 16, 32 or 64 bits
+  at a time, HAM8, super high resolution, and sprites of 16, 32 or 64
+  pixels.
+- **Hombre:** answers every program as AGA.
+
+VPOSR, DENISEID and GfxBase's `ChipRevBits0` name the chips of the chip
+set that runs. The [custom chip registers](Amiga-Hardware-Custom-Chips)
+and [the chip set's display](Amiga-Hardware-Display) describe what each
+one has.
+
 ## The pages
 
 ![The parts of the Amiga hardware model](images/hardware-overview.svg)
