@@ -38,8 +38,11 @@ The first word of a line is the command, the rest its arguments.
   failed, and explain why the last one failed.
 - `Run`, `NewShell`, `EndCLI`: start a command in the background, open
   another shell window, close one.
-- `Resident`: the list of resident commands.
+- `Resident`: alone it lists the resident commands, the shell's own
+  marked `INTERNAL`. `Resident <name> <file>` makes a file a command of
+  that name, and `Resident REMOVE <name>` takes it away again.
 - `Stack`: show or set the stack size commands run on.
+- [`Avail`](#avail): how much memory is free. It needs no disk.
 
 ### Commands from the Workbench 3.1 disk
 
