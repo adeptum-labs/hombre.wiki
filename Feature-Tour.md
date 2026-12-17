@@ -14,7 +14,8 @@ Amiga does. The Workbench 3.1 script ends with `LoadWB` and `EndCLI`:
 `LoadWB` starts Hombre's own Workbench desktop, and the boot shell closes.
 
 Hombre starts as a PAL machine, so the Workbench screen is PAL High Res
-Laced, 640x512, as the screenshots on this page show.
+Laced, 640x512. The Workbench screenshots on this page show it, all but
+the one in `HOMBRE:800x600`.
 
 Press **Ctrl+D** during the boot to stop the script and keep the shell
 prompt. Type `loadwb` there to start the Workbench yourself.
