@@ -16,8 +16,9 @@ screens, windows, the keyboard and the mouse.
   `Disable` and the AmigaOS locks still exclude other tasks. See
   [Multiple cores](Multiple-Cores).
 - **Native libraries:** exec, dos, intuition, graphics, layers, gadtools,
-  icon, workbench, utility, keymap, expansion, version and cybergraphics,
-  with the timer, input, console, audio, scsi and trackdisk devices.
+  icon, workbench, utility, keymap, expansion, mathieeesingbas, version,
+  cybergraphics and bsdsocket, with the timer, input, console, audio, scsi
+  and trackdisk devices.
   Behind exec.library, ExecBase's library list starts with expansion,
   graphics, layers and intuition, as on Kickstart 1.3, for old programs
   that take the second library after exec for graphics.library.
