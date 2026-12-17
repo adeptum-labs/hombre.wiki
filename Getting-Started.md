@@ -24,8 +24,9 @@ A Linux PC with KVM, and:
 - **mtools and sgdisk** build the boot disk image, and **Python 3** packs
   the themes.
 - **QEMU with KVM, and OVMF at `/usr/share/OVMF`,** run Hombre.
-- **The Wuffs submodule** decodes PNG and JPEG pictures.
-  `git submodule update --init` fetches it into an existing clone.
+- **Two submodules:** Wuffs decodes PNG and JPEG pictures, and lwIP is
+  the network stack. `git submodule update --init` fetches them into an
+  existing clone.
 
 On Debian or Ubuntu:
 
