@@ -61,17 +61,20 @@ exec's `Cause` runs
 - **CIA timers.** Timer B cannot count timer A's underflows or the CNT
   pin, and the alarm is never compared.
 - **Interrupts.** Requests are looked at between blocks of translated
-  code and at the 1 kHz tick, not at the moment they are raised, and the
-  copper only moves at the tick.
+  code and at the 1 kHz tick, not at the moment they are raised. The
+  copper moves at the tick, and when a processor reads the beam position,
+  starts a blit or writes a display register.
   exec calls the
   [vertical blank servers](Amiga-Hardware-Interrupts#vertical-blank-servers) once a frame by
   itself, beside a program's level 3 handler; the other server chains are
   never called.
-- **DMA.** The
-  [blitter](Amiga-Hardware-Blitter-Timing#what-is-missing) has no line mode, and
-  the [copper's](Amiga-Hardware-Copper) display shows no hold and modify.
-  ADKCON's modulation is not modelled. Intuition's screens are
-  drawn from their own bitmaps, not from the chip registers.
+- **DMA.** A blit takes
+  [no cycles](Amiga-Hardware-Blitter-Timing#what-is-missing) from the
+  beam or the processor. ADKCON's modulation is not modelled. Intuition's
+  screens are drawn from their own bitmaps, not from the chip registers,
+  so a screen Intuition opens in a hold and modify mode is not decoded as
+  one; only a program's own [copper list](Amiga-Hardware-Copper) shows
+  hold and modify.
 - **Serial port and pot ports.** SERDATR reports an idle port and POTGOR
   only the right mouse button. Nothing is sent or received through SERDAT,
   and CIA-A's SDR receives only the keyboard.
@@ -88,8 +91,9 @@ exec's `Cause` runs
   find.
 - **The Kickstart ROM.** The 512 KiB at `$F80000` show a ROM header and
   exec's ID string, so programs that read the system's version from the
-  ROM find 60.1; writes are ignored. The rest is empty: the libraries are
-  native code, not a ROM image.
+  ROM find 60.1; writes are ignored. Beside the header lie the short
+  handlers the system's exception vectors and autovectors point at. The
+  rest is empty: the libraries are native code, not a ROM image.
 - **Instruction fetches and native code.** Only data accesses of translated
   68000 code reach the model. Code run from the range, Hombre's libraries
   given a pointer into it, and audio.device's sample reads see the guest
