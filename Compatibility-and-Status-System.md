@@ -87,7 +87,7 @@ screens, windows, the keyboard and the mouse.
   GimmeZeroZero and super bitmap windows.
 - **Gadgets:** Intuition's boolean, string and proportional gadgets, the
   whole GadTools set, and tabs through a native clicktab.gadget.
-- **BOOPSI:** rootclass, gadgetclass, buttongclass, propgclass,
+- **BOOPSI:** rootclass, gadgetclass, buttongclass, propgclass, strgclass,
   imageclass, frameiclass, sysiclass, icclass, modelclass and pointerclass
   are native. Classes on disk run as 68000 code.
 - **The Workbench:** programs can register application windows, icons and
