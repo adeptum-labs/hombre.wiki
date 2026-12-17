@@ -110,5 +110,8 @@ pass one, the call usually ends the program with a bus error. `DoIO` and `SendIO
 - One program can hold as much as the pool has. Stores, the
   [Ram Disk](High-Memory#the-ram-disk) and the disk caches share it, so
   ask `PrivateInfo` for `pi_PoolUnits` and expect 0 from the functions.
-- 64 programs at a time can have private memory, with 4096 stores and
-  allocations between them.
+- Nothing counts the programs that have private memory, or their stores
+  and allocations: memory alone limits them. Hombre takes the memory for
+  its own records of them as they are made, so on a nearly full machine
+  `AllocPrivate` and `CreatePrivateStore` can return 0 while the pool
+  still has units left.
