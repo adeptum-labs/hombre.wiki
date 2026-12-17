@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" width="840" height="600" role="img" aria-labelledby="t d">
   <title id="t">How fast the two time of day counters count</title>
-  <desc id="d">A log-log graph of each counter's value against the time since it was last set, on a PAL machine. CIA-A counts once a frame, 49.92 times a second (59.83 on an NTSC machine), and its 24 bits wrap after 3 days 21 hours (3 days 6 hours). CIA-B counts once a line, 15625 times a second (15734), and wraps after 17 minutes 54 seconds (17 minutes 46 seconds).</desc>
+  <desc id="d">A log-log graph of each counter's value against the time since it was last set, on a PAL machine. CIA-A counts once a frame, 49.92 times a second (59.83 on an NTSC machine), and its 24 bits wrap after 3 days 21 hours 21 minutes (3 days 5 hours 54 minutes). CIA-B counts once a line, 15625 times a second (15734), and wraps after 17 minutes 54 seconds (17 minutes 46 seconds).</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
