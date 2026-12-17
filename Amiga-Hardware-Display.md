@@ -61,10 +61,14 @@ resolution too.
   width. With a 16-bit fetch a high resolution line has at most 4 planes
   and a super high resolution one 2; 32 bits give 8 and 4, and 64 bits 8
   in every resolution. A line that asks for more fetches nothing.
-- **Position.** The first low resolution pixel lands on position
-  2 × DDFSTRT + 17, so `$38` lines up with DIWSTRT's `$81`. A high or
-  super high resolution line's lands on 2 × DDFSTRT + 9, 8 low resolution
-  pixels earlier, so `$3C` lines up there.
+- **Position.** Positions count low resolution pixels. A low resolution
+  line's first pixel lands on 2 × DDFSTRT + 17, so `$38` lines up with
+  DIWSTRT's `$81`. With a 16-bit fetch a high resolution line's lands on
+  2 × DDFSTRT + 9, 8 pixels earlier, so `$3C` lines up there, and a super
+  high resolution line's on 2 × DDFSTRT + 5. A wide fetch starts later:
+  a high resolution line with a 32 or 64-bit fetch and a super high
+  resolution line with a 64-bit one land on 2 × DDFSTRT + 17, a super
+  high resolution line with a 32-bit fetch on 2 × DDFSTRT + 9.
 - **Delay.** BPLCON1 delays the odd and the even planes, each line by the
   value it has when the line's fetch starts. Under AGA each of the two has
   8 bits, counted in super high resolution pixels; low and high resolution
