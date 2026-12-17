@@ -98,17 +98,20 @@ starts on one stack in user mode.
 
 A program started from a disk's
 [boot block](Compatibility-and-Status-Amiga-Hardware#disks-with-their-own-boot-block)
-owns the machine, so its exceptions go through the 68000's vector table
-instead: a 6-byte frame of SR and pc on its current stack, supervisor
-mode, and `RTE` back.
+owns the machine, so its exceptions go through the processor's vector
+table instead: a 6-byte frame of SR and pc on the 68000 such a disk gets
+unless the [Hardware tab](System-Monitor#hardware) picks a 68020,
+supervisor mode, and `RTE` back.
 
-Such a program has two stacks, as a 68000 does. A7 is the supervisor stack
-pointer in supervisor mode and the user stack pointer in user mode, so
-exceptions and interrupts taken in user mode stack their frames on the
-supervisor stack, 8 KiB at the start. A program may therefore point its
-user stack pointer at its own data and read it through A7. A vector that is
-missing or odd ends the program as the exception would have. Every other
-task keeps `tc_TrapCode`, even when the table holds vectors.
+Such a program has its two stacks from the start, where other tasks get
+their [supervisor stack](#the-supervisor-stack) at the first entry. A7 is
+the supervisor stack pointer in supervisor mode and the user stack pointer
+in user mode, so exceptions and interrupts taken in user mode stack their
+frames on the supervisor stack, 8 KiB at the start. A program may therefore
+point its user stack pointer at its own data and read it through A7. A
+vector that is missing or odd ends the program as the exception would have.
+On such a machine every other task keeps `tc_TrapCode`, even when the table
+holds vectors.
 
 ## Supervisor
 
