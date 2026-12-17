@@ -16,10 +16,11 @@ disk, and WBPattern, are covered by boot checks against the real disks.
   disk's datatypes and PNG and JPEG pictures through Hombre's own, and
   saves them as ILBM.
 - **The `C:` commands:** `Dir`, `List`, `Type`, `Info`, `Assign`, `Date`,
-  `Which`, `Avail`, `Status`, `Version`, `Copy`, `MakeDir`, `Rename`,
+  `Which`, `Status`, `Version`, `Copy`, `MakeDir`, `Rename`,
   `Delete`, `Protect`, `Filenote`, `SetDate`, `Wait`, `Break`, `LoadWB`
   and `IPrefs`. `IPrefs` applies the palette, fonts, pointer and screen
-  mode from the background.
+  mode from the background. `Avail` is not on the list: the shell runs
+  [its own](HombreShell#avail), and the disk's one runs as `SYS:C/Avail`.
 
 **Extras disk**
 
