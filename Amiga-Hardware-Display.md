@@ -45,18 +45,35 @@ changed since the last frame are drawn.
 ## Bitplanes
 
 With DMAEN and BPLEN set, each line inside the display window fetches
-BPLCON0's 1 to 6 low resolution planes, or 1 to 4 high resolution ones.
+BPLCON0's planes. Under OCS and ECS that is 1 to 6 low resolution planes
+or 1 to 4 high resolution ones. Under AGA it is up to 8, in super high
+resolution too.
 
-- **The fetch** runs from DDFSTRT to DDFSTOP, up to 50 words a plane. A
-  block of 8 colour clocks that DDFSTOP falls inside counts whole.
+- **The display window.** DIWSTRT and DIWSTOP give the lines that fetch
+  and the edges that clip the pixels. From ECS on DIWHIGH adds their high
+  bits, until DIWSTRT or DIWSTOP is written again. Under AGA it also moves
+  each edge by quarters of a low resolution pixel.
+- **The fetch** runs from DDFSTRT to DDFSTOP, up to 100 words a plane, in
+  units of 8 colour clocks. A unit that DDFSTOP falls inside counts whole.
+- **Wide fetches.** Under AGA FMODE's bits 0 and 1 make a fetch 32 or 64
+  bits wide. The units grow with it, to 16 or 32 colour clocks in low
+  resolution, and a fetch reads from the pointer rounded down to its
+  width. With a 16-bit fetch a high resolution line has at most 4 planes
+  and a super high resolution one 2; 32 bits give 8 and 4, and 64 bits 8
+  in every resolution. A line that asks for more fetches nothing.
 - **Position.** The first low resolution pixel lands on position
-  2 × DDFSTRT + 17, so `$38` lines up with DIWSTRT's `$81`. A high
-  resolution one lands 4 pixels earlier.
+  2 × DDFSTRT + 17, so `$38` lines up with DIWSTRT's `$81`. A high or
+  super high resolution line's lands on 2 × DDFSTRT + 9, 8 low resolution
+  pixels earlier, so `$3C` lines up there.
 - **Delay.** BPLCON1 delays the odd and the even planes, each line by the
-  value it has when the line's fetch starts.
+  value it has when the line's fetch starts. Under AGA each of the two has
+  8 bits, counted in super high resolution pixels; low and high resolution
+  lines show them to the high resolution pixel.
 - **Pointers.** Each plane pointer moves on by the words fetched and its
   modulo, BPL1MOD for the odd planes and BPL2MOD for the even, so a list
-  reloads them every frame, as on the chips.
+  reloads them every frame, as on the chips. Under AGA with FMODE's BSCAN2
+  set, every other line takes BPL1MOD for all its planes and the lines
+  between take BPL2MOD.
 - **Writes during a fetch.** The modulo is added when the line's fetch
   ends, so a value a list writes during the fetch already counts for that
   line. A pointer written during a fetch misses the words not yet fetched.
@@ -68,10 +85,35 @@ BPLCON0's 1 to 6 low resolution planes, or 1 to 4 high resolution ones.
 1, in colours 1 to 7, and planes 2, 4 and 6 playfield 2, in colours 9 to
 15. A value of 0 is transparent, and the background shows where both are.
 Where both show, playfield 1 is in front unless BPLCON2's PF2PRI is set.
+Under AGA the odd and the even planes, up to four each, give values of 1 to
+15, and BPLCON3's PF2OF says how far up the palette playfield 2's colours
+start: 0, 2, 4, 8, 16, 32, 64 or 128, and 8 after a reset.
 
 **Extra half bright.** Six low resolution planes of one playfield, with
 BPLCON0's HAM bit clear, show 64 colours: where plane 6 is set, the colour
-the other five pick shows at half its level.
+the other five pick shows at half its level. Under AGA six planes do so in
+every resolution, unless BPLCON2's KILLEHB is set, and all 8 bits of each
+level are halved.
+
+**Hold and modify.** With BPLCON0's HAM bit set and DBLPF clear, a line of
+up to six planes is HAM6: the top two bits of a pixel either pick one of
+16 colours or keep the pixel before and replace its blue, red or green
+level with the other four bits. Under OCS and ECS only low resolution lines
+do so. Under AGA every resolution does, and a line of 7 or 8 planes is
+HAM8: the low two bits pick one of 64 colours or replace the top six bits
+of a level. Each line starts from the background colour.
+
+**The palette.** Under AGA a pixel of up to 8 planes picks one of 256
+colours of 24 bits, and BPLCON4's BPLAM is XORed with its value first. With
+BPLAM set, a pixel of value 0 inside the window shows the entry BPLAM
+picks and not the background.
+
+**Super high resolution** shows under AGA, with four pixels to a low
+resolution one. The picture has two columns to a low resolution pixel, so
+each column shows the mean of its two super high resolution pixels.
+
+**The border.** From ECS on, with BPLCON0's ECSENA and BPLCON3's BRDRBLNK
+set, the border around the display window is black instead of COLOR00.
 
 ![How a pixel picks its colour](images/hardware-pixel-colour.svg)
 
