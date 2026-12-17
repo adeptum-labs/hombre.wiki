@@ -179,9 +179,9 @@ double-click does what `Enter` does. The wheel scrolls the list.
 - `C` puts the tasks on one core, or on all.
 - `+`, `-` and `M` set and mute the sound volume.
 - `1` to `4` pick the tab; `T` and `Shift`+`T` pick the theme.
-- On the Hardware tab, `p` and `Shift`+`p` step the processor, `c` and
-  `Shift`+`c` the chip set, `f` or `F` flips the floppy speed, and `j` or
-  `J` the keyboard joystick.
+- On the Hardware tab, `p` and `Shift`+`p` or Right and Left step the
+  processor, `c` and `Shift`+`c` or Down and Up the chip set, `f` or `F`
+  flips the floppy speed, and `j` or `J` the keyboard joystick.
 - `Backspace` goes to the parent drawer. `Escape` goes back, and from the
   task list closes the monitor.
 
@@ -196,4 +196,8 @@ double-click does what `Enter` does. The wheel scrolls the list.
 - While a task holds `Forbid`, listing files and swapping disks wait until
   it ends or is suspended.
 - The task list holds 512 tasks. Further ones are counted but not listed.
-- A kernel crash that stops interrupts takes the monitor with it.
+- When the kernel itself fails, every task stops for good. F12 still opens
+  the monitor, which says **STOPPED** and why in place of the tasks
+  ([After a crash](Development-Link#after-a-crash)). **Reboot** starts
+  Hombre again and `Escape` shows the boot log; nothing can be inserted.
+  `Ctrl+Alt+Del` resets the machine without the monitor.
