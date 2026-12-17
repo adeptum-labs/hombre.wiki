@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" width="840" height="600" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 616" width="840" height="616" role="img" aria-labelledby="t d">
   <title id="t">From an interrupt request to a handler</title>
-  <desc id="d">The 16 bits of INTREQ and INTENA. Bit 15 is SET/CLR and bit 14 is INTEN, the master bit, in INTENA only. The others are requests, grouped by the level they ask for and the autovector that level enters: EXTER, bit 13, is level 6 at $78; DSKSYN and RBF, bits 12 and 11, level 5 at $74; AUD3 to AUD0, bits 10 to 7, level 4 at $70; BLIT, VERTB and COPER, bits 6 to 4, level 3 at $6C; PORTS, bit 3, level 2 at $68; SOFT, DSKBLK and TBE, bits 2 to 0, level 1 at $64. The hardware raises EXTER for CIA-B, DSKSYN, BLIT after each blit, VERTB each frame, PORTS for CIA-A and DSKBLK; RBF, AUD0 to AUD3, COPER, SOFT and TBE are set only by a write to INTREQ. A request reaches a handler in four steps: its request and enable bits and INTEN are set; its level is above the mask in SR and the task is not in Disable(); the highest level goes first; exec pushes a frame of the pc as a long and then SR, sets S, clears T, raises the mask to the level and continues at the handler the autovector names, which ends with RTE. At power-on INTENA is $602C: INTEN, EXTER, VERTB, PORTS and SOFT. The interrupt goes to the task that last wrote INTENA, before its next block of code, and VERTB enters level 3 once a frame.</desc>
+  <desc id="d">The 16 bits of INTREQ and INTENA. Bit 15 is SET/CLR and bit 14 is INTEN, the master bit, in INTENA only. The others are requests, grouped by the level they ask for and the autovector that level enters: EXTER, bit 13, is level 6 at $78; DSKSYN and RBF, bits 12 and 11, level 5 at $74; AUD3 to AUD0, bits 10 to 7, level 4 at $70; BLIT, VERTB and COPER, bits 6 to 4, level 3 at $6C; PORTS, bit 3, level 2 at $68; SOFT, DSKBLK and TBE, bits 2 to 0, level 1 at $64. The hardware raises EXTER for CIA-B, DSKSYN, AUD0 to AUD3 for Paula, BLIT after each blit, VERTB each frame, PORTS for CIA-A and DSKBLK; RBF, COPER, SOFT and TBE are set only by a write to INTREQ. A request reaches a handler in four steps: its request and enable bits and INTEN are set; its level is above the mask in SR and the task is not in Disable(); the highest level goes first; exec pushes a frame of the pc as a long and then SR, after a format word on a 68020, sets S, clears T, raises the mask to the level and continues at the handler the autovector names, which ends with RTE. At power-on INTENA is $602C: INTEN, EXTER, VERTB, PORTS and SOFT. The interrupt goes to the task that last wrote INTENA, before its next block of code, and VERTB enters level 3 once a frame.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -54,7 +54,7 @@
     <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
   </marker>
 </defs>
-  <rect x="1" y="1" width="838" height="598" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="838" height="614" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="46" class="h1">Interrupt levels</text>
   <text x="32" y="70" class="sub">INTREQ and INTENA bits, grouped by the level they ask for.</text>
   <text x="782" y="120" class="axis" text-anchor="middle">0</text>
@@ -79,17 +79,17 @@
   <rect x="468.5" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
   <text x="491" y="149" class="monow" text-anchor="middle" style="font-size:10px">BLIT</text>
   <text x="442.5" y="120" class="axis" text-anchor="middle">7</text>
-  <rect x="420" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="442.5" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">AUD0</text>
+  <rect x="420" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
+  <text x="442.5" y="149" class="monow" text-anchor="middle" style="font-size:10px">AUD0</text>
   <text x="394" y="120" class="axis" text-anchor="middle">8</text>
-  <rect x="371.5" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="394" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">AUD1</text>
+  <rect x="371.5" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
+  <text x="394" y="149" class="monow" text-anchor="middle" style="font-size:10px">AUD1</text>
   <text x="345.5" y="120" class="axis" text-anchor="middle">9</text>
-  <rect x="323" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="345.5" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">AUD2</text>
+  <rect x="323" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
+  <text x="345.5" y="149" class="monow" text-anchor="middle" style="font-size:10px">AUD2</text>
   <text x="297" y="120" class="axis" text-anchor="middle">10</text>
-  <rect x="274.5" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="297" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">AUD3</text>
+  <rect x="274.5" y="128" width="45" height="34" rx="4" fill="url(#red)"/>
+  <text x="297" y="149" class="monow" text-anchor="middle" style="font-size:10px">AUD3</text>
   <text x="248.5" y="120" class="axis" text-anchor="middle">11</text>
   <rect x="226" y="128" width="45" height="34" rx="4" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
   <text x="248.5" y="149" class="mono" text-anchor="middle" style="font-size:10px;font-weight:700">RBF</text>
@@ -134,43 +134,44 @@
   <text x="103" y="204" class="labelg" text-anchor="middle">master</text>
   <text x="103" y="220" class="tiny" text-anchor="middle" style="font-size:10.5px">INTENA only</text>
   <rect x="32" y="264" width="22" height="14" rx="3" fill="url(#red)"/>
-  <text x="62" y="276" class="small"><tspan class="labelr">raised by the hardware:</tspan> EXTER for CIA-B, DSKSYN, BLIT after each blit, VERTB each frame, PORTS for CIA-A, DSKBLK</text>
+  <text x="62" y="276" class="small"><tspan class="labelr">raised by the hardware:</tspan> EXTER for CIA-B, DSKSYN, AUD0 to AUD3, BLIT, VERTB each frame, PORTS for CIA-A, DSKBLK</text>
   <rect x="32" y="288" width="22" height="14" rx="3" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="62" y="300" class="small"><tspan class="labelg">set only by a write to INTREQ:</tspan> RBF, AUD0 to AUD3, COPER, SOFT, TBE</text>
+  <text x="62" y="300" class="small"><tspan class="labelg">set only by a write to INTREQ:</tspan> RBF, COPER, SOFT, TBE</text>
   <text x="32" y="344" class="band">FROM A REQUEST TO THE HANDLER</text>
-  <rect x="35" y="363" width="166" height="108" rx="10" fill="#2A2D33" opacity="0.13"/>
-  <rect x="32" y="358" width="166" height="108" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <rect x="35" y="363" width="166" height="124" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="358" width="166" height="124" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
   <circle cx="56" cy="383" r="11" fill="url(#red)"/>
   <text x="56" y="387" class="num" text-anchor="middle">1</text>
   <text x="76" y="387" class="labelr">Asked for</text>
   <text x="46" y="412" class="small">request and enable set,</text>
   <text x="46" y="428" class="small">INTEN set</text>
   <line x1="199" y1="412" x2="213" y2="412" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
-  <rect x="223" y="363" width="170" height="108" rx="10" fill="#2A2D33" opacity="0.13"/>
-  <rect x="220" y="358" width="170" height="108" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <rect x="223" y="363" width="170" height="124" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="220" y="358" width="170" height="124" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
   <circle cx="244" cy="383" r="11" fill="url(#red)"/>
   <text x="244" y="387" class="num" text-anchor="middle">2</text>
   <text x="264" y="387" class="labelr">Not held off</text>
   <text x="234" y="412" class="small">level above the SR mask,</text>
   <text x="234" y="428" class="small">not in Disable()</text>
   <line x1="391" y1="412" x2="405" y2="412" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
-  <rect x="415" y="363" width="150" height="108" rx="10" fill="#2A2D33" opacity="0.13"/>
-  <rect x="412" y="358" width="150" height="108" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <rect x="415" y="363" width="150" height="124" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="412" y="358" width="150" height="124" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
   <circle cx="436" cy="383" r="11" fill="url(#red)"/>
   <text x="436" y="387" class="num" text-anchor="middle">3</text>
   <text x="456" y="387" class="labelr">In turn</text>
   <text x="426" y="412" class="small">highest level first</text>
   <line x1="563" y1="412" x2="577" y2="412" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
-  <rect x="587" y="363" width="224" height="108" rx="10" fill="#2A2D33" opacity="0.13"/>
-  <rect x="584" y="358" width="224" height="108" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <rect x="587" y="363" width="224" height="124" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="584" y="358" width="224" height="124" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
   <circle cx="608" cy="383" r="11" fill="url(#blue)"/>
   <text x="608" y="387" class="num" text-anchor="middle">4</text>
   <text x="628" y="387" class="label">The handler</text>
-  <text x="598" y="412" class="small">frame: pc long, then SR;</text>
-  <text x="598" y="428" class="small">S set, T clear, mask = level;</text>
-  <text x="598" y="444" class="small">the handler at the autovector,</text>
-  <text x="598" y="460" class="small">which ends with RTE</text>
-  <text x="32" y="500" class="small">INTENA at power-on: <tspan class="monos">$602C</tspan> = INTEN, EXTER, VERTB, PORTS, SOFT.</text>
-  <rect x="32" y="522" width="776" height="42" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
-  <text x="46" y="547" class="small">Delivered to the task that last wrote INTENA, before its next block of code. VERTB enters level 3 once a frame.</text>
+  <text x="598" y="412" class="small">frame: pc long, then SR, after</text>
+  <text x="598" y="428" class="small">a format word on a 68020;</text>
+  <text x="598" y="444" class="small">S set, T clear, mask = level;</text>
+  <text x="598" y="460" class="small">the handler at the autovector,</text>
+  <text x="598" y="476" class="small">which ends with RTE</text>
+  <text x="32" y="516" class="small">INTENA at power-on: <tspan class="monos">$602C</tspan> = INTEN, EXTER, VERTB, PORTS, SOFT.</text>
+  <rect x="32" y="538" width="776" height="42" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="563" class="small">Delivered to the task that last wrote INTENA, before its next block of code. VERTB enters level 3 once a frame.</text>
 </svg>
