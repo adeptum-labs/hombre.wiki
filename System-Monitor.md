@@ -56,7 +56,7 @@ other task gets a core, yet the monitor opens and names the culprit.
 
 ![A looping program that holds Forbid](images/system-monitor-hung.png)
 
-On four cores, the task marked **F** keeps core 2 and the others stand
+On four cores, the task marked **F** keeps core 0 and the others stand
 still on theirs.
 
 ![A task holding Forbid while the others are paused](images/system-monitor-forbid-cores.png)
