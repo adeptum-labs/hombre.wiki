@@ -15,10 +15,12 @@ a clock, set from the PC's at boot, and times its speed test with a
 vertical blank server. Its line rate, frame rate and E clock follow the
 [video standard](Amiga-Hardware-Video) the machine runs at:
 
-- **NTSC,** as here: 15.72 kHz, 60 Hz, E clock 715 909 Hz.
-- **PAL,** after ScreenMode has put the Workbench in a PAL mode: 15.60 kHz,
-  50 Hz, E clock 709 379 Hz. A program that has the display can also
-  [pick PAL itself](Amiga-Hardware-Display#pal-or-ntsc).
+- **PAL,** which every machine starts as: 15.60 kHz, 50 Hz, E clock
+  709 379 Hz.
+- **NTSC,** as here, after ScreenMode has put the Workbench in an NTSC
+  mode: 15.72 kHz, 60 Hz, E clock 715 909 Hz. A program that has the
+  display can also
+  [pick the standard itself](Amiga-Hardware-Display#pal-or-ntsc).
 
 ## The pages
 
