@@ -15,10 +15,10 @@ editing.
 
 - The name is `CON:left/top/width/height/title/options`. Parts may be left
   out from the right; a missing size reaches the edge of the screen.
-- The options are `CLOSE`, `WAIT`, `AUTO`, `BACKDROP`, `NOBORDER`,
-  `NOSIZE`, `NODRAG`, `NODEPTH` and `INACTIVE`. `SCREEN`, `ALT`, `SIMPLE`
-  and `SMART` are read but change nothing: the window always opens on the
-  default screen.
+- The options are `CLOSE`, `NOCLOSE`, `WAIT`, `AUTO`, `BACKDROP`,
+  `NOBORDER`, `NOSIZE`, `NODRAG`, `NODEPTH` and `INACTIVE`. `SCREEN`,
+  `ALT`, `SIMPLE` and `SMART` are read but change nothing: the window
+  always opens on the default screen.
 - `WAIT` keeps the window open at the last Close until you click its close
   gadget or press `Ctrl+\`.
 - `AUTO` opens the window at the first read or write. Its close gadget
