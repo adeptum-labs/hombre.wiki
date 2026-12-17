@@ -84,7 +84,8 @@ task's register writes out. `QBlit` and `QBSBlit` are not implemented.
   pixels show at once.
 - **Time.** A blit takes no cycles from the beam, the bitplanes or the
   processor. The processor's blit is done in memory before its next
-  instruction; the modelled pace on screen leaves out the processor's own
+  instruction, a big one as far as 65 536 words; the modelled pace on
+  screen leaves out the processor's own
   bus cycles and sprite, audio and disk DMA. BBUSY's time leaves out the DMA it would compete with, BLTPRI and fill
   mode's extra cycles. The copper's blit runs at a pace of its own, not the
   chip's, and its BLIT request comes when it is done in memory.
