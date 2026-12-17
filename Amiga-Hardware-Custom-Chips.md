@@ -56,32 +56,51 @@ answer programs as AGA's. "From ECS on" below means ECS, AGA and Hombre;
   pointer and length; the second write of DSKLEN starts a read or a write.
   `$07E` DSKSYNC is the sync word a read waits for.
 - `$02E` COPCON: kept; bit 1, CDANG, lets the copper write the registers
-  below `$080`.
+  below `$080`, under OCS only those from `$040` up.
 - `$040` to `$074`, the BLT registers: kept for the
   [blitter](Amiga-Hardware-Blitter#the-registers); a write of BLTSIZE,
-  `$058`, starts a blit.
+  `$058`, starts a blit. From ECS on there are `$05A` BLTCON0L, the
+  minterm alone, and `$05C` BLTSIZV and `$05E` BLTSIZH, the height and the
+  width of a blit of up to 32 768 lines of 2 048 words, which the write of
+  BLTSIZH starts.
 - `$080` to `$086` COP1LC, COP2LC: kept, a high and a low word each.
   `$088` and `$08A`, COPJMP1 and COPJMP2, are strobes: a jump when the
   copper writes them.
 - `$08E`, `$090` DIWSTRT, DIWSTOP: kept. `$092`, `$094` DDFSTRT, DDFSTOP:
   kept, bits 2 to 7.
+- `$1E4` DIWHIGH, from ECS on: the high bits of the
+  [display window's](Amiga-Hardware-Display#the-window) edges, and under
+  AGA their fine ones. It counts until DIWSTRT or DIWSTOP is written
+  again.
 - `$096` DMACON: with bit 15 set, bits 0 to 10 of the value are set; with
   bit 15 clear, they are cleared. `$09A` INTENA, `$09C` INTREQ and `$09E`
   ADKCON work the same, for bits 0 to 14.
+- `$098` CLXCON: kept, for the
+  [collisions](Amiga-Hardware-Display#sprite-collisions). `$10E` CLXCON2,
+  under AGA: kept, bits 0, 1, 6 and 7; a write of CLXCON clears it.
 - `$0A0` to `$0DA` AUD0 to AUD3 LC, LEN, PER, VOL and DAT: drive
   [Paula's channels](Amiga-Hardware-Paula#the-registers).
 - `$0E0` to `$0F6` BPL1PT to BPL6PT: kept, a high and a low word each; the
-  bitplane DMA moves them on.
-- `$100` to `$104` BPLCON0 to BPLCON2: kept. `$108`, `$10A` BPL1MOD,
-  BPL2MOD: kept, even.
+  bitplane DMA moves them on. Under AGA `$0F8` to `$0FE`, BPL7PT and
+  BPL8PT, too.
+- `$100` to `$104` BPLCON0 to BPLCON2: kept. Under OCS BPLCON0 keeps only
+  bits 8 to 15 and 1 to 3, and before AGA BPLCON1 only its low byte.
+  `$108`, `$10A` BPL1MOD, BPL2MOD: kept, even.
+- `$106` BPLCON3, from ECS on: under ECS only the border and genlock bits
+  are kept, of which BRDRBLNK acts; under AGA all of it. `$10C` BPLCON4 and
+  `$1FC` FMODE, under AGA: kept. After a reset BPLCON3 is `$0C00` and
+  BPLCON4 `$0011`.
 - `$120` to `$13E` SPR0PT to SPR7PT: kept; the sprite DMA moves them on.
 - `$140` to `$17E` SPRxPOS, SPRxCTL, SPRxDATA, SPRxDATB: kept; a write of
   CTL disarms the sprite, one of DATA arms it.
-- `$180` to `$1BE` COLOR00 to COLOR31: kept, 12 bits each.
-- `$1DC` BEAMCON0: kept; bit 5, PAL, picks the standard while a program
-  has the display. A
+- `$180` to `$1BE` COLOR00 to COLOR31: kept, 12 bits each. Under AGA they
+  reach a palette of 256 colours of 24 bits: BPLCON3's bank, bits 13 to
+  15, picks which 32 they write, and with its LOCT bit a write sets the low
+  4 bits of each level; without it, both halves.
+- `$1DC` BEAMCON0, from ECS on: kept, bits 0 to 12; bit 5, PAL, picks the
+  standard while a program has the display. A
   [display window past the NTSC frame](Amiga-Hardware-Display#pal-or-ntsc)
-  picks PAL without it.
+  picks PAL without it. Under OCS the write is lost.
 
 ## What else to know
 
