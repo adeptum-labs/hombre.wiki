@@ -65,6 +65,31 @@ exec's
 beside a program's level 3 handler, which on an Amiga would have replaced
 them.
 
+## SetIntVector
+
+A program that leaves the autovectors alone and gives exec a handler with
+`SetIntVector` has the system call it:
+
+- **Which.** Any line of INTREQ but SOFTINT, which is `Cause`'s. The
+  handler is called when its line is enabled and asks, while the level's
+  autovector is still the system's. A program with its own handler at the
+  autovector takes the level's requests itself.
+- **Called** by a task of exec's, "interrupts", on a stack of its own, in
+  supervisor mode with the mask at the line's level: A0 `$DFF000`, A1 its
+  `is_Data`, A5 its `is_Code`, A6 ExecBase and D1 the requests that are
+  enabled and pending. The highest level goes first, and the lowest line
+  first within a level. No other task runs meanwhile, as with interrupts
+  off.
+- **Held off** while a task holds `Disable`. A task that holds only
+  `Forbid` has its own core call the handlers.
+- **The request.** The handler clears its request in INTREQ. One that
+  leaves it set, and writes neither INTENA nor INTREQ, is not called again
+  until such a write.
+- **A handler that fails,** by not returning or faulting, is taken off its
+  line.
+- **At the end.** A program that ends with a handler in place has the line
+  given back to the `Interrupt` that held it before.
+
 ## Vertical blank servers
 
 ![The start of a frame and the vertical blank servers](images/hardware-vblank.svg)
