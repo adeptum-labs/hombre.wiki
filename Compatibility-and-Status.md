@@ -19,8 +19,8 @@ game from its own boot block.
   [floppy images that can be saved](System-Monitor-Disks#writing-to-floppies).
 - **Screens:** every standard PAL and NTSC mode up to 256 colours, and PC
   and widescreen modes up to 3840x2160 in 24-bit.
-- **Amiga hardware:** a first part of an ECS machine, for programs that
-  drive the chips themselves.
+- **Amiga hardware:** a model of the OCS, ECS and AGA chip sets on a PAL
+  machine, for programs that drive the chips themselves.
 - **Network:** wired and [WiFi](Networking#wifi), with a
   `bsdsocket.library` of Hombre's own. The driver for the Intel Wi-Fi 6
   AX200 has not yet been tried on a real card.
