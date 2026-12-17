@@ -6,6 +6,11 @@ background colour, COLOR00, as the beam meets it, with the bitplanes and
 the sprites over it. **F11** shows what that
 [costs](System-Monitor-Chip-Set-Figures).
 
+What the chips can show follows the chip set picked on the
+[Hardware tab](System-Monitor#hardware): OCS, ECS, AGA or Hombre. "Under
+AGA" below means the AGA and the Hombre chip set, which shows a program
+the same.
+
 ## The window
 
 ![The display window in a PAL frame](images/hardware-display-window.svg)
