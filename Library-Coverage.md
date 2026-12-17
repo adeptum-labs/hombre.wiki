@@ -56,7 +56,8 @@ call in the log
   clicktab draws its tabs in the current
   [theme](System-Monitor-Settings#themes), and a newer copy on disk
   replaces it.
-- **Additions.** version.library, cybergraphics.library and functions from
+- **Additions.** version.library, cybergraphics.library,
+  [bsdsocket.library](Networking#amiga-programs) and functions from
   later AmigaOS versions, from MorphOS or of Hombre's own. Among Hombre's
   own are the seven [private memory](Private-Memory) functions of exec
   60.1.
