@@ -64,10 +64,10 @@ user mode. Exceptions and interrupts taken in user mode therefore never
 write below the user stack pointer, which a program may point at its own
 data.
 
-The supervisor stack is as large as the task's own stack and at least
-8 KiB; when memory is short it is 8 KiB. A task that can get none stays on
-one stack, and its frames go below A7. The stack is freed when the task
-ends. An AmigaDOS command's is freed as the command ends, so the next one
+The supervisor stack is as large as the task's own stack, but at least
+8 KiB and at most 64 KiB; when memory is short it is 8 KiB. A task that
+can get none stays on one stack, and its frames go below A7. The stack is
+freed when the task ends. An AmigaDOS command's is freed as the command ends, so the next one
 starts on one stack in user mode.
 
 ## The handler
