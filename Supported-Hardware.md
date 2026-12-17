@@ -47,9 +47,10 @@ Some parts have so far run only in QEMU, not on a real PC:
 - Amiga programs get 64 MB of chip memory ("graphics mem" on the
   Workbench) and, as fast memory ("other mem"), all of the PC's memory
   the kernel does not need, up to 1914 MB, with 32-bit
-  addresses as on a 68020 or later Amiga. Of the chip memory, 58 MB can be
-  used: 6 MB of addresses belong to the
-  [Amiga hardware](Amiga-Hardware-Address-Map#where-the-hardware-lives).
+  addresses as on a 68020 or later Amiga. All 64 MB of chip memory can be
+  used: the 6 MB of addresses that belong to the
+  [Amiga hardware](Amiga-Hardware-Address-Map#where-the-hardware-lives)
+  lie inside it, and chip memory ends that much further up.
 - The kernel keeps about 100 MB. With 1 GB in the PC programs get about
   800 MB of fast memory, with 2 GB about 1.8 GB, with 3 GB or more
   1914 MB. Memory beyond that holds the Ram Disk, larger disk caches and
