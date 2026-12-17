@@ -69,7 +69,7 @@ answer programs as AGA's. "From ECS on" below means ECS, AGA and Hombre;
 - `$08E`, `$090` DIWSTRT, DIWSTOP: kept. `$092`, `$094` DDFSTRT, DDFSTOP:
   kept, bits 2 to 7.
 - `$1E4` DIWHIGH, from ECS on: the high bits of the
-  [display window's](Amiga-Hardware-Display#the-window) edges, and under
+  [display window's](Amiga-Hardware-Display#bitplanes) edges, and under
   AGA their fine ones. It counts until DIWSTRT or DIWSTOP is written
   again.
 - `$096` DMACON: with bit 15 set, bits 0 to 10 of the value are set; with
