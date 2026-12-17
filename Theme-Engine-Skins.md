@@ -30,6 +30,11 @@ two pale surfaces. The Classic and Hombre monitors paint no backdrop; their
 windows stand on the colour of the background pen.
 
 A screen of fewer than five bitplanes uses the Classic skin in every theme.
+The Workbench screen has eight on every chip set. A program's own screen in
+an Amiga display mode goes no deeper than the
+[chip set](System-Monitor#hardware) allows. On OCS and ECS that is four
+bitplanes in high resolution and five in low resolution, so a high
+resolution screen there is Classic. AGA and Hombre allow eight.
 
 ## Pictures of each skin
 
