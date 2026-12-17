@@ -99,6 +99,13 @@ stacks, the end of a time slice, the time, and a way to sleep.
 - **Stacks.** Each task gets 64 KiB in the stack window, the boot shell
   120 KiB. The page below a stack is not mapped, so a stack that overflows
   faults instead of writing over its neighbour.
+- **Supervisor stacks.** A program's own interrupt and exception handlers
+  run in 68000 supervisor mode. The first time a task enters it from user
+  mode, exec gives the task a supervisor stack of its own in Amiga memory,
+  as large as the task's stack and at least 8 KiB. The frame goes there,
+  never below the program's user stack pointer, which the program may
+  point at its data. The stack is freed when the command ends. A boot
+  block's program has one from its start.
 - **Switching.** A switch saves RFLAGS and six registers on the old stack
   and loads them from the new one. A new task starts in a small entry
   routine that turns interrupts on and calls exec.
