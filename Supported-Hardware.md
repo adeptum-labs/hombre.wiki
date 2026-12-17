@@ -21,6 +21,14 @@ above has what it needs to start, and its SATA, IDE and NVMe disks can hold the
 Amiga partitions Hombre mounts and boots from. See
 [Installation](Installation).
 
+Some parts have so far run only in QEMU, not on a real PC:
+
+- the AX200 WiFi driver;
+- what PCs with Intel chipsets from Skylake and Kaby Lake on need: a clock
+  measured without the old timer chip, and their sound controller's clock
+  gating;
+- [memory above 2 GB](High-Memory), a PC's memory above 4 GB included.
+
 ## Processor and firmware
 
 - Every core the firmware's ACPI tables mark enabled is started, up to 32.
