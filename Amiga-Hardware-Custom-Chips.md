@@ -138,7 +138,9 @@ shows how an access is cut into words.
 
 A program that starts from a disk's
 [boot block](Compatibility-and-Status-Amiga-Hardware#disks-with-their-own-boot-block)
-has the four floppy drives to itself, as a game's own loader expects.
+has the four floppy drives to itself, as a game's own loader expects. A
+program started from AmigaDOS that loads by the hardware finds the same
+drives.
 
 - CIA-B port B selects a drive, starts its motor, picks the side and steps
   the head. CIA-A port A gives the track 0, ready, write protect and disk
@@ -154,9 +156,14 @@ has the four floppy drives to itself, as a game's own loader expects.
   written is dropped.
 - A write-protected disk holds the write protect line low and keeps its
   contents.
-- DSKBLK is requested after 2 microseconds a word, about the time the
-  drive takes, in Normal speed (see [floppy speed](#floppy-speed)). DSKSYN marks the sync word. DSKBYTR says only whether a
-  transfer runs.
+- The disk turns with the E clock, and a read takes the words as they pass
+  the head: from where the disk is, or from behind the next sync word.
+  DSKBLK is requested once the last of them has passed, about 32
+  microseconds a word in Normal speed (see [floppy speed](#floppy-speed)),
+  and the next read goes on from there. A read with WORDSYNC that finds no
+  sync word on the track does not start. A write requests DSKBLK after 2
+  microseconds a word.
+- DSKSYN marks the sync word. DSKBYTR says only whether a transfer runs.
 - A copper write of DSKLEN starts nothing.
 
 ### Floppy speed
