@@ -148,7 +148,8 @@ another window. See [HombreShell](HombreShell).
 
 ## Disks
 
-- **Floppies.** ADF images and DMS archives go straight into DF0: to DF3:.
+- **Floppies.** ADF images and DMS and ADZ archives go straight into DF0:
+  to DF3:.
   The [system monitor](System-Monitor-Disks) swaps disks while
   Hombre runs. What is written to an ADF is
   [saved into it](System-Monitor-Disks#writing-to-floppies) where Hombre can
