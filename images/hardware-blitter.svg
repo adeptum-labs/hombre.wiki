@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 460" width="840" height="460" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 496" width="840" height="496" role="img" aria-labelledby="t d">
   <title id="t">The data path of a blit</title>
-  <desc id="d">Channel A fetches a word from chip memory, takes the first or last word mask and is shifted. Channel B fetches and is shifted. Channel C fetches. A channel that is off gives its data register instead. The minterm combines the three words; the result goes to channel D, which writes it to chip memory, and to BZERO.</desc>
+  <desc id="d">Channel A fetches a word from chip memory, takes the first or last word mask and is shifted. Channel B fetches and is shifted. Channel C fetches. A channel that is off gives its data register instead: A through the same masks and shift, B as it was shifted when written. The minterm combines the three words; the result goes to channel D, which writes it to chip memory, and to BZERO. A fill acts on the result before D in a descending blit. A line goes a pixel at a time, with A from BLTADAT, B one bit of the pattern in BLTBDAT and C the word that D writes back.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -54,9 +54,9 @@
     <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
   </marker>
 </defs>
-  <rect x="1" y="1" width="838" height="458" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="838" height="494" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="46" class="h1">The blitter's data path</text>
-  <text x="32" y="70" class="sub">One word at a time; the processor's write of BLTSIZE runs all of them.</text>
+  <text x="32" y="70" class="sub">One word at a time; the processor's write of BLTSIZE or BLTSIZH runs all of them.</text>
   <rect x="35" y="105" width="190" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="32" y="100" width="190" height="62" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
   <text x="46" y="124" class="label">Channel A</text>
@@ -100,6 +100,8 @@
   <rect x="575" y="333" width="104" height="40" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="572" y="328" width="104" height="40" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
   <text x="624" y="353" class="labelg" text-anchor="middle">BZERO</text>
-  <rect x="32" y="388" width="776" height="46" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
-  <text x="46" y="416" class="small">A, B and C read chip memory and D writes it. Masks and shifts act only on words a channel fetched.</text>
+  <rect x="32" y="388" width="776" height="76" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="411" class="small">A, B and C read chip memory and D writes it. A that is off still takes its masks and its shift, from BLTADAT;</text>
+  <text x="46" y="430" class="small">B that is off gives BLTBDAT as it was shifted when written. In a descending blit a fill acts on the result before D.</text>
+  <text x="46" y="449" class="small">A line goes a pixel at a time: A is BLTADAT, B one bit of the pattern in BLTBDAT and C the word that D writes back.</text>
 </svg>
