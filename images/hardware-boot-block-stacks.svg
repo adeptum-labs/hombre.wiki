@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560" role="img" aria-labelledby="t d">
   <title id="t">A boot block program's two stacks</title>
-  <desc id="d">A program started from a boot block has two stack pointers, as a 68000 does. In user mode A7 is the user stack pointer, USP, and points into the user stack, which the program may point at its own data. In supervisor mode A7 is the supervisor stack pointer and points into the supervisor stack, 8 KiB at the start. An exception or an interrupt takes the program from user mode to supervisor mode, and RTE takes it back. The frame goes on the supervisor stack, through the 68000's vector table: 6 bytes, SR as a word at A7 and the pc as a long at A7 + 2. SuperState returns the supervisor stack pointer it had and UserState takes it back; Supervisor called in user mode puts its frame on the supervisor stack too. Every other task has one stack and gets a 10-byte frame at tc_TrapCode; a missing or odd vector ends the program.</desc>
+  <desc id="d">A program started from a boot block has two stack pointers, as a 68000 does. In user mode A7 is the user stack pointer, USP, and points into the user stack, which the program may point at its own data. In supervisor mode A7 is the supervisor stack pointer and points into the supervisor stack, 8 KiB at the start. An exception or an interrupt takes the program from user mode to supervisor mode, and RTE takes it back. The frame goes on the supervisor stack, through the processor's vector table: 6 bytes on the 68000 such a disk gets, SR as a word at A7 and the pc as a long at A7 + 2, and 8 or 12 bytes on a 68020. SuperState returns the supervisor stack pointer it had and UserState takes it back; Supervisor called in user mode puts its frame on the supervisor stack too. Every other task starts on one stack and keeps tc_TrapCode; a missing or odd vector ends the program.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -56,7 +56,7 @@
 </defs>
   <rect x="1" y="1" width="838" height="558" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="46" class="h1">Two stacks</text>
-  <text x="32" y="70" class="sub">A program started from a boot block has a 68000's supervisor stack.</text>
+  <text x="32" y="70" class="sub">A program started from a boot block has its supervisor stack from the start.</text>
   <rect x="35" y="141" width="262" height="62" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="32" y="136" width="262" height="62" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
   <text x="46" y="161" class="label">User mode</text>
@@ -97,8 +97,9 @@
   <text x="566" y="385" class="monos">A7 + 2</text>
   <text x="566" y="441" class="monos">A7 + 6</text>
   <text x="628" y="366" class="small">The frame of an exception or</text>
-  <text x="628" y="383" class="small">an interrupt: 6 bytes, through</text>
-  <text x="628" y="400" class="small">the 68000's vector table.</text>
+  <text x="628" y="383" class="small">an interrupt, through the vector</text>
+  <text x="628" y="400" class="small">table: 6 bytes on a 68000,</text>
+  <text x="628" y="417" class="small">8 or 12 on a 68020.</text>
   <text x="600" y="468" class="small">higher addresses</text>
   <line x1="584" y1="456" x2="584" y2="474" stroke="#8E949D" stroke-width="1.2" marker-end="url(#arrow)"/>
   <rect x="32" y="394" width="262" height="86" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
@@ -107,5 +108,5 @@
   <text x="46" y="450" class="small">Supervisor called in user mode puts its</text>
   <text x="46" y="467" class="small">frame on the supervisor stack too.</text>
   <rect x="32" y="498" width="776" height="40" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
-  <text x="46" y="522" class="small">Every other task has one stack and gets a 10-byte frame at tc_TrapCode; a missing or odd vector ends the program.</text>
+  <text x="46" y="522" class="small">Every other task starts on one stack and keeps tc_TrapCode. A missing or odd vector ends the program.</text>
 </svg>
