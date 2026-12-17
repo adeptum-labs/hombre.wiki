@@ -45,6 +45,29 @@ exec.library 60.1 adds seven functions.
 - Set `pi_Size` to the size of your structure before `PrivateInfo`. All its
   sizes are in units of `pi_UnitSize`.
 
+## Why functions and not a memory flag
+
+AmigaOS marks memory that other tasks may use with `MEMF_PUBLIC`, and
+AmigaOS 4 has `MEMF_PRIVATE` for the opposite. Hombre uses neither for
+private memory, and adds functions of its own to exec instead:
+
+- **A missing `MEMF_PUBLIC` cannot mean private.** Programs have long
+  shared memory that they allocated without the flag, and it worked. So
+  what `AllocMem` gives has to stay in every task's reach, whatever its
+  flags.
+- **AmigaOS 4's `MEMF_PRIVATE` is something else.** There it is ordinary
+  memory, protected for the task that asked for it, and system calls
+  accept it. Hombre's private memory belongs to a whole program, and
+  [most calls reject it](#what-may-touch-it). The same name for it would
+  mislead.
+- **A flag can only place memory.** `AllocMem` returns an address of 32
+  bits, so a flag could put a block inside the window and do no more.
+  A store that is larger than the window needs calls that map parts of it
+  in and out.
+
+A `MEMF_PRIVATE` that a program opts into could be added later, beside
+these functions.
+
 ## Using it
 
 The headers are in [`sdk/`](https://github.com/adeptum-labs/hombre/tree/master/sdk)
