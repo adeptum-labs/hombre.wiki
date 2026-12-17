@@ -69,7 +69,9 @@ its parts, and the sidebar shows them all.
    [console windows](Console-Windows) of other programs.
 7. [System screen](System-Monitor): F12 shows the machine and ends a hung
    program. It also swaps [floppies](System-Monitor-Disks), sets the
-   [theme and the sound volume](System-Monitor-Settings) and shows the
+   [theme and the sound volume](System-Monitor-Settings), picks the
+   [processor and the chip set](System-Monitor#hardware) programs find,
+   OCS, ECS, AGA or Hombre, and shows the
    [chip set figures](System-Monitor-Chip-Set-Figures). Its network
    settings are under [Networking](Networking). With the
    [development link](Development-Link), a PC drives Hombre over the
