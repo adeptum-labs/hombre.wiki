@@ -48,9 +48,16 @@ screens, windows, the keyboard and the mouse.
 ## Display and input
 
 - **Amiga modes:** Low, High and Super-High Res, plain and laced, PAL and
-  NTSC, in up to 256 colours, each scaled to fill the display. The
-  Workbench opens in NTSC High Res Laced, 640x400 in 256 colours. HAM and
-  Extra-Half-Brite modes are known but not drawn as such yet.
+  NTSC, in up to 256 colours, each scaled to fill the display. The machine
+  starts as a PAL one, so the default monitor's modes are PAL modes, and
+  the Workbench opens in PAL High Res Laced, 640x512 in 256 colours. HAM
+  and Extra-Half-Brite modes are known but not drawn as such yet.
+- **Chip set limits:** a program's screen in an Amiga mode is as deep as
+  the chip set picked on the [Hardware tab](System-Monitor#hardware) could
+  show it. OCS and ECS, the default, give 32 colours in Low Res and 16 in
+  High Res, and ECS 4 in Super-High Res, which OCS lacks; AGA and Hombre's
+  own chip set give 256 in every mode. The Workbench screen has its 256
+  colours on every chip set.
 - **HOMBRE modes:** PC and widescreen sizes in 8, 16 and 24-bit with
   square pixels ([Preferences](Preferences#screen-modes)).
 - **Screens:** the depth gadget sends the front screen to the back. A
