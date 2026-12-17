@@ -124,12 +124,15 @@ exec's `Cause` runs
 ## In the source
 
 The model is in `common/hardware/`, one file a chip: `custom_chips.cpp`,
-`copper.cpp`, `bitplanes.cpp`, `sprites.cpp`, `blitter.cpp`, `cia.cpp`,
-`floppy.cpp`, `paula.cpp`, `paula_mixer.hpp` and `paula_filter.hpp`, with the address decoding
-in `amiga_hardware.cpp` and the video timing in `video_timing.cpp`.
+`copper.cpp`, `bitplanes.cpp`, `sprites.cpp`, `collisions.cpp`,
+`blitter.cpp`, `blit_shadow.cpp`, `cia.cpp`, `floppy.cpp`, `paula.cpp`,
+`paula_mixer.hpp` and `paula_filter.hpp`, with the address decoding
+in `amiga_hardware.cpp`, the video timing in `video_timing.cpp` and the
+chip sets and their identities in `chipset.hpp`.
 `common/m68k_jit.cpp` holds the access routines and the exception exits,
-`common/libs/exec.cpp` the delivery to `tc_TrapCode` and the vertical blank
-servers, and `kernel/m68k_run.cpp` connects the model to the translator
+`common/libs/exec/` the delivery to `tc_TrapCode` (`exec_tasks.cpp`) and
+the vertical blank servers (`exec_interrupts.cpp`), and
+`kernel/m68k_run.cpp` connects the model to the translator
 and the clock. The tests are the `tests/test_*.cpp` files named after the
 chips.
 
