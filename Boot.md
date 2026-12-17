@@ -2,7 +2,9 @@
 
 Hombre boots on a UEFI PC from `build/hombre.img` (`make image`) and on a
 legacy BIOS PC from `build/hombre-bios.img` (`make image-bios`). Both load
-the same `KERNEL.ELF` and hand it the same BootInfo.
+the same `KERNEL.ELF` and hand it the same BootInfo. A third image,
+`build/hombre-stick.img` (`make image-stick`), boots either way: it is the
+BIOS image with the UEFI loader added as `EFI/BOOT/BOOTX64.EFI`.
 [Installation](Installation) tells how to put an image on a stick or a CD.
 
 ![UEFI and BIOS boot](images/boot-flow.svg)
