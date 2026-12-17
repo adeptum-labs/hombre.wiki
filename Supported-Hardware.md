@@ -135,7 +135,8 @@ Some parts have so far run only in QEMU, not on a real PC:
   nothing; only a floppy image in a drive
   [is saved](System-Monitor-Disks#writing-to-floppies) back into its file.
   A stick plugged in after boot is not mounted as an Amiga volume.
-- Not supported: sticks behind a hub or on UHCI or OHCI ports, and exFAT.
+- Not supported: sticks behind a hub on an EHCI controller, sticks on UHCI
+  or OHCI ports, and exFAT.
 - A stick that does not answer costs up to a few seconds at boot before it
   is skipped.
 
