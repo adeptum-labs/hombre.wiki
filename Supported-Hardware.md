@@ -56,6 +56,11 @@ Some parts have so far run only in QEMU, not on a real PC:
   1914 MB. Memory beyond that holds the Ram Disk, larger disk caches and
   [private memory](Private-Memory) for programs that ask, see
   [Memory above 2 GB](High-Memory).
+- The Workbench title bar shows both figures in KB, MB or GB with three
+  decimals, cut and not rounded, as in `1.541 GB other mem`. "other mem"
+  is the free fast memory plus the free memory above 2 GB, so it can read
+  several GB. With NoFastMem running it reads `0.000 KB`.
+  [`Avail`](HombreShell#avail) gives the figures in bytes.
 - 16 and 24-bit screens live in fast memory. A mode whose screen would
   take more than a quarter of it is not offered.
 - 68000 programs that keep flags in the top byte of a pointer do not run,
