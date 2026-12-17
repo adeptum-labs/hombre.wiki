@@ -134,12 +134,17 @@ vector, the PC's input goes to the chips instead of to intuition:
 
 F12 still opens the system monitor.
 
+The program's interrupts and exceptions are taken on a supervisor stack of
+its own, not on its user stack, which a game may point at its data. Exec
+gives a task that stack the first time it enters supervisor mode, as
+large as the task's own stack and at least 8 KiB.
+
 **Lotus Esprit Turbo Challenge** starts from its disk: the cracktro (left
 click leaves it), the attract sequence, the options menu and a race with
 its striped road. The dashboard, made of sprites, shows at the right of the
-road: gear, speed, revs, fuel and position. It is a PAL game on what is here an NTSC machine, so expect
-it to run about a fifth fast. Its disk also runs a command from AmigaDOS
-1.3 written in BCPL.
+road: gear, speed, revs, fuel and position. It is a PAL game and finds a
+PAL machine, as the Workbench screen is a PAL one. Its disk also runs a
+command from AmigaDOS 1.3 written in BCPL.
 
 <p align="center">
   <img src="images/lotus1-options.png" alt="Lotus Esprit Turbo Challenge's options menu" width="48%">
