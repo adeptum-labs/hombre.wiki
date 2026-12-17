@@ -177,8 +177,9 @@ These need no disk of yours:
   expects its larger cache. `make check` runs it too.
 - `check-private` runs a shell program that uses
   [private memory](Private-Memory), on one and four processors, then two
-  of it at once at the same address, and last on a 1 GiB machine, which
-  offers none. `make check` runs it too.
+  of it at once at the same address, then eighty that hold private memory
+  at once, and last on a 1 GiB machine, which offers none. `make check`
+  runs it too.
 - `check-hardware` picks each processor, chip set and floppy speed, and the
   keyboard joystick off, on the Hardware tab and restarts. The serial log
   shows `hardware: Auto, ECS, Turbo, On, ...` with the choice and where it
