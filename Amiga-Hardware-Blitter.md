@@ -22,13 +22,22 @@ Offsets are from `$DFF000`. All are write-only and read as 0.
 - `$040` BLTCON0: A's shift in bits 12 to 15, the channels A, B, C and D
   in bits 11 to 8, the minterm in bits 0 to 7.
 - `$042` BLTCON1: B's shift in bits 12 to 15, bit 1 descending, bit 0 line
-  mode, bits 3 (IFE) and 4 (EFE) fill and bit 2 (FCI) its first bit.
+  mode, bits 3 (IFE) and 4 (EFE) fill and bit 2 (FCI) its first bit. In
+  line mode bit 6 is SIGN, bits 4, 3 and 2 SUD, SUL and AUL, and bit 1
+  SING.
 - `$044`, `$046` BLTAFWM, BLTALWM: the masks for the first and the last
   word of A's rows.
 - `$048` to `$056` BLTCPT, BLTBPT, BLTAPT, BLTDPT: the addresses of C, B, A
   and D, a high and a low word each.
 - `$058` BLTSIZE: the height in lines in bits 6 to 15, the width in words
   in bits 0 to 5. Writing it starts the blit.
+- `$05A` BLTCON0L, with ECS chips or later: the minterm of BLTCON0 alone;
+  its shift and channels stay.
+- `$05C` BLTSIZV, with ECS chips or later: the height in lines of a big
+  blit, in bits 0 to 14. A write of BLTSIZE sets it too.
+- `$05E` BLTSIZH, with ECS chips or later: the width in words of a big
+  blit, in bits 0 to 10. Writing it starts the blit. With OCS chips these
+  three are ignored.
 - `$060` to `$066` BLTCMOD, BLTBMOD, BLTAMOD, BLTDMOD: the modulos of C, B,
   A and D, in bytes.
 - `$070` to `$074` BLTCDAT, BLTBDAT, BLTADAT: what C, B and A give while
