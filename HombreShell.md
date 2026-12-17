@@ -60,6 +60,67 @@ With a Workbench 3.1 disk as the boot disk, these `C:` commands work:
 Other programs may well run too; see
 [Compatibility and status](Compatibility-and-Status-Programs#other-programs).
 
+## Avail
+
+`Avail` is Hombre's own, built into the shell, so it works with any boot
+disk. It takes the arguments of the Workbench 3.1 command,
+`CHIP/S,FAST/S,TOTAL/S,FLUSH/S`, and prints the same table. All figures
+are bytes. On a PC with [memory above 2 GB](High-Memory) the table goes
+on. This is a PC with 8 GB:
+
+```
+Type  Available    In-Use   Maximum   Largest
+chip   66012200   1031096  67043296  66012200
+fast 1985740800  21233664 2006974464 1985740800
+total 2051753000  22264760 2074017760 1985740800
+high 5263843328 910172160 6174015488 1879048192
+all  7315596328 932436920 8248033248 1985740800
+
+High memory in use:
+  Ram Disk           104865792
+  disk caches        536870912
+  private memory     268435456
+
+Private memory, for AllocPrivate and CreatePrivateStore:
+  available         5261754368
+  largest block     1879048192
+  largest store     4294967296
+  window free       1879048192
+  this program               0
+```
+
+- **`chip`, `fast`, `total`:** what exec's `AvailMem` answers, as on an
+  Amiga.
+- **`high`:** the memory past the 2 GB that Amiga programs see. Its
+  `Largest` is the largest block `AllocPrivate` could give now.
+- **`all`:** `total` and `high` together.
+- **`High memory in use`:** what the Ram Disk, the disk caches and the
+  [private memory](Private-Memory) of all programs hold.
+- **`Private memory`:** what a program could get now. `available` is the
+  free part of the pool, `largest block` and `largest store` the most that
+  one `AllocPrivate` or `CreatePrivateStore` could give, `window free` the
+  free addresses of the window, and `this program` what the program that
+  runs `Avail` holds.
+
+Without memory above 2 GB only the first four lines show.
+
+- `Avail CHIP`, `Avail FAST` and `Avail TOTAL` print one number: the free
+  chip memory, fast memory, or their sum. High memory is never part of it,
+  so a script that asks what `AllocMem` can give gets a true answer.
+- `Avail FLUSH` first has exec throw out the libraries, devices and fonts
+  that nothing uses.
+- The return code is 0. Two of `CHIP`, `FAST` and `TOTAL` print
+  `only one of CHIP, FAST, or TOTAL allowed` and return 5. An argument
+  that is none of the four prints `wrong number of arguments` and
+  returns 20.
+- `Run avail` runs it at once, without a background process.
+- A program that runs `Avail` through `Execute` or `System` gets the
+  builtin too.
+
+To run the disk's command instead, name its file, as in `SYS:C/Avail`, or
+make it resident with `Resident Avail SYS:C/Avail`.
+`Resident REMOVE Avail` brings the builtin back.
+
 ## Scripts
 
 `Execute <script>` runs a script line by line, as `S:Startup-Sequence`
