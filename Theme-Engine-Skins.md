@@ -103,6 +103,7 @@ A theme cannot change what is code:
 - the shapes that are drawn by program, such as the rounded window corners
   (3 rows for Hombre, 5 for Elementary), tab outlines and pill knobs;
 - the size of a picture, or add a picture the painters do not draw;
+- the toolbar icons, which belong to the skin;
 - gadget sizes, borders, fonts and other metrics, as programs rely on them
   being equal in every theme;
 - the rule by which colours follow the preferences;
