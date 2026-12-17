@@ -13,8 +13,8 @@ With Clock running:
 
 ![Clock running, with less memory free](images/resources-running.png)
 
-After **End** in the [system monitor](System-Monitor), the same numbers as
-before, to the byte:
+After **End** in the [system monitor](System-Monitor), the same figures as
+before, down to the last of their three decimals:
 
 ![Memory back after Clock was ended](images/resources-after.png)
 
