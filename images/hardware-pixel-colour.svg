@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 620" width="840" height="620" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 736" width="840" height="736" role="img" aria-labelledby="t d">
   <title id="t">How a pixel picks its colour</title>
-  <desc id="d">Four cases, each for one pixel. One playfield of 1 to 5 planes: the plane bits are an index with plane 1 as bit 0; planes 5 to 1 holding 1 0 1 1 0 give index 22 and the pixel shows COLOR22. Dual playfield, with DBLPF set in BPLCON0: planes 5, 3 and 1 holding 0 1 1 give playfield 1 the value 3 and COLOR03; planes 6, 4 and 2 holding 1 0 1 give playfield 2 the value 5 and COLOR13, which is 8 + 5. A value of 0 is transparent, and where both show, playfield 1 is in front unless PF2PRI is set in BPLCON2. Extra half bright, six low resolution planes with HAM clear: planes 5 to 1 holding 0 0 1 0 1 pick COLOR05, here $F80; plane 6 is set, so the pixel shows it at half its level, $740. Sprites: sprite n with a value of 1 to 3 shows COLOR(16 + 4 x (n / 2) + value), so sprite 2 with value 3 shows COLOR23, and an attached pair has 4 bits and shows COLOR17 to COLOR31. Pair p lies in front of a playfield when p is below BPLCON2's code, and colour 0 of the planes is behind every sprite.</desc>
+  <desc id="d">Four cases, each for one pixel, as OCS and ECS chips show it. One playfield of 1 to 5 planes: the plane bits are an index with plane 1 as bit 0; planes 5 to 1 holding 1 0 1 1 0 give index 22 and the pixel shows COLOR22. Dual playfield, with DBLPF set in BPLCON0: planes 5, 3 and 1 holding 0 1 1 give playfield 1 the value 3 and COLOR03; planes 6, 4 and 2 holding 1 0 1 give playfield 2 the value 5 and COLOR13, which is 8 + 5. A value of 0 is transparent, and where both show, playfield 1 is in front unless PF2PRI is set in BPLCON2. Extra half bright, six low resolution planes with HAM clear: planes 5 to 1 holding 0 0 1 0 1 pick COLOR05, here $F80; plane 6 is set, so the pixel shows it at half its level, $740. Sprites: sprite n with a value of 1 to 3 shows COLOR(16 + 4 x (n / 2) + value), so sprite 2 with value 3 shows COLOR23, and an attached pair has 4 bits and shows COLOR17 to COLOR31. Pair p lies in front of a playfield when p is below BPLCON2's code, and colour 0 of the planes is behind every sprite. A last panel of notes: with HAM set, up to six planes hold and modify, the top two bits picking one of 16 colours or replacing one level of the pixel before. Under AGA one playfield of up to 8 planes picks one of 256 colours, its value XORed with BPLCON4's BPLAM first; HAM of 7 or 8 planes is HAM8; each dual playfield has up to 4 planes and playfield 2's colours start at PF2OF, 8 after a reset; half bright works in every resolution unless KILLEHB is set; and ESPRM and OSPRM in BPLCON4 pick the sprites' 16 colours.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -54,7 +54,7 @@
     <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
   </marker>
 </defs>
-  <rect x="1" y="1" width="838" height="618" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="838" height="734" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="46" class="h1">From plane bits to a colour</text>
   <text x="32" y="70" class="sub">One pixel, with the bits each plane gives it.</text>
   <rect x="32" y="92" width="776" height="90" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
@@ -169,4 +169,10 @@
   <text x="632" y="546" class="small">BPLCON2's code; colour 0 of</text>
   <text x="632" y="562" class="small">the planes is behind every</text>
   <text x="632" y="578" class="small">sprite</text>
+  <rect x="32" y="608" width="776" height="108" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="630" class="band">HOLD AND MODIFY, AND AGA</text>
+  <text x="46" y="652" class="small">HAM set, up to 6 planes: the top two bits pick one of 16 colours or replace one level of the pixel before.</text>
+  <text x="46" y="669" class="small">Under AGA one playfield of up to 8 planes picks one of 256 colours, its value XORed with BPLCON4's BPLAM first.</text>
+  <text x="46" y="686" class="small">HAM of 7 or 8 planes is HAM8. Each dual playfield has up to 4 planes; playfield 2's colours start at PF2OF, 8 after a reset.</text>
+  <text x="46" y="703" class="small">Half bright works in every resolution unless KILLEHB is set. ESPRM and OSPRM in BPLCON4 pick the sprites' 16 colours.</text>
 </svg>
