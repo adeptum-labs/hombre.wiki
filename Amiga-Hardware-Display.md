@@ -200,7 +200,19 @@ for an idle one.
 
 ## Not shown
 
-Super high resolution and hold and modify.
+- **Interlace.** Every frame is a long one, so a laced display shows the
+  same field each frame.
+- **Under OCS and ECS,** super high resolution lines, and high resolution
+  lines of 5 or 6 planes: they fetch, so the pointers move, but show only
+  the background. A line that asks for 7 planes fetches nothing.
+- **BEAMCON0's other bits.** Only the PAL bit acts, so a program cannot
+  set up a beam of its own. Genlock and the light pen are not there.
+- **Under AGA,** the scroll a wide fetch gets from a DDFSTRT that is not a
+  multiple of its unit, and what the chips add to a plane pointer that is
+  not a multiple of the fetch width.
+
+Intuition's own screens are drawn from their bitmaps, not by this display.
+A screen in a hold and modify mode is not decoded as one yet.
 
 Next: [the blitter](Amiga-Hardware-Blitter), which a copper list can
 start.
