@@ -75,6 +75,9 @@ Offsets are from `$DFF000`. All are write-only and read as 0.
   carry; with IFE the set bit stays set as well. An ascending blit does not
   fill, and FCI alone is no fill.
 - **Size.** A width of 0 means 64 words, a height of 0 means 1024 lines.
+  A big blit, started by BLTSIZH, is up to 2 048 words wide and 32 768
+  lines high, a field of 0 the largest. Its height is the one BLTSIZV or
+  BLTSIZE set last.
 - **Pointers.** Bit 0 is ignored. After a blit an enabled channel's
   pointer is where the blit left it, a disabled one's unchanged.
 - **Memory.** Blits reach chip memory only. A fetch from elsewhere, the
