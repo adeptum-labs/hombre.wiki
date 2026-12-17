@@ -116,7 +116,9 @@ answer programs as AGA's. "From ECS on" below means ECS, AGA and Hombre;
   delivered as
   [interrupts](Amiga-Hardware-Interrupts#hardware-interrupts), levels 1 to
   6, to the program that last wrote INTENA.
-- **At boot** INTENA is `$602C` and the other registers are 0.
+- **At boot** INTENA is `$602C`, or 0 for a boot block's program. From ECS
+  on BEAMCON0 has its PAL bit set, as the machine starts as a PAL one.
+  BPLCON3 and BPLCON4 are as after a reset and the other registers are 0.
   graphics.library then points COP1LC at its own copper list, `gb_copinit`,
   and sets DMAEN, BPLEN, COPEN, BLTEN and SPREN, as on an Amiga at the
   Workbench.
