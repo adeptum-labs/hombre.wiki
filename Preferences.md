@@ -41,6 +41,11 @@ mouse pointer.
 
 ![The Workbench in HOMBRE:800x600, 24-bit](images/hombre-mode.png)
 
+Hombre starts as a PAL machine, and the Workbench opens as
+`PAL:High Res Laced`, 640x512. ScreenMode lists the PAL and the NTSC
+modes; a screen in an NTSC mode makes the machine NTSC while it is in
+front ([Which standard](Amiga-Hardware-Video#which-standard)).
+
 Beside the Amiga's own modes, ScreenMode lists those of the HOMBRE monitor:
 fifteen PC and widescreen sizes from 800x600 to 3840x2160, plus the
 monitor's own size, each with its shape, as `HOMBRE:1920x1080 (16:9)`. The
