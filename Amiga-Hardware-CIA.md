@@ -113,8 +113,10 @@ switches one of [Paula's output filters](Amiga-Hardware-Paula#filters).
 A processor access to a CIA waits for the E clock, about 1.4 µs a cycle,
 so a loop that gives up after so many reads of a port waits as long as it
 does on an Amiga, however fast the processor is. CIA-B's `FLG` bit rises
-once for each turn of the disk, five times a second, while the motor runs
-and a disk is in: a track loader waits for it.
+once for each turn of the disk in the selected drive, while its motor runs
+and a disk is in: a track loader waits for it. That is five times a second
+at the Normal [floppy speed](Amiga-Hardware-Custom-Chips#floppy-speed)
+and 30 times at Turbo.
 
 ## The keyboard
 
