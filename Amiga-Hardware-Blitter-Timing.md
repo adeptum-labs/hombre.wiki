@@ -7,13 +7,14 @@ BBUSY shows meanwhile, and what the model leaves out.
 
 ![When a blit is done and when BBUSY clears](images/hardware-blit-timing.svg)
 
-- **From the processor, all at once.** The processor's write of BLTSIZE
-  runs the whole blit in memory before that instruction is done. BBUSY
+- **From the processor, all at once.** The processor's write of BLTSIZE,
+  or of BLTSIZH for a big blit, runs the whole blit in memory before that
+  instruction is done. BBUSY
   (DMACONR bit 14) still reads 1 for as long as the chips would take: the
   cycles a word of HRM Table 6-2 for the channels BLTCON0 uses, from 2 for
-  D only to 4 for A, B, C and D, times the words and the lines, or 4 a line
-  in line mode, at the colour clock of the running standard, rounded up to
-  whole microseconds. A 400 line clear of 23 words, D only, reads busy for
+  D only to 4 for A, B, C and D, times the words and the lines, or 4 a
+  pixel of a line, at the colour clock of the running standard, rounded up
+  to whole microseconds. A 400 line clear of 23 words, D only, reads busy for
   5 188 µs on PAL.
 - **What the screen shows.** While a program has the display, the picture
   does not show such a blit all at once. The words it overwrites are kept,
@@ -21,11 +22,13 @@ BBUSY shows meanwhile, and what the model leaves out.
   have written it: one blit after the other, each word taking its cycles on
   the bus cycles that bitplane fetch and refresh leave. A game that redraws
   a buffer still on show, below the beam, looks as it should. The processor
-  sees the blit done at once.
-- **From the copper, a part at a time.** The copper's write of BLTSIZE only
-  starts the blit. Core 0's 1 kHz tick runs it on, whole rows
+  sees the blit done at once. A line, a blit of more than 65 536 words and
+  one whose rows overlap show at once on the screen too.
+- **From the copper, a part at a time.** The copper's write of BLTSIZE or
+  BLTSIZH only starts the blit. Core 0's 1 kHz tick runs it on, whole rows
   of at most 4 096 words a tick in all, so a 64 by 1 024 word blit takes 16
-  ticks; a tick in which the copper does not run goes on with it too.
+  ticks; a tick in which the copper does not run goes on with it too. A
+  line runs on by whole pixels, each counted as 2 words.
   BBUSY reads 1 until it ends. A processor's write to the blitter
   meanwhile does not wait for it: a program waits for BBUSY first, as on an
   Amiga.
@@ -34,10 +37,12 @@ BBUSY shows meanwhile, and what the model leaves out.
 - **BZERO.** DMACONR bit 13 is set when every result word of the last blit
   was 0, with D on or off.
 - **Interrupt request.** A finished blit sets BLIT, bit 6, in INTREQ, until
-  a write to INTREQ clears it. A program that polls INTREQR sees it, and one
-  that enables BLIT gets a
-  [level 3 interrupt](Amiga-Hardware-Interrupts#hardware-interrupts). exec
-  does not call the servers of the BLIT chain.
+  a write to INTREQ clears it: the processor's blit when BBUSY clears, the
+  copper's when its last row is done in memory. A program that polls
+  INTREQR sees it, and one that enables BLIT gets a
+  [level 3 interrupt](Amiga-Hardware-Interrupts#hardware-interrupts), or
+  has the handler it gave
+  [`SetIntVector`](Amiga-Hardware-Interrupts#setintvector) called.
 - **The copper waits.** The blitter registers lie below `$080`, so the
   copper needs CDANG to write them. While a blit it started runs, the
   [copper](Amiga-Hardware-Copper) waits before a MOVE to a blitter
