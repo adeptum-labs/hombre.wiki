@@ -49,7 +49,8 @@ The first word of a line is the command, the rest its arguments.
 With a Workbench 3.1 disk as the boot disk, these `C:` commands work:
 
 - **Looking around:** `Dir`, `List`, `Type`, `Info`, `Assign`, `Date`,
-  `Which`, `Avail`, `Version`. `Date` shows the PC's real-time clock.
+  `Which`, `Version`. `Date` shows the PC's real-time clock. `Which`
+  does not find the shell's builtins.
 - **Files,** on `RAM:` and hard disk partitions: `Copy`, `MakeDir`,
   `Rename`, `Delete`, `Protect`, `Filenote`, `SetDate`.
 - **Processes:** `Status`, `Break`, `Wait`. `Status` lists the processes
