@@ -47,7 +47,7 @@ Adding a theme changes `theme_list.hpp`, so the code that includes
 
 `make theme-check` runs `mktheme.py --check` over the theme roots and then
 `tests/mktheme_test.py`, which tests the generator on shipped and invalid
-themes. `make test` runs it first.
+themes. `make test` runs it before the tests.
 
 ## make check-theme-extra
 
