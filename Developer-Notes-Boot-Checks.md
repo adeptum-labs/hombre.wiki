@@ -44,7 +44,9 @@ It also boots the hard cases: a drive filled with zero bytes, a test disk
 with a corrupt track, a machine without a disk, a boot with the kernel
 missing, a boot without a framebuffer, and kernels that trigger a page
 fault, a double fault, an unexpected interrupt and a task stack overflow
-onto its guard page, on purpose.
+onto its guard page, on purpose. After each of these failures the
+[monitor](System-Monitor#limits) must still open on F12, say what failed
+and reboot (`check-failsafe`).
 
 Every boot runs `tools/boot_check.sh`. `--keys` types at the shell and
 `--mouse` sends QEMU monitor commands, separated by `;`, once a marker of
@@ -70,7 +72,8 @@ its own.
 - `check-smp` boots without a disk on 1, 2, 4 and 8 cores, and with 4
   enabled of 8. Every enabled core starts, its timer ticks, and it sees a
   changed page mapping. A last boot crashes the third of four cores and
-  expects the others to stop.
+  expects the others to stop, the first core to take the machine over,
+  and the monitor to open on F12 and reboot.
 - `check-mp` boots the test disk on four cores: `mpbusy`; `mpstress` while
   the monitor switches between one core and all; four spinners that move
   to core 0 and back, also while one holds `Forbid`; the shell running a
