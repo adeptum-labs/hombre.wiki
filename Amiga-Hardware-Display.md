@@ -191,7 +191,9 @@ disk then shows its whole picture, as on a PAL Amiga.
 returns what the lines the beam has passed found, then clears it. Sprite
 pairs, the odd and even planes, and the planes against each other are
 compared line by line, in single and dual playfield, low and high
-resolution. Nothing collides in the border or on a line without planes.
+resolution. Under AGA `CLXCON2` adds planes 7 and 8, until a write of
+`CLXCON` clears it, and wide sprites collide over their whole width.
+Nothing collides in the border or on a line without planes.
 Lines are compared only once a program has read `CLXDAT`, so a program
 that never does pays nothing, and a loop that polls it is never taken
 for an idle one.
