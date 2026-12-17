@@ -11,7 +11,9 @@ clipped to it. Three things draw, one after the other:
 2. **The Amiga screen.** Intuition tells the kernel which rectangle of the
    front screen changed. The kernel turns the screen's bitplanes into
    pixels, scales them into the largest 16:10 area of the framebuffer and
-   draws the mouse pointer on top. A deep screen, which has a colour of
+   draws the mouse pointer on top. The mode's own size fills that area,
+   whatever its shape: the Workbench opens as PAL High Res Laced, 640 by
+   512, and fills it as a 640 by 400 screen does. A deep screen, which has a colour of
    its own in every pixel, has square pixels: it fills as much of the
    framebuffer as its shape allows, with black beside it. While a program
    has the display, the [copper's lines](Amiga-Hardware-Copper) are drawn
