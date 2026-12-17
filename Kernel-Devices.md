@@ -23,8 +23,8 @@ and each device found is logged as a `pci:` line.
 - **IDE controllers:** ATA hard disks by programmed I/O, on real IDE
   controllers and SATA ones left in IDE mode.
 - **NVMe controllers:** NVMe hard disks.
-- **xHCI controllers,** up to four: one USB keyboard and one USB mouse,
-  and USB mass storage sticks.
+- **xHCI controllers,** up to four: USB keyboards and mice, USB mass
+  storage sticks, and USB 2 hubs with the devices on their ports.
 - **EHCI controllers,** up to four: high speed USB mass storage sticks in
   root ports. Full and low speed devices are left to the companion
   controller.
