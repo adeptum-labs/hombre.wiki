@@ -106,7 +106,9 @@ Some parts have so far run only in QEMU, not on a real PC:
 
 - **Hard disks**, up to eight: SATA disks on an AHCI controller, ATA
   disks on an IDE controller or a SATA one in IDE mode, NVMe drives and
-  virtio block devices. ATAPI drives and port multipliers are skipped.
+  virtio block devices. ATAPI drives and port multipliers are skipped. An
+  Intel SATA controller left in RAID mode is not driven: the log says so
+  and asks for AHCI mode in the firmware setup.
 - 512 and 4096 byte sectors both work. Amiga software always sees 512
   byte blocks.
 - **Amiga partitions** are found as an Amiga, or a PC with AROS or
@@ -116,7 +118,7 @@ Some parts have so far run only in QEMU, not on a real PC:
 - **A disk or partition without an Amiga RDB is never written.** HDToolBox
   sees only the Amiga partitions of a disk with a PC partition table; a
   blank disk can be partitioned.
-- **Floppies** are ADF and DMS images: from the boot medium, from a hard
+- **Floppies** are ADF, ADZ and DMS images: from the boot medium, from a hard
   disk partition or USB stick through the
   [system monitor](System-Monitor-Disks), or as virtio block
   devices in QEMU. Writes to an ADF are
