@@ -6,7 +6,8 @@
 
 Hombre is an operating system for x86-64 PCs that is compatible with AmigaOS
 and MorphOS. It boots through UEFI, puts a Workbench on the screen and runs
-unmodified Amiga 68000 programs straight from real Amiga floppy images.
+unmodified Amiga 68000 and 68020 programs straight from real Amiga floppy
+images.
 
 ![The Hombre Workbench with drawers open and Clock running](images/workbench.png)
 
@@ -17,8 +18,8 @@ anywhere.
 
 ## Why Hombre
 
-- **Your Amiga software, unmodified.** 68000 code is translated to x86-64
-  as it runs.
+- **Your Amiga software, unmodified.** 68000 and 68020 code is translated
+  to x86-64 as it runs.
 - **Native, not emulated.** The AmigaOS libraries are written in C++ for
   the PC. A program that calls the system runs native code from that
   moment on.
@@ -108,7 +109,7 @@ its parts, and the sidebar shows them all.
 
 ## Where it is going
 
-- Classic Amiga 680x0 applications in general, beyond the 68000.
+- Classic Amiga 680x0 applications in general, beyond the 68000 and 68020.
 - PowerPC programs, through a second translator beside the 68k one.
 - The MorphOS programming interfaces beside those of AmigaOS.
 - Native software alongside Amiga programs, on the same libraries.
