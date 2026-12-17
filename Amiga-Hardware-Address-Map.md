@@ -69,8 +69,10 @@ RAM. From `$80000000` to `$EFFFFFFF` shows a program's
 The translator turns every 68000 memory access into a call of a shared
 access routine, one for each size. These check, in order:
 
-1. A word or long at an odd address is an address error, as on a 68000,
-   and stops the program, in the hardware range too.
+1. With a 68000, a word or long at an odd address is an address error and
+   stops the program, in the hardware range too. A 68020 may make one: the
+   hardware gets it in parts, a byte first, for a long the word in the
+   middle, then the last byte.
 2. An access that **starts** in `$A00000`–`$FFFFFF` goes to the hardware.
    A long read at `$9FFFFE` starts below the range and reads memory.
 3. Everything else goes on to the usual checks and to guest memory, for
@@ -99,7 +101,8 @@ Two kinds of access differ from memory:
 
 - **Read-modify-write.** `TAS`, `BCHG`, `BCLR` and `BSET` on a hardware
   address read the byte and then write it back changed: two separate
-  accesses, where memory gets one locked exchange.
+  accesses, where memory gets one locked exchange. A 68020's `CAS` on a
+  hardware address is a read and a separate write too.
 - **Instruction fetches and Hombre's own native code** do not take this
   path. They see the guest memory under the range, which nothing uses but
   the ROM header and ID string at `$F80000`.
