@@ -91,9 +91,10 @@ Paula does:
   when a register is read or the interrupt is delivered, as the blitter's
   is. A write to INTREQ that clears the bit before then leaves the request,
   so a handler that the host made late still gets its call.
-- **Delivered** to a program's own level 4 handler, or to the handlers
-  `SetIntVector` put in place, as
-  [interrupts](Amiga-Hardware-Interrupts#hardware-interrupts) tells. For a
+- **Delivered** to a program's own level 4 handler, as
+  [interrupts](Amiga-Hardware-Interrupts#hardware-interrupts) tells, or to
+  the handlers [`SetIntVector`](Amiga-Hardware-Interrupts#setintvector)
+  put in place. For a
   program with its own handler the processor's timer is set to the next
   request, so the handler is entered as the block starts and not at the
   next tick.
