@@ -160,21 +160,36 @@ command from AmigaDOS 1.3 written in BCPL.
 
 ## What the model has today
 
-Hombre models a first part of an ECS machine, PAL or NTSC after the screen
-in front:
+Hombre models the OCS, ECS and AGA chip sets. The
+[Hardware tab](System-Monitor#hardware) picks the one programs find from
+the next start, ECS unless you pick another. Each chip set has all of the
+one before it, and Hombre's own is AGA to programs. The machine starts as
+a PAL one. It turns NTSC with an `NTSC:` screen in front, or when a
+program that has the display clears BEAMCON0's PAL bit, which the OCS
+chips lack. The model has:
 
 - The beam position, the chip identities and the time of day counters and
   timers of both CIAs.
 - Vertical blank servers, called once a frame.
 - Interrupt levels 1 to 6, for the program that takes them over, with the
   keyboard, mouse and joystick on the chips.
-- The blitter's area mode, fills included.
+- The blitter's area mode, fills included, and its line mode. From ECS on,
+  big blits through `BLTSIZV` and `BLTSIZH`.
 - Paula's four channels, driven through the registers, with their
   [audio interrupts](Amiga-Hardware-Paula#audio-interrupts).
 - A copper that can take the display over, with the background colour,
   sprites and low and high resolution bitplanes, scrolled, in overscan, as
-  dual playfields and in extra half bright.
-- Sprite collisions: `CLXCON` and `CLXDAT`.
+  dual playfields, in extra half bright and in hold and modify (HAM6, in
+  low resolution).
+- From ECS on, a display window placed with `DIWHIGH` and a border blanked
+  with `BRDRBLNK`.
+- Under AGA, a palette of 256 colours of 24 bits, seven and eight
+  bitplanes, HAM8, super high resolution, wide fetches through `FMODE`,
+  `BPLCON3` and `BPLCON4`, dual playfields of four planes each with
+  `PF2OF`, extra half bright and hold and modify in every resolution, and
+  sprites 16, 32 or 64 pixels wide in the resolution `SPRES` picks, in the
+  border too.
+- Sprite collisions: `CLXCON` and `CLXDAT`, with `CLXCON2` under AGA.
 - Floppy disk DMA, reading and writing, for a boot block program or a
   program started from AmigaDOS that loads by the hardware, with the index
   pulse a track loader waits for. The drives turn at
@@ -184,8 +199,8 @@ in front:
   `tc_TrapCode`, and ended with `RTE`. See
   [Processor exceptions](Amiga-Hardware-Exceptions).
 
-There is no hold and modify, no other interrupts
-and no other DMA yet.
+There is no interlace or short frame and no `ADKCON` modulation yet, and
+Intuition's own HAM screens are not decoded.
 [What is not modelled yet](Amiga-Hardware#what-is-not-modelled-yet) lists
 the rest, and [The Amiga hardware](Amiga-Hardware) describes how the model
 works.
