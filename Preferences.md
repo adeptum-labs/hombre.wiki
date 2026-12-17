@@ -12,6 +12,11 @@ sample windows. Click **Use** and the Workbench closes and opens again in
 the new colours, drawers where they were. `IPrefs`, which the
 Startup-Sequence starts, applies the palette from the background.
 
+The picture shows Palette with the AGA chip set picked on the
+[Hardware tab](System-Monitor#hardware). With ECS, the default, Palette
+gives each colour in 4-bit steps and has a **Color Wheel...** button in
+place of the wheel.
+
 ![The Workbench in the new colours](images/palette-applied.png)
 
 The whole system follows, not only the programs: title bars, frames and
