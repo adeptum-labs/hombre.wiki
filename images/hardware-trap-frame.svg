@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 640" width="840" height="640" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 680" width="840" height="680" role="img" aria-labelledby="t d">
   <title id="t">How a processor exception reaches tc_TrapCode</title>
-  <desc id="d">An instruction faults. The translator ends the block with the vector number and the pc the 68000 would stack. exec checks that the task has a handler of its own and room on its stack, then pushes ten bytes: the vector number as a long, SR as a word and the pc as a long, sets the S bit, clears the T bit, saves the user stack pointer in USP and jumps to tc_TrapCode. The handler removes the vector number and returns with RTE, which pops SR and the pc.</desc>
+  <desc id="d">An instruction faults. The translator ends the block with the vector number and the pc the processor would stack. exec checks that the task has a handler of its own and room for the frame on an even stack, saves A7 in USP when the task was in user mode, and pushes the frame on the task's supervisor stack, or below A7 when the task was in supervisor mode already. On a 68000 that is ten bytes: the vector number as a long, SR as a word and the pc as a long. A 68020 adds a word of format and vector offset after the pc, 12 bytes, and for vectors 5, 6 and 7 the address of the instruction too, 16 bytes. exec sets the S bit, clears the T bit and jumps to tc_TrapCode. The handler removes the vector number and returns with RTE, which pops SR and the pc.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -54,9 +54,9 @@
     <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
   </marker>
 </defs>
-  <rect x="1" y="1" width="838" height="638" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="838" height="678" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="46" class="h1">A processor exception, delivered</text>
-  <text x="32" y="70" class="sub">The task's own tc_TrapCode gets the exception, as under exec on a 68000.</text>
+  <text x="32" y="70" class="sub">The task's own tc_TrapCode gets the exception, as under exec on an Amiga.</text>
   <rect x="35" y="103" width="430" height="70" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="32" y="98" width="430" height="70" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
   <circle cx="54" cy="133" r="11" fill="url(#blue)"/>
@@ -71,14 +71,14 @@
   <text x="54" y="221" class="num" text-anchor="middle">2</text>
   <text x="76" y="205" class="label">The block ends</text>
   <text x="76" y="224" class="small">The translator keeps the vector number and the pc</text>
-  <text x="76" y="241" class="small">the 68000 would stack.</text>
+  <text x="76" y="241" class="small">the processor would stack.</text>
   <line x1="247" y1="252" x2="247" y2="264" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
   <rect x="35" y="271" width="430" height="70" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="32" y="266" width="430" height="70" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
   <circle cx="54" cy="301" r="11" fill="url(#red)"/>
   <text x="54" y="305" class="num" text-anchor="middle">3</text>
   <text x="76" y="289" class="labelr">exec checks</text>
-  <text x="76" y="308" class="small">A handler of the task's own, and room for 10 bytes</text>
+  <text x="76" y="308" class="small">A handler of the task's own, and room for the frame</text>
   <text x="76" y="325" class="small">on an even stack that has not overflowed.</text>
   <line x1="247" y1="336" x2="247" y2="348" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
   <rect x="35" y="355" width="430" height="70" rx="10" fill="#2A2D33" opacity="0.13"/>
@@ -86,7 +86,7 @@
   <circle cx="54" cy="385" r="11" fill="url(#red)"/>
   <text x="54" y="389" class="num" text-anchor="middle">4</text>
   <text x="76" y="373" class="labelr">exec stacks the frame</text>
-  <text x="76" y="392" class="small">USP = A7 if S was clear, then A7 -= 10. S set,</text>
+  <text x="76" y="392" class="small">USP = A7 if S was clear. A7 = the new frame. S set,</text>
   <text x="76" y="409" class="small">T clear, mask unchanged. pc = tc_TrapCode.</text>
   <line x1="247" y1="420" x2="247" y2="432" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
   <rect x="35" y="439" width="430" height="70" rx="10" fill="#2A2D33" opacity="0.13"/>
@@ -100,30 +100,28 @@
   <text x="46" y="543" class="ghost">No handler of its own, no room, or passed on</text>
   <text x="46" y="562" class="small">The program stops, as it would without a handler.</text>
   <path d="M462,301 H476 V548 H468" fill="none" stroke="#8E949D" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-  <text x="520" y="112" class="band">THE TASK'S STACK</text>
+  <text x="520" y="112" class="band">THE SUPERVISOR STACK</text>
+  <text x="520" y="130" class="tiny">A 68000's frame. In supervisor mode it goes below A7.</text>
   <rect x="604" y="150" width="130" height="56" rx="2" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
   <text x="669" y="179" class="labelr" text-anchor="middle">vector number</text>
   <text x="669" y="195" class="tiny" text-anchor="middle">long</text>
-  <text x="744" y="154" class="monos">old A7 - 10</text>
+  <text x="744" y="154" class="monos">A7</text>
   <rect x="604" y="206" width="130" height="42" rx="2" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
   <text x="669" y="228" class="labelr" text-anchor="middle">SR</text>
   <text x="669" y="244" class="tiny" text-anchor="middle">word</text>
-  <text x="744" y="210" class="monos">old A7 - 6</text>
+  <text x="744" y="210" class="monos">A7 + 4</text>
   <rect x="604" y="248" width="130" height="56" rx="2" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
   <text x="669" y="277" class="labelr" text-anchor="middle">pc</text>
   <text x="669" y="293" class="tiny" text-anchor="middle">long</text>
-  <text x="744" y="252" class="monos">old A7 - 4</text>
+  <text x="744" y="252" class="monos">A7 + 6</text>
   <rect x="604" y="304" width="130" height="64" rx="2" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="669" y="337" class="labelg" text-anchor="middle">the task's data</text>
-  <text x="744" y="308" class="monos">old A7</text>
+  <text x="669" y="337" class="labelg" text-anchor="middle">what it held</text>
+  <text x="744" y="308" class="monos">A7 + 10</text>
   <text x="669" y="390" class="small" text-anchor="middle">higher addresses</text>
   <line x1="669" y1="396" x2="669" y2="412" stroke="#8E949D" stroke-width="1.2" marker-end="url(#arrow)"/>
   <line x1="564" y1="150" x2="598" y2="150" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
   <text x="558" y="154" class="monor" text-anchor="end">A7</text>
   <text x="558" y="170" class="tiny" text-anchor="end">in the handler</text>
-  <line x1="564" y1="304" x2="598" y2="304" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
-  <text x="558" y="308" class="monob" text-anchor="end">USP</text>
-  <text x="558" y="324" class="tiny" text-anchor="end">A7 before</text>
   <text x="520" y="470" class="band">VECTOR AND STACKED PC</text>
   <rect x="520" y="482" width="288" height="26" rx="5" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
   <text x="530" y="500" class="mono">4</text>
@@ -138,7 +136,15 @@
   <text x="600" y="558" class="small">privilege, line F</text>
   <text x="798" y="558" class="small" text-anchor="end">the instruction</text>
   <rect x="520" y="569" width="288" height="26" rx="5" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="530" y="587" class="mono">32 to 47</text>
-  <text x="600" y="587" class="small">TRAP #0 to #15</text>
-  <text x="798" y="587" class="small" text-anchor="end">the next one</text>
+  <text x="530" y="587" class="mono">14</text>
+  <text x="600" y="587" class="small">a 68020's RTE format</text>
+  <text x="798" y="587" class="small" text-anchor="end">the instruction</text>
+  <rect x="520" y="598" width="288" height="26" rx="5" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="530" y="616" class="mono">32 to 47</text>
+  <text x="600" y="616" class="small">TRAP #0 to #15</text>
+  <text x="798" y="616" class="small" text-anchor="end">the next one</text>
+  <rect x="32" y="588" width="430" height="68" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
+  <text x="46" y="609" class="labelg">On a 68020</text>
+  <text x="46" y="628" class="small">A word of format and vector offset follows the pc: 12 bytes.</text>
+  <text x="46" y="645" class="small">Vectors 5, 6 and 7 add the instruction's address: 16 bytes.</text>
 </svg>
