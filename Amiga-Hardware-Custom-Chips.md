@@ -18,9 +18,10 @@ answer programs as AGA's. "From ECS on" below means ECS, AGA and Hombre;
   bit 14, BBUSY, from the
   [blitter](Amiga-Hardware-Blitter-Timing#start-and-finish).
 - `$004` VPOSR: `$8000` (long frame), the Agnus identity in bits 8 to 14,
-  and bit 8 of the line in bit 0. A PAL machine reads `$A000` on lines 0
-  to 255 and `$A001` on lines 256 to 312; an NTSC one `$B000` and `$B001`
-  up to line 262.
+  and bit 8 of the line in bit 0. The identity is `$00` (PAL) or `$10`
+  (NTSC) under OCS, `$20` or `$30` under ECS and `$23` or `$33` under AGA.
+  An ECS machine on PAL reads `$A000` on lines 0 to 255 and `$A001` on
+  lines 256 to 312; on NTSC `$B000` and `$B001` up to line 262.
 - `$006` VHPOSR: bits 0 to 7 of the line in the high byte, the horizontal
   position in the low byte.
 - `$00A` JOY0DAT: the mouse counters, Y in the high byte and X in the low,
@@ -30,6 +31,9 @@ answer programs as AGA's. "From ECS on" below means ECS, AGA and Hombre;
 - `$00C` JOY1DAT: the joystick in port 2, from the cursor keys, for such a
   program; else 0, and 0 too while the
   [keyboard joystick](System-Monitor#hardware) is off.
+- `$00E` CLXDAT: the
+  [collisions](Amiga-Hardware-Display#sprite-collisions) found since the
+  last read, with bit 15 set; the read clears them.
 - `$010` ADKCONR: the bits ADKCON set, bits 0 to 14.
 - `$016` POTGOR: `$FF00`, with bit 10 clear while the right mouse button
   is down.
@@ -43,7 +47,8 @@ answer programs as AGA's. "From ECS on" below means ECS, AGA and Hombre;
   13, EXTER, while CIA-B does; bits 7 to 10, AUD0 to AUD3, for
   [Paula's channels](Amiga-Hardware-Paula#audio-interrupts); and the disk's
   DSKBLK and DSKSYN.
-- `$07C` DENISEID: always `$00FC`.
+- `$07C` DENISEID: `$00FC` under ECS and `$00F8` under AGA. Under OCS,
+  whose Denise has no such register, `$FFFF`.
 
 ## Write registers
 
