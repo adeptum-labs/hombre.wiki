@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 652" width="840" height="652" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 740" width="840" height="740" role="img" aria-labelledby="t d">
   <title id="t">How the themes become part of the kernel</title>
-  <desc id="d">Three columns. On the left, what the generator reads: the skins, skins/&lt;skin&gt;/skin.json and its PNGs, which are classic, hombre, os4 and elementary; the themes, &lt;root&gt;/&lt;name&gt;/theme.json and its PNGs, where the roots are themes and each folder of EXTRA_THEMES, such as tests/fixtures/themes; the 3.1 defaults, themes/defaults.json, with 12 DrawInfo pens and 4 menu colours; and the pen names, common/libs/chrome_palette.hpp, kScreenBar0 to kTitleInactive. In the middle, tools/mktheme.py: it loads the skins, loads the defaults, finds the themes, resolves base, colours, monitor and pictures, orders them, places the pictures and gives its warnings. With --check it validates and writes nothing. An error is printed as mktheme: &lt;file&gt;: &lt;what is wrong&gt;, the exit code is 1 and no header is written. On the right, the four headers it writes into build/: theme_list.hpp with the Theme enum, kThemeCount, kDefaultTheme and kThemeInfo (skin, follow, picture set), read by chrome_theme.hpp; theme_names.hpp with the shown names, prefs names, prefs lines and aliases, read by monitor_prefs.hpp and monitor_view.hpp; theme_colours.hpp with kDefaultPenRgb, kDefaultMenu, kTable[][32] and kMonitor, read by chrome_palette.hpp; and chrome_themes.hpp with skins::&lt;skin&gt;::&lt;picture&gt;, overrides::&lt;theme&gt; and kThemePictures, read by chrome_paint.cpp and chrome_skins.cpp. All four are built into KERNEL.ELF. When make runs it: build/themes.stamp depends on tools/mktheme.py, chrome_palette.hpp, build/theme_roots.txt, every theme.json, skin.json and PNG, and every theme and skin folder. A header is written only when its text changes: a colour edit rebuilds what reads theme_colours.hpp, an added theme what reads theme_list.hpp.</desc>
+  <desc id="d">Three columns. On the left, what the generator reads: the skins, skins/&lt;skin&gt;/skin.json and its PNGs, which are classic, hombre, os4 and elementary; the themes, &lt;root&gt;/&lt;name&gt;/theme.json and its PNGs, where the roots are themes and each folder of EXTRA_THEMES, such as tests/fixtures/themes; the 3.1 defaults, themes/defaults.json, with 12 DrawInfo pens and 4 menu colours; and the pen names, common/libs/chrome_palette.hpp, kScreenBar0 to kTitleInactive; and the toolbar icons, the PNGs in skins/&lt;skin&gt;/toolbar, six icons of 16 by 16 pixels. In the middle, tools/mktheme.py: it loads the skins, loads the defaults, finds the themes, resolves base, colours, monitor and pictures, orders them, places the pictures and gives its warnings. With --check it validates and writes nothing. An error is printed as mktheme: &lt;file&gt;: &lt;what is wrong&gt;, the exit code is 1 and no header is written. On the right, the five headers it writes into build/: theme_list.hpp with the Theme enum, kThemeCount, kDefaultTheme and kThemeInfo (skin, follow, picture set), read by chrome_theme.hpp; theme_names.hpp with the shown names, prefs names, prefs lines and aliases, read by monitor_prefs.hpp and monitor_view.hpp; theme_colours.hpp with kDefaultPenRgb, kDefaultMenu, kTable[][32] and kMonitor, read by chrome_palette.hpp; and chrome_themes.hpp with skins::&lt;skin&gt;::&lt;picture&gt;, overrides::&lt;theme&gt; and kThemePictures, read by chrome_paint.cpp and chrome_skins.cpp; and toolbar_icons.hpp with kSide, kIconCount, kNames, &lt;skin&gt;::kIcons and kSets, read by workbench_toolbar.cpp. All five are built into KERNEL.ELF. When make runs it: build/themes.stamp depends on tools/mktheme.py, chrome_palette.hpp, build/theme_roots.txt, every theme.json, skin.json and PNG, and every theme and skin folder. A header is written only when its text changes: a colour edit rebuilds what reads theme_colours.hpp, an added theme what reads theme_list.hpp.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -54,7 +54,7 @@
     <path d="M0,0.8 L9,5 L0,9.2 Z" fill="#9A3330"/>
   </marker>
 </defs>
-  <rect x="1" y="1" width="838" height="650" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="838" height="738" rx="16" fill="url(#desk)" stroke="#D7DBE1" stroke-width="1.5"/>
   <text x="32" y="46" class="h1">From folders to the kernel</text>
   <text x="32" y="70" class="sub">tools/mktheme.py turns JSON and PNG into constexpr headers; no theme file is read at run time.</text>
   <rect x="35" y="101" width="248" height="66" rx="10" fill="#2A2D33" opacity="0.13"/>
@@ -62,50 +62,56 @@
   <text x="46" y="118" class="labelg">Skins</text>
   <text x="46" y="136" xml:space="preserve"><tspan class="monos">skins/&lt;skin&gt;/skin.json</tspan><tspan class="small"> and PNGs</tspan></text>
   <text x="46" y="153" class="small">classic, hombre, os4, elementary</text>
-  <rect x="35" y="183" width="248" height="98" rx="10" fill="#2A2D33" opacity="0.13"/>
-  <rect x="32" y="178" width="248" height="98" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="46" y="200" class="labelg">Themes</text>
-  <text x="46" y="218" xml:space="preserve"><tspan class="monos">&lt;root&gt;/&lt;name&gt;/theme.json</tspan><tspan class="small"> and PNGs</tspan></text>
-  <text x="46" y="235" class="small">roots: themes, and each folder of</text>
-  <text x="46" y="251" class="small">EXTRA_THEMES, such as</text>
-  <text x="46" y="267" class="small">tests/fixtures/themes</text>
-  <rect x="35" y="297" width="248" height="66" rx="10" fill="#2A2D33" opacity="0.13"/>
-  <rect x="32" y="292" width="248" height="66" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="46" y="314" class="labelg">3.1 defaults</text>
-  <text x="46" y="332" xml:space="preserve"><tspan class="monos">themes/defaults.json</tspan></text>
-  <text x="46" y="349" class="small">12 DrawInfo pens, 4 menu colours</text>
-  <rect x="35" y="379" width="248" height="66" rx="10" fill="#2A2D33" opacity="0.13"/>
-  <rect x="32" y="374" width="248" height="66" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="46" y="396" class="labelg">Pen names</text>
-  <text x="46" y="414" xml:space="preserve"><tspan class="monos">common/libs/chrome_palette.hpp</tspan></text>
-  <text x="46" y="431" class="small">kScreenBar0 to kTitleInactive</text>
+  <rect x="35" y="184" width="248" height="66" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="179" width="248" height="66" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="201" class="labelg">Toolbar icons</text>
+  <text x="46" y="219" xml:space="preserve"><tspan class="monos">skins/&lt;skin&gt;/toolbar/</tspan><tspan class="small"> PNGs</tspan></text>
+  <text x="46" y="236" class="small">six icons of 16 by 16 pixels</text>
+  <line x1="282" y1="212" x2="298" y2="212" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="35" y="268" width="248" height="98" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="263" width="248" height="98" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="285" class="labelg">Themes</text>
+  <text x="46" y="303" xml:space="preserve"><tspan class="monos">&lt;root&gt;/&lt;name&gt;/theme.json</tspan><tspan class="small"> and PNGs</tspan></text>
+  <text x="46" y="320" class="small">roots: themes, and each folder of</text>
+  <text x="46" y="336" class="small">EXTRA_THEMES, such as</text>
+  <text x="46" y="352" class="small">tests/fixtures/themes</text>
+  <rect x="35" y="384" width="248" height="66" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="379" width="248" height="66" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="401" class="labelg">3.1 defaults</text>
+  <text x="46" y="419" xml:space="preserve"><tspan class="monos">themes/defaults.json</tspan></text>
+  <text x="46" y="436" class="small">12 DrawInfo pens, 4 menu colours</text>
+  <rect x="35" y="467" width="248" height="66" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="462" width="248" height="66" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
+  <text x="46" y="484" class="labelg">Pen names</text>
+  <text x="46" y="502" xml:space="preserve"><tspan class="monos">common/libs/chrome_palette.hpp</tspan></text>
+  <text x="46" y="519" class="small">kScreenBar0 to kTitleInactive</text>
   <line x1="282" y1="129" x2="298" y2="129" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="282" y1="227" x2="298" y2="227" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="282" y1="325" x2="298" y2="325" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="282" y1="407" x2="298" y2="407" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="305" y="101" width="158" height="344" rx="10" fill="#2A2D33" opacity="0.13"/>
-  <rect x="302" y="96" width="158" height="344" rx="10" fill="url(#dark)"/>
+  <line x1="282" y1="312" x2="298" y2="312" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="282" y1="412" x2="298" y2="412" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="282" y1="495" x2="298" y2="495" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="305" y="101" width="158" height="432" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="302" y="96" width="158" height="432" rx="10" fill="url(#dark)"/>
   <text x="316" y="121" class="monow">tools/mktheme.py</text>
   <line x1="316" y1="132" x2="446" y2="132" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round"/>
   <text x="320" y="154" class="num" text-anchor="middle" style="opacity:0.55">1</text>
   <text x="334" y="154" class="labelw">load the skins</text>
-  <text x="320" y="181" class="num" text-anchor="middle" style="opacity:0.55">2</text>
-  <text x="334" y="181" class="labelw">load the defaults</text>
-  <text x="320" y="208" class="num" text-anchor="middle" style="opacity:0.55">3</text>
-  <text x="334" y="208" class="labelw">find the themes</text>
-  <text x="320" y="235" class="num" text-anchor="middle" style="opacity:0.55">4</text>
-  <text x="334" y="235" class="labelw">resolve base,</text>
-  <text x="334" y="250" class="labelw">colours, monitor,</text>
-  <text x="334" y="265" class="labelw">pictures</text>
-  <text x="320" y="292" class="num" text-anchor="middle" style="opacity:0.55">5</text>
-  <text x="334" y="292" class="labelw">order them</text>
-  <text x="320" y="319" class="num" text-anchor="middle" style="opacity:0.55">6</text>
-  <text x="334" y="319" class="labelw">place the pictures</text>
-  <text x="320" y="346" class="num" text-anchor="middle" style="opacity:0.55">7</text>
-  <text x="334" y="346" class="labelw">warnings</text>
-  <rect x="312" y="384" width="138" height="44" rx="8" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
-  <text x="322" y="402" class="mono">--check</text>
-  <text x="322" y="419" class="tiny">validate, write nothing</text>
+  <text x="320" y="190" class="num" text-anchor="middle" style="opacity:0.55">2</text>
+  <text x="334" y="190" class="labelw">load the defaults</text>
+  <text x="320" y="226" class="num" text-anchor="middle" style="opacity:0.55">3</text>
+  <text x="334" y="226" class="labelw">find the themes</text>
+  <text x="320" y="262" class="num" text-anchor="middle" style="opacity:0.55">4</text>
+  <text x="334" y="262" class="labelw">resolve base,</text>
+  <text x="334" y="277" class="labelw">colours, monitor,</text>
+  <text x="334" y="292" class="labelw">pictures</text>
+  <text x="320" y="328" class="num" text-anchor="middle" style="opacity:0.55">5</text>
+  <text x="334" y="328" class="labelw">order them</text>
+  <text x="320" y="364" class="num" text-anchor="middle" style="opacity:0.55">6</text>
+  <text x="334" y="364" class="labelw">place the pictures</text>
+  <text x="320" y="400" class="num" text-anchor="middle" style="opacity:0.55">7</text>
+  <text x="334" y="400" class="labelw">warnings</text>
+  <rect x="312" y="472" width="138" height="44" rx="8" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
+  <text x="322" y="490" class="mono">--check</text>
+  <text x="322" y="507" class="tiny">validate, write nothing</text>
   <rect x="487" y="101" width="298" height="80" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="484" y="96" width="298" height="80" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
   <text x="498" y="118" class="monob">theme_list.hpp</text>
@@ -138,20 +144,28 @@
   <text x="498" y="414" class="monos">overrides::&lt;theme&gt;, kThemePictures</text>
   <text x="498" y="430" class="tiny">read by chrome_paint.cpp, chrome_skins.cpp</text>
   <line x1="462" y1="400" x2="480" y2="400" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
-  <path d="M782,136.0 H796 M782,224.0 H796 M782,312.0 H796 M782,400.0 H796 M796,136.0 V459" fill="none" stroke="#2F5DA6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowb)"/>
-  <rect x="487" y="467" width="324" height="40" rx="10" fill="#2A2D33" opacity="0.13"/>
-  <rect x="484" y="462" width="324" height="40" rx="10" fill="url(#dark)"/>
-  <text x="498" y="487" class="monow">KERNEL.ELF</text>
-  <text x="794" y="487" class="small" text-anchor="end" style="fill:#E6E8EC">built with the four headers</text>
-  <line x1="381" y1="442" x2="381" y2="459" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
-  <rect x="35" y="467" width="428" height="40" rx="10" fill="#2A2D33" opacity="0.13"/>
-  <rect x="32" y="462" width="428" height="40" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
-  <text x="46" y="487" class="monor">mktheme: &lt;file&gt;: &lt;what is wrong&gt;</text>
-  <text x="446" y="487" class="small" text-anchor="end">exit 1, no header written</text>
-  <rect x="32" y="518" width="776" height="110" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
-  <text x="46" y="540" class="band">WHEN MAKE RUNS IT</text>
-  <text x="46" y="562" xml:space="preserve"><tspan class="mono">build/themes.stamp</tspan><tspan class="small">  depends on  </tspan><tspan class="monos">tools/mktheme.py, chrome_palette.hpp, build/theme_roots.txt,</tspan></text>
-  <text x="46" y="579" class="small">every theme.json, skin.json and PNG, and every theme and skin folder.</text>
-  <text x="46" y="600" class="small">A header is written only when its text changes: a colour edit rebuilds what reads theme_colours.hpp,</text>
-  <text x="46" y="616" class="small">an added theme what reads theme_list.hpp.</text>
+  <rect x="487" y="453" width="298" height="80" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="484" y="448" width="298" height="80" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
+  <text x="498" y="470" class="monob">toolbar_icons.hpp</text>
+  <text x="768" y="470" class="tiny" text-anchor="end">build/</text>
+  <text x="498" y="487" class="monos">kSide, kIconCount, kNames,</text>
+  <text x="498" y="502" class="monos">&lt;skin&gt;::kIcons, kSets</text>
+  <text x="498" y="518" class="tiny">read by workbench_toolbar.cpp</text>
+  <line x1="462" y1="488" x2="480" y2="488" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
+  <path d="M782,136.0 H796 M782,224.0 H796 M782,312.0 H796 M782,400.0 H796 M782,488.0 H796 M796,136.0 V547" fill="none" stroke="#2F5DA6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowb)"/>
+  <rect x="487" y="555" width="324" height="40" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="484" y="550" width="324" height="40" rx="10" fill="url(#dark)"/>
+  <text x="498" y="575" class="monow">KERNEL.ELF</text>
+  <text x="794" y="575" class="small" text-anchor="end" style="fill:#E6E8EC">built with the five headers</text>
+  <line x1="381" y1="530" x2="381" y2="547" stroke="#9A3330" stroke-width="1.5" marker-end="url(#arrowr)"/>
+  <rect x="35" y="555" width="428" height="40" rx="10" fill="#2A2D33" opacity="0.13"/>
+  <rect x="32" y="550" width="428" height="40" rx="10" fill="#FBECEB" stroke="#E0605A" stroke-width="1.2"/>
+  <text x="46" y="575" class="monor">mktheme: &lt;file&gt;: &lt;what is wrong&gt;</text>
+  <text x="446" y="575" class="small" text-anchor="end">exit 1, no header written</text>
+  <rect x="32" y="606" width="776" height="110" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2" fill-opacity="0.75"/>
+  <text x="46" y="628" class="band">WHEN MAKE RUNS IT</text>
+  <text x="46" y="650" xml:space="preserve"><tspan class="mono">build/themes.stamp</tspan><tspan class="small">  depends on  </tspan><tspan class="monos">tools/mktheme.py, chrome_palette.hpp, build/theme_roots.txt,</tspan></text>
+  <text x="46" y="667" class="small">every theme.json, skin.json and PNG, and every theme and skin folder.</text>
+  <text x="46" y="688" class="small">A header is written only when its text changes: a colour edit rebuilds what reads theme_colours.hpp,</text>
+  <text x="46" y="704" class="small">an added theme what reads theme_list.hpp.</text>
 </svg>

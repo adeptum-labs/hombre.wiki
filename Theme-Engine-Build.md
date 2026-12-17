@@ -5,7 +5,7 @@ the theme folders of every theme root into five headers in `build/`. They
 are part of the kernel, so no theme file is read at run time and the theme
 works before any disk is mounted.
 
-![Skin folders, theme folders, the 3.1 defaults and the pen names going through mktheme.py into four headers that are built into the kernel](images/theme-build.svg)
+![Skin folders, their toolbar icons, theme folders, the 3.1 defaults and the pen names going through mktheme.py into five headers that are built into the kernel](images/theme-build.svg)
 
 - `theme_list.hpp`: the `Theme` enum, `kThemeCount`, `kDefaultTheme`, and
   the skin, the follow mode and the picture set number of each theme.
