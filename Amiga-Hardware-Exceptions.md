@@ -2,8 +2,9 @@
 
 SysInfo finds out which processor it runs on by installing a trap handler
 in its task's `tc_TrapCode` and running instructions that may fault.
-Hombre delivers such an exception to the task's handler as exec does on a
-68000, with the same frame and the same `RTE`. [Interrupts](Amiga-Hardware-Interrupts) covers a program's own interrupt
+Hombre delivers such an exception to the task's handler as exec does, with
+the frame of the processor the machine has, a 68000 or a 68020, and the
+same `RTE`. [Interrupts](Amiga-Hardware-Interrupts) covers a program's own interrupt
 handlers, the vertical blank servers and software interrupts.
 
 ![A processor exception, delivered](images/hardware-trap-frame.svg)
