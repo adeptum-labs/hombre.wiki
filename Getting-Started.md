@@ -45,7 +45,8 @@ from the machine.
 
 Hombre ships no AmigaOS files and needs no Kickstart ROM. Bring your own,
 legally owned AmigaOS disks as **ADF** images, raw copies of a floppy, or
-**DMS** archives, which Hombre unpacks itself.
+as **DMS** or **ADZ** archives, which Hombre unpacks itself. An ADZ is a
+gzip-compressed ADF.
 
 Start with the AmigaOS 3.1 **Workbench** disk, and add **Extras** for
 Calculator and the Preferences editors. Image the floppies you own, or buy
