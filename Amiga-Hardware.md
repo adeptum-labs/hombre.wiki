@@ -38,8 +38,8 @@ vertical blank server. Its line rate, frame rate and E clock follow the
 - [The chip set's display](Amiga-Hardware-Display): the window, bitplanes
   and sprites that list shows.
 - [The blitter](Amiga-Hardware-Blitter) and its
-  [timing and limits](Amiga-Hardware-Blitter-Timing): area mode blits and
-  fills, with BBUSY for the time the chips take. No line mode.
+  [timing and limits](Amiga-Hardware-Blitter-Timing): area mode blits,
+  fills and lines, with BBUSY for the time the chips take.
 - [The CIAs](Amiga-Hardware-CIA): address decoding, time of day counters,
   timers, port A, the keyboard and the interrupt mask.
 - [The Paula mixer](Amiga-Hardware-Paula): audio.device's four-voice
@@ -49,8 +49,8 @@ vertical blank server. Its line rate, frame rate and E clock follow the
 - [Interrupts](Amiga-Hardware-Interrupts): a program's own level 1 to 6
   handlers, the vertical blank servers and software interrupts.
 
-The DMA modelled is the copper, the bitplanes, the sprites, the blitter's
-area mode, Paula's channels and floppy disk reads and writes. A program that takes the
+The DMA modelled is the copper, the bitplanes, the sprites, the blitter,
+Paula's channels and floppy disk reads and writes. A program that takes the
 machine over gets
 [interrupt levels 1 to 6](Amiga-Hardware-Interrupts#hardware-interrupts);
 exec's `Cause` runs
