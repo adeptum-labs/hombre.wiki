@@ -102,7 +102,8 @@ stacks, the end of a time slice, the time, and a way to sleep.
 - **Supervisor stacks.** A program's own interrupt and exception handlers
   run in 68000 supervisor mode. The first time a task enters it from user
   mode, exec gives the task a supervisor stack of its own in Amiga memory,
-  as large as the task's stack and at least 8 KiB. The frame goes there,
+  as large as the task's stack, but at least 8 KiB and at most 64 KiB. The
+  frame goes there,
   never below the program's user stack pointer, which the program may
   point at its data. The stack is freed when the command ends. A boot
   block's program has one from its start.
