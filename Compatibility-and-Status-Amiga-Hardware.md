@@ -137,7 +137,7 @@ F12 still opens the system monitor.
 The program's interrupts and exceptions are taken on a supervisor stack of
 its own, not on its user stack, which a game may point at its data. Exec
 gives a task that stack the first time it enters supervisor mode, as
-large as the task's own stack and at least 8 KiB.
+large as the task's own stack, but at least 8 KiB and at most 64 KiB.
 
 **Lotus Esprit Turbo Challenge** starts from its disk: the cracktro (left
 click leaves it), the attract sequence, the options menu and a race with
