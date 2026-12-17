@@ -37,6 +37,10 @@ Some parts have so far run only in QEMU, not on a real PC:
   partition. Secure Boot is not supported: the loader is not signed.
 - **Legacy BIOS:** Hombre's own two-stage loader starts the same kernel
   from an MBR disk. It needs VESA VBE 2.0 or later.
+- The kernel's clock is the processor's time stamp counter. Its rate is
+  measured against the PIT, the HPET or the ACPI PM timer, or taken from
+  CPUID, so a chipset that has switched the PIT off, as Intel ones from
+  Skylake on may, still gives a clock.
 
 ## Memory
 
