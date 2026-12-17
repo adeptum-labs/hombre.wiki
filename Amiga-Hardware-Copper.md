@@ -60,10 +60,12 @@ place of the Intuition screen.
   frame or after 16 384 instructions.
 - **Registers.** The copper's MOVEs write the registers the processor
   writes, so the colour a frame ends with starts the next. Below `$080` a
-  MOVE needs CDANG, as on an ECS Agnus.
+  MOVE needs CDANG, as on an ECS Agnus. Under the OCS chip set CDANG opens
+  only `$040` and up, and a MOVE below that stops the copper as one
+  without CDANG does.
 - **Blits.** With CDANG the copper can write the
-  [blitter's](Amiga-Hardware-Blitter) registers. Its write of BLTSIZE
-  starts a blit that runs on at most 4 096 words a tick, which keeps the
+  [blitter's](Amiga-Hardware-Blitter) registers. Its write of BLTSIZE, or
+  from ECS on of BLTSIZH, starts a blit that runs on at most 4 096 words a tick, which keeps the
   tick short. The copper waits for that blit before a MOVE to a blitter
   register and at a WAIT or SKIP with BFD clear, as on the chips, and goes
   on with the beam where it is.

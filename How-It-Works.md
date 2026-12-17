@@ -84,8 +84,10 @@ there.
 
 Some programs read the hardware instead of asking the system. The
 addresses from `$A00000` to `$FFFFFF` are not memory: an access there
-calls a C++ model of an ECS Amiga's chips, directly from translated code.
-All other accesses only pay for a range check. See
+calls a C++ model of the Amiga's chips, directly from translated code.
+The chips are an OCS, ECS or AGA set, ECS unless the
+[Hardware tab](System-Monitor#hardware) picks another, and the machine
+starts as a PAL one. All other accesses only pay for a range check. See
 [The Amiga hardware](Amiga-Hardware).
 
 ## Disks and volumes
