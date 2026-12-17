@@ -6,6 +6,12 @@ write is stored for the [copper](Amiga-Hardware-Copper), the
 [display](Amiga-Hardware-Display) and the
 [blitter](Amiga-Hardware-Blitter) to use.
 
+Which registers there are follows the chip set picked on the
+[Hardware tab](System-Monitor#hardware): OCS, ECS, AGA or Hombre, ECS by
+default. Each has everything of the one before it, and Hombre's chips
+answer programs as AGA's. "From ECS on" below means ECS, AGA and Hombre;
+"under AGA" means AGA and Hombre.
+
 ## Read registers
 
 - `$002` DMACONR: the bits DMACON set, bits 0 to 10; bit 13, BZERO, and
