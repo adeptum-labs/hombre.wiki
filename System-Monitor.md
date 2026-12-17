@@ -136,10 +136,14 @@ speed of the floppy drives, and whether keys work as a joystick.
 
 - **Processor:** 68000, 68020 or Auto. Auto gives a boot block disk a
   68000 and AmigaDOS a 68020.
-- **Chip set:** OCS, ECS, AGA or Hombre. ECS is the default. Screens in
-  Amiga display modes keep to what the chip set can show; the Workbench
-  screen and the HOMBRE modes do not. Hombre reports itself to programs as
-  AGA. The AGA chips themselves are not emulated yet.
+- **Chip set:** OCS, ECS, AGA or Hombre. ECS is the default. Each one has
+  all that the one before it has. A program that writes the chip
+  registers finds the chips picked here: with AGA the palette of 256
+  colours in 24 bits, seven and eight planes, HAM8, the wide sprites and
+  the rest of [what is modelled](Compatibility-and-Status-Amiga-Hardware).
+  Screens in Amiga display modes keep to what the chip set can show; the
+  Workbench screen and the HOMBRE modes do not. Hombre reports itself to
+  programs as AGA, and for now it is AGA.
 - **Floppy speed:** Normal or Turbo, Turbo by default. Turbo turns a disk
   6 times faster than a real drive, so a loader finishes sooner. Normal is
   the real drive speed, for the loaders and copy protections that rely on
