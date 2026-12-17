@@ -20,13 +20,17 @@ those chips shows it.
 - SysInfo 4.4, its speed test included. [Performance](Performance) has its
   figures.
 - Cracktros such as these, from the shell or the Workbench. They want a
-  PAL machine. One whose display window reaches past the NTSC frame
-  [gets it by itself](Amiga-Hardware-Display#pal-or-ntsc); for others, pick
-  a `PAL:` mode in ScreenMode first.
+  PAL machine, which Hombre is from its start. Once an `NTSC:` screen in
+  front has made it an NTSC one, a program whose display window reaches
+  past the NTSC frame
+  [gets PAL by itself](Amiga-Hardware-Display#pal-or-ntsc); for others,
+  pick a `PAL:` mode in ScreenMode again first.
 - From their own [boot block](#disks-with-their-own-boot-block): Toki, Gravity Force,
   Alcatraz's Odyssey demo and Sanity's Arte demo, with some glitches.
 - From the shell, as [far as a race](#programs-that-take-the-machine-over):
   Lotus Esprit Turbo Challenge and Lotus Turbo Challenge 2.
+- With the AGA chip set picked on the
+  [Hardware tab](System-Monitor#hardware): Andromeda's Nexus 7 demo.
 
 ## Disks with their own boot block
 
