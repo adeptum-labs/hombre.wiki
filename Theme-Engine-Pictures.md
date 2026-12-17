@@ -37,8 +37,9 @@ change the Workbench screen: there it comes from the pens. A screen with
 its own colours keeps them.
 
 Where a chosen colour would make text unreadable, the engine picks a
-contrasting one. This applies to `pens` and `shift` themes, by the rules of
-the theme's skin, and not to `fixed` themes.
+contrasting one. On a screen this applies to `shift` themes, by the rules of
+the theme's skin. A `pens` theme takes the screen's pens as they are and is
+corrected in the monitor only, and a `fixed` theme never is.
 
 `themes/defaults.json` holds the AmigaOS 3.1 defaults: the 12 DrawInfo pen
 colours (`DetailPen` to `BarTrimPen`) and the 4 menu colours. It is not a
