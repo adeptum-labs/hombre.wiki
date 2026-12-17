@@ -131,7 +131,7 @@ the tasks and processes lie on the heap.
 
 ## When something goes wrong
 
-**The machine halts**, with the registers on the serial port, when:
+**The machine stops**, with the registers on the serial port, when:
 
 - a processor exception happens in the kernel or a library, on any core.
   The other cores are stopped first;
@@ -139,13 +139,21 @@ the tasks and processes lie on the heap.
 - the kernel heap is empty (`kernel: out of heap memory`);
 - a core does not stop within five seconds when `Forbid` or the translator
   waits for it (`m68k: no answer from cpu mask 0x...`). Time in which a
-  virtual machine was paused does not count.
+  virtual machine was paused does not count;
+- a core runs with interrupts off for four seconds. The other cores watch
+  its timer, and the log says where it hung.
+
+Every task then stops for good. The boot core goes on alone and keeps the
+keyboards, the boot log on the screen, the
+[system monitor](System-Monitor) on F12 and the
+[development link](Development-Link#after-a-crash). Nothing is written to
+a disk any more. Ctrl+Alt+Del or the monitor restarts the machine.
 
 **Only the program ends**, and the shell and the other tasks run on, when:
 
 - it reads or writes outside Amiga memory, or a word at an odd address
   (`BusError`, `AddressError`);
-- it runs an instruction the 68000 does not have, traps or divides by
+- it runs an instruction its processor does not have, traps or divides by
   zero, without a [trap handler](Amiga-Hardware-Exceptions) of its own.
   The log says why and where;
 - it calls a library function Hombre does not have. The log names the
