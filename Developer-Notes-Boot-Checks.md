@@ -149,7 +149,8 @@ These boot a real Workbench disk given with `DISK=`:
   JPEG and ILBM24 datatypes.
 - `check-backdrops` sets PNG and ILBM backdrops.
 - `check-nofastmem` runs NoFastMem, whose patches must reach Hombre's own
-  calls.
+  calls: the title bar shows no other memory, and the shell's own
+  [`Avail`](HombreShell#avail) prints a `fast` row of zeros.
 
 These need no disk of yours:
 
@@ -180,6 +181,11 @@ These need no disk of yours:
   of it at once at the same address, then eighty that hold private memory
   at once, and last on a 1 GiB machine, which offers none. `make check`
   runs it too.
+- `check-avail` types `Avail` and `Resident` on the test disk, which has
+  no `C:Avail`. On a 3 GiB machine it expects the high memory and private
+  memory lines, the message for `Avail CHIP FAST` and `Avail` in the
+  resident list. On a 2 GiB one it expects the plain table alone.
+  `make check` runs it too.
 - `check-hardware` picks each processor, chip set and floppy speed, and the
   keyboard joystick off, on the Hardware tab and restarts. The serial log
   shows `hardware: Auto, ECS, Turbo, On, ...` with the choice and where it
