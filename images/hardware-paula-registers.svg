@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 580" width="840" height="580" role="img" aria-labelledby="t d">
   <title id="t">How a program's Paula channels reach the card</title>
-  <desc id="d">Top row, left to right. A program writes the registers of AUD0 to AUD3 at $DFF0A0: LC, LEN, PER and VOL, and DMACON's AUD0EN to AUD3EN. Each change is kept with its time, up to 512 of them. The mixer plays them about 2 ms behind the clock, with samples from chip memory. Its sound passes the filters: always 6 dB an octave from about 4.9 kHz, and the LED filter of 12 dB an octave from about 3.3 kHz while bit 1 of $BFE001 is low. It is then added to audio.device's sound, clamped to 16 bits, and goes to the HD Audio card as 48 000 stereo frames a second. Below, one channel in time. DMA on copies LC and LEN and the block plays; at the end of the block LC and LEN are taken again, which is the loop; DMA off makes the channel hold its last level for up to 0.1 s, and then it stops. A second timeline shows DMA going on again within the hold: the new note starts with no click. LEN 0 is 65 536 words and a volume above 64 plays as 64. Audio interrupts, ADKCON's modulation and AUDxDAT written by the processor are not modelled.</desc>
+  <desc id="d">Top row, left to right. A program writes the registers of AUD0 to AUD3 at $DFF0A0: LC, LEN, PER, VOL and DAT, and DMACON's AUD0EN to AUD3EN. Each change is kept with its time, up to 512 of them. The mixer plays them about 2 ms behind the clock, with samples from chip memory. Its sound passes the filters: always 6 dB an octave from about 4.9 kHz, and the LED filter of 12 dB an octave from about 3.3 kHz while bit 1 of $BFE001 is low. It is then added to audio.device's sound, clamped to 16 bits, and goes to the HD Audio card as 48 000 stereo frames a second. Below, one channel in time. DMA on copies LC and LEN and the block plays; at the end of the block LC and LEN are taken again, which is the loop; DMA off makes the channel hold its last level for up to 0.1 s, and then it stops. A second timeline shows DMA going on again within the hold: the new note starts with no click. LEN 0 is 65 536 words and a volume above 64 plays as 64. The channel asks for its interrupt, AUD0 to AUD3 in INTREQ, as a block starts: at DMA on and each time LC and LEN are taken again. A word written to AUDxDAT plays while the channel's DMA is off. ADKCON's modulation is not modelled.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -63,6 +63,7 @@
   <text x="46" y="140" class="monos">$DFF0A0</text>
   <text x="46" y="164" class="mono">LC</text>
   <text x="90" y="164" class="mono">LEN</text>
+  <text x="132" y="164" class="mono">DAT</text>
   <text x="46" y="182" class="mono">PER</text>
   <text x="90" y="182" class="mono">VOL</text>
   <text x="46" y="204" class="monos">DMACON</text>
@@ -115,10 +116,12 @@
   <line x1="200" y1="330" x2="200" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
   <text x="200" y="364" class="markr" text-anchor="middle">DMA on</text>
   <text x="200" y="380" class="monos" text-anchor="middle">LC and LEN copied</text>
+  <text x="200" y="395" class="monos" text-anchor="middle">AUDx requested</text>
   <line x1="350" y1="292" x2="350" y2="300" stroke="#9A3330" stroke-width="1.4"/>
   <line x1="350" y1="330" x2="350" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
   <text x="350" y="364" class="markr" text-anchor="middle">end of block</text>
   <text x="350" y="380" class="monos" text-anchor="middle">LC and LEN taken again</text>
+  <text x="350" y="395" class="monos" text-anchor="middle">AUDx requested</text>
   <line x1="500" y1="292" x2="500" y2="300" stroke="#9A3330" stroke-width="1.4"/>
   <line x1="500" y1="330" x2="500" y2="346" stroke="#9A3330" stroke-width="1.4" stroke-dasharray="4 3"/>
   <text x="500" y="364" class="markr" text-anchor="middle">DMA off</text>
@@ -143,5 +146,5 @@
   <text x="582" y="490" class="monos">the note starts with no click</text>
   <text x="32" y="490" class="small">LEN 0 is 65 536 words; a volume above 64 plays as 64.</text>
   <rect x="32" y="514" width="776" height="42" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
-  <text x="46" y="539" class="small">Audio interrupts, ADKCON's modulation and AUDxDAT written by the processor are not modelled.</text>
+  <text x="46" y="539" class="small">A word written to AUDxDAT plays while the channel's DMA is off. ADKCON's modulation is not modelled.</text>
 </svg>
