@@ -51,7 +51,7 @@ xorriso -as cdrecord -v dev=/dev/sr0 build/hombre.iso
 
 ### Amiga disks on the medium
 
-Both loaders read the `.adf` and `.dms` files in the top folder of the
+Both loaders read the `.adf`, `.adz` and `.dms` files in the top folder of the
 boot partition into memory, and Hombre offers them as the drive `BOOT:`.
 What is written to an ADF from there is
 [saved into the file](System-Monitor-Disks#writing-to-floppies) when the
