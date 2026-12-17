@@ -82,6 +82,9 @@ medium.
 - `Installation cancelled.` Esc, a wrong number or anything but `YES`.
   Nothing was written.
 - `Installed. Remove the boot medium before the next start.` Done.
+- `Installed, but the disk could not be flushed. Check that it boots.`
+  Under UEFI: every sector was written and compared, but the firmware
+  refused the final flush.
 - `Installation failed: ... The disk was not changed.` The failure came
   before the first write: the medium could not be read through, so the
   disk is as it was.
