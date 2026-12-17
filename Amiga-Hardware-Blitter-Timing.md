@@ -8,30 +8,41 @@ BBUSY shows meanwhile, and what the model leaves out.
 ![When a blit is done and when BBUSY clears](images/hardware-blit-timing.svg)
 
 - **From the processor, all at once.** The processor's write of BLTSIZE,
-  or of BLTSIZH for a big blit, runs the whole blit in memory before that
-  instruction is done. BBUSY
+  or of BLTSIZH for a big blit, runs the blit in memory before that
+  instruction is done, up to 65 536 words of it. That is the whole of any
+  blit BLTSIZE can ask for, and of any line. BBUSY
   (DMACONR bit 14) still reads 1 for as long as the chips would take: the
   cycles a word of HRM Table 6-2 for the channels BLTCON0 uses, from 2 for
   D only to 4 for A, B, C and D, times the words and the lines, or 4 a
   pixel of a line, at the colour clock of the running standard, rounded up
   to whole microseconds. A 400 line clear of 23 words, D only, reads busy for
   5 188 µs on PAL.
+- **A big blit of more than 65 536 words.** The write runs the rows that
+  fit in 65 536 words, and the program goes on. Core 0's 1 kHz tick runs
+  the rows left, whole rows of at most 4 096 words a tick, as it runs the
+  copper's blits. BBUSY reads 1 for the chips' time and until the last row
+  is done. The tick is more than twice as fast as the chips' fastest blit,
+  so the rows are normally done first.
 - **What the screen shows.** While a program has the display, the picture
   does not show such a blit all at once. The words it overwrites are kept,
   and a line the beam fetches reads each as it was until the blitter would
   have written it: one blit after the other, each word taking its cycles on
   the bus cycles that bitplane fetch and refresh leave. A game that redraws
   a buffer still on show, below the beam, looks as it should. The processor
-  sees the blit done at once. A line, a blit of more than 65 536 words and
-  one whose rows overlap show at once on the screen too.
+  sees the blit done at once. A line and a blit whose rows overlap show at
+  once on the screen too. So does a blit of more than 65 536 words, as far
+  as it has run in memory: the rows of the write at once, the rest as the
+  tick writes them.
 - **From the copper, a part at a time.** The copper's write of BLTSIZE or
   BLTSIZH only starts the blit. Core 0's 1 kHz tick runs it on, whole rows
   of at most 4 096 words a tick in all, so a 64 by 1 024 word blit takes 16
   ticks; a tick in which the copper does not run goes on with it too. A
   line runs on by whole pixels, each counted as 2 words.
-  BBUSY reads 1 until it ends. A processor's write to the blitter
-  meanwhile does not wait for it: a program waits for BBUSY first, as on an
-  Amiga.
+  BBUSY reads 1 until it ends.
+- **A write while a blit runs.** A processor's write of BLTSIZE or BLTSIZH
+  does not wait for a blit that still has rows left, the copper's or a big
+  one of its own. The new blit takes its place, and the rows left are
+  never run. A program waits for BBUSY first, as on an Amiga.
 - **DMACON.** BLTEN and DMAEN are not looked at: a blit runs with them off.
   BLTPRI is only kept.
 - **BZERO.** DMACONR bit 13 is set when every result word of the last blit
@@ -44,10 +55,11 @@ BBUSY shows meanwhile, and what the model leaves out.
   has the handler it gave
   [`SetIntVector`](Amiga-Hardware-Interrupts#setintvector) called.
 - **The copper waits.** The blitter registers lie below `$080`, so the
-  copper needs CDANG to write them. While a blit it started runs, the
+  copper needs CDANG to write them. While a blit has rows left, one it
+  started or a processor's big one, the
   [copper](Amiga-Hardware-Copper) waits before a MOVE to a blitter
   register, and at a WAIT or SKIP whose BFD bit, bit 15 of the second word,
-  is clear, until the blit ends.
+  is clear, until the rows are done.
 
 ## OwnBlitter and WaitBlit
 
