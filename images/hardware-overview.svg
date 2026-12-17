@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" width="840" height="600" role="img" aria-labelledby="t d">
   <title id="t">The parts of the Amiga hardware model</title>
-  <desc id="d">A 68000 program's data accesses to $A00000 to $FFFFFF, from translated code on any core, reach AmigaHardware in amiga_hardware.cpp, which decodes the address one access at a time. It holds the two CIAs at $BFE001 and $BFD000 (cia.cpp: time of day, timers, ports, keyboard), the video timing (video_timing.cpp) and the custom chips at $DFF000 (custom_chips.cpp), made of the copper, the bitplanes, the sprites, the blitter's area mode, Paula and the floppy drives, each in its own file. The kernel clock, microseconds since boot, feeds the video timing, which gives the CIAs the frames, the lines and the E clock and gives the custom chips the beam for VPOSR and VHPOSR and the colour clock. Core 0's 1 kHz tick runs the copper list to the beam, runs the copper's blits at most 4 096 words a tick and draws the lines that changed. The mouse and keyboard, USB or PS/2, reach CIA-A port A bit 6 and POTGOR, and JOY0DAT, JOY1DAT, fire and the keyboard for a program that has taken the machine. The custom chips draw the chip set's display to the framebuffer in place of the Intuition screen, play 48 000 stereo frames a second through HD Audio with audio.device's sound, and read the ADF images of DF0 to DF3, which are read-only. They send interrupts of levels 1 to 6 back to the program through INTREQ and INTENA, with CIA-A as PORTS and CIA-B as EXTER. Instruction fetches and Hombre's native code do not pass through the model.</desc>
+  <desc id="d">A 68k program's data accesses to $A00000 to $FFFFFF, from translated code on any core, reach AmigaHardware in amiga_hardware.cpp, which decodes the address one access at a time. It holds the two CIAs at $BFE001 and $BFD000 (cia.cpp: time of day, timers, ports, keyboard), the video timing (video_timing.cpp) and the custom chips at $DFF000 (custom_chips.cpp), made of the copper, the bitplanes, the sprites, the blitter with its areas and lines, Paula and the floppy drives, each in its own file. The kernel clock, microseconds since boot, feeds the video timing, which gives the CIAs the frames, the lines and the E clock and gives the custom chips the beam for VPOSR and VHPOSR and the colour clock. Core 0's 1 kHz tick runs the copper list to the beam, runs the copper's blits at most 4 096 words a tick and draws the lines that changed. The mouse and keyboard, USB or PS/2, reach CIA-A port A bit 6 and POTGOR, and JOY0DAT, JOY1DAT, fire and the keyboard for a program that has taken the machine. The custom chips draw the chip set's display to the framebuffer in place of the Intuition screen, play 48 000 stereo frames a second through HD Audio with audio.device's sound, and read and write the disk images of DF0 to DF3. They send interrupts of levels 1 to 6 back to the program through INTREQ and INTENA, with CIA-A as PORTS and CIA-B as EXTER. Instruction fetches and Hombre's native code do not pass through the model.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -66,7 +66,7 @@
   <text x="296" y="146" class="small" style="fill:#E6E8EC">decodes the address, one access at a time</text>
   <rect x="35" y="105" width="130" height="76" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="32" y="100" width="130" height="76" rx="10" fill="#EAF1FB" stroke="#6D9BE0" stroke-width="1.2"/>
-  <text x="46" y="123" class="label">68000 program</text>
+  <text x="46" y="123" class="label">68k program</text>
   <text x="46" y="143" class="small">translated code,</text>
   <text x="46" y="159" class="small">on any core</text>
   <line x1="162" y1="130" x2="274" y2="130" stroke="#2F5DA6" stroke-width="1.5" marker-end="url(#arrowb)"/>
@@ -102,7 +102,7 @@
   <text x="312" y="439" class="small" style="fill:#2A2D33">sprites</text>
   <text x="582" y="439" class="monos" text-anchor="end">sprites.cpp</text>
   <rect x="302" y="446" width="290" height="19" rx="4" fill="#FFFFFF" stroke="#EDC4C1" stroke-width="1"/>
-  <text x="312" y="460" class="small" style="fill:#2A2D33">blitter, area mode</text>
+  <text x="312" y="460" class="small" style="fill:#2A2D33">blitter, areas and lines</text>
   <text x="582" y="460" class="monos" text-anchor="end">blitter.cpp</text>
   <rect x="302" y="467" width="290" height="19" rx="4" fill="#FFFFFF" stroke="#EDC4C1" stroke-width="1"/>
   <text x="312" y="481" class="small" style="fill:#2A2D33">Paula</text>
@@ -155,9 +155,9 @@
   <line x1="600" y1="437" x2="640" y2="437" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
   <rect x="651" y="487" width="160" height="46" rx="10" fill="#2A2D33" opacity="0.13"/>
   <rect x="648" y="482" width="160" height="46" rx="10" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1.2"/>
-  <text x="662" y="502" class="labelg">ADF images</text>
-  <text x="662" y="518" class="small">DF0 to DF3, read-only</text>
-  <line x1="648" y1="505" x2="608" y2="505" stroke="#4A4F57" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="662" y="502" class="labelg">Disk images</text>
+  <text x="662" y="518" class="small">DF0 to DF3, writable</text>
+  <line x1="640" y1="505" x2="608" y2="505" stroke="#4A4F57" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
   <rect x="32" y="546" width="776" height="36" rx="10" fill="#FFFFFF" stroke="#D7DBE1" stroke-width="1.2"/>
   <text x="46" y="568" class="small">Instruction fetches and Hombre's native code do not pass through the model: they see the guest memory under the range.</text>
 </svg>
