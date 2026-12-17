@@ -9,8 +9,8 @@ decide.
 |---|---:|---:|---:|
 | gadtools.library | 19 | 19 | 100% |
 | keymap.library | 4 | 4 | 100% |
-| utility.library | 34 | 38 | 89% |
 | dos.library | 140 | 154 | 91% |
+| utility.library | 34 | 38 | 89% |
 | exec.library | 111 | 125 | 89% |
 | intuition.library | 105 | 123 | 85% |
 | icon.library | 17 | 21 | 81% |
