@@ -64,8 +64,10 @@ Where interrupts are off, or no timer runs, they spin.
 - Typed characters use the Swedish layout.
 - A key for a shell goes to the shell of the active window, or to the
   shell whose program opened that window.
-- A lost keyboard is logged as `usb: keyboard lost`. The boot shell shows
-  the line and the kernel halts.
+- The last keyboard pulled out is logged as `usb: keyboard removed`, and
+  the next one plugged in as `usb: keyboard ready`. Where no keyboard can
+  come, with no PS/2 keyboard and no xHCI controller running, the boot
+  shell shows the `usb:` line that says why and reads no more.
 - USB sticks run on the same controllers, through a Bulk-Only Transport
   and SCSI layer (`kernel/usb_storage.cpp`). Ports are watched every
   100 ms, and a removed stick has its disk marked gone before the
@@ -111,7 +113,8 @@ driver, and both feed the same queues.
   file whose chain gives a sector twice. A drive's own device is compared
   again before the first write after each poll and flush, so a write never
   goes onto a disk the host swapped in.
-- **Hard disks.** Up to eight, of which four may be virtio. Each is a
+- **Hard disks.** Up to eight: the virtio ones by their slot, then AHCI,
+  IDE and NVMe ones in the places left. Each is a
   small record: how to read, write and flush a 512-byte sector, the size,
   and whether it is read-only. A disk with larger sectors is still seen in
   512-byte pieces.
