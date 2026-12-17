@@ -103,6 +103,11 @@ through the translator and compares the registers and memory each case
 leaves. The suite is not part of the repository. `M68K_FILES=<glob>` picks
 some of its files.
 
+The 68020's own instructions, bit fields among them, are checked in
+`make test` against results taken from an emulated A1200 and kept in
+`tests/fixtures/m68k020/`. `tools/m68k020_vectors.py` made them; it needs
+FS-UAE, and the tests do not.
+
 `test-dms` unpacks every DMS archive below the directory with both `xdms`
 and Hombre's own unpacker, and compares the results. It needs `xdms` and
 `unadf`.
