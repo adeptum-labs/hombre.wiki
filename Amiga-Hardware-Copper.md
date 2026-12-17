@@ -5,8 +5,12 @@
 `copperbars`, a 68000 demo on the test disk, points the copper at a list
 of its own and paints these bars line by line, as Amiga demos do. On
 Hombre the list runs with the beam, and the chip set's display replaces
-the Intuition screen until the left mouse button gives it back.
-`make check-copper` runs it on one and four cores. `spritetest`, also
+the Intuition screen until the left mouse button gives it back. The
+machine stays PAL for it, so the bars fill the first 200 of a PAL frame's
+256 lines. `copperbars ntsc` writes 0 to BEAMCON0 and gets the NTSC display
+of the picture; `copperbars pal` opens a 256-line display window.
+`make check-copper` runs it on one and four cores, and once more with
+`ntsc`. `spritetest`, also
 on the test disk, moves a [sprite](Amiga-Hardware-Display#sprites) and an attached pair over
 such a display, and `make check-sprites` runs it the same way.
 
