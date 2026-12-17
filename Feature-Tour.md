@@ -115,6 +115,13 @@ Calculator, Clock, MultiView, the Preferences editors, the `C:` commands
 and more. [Compatibility and status](Compatibility-and-Status) has the
 list, and [How it works](How-It-Works) explains the translator behind it.
 
+Games and demos that drive the Amiga's chips themselves find a model of
+them: an OCS, ECS or AGA chip set, picked on the
+[Hardware tab](System-Monitor#hardware) of the system screen. ECS is the
+default, and a new choice applies from the next start.
+[Programs on the Amiga hardware](Compatibility-and-Status-Amiga-Hardware)
+lists what runs.
+
 Programs multitask preemptively, so Clock keeps ticking while you work in
 the shell. On a PC with several cores, programs that compute run at the
 same moment, one on each.
