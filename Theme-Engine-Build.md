@@ -1,7 +1,7 @@
 # Build and checks
 
 `tools/mktheme.py` compiles the skin folders, `themes/defaults.json`, and
-the theme folders of every theme root into four headers in `build/`. They
+the theme folders of every theme root into five headers in `build/`. They
 are part of the kernel, so no theme file is read at run time and the theme
 works before any disk is mounted.
 
@@ -15,6 +15,8 @@ works before any disk is mounted.
   set of monitor colours per theme. A colour that `pens` computes is 0.
 - `chrome_themes.hpp`: the nine-slice tables of the skins, the overrides
   of each theme and the pictures of every theme.
+- `toolbar_icons.hpp`: the six [toolbar icons](Theme-Engine-Skins#toolbar-icons)
+  of each skin that has a `toolbar` folder, 16 by 16 pixels each.
 
 The tables are `inline constexpr`, so every unit that includes a header sees
 one copy and a pointer to a picture is the same everywhere.
@@ -37,7 +39,8 @@ Adding a theme changes `theme_list.hpp`, so the code that includes
 - `--defaults <file>`: the 3.1 defaults, default `themes/defaults.json`.
 - `--pens <header>`: the header that names the pens, default
   `common/libs/chrome_palette.hpp`.
-- `--out`, `--colours`, `--list`, `--names`: where each header is written.
+- `--out`, `--colours`, `--list`, `--names`, `--toolbar`: where each header
+  is written.
 - `--check`: validate everything and write nothing.
 
 ## make theme-check
