@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 470" width="840" height="470" role="img" aria-labelledby="t d">
   <title id="t">From power-on to the Workbench</title>
-  <desc id="d">The six steps of a Hombre boot: UEFI firmware, the Hombre loader, the kernel, the floppy in DF0:, the 68000 translator and the desktop.</desc>
+  <desc id="d">The six steps of a Hombre boot: PC firmware (UEFI or BIOS), the Hombre loader, the kernel, the floppy in DF0:, the 68k translator and the desktop.</desc>
   <style>
   text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2A2D33; }
   .h1 { font-size: 22px; font-weight: 700; }
@@ -60,12 +60,12 @@
   <rect x="32" y="96" width="240" height="148" rx="10" fill="none" stroke="#2A2D33" stroke-width="1.2"/>
   <circle cx="48" cy="110" r="9" fill="#FFFFFF" opacity="0.28"/>
   <text x="48" y="114.5" class="num" text-anchor="middle">1</text>
-  <text x="64" y="115" class="title">UEFI firmware</text>
-  <text x="46" y="146" class="body">Your PC or QEMU powers on</text>
-  <text x="46" y="164" class="body">and starts the Hombre loader</text>
-  <text x="46" y="182" class="body">from the boot disk.</text>
+  <text x="64" y="115" class="title">PC firmware</text>
+  <text x="46" y="146" class="body">Your PC or QEMU powers on;</text>
+  <text x="46" y="164" class="body">its UEFI or BIOS starts the</text>
+  <text x="46" y="182" class="body">loader from the boot disk.</text>
   <rect x="46" y="206" width="103" height="26" rx="13" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
-  <text x="97.5" y="223.5" class="small" text-anchor="middle">BOOTX64.EFI</text>
+  <text x="97.5" y="223.5" class="small" text-anchor="middle">UEFI or BIOS</text>
   <rect x="303" y="101" width="240" height="148" rx="10" fill="#2A2D33" opacity="0.13"/>
   <clipPath id="c2"><rect x="300" y="96" width="240" height="148" rx="10"/></clipPath>
   <g clip-path="url(#c2)">
@@ -106,9 +106,9 @@
   <circle cx="48" cy="302" r="9" fill="#FFFFFF" opacity="0.28"/>
   <text x="48" y="306.5" class="titled" text-anchor="middle">4</text>
   <text x="64" y="307" class="titled">Floppy in DF0:</text>
-  <text x="46" y="338" class="body">Unpacks the ADF or DMS image</text>
-  <text x="46" y="356" class="body">and mounts the Amiga volume</text>
-  <text x="46" y="374" class="body">it holds.</text>
+  <text x="46" y="338" class="body">Unpacks the ADF, ADZ or DMS</text>
+  <text x="46" y="356" class="body">image and mounts the Amiga</text>
+  <text x="46" y="374" class="body">volume it holds.</text>
   <rect x="46" y="398" width="103" height="26" rx="13" fill="#F2F4F7" stroke="#B8BEC7" stroke-width="1"/>
   <text x="97.5" y="415.5" class="small" text-anchor="middle">OFS and FFS</text>
   <rect x="303" y="293" width="240" height="148" rx="10" fill="#2A2D33" opacity="0.13"/>
@@ -120,9 +120,9 @@
   <rect x="300" y="288" width="240" height="148" rx="10" fill="none" stroke="#9A3330" stroke-width="1.2"/>
   <circle cx="316" cy="302" r="9" fill="#FFFFFF" opacity="0.28"/>
   <text x="316" y="306.5" class="num" text-anchor="middle">5</text>
-  <text x="332" y="307" class="title">68000 translator</text>
+  <text x="332" y="307" class="title">68k translator</text>
   <text x="314" y="338" class="body">Runs C:Version from the</text>
-  <text x="314" y="356" class="body">floppy as translated 68000</text>
+  <text x="314" y="356" class="body">floppy as translated 68k</text>
   <text x="314" y="374" class="body">code. Amiga software is live.</text>
   <rect x="314" y="398" width="118" height="26" rx="13" fill="#FBECEB" stroke="#E0605A" stroke-width="1"/>
   <text x="373.0" y="415.5" class="labelr" text-anchor="middle">68k to x86-64</text>
