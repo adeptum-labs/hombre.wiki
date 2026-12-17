@@ -49,8 +49,8 @@ gone.
 
 Hombre notes what a program's own code asks for:
 
-- memory from `AllocMem`, `AllocVec`, `CreateMsgPort` and
-  `CreateIORequest`;
+- memory from `AllocMem`, `AllocVec`, `AllocAbs`, `CreateMsgPort` and
+  `CreateIORequest`, and from pools (`CreatePool`, `AllocPooled`);
 - icons from `GetDiskObject` and its kin;
 - `VisualInfo` and menus from gadtools;
 - the arguments `ReadArgs` read.
