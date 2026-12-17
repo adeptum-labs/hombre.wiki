@@ -5,12 +5,14 @@ the whole system, and its bottom line sets the sound volume.
 
 ## Themes
 
-The System screen has three tabs at the right of its title bar, **System
-Monitor**, **Settings** and [**Network**](Networking); keys `1`, `2` and
-`3` pick them. Settings shows the themes,
+The System screen has four tabs at the right of its title bar, **System
+Monitor**, **Settings**, [**Network**](Networking) and
+[**Hardware**](System-Monitor#hardware); keys `1` to `4` pick them.
+Settings shows the themes,
 each with a small preview, four to a page; with more than four, `<` and `>`
 buttons turn the pages. Click a preview, or step through the themes with
-`T` and `Shift`+`T`, which work on both tabs.
+`T` and `Shift`+`T`, which work on every tab, or with the arrow keys on
+this one.
 
 ![The Settings tab](images/system-monitor-settings.png)
 
