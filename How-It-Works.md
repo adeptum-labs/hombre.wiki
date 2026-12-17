@@ -3,7 +3,8 @@
 Hombre is built on one idea: **translate the program, not the operating
 system.**
 
-An Amiga program is 68000 code, so Hombre translates it to x86-64 code.
+An Amiga program is 68000 or 68020 code, so Hombre translates it to x86-64
+code.
 The operating system it talks to needs no translating: Hombre's AmigaOS
 libraries are written in C++ and compiled for the PC. The moment a program
 calls the system, it runs native code.
@@ -39,7 +40,7 @@ step.
 ![How an Amiga program runs](images/program-flow.svg)
 
 - **Blocks.** The translator works a block at a time: a short straight run
-  of 68000 code, up to the next branch or call. A block is kept once
+  of 68k code, up to the next branch or call. A block is kept once
   translated, so a loop is translated once and then runs as native code.
 - **Library calls.** A call such as `OpenLibrary` or `OpenWindow` goes
   straight into Hombre's C++ code. The 68000 registers carry the arguments
@@ -53,8 +54,11 @@ step.
   checked. A program that reads or writes outside Amiga memory is stopped,
   and the shell stays up for the next command.
 
-The program sees a 68000 processor and the AmigaOS libraries it expects,
-so it needs no patches, and no Kickstart ROM is loaded.
+The program sees a 68020 processor and the AmigaOS libraries it expects,
+so it needs no patches, and no Kickstart ROM is loaded. A disk that starts
+from its own boot block gets a 68000, as on an A500, and the
+[Hardware tab](System-Monitor#hardware) of the system screen can pick
+either for both.
 
 ## How fast it is
 
