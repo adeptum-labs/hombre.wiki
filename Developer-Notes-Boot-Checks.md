@@ -184,7 +184,14 @@ These need no disk of yours:
   keyboard joystick off, on the Hardware tab and restarts. The serial log
   shows `hardware: Auto, ECS, Turbo, On, ...` with the choice and where it
   came from, and `m68k: processor`, `m68k: chip set`, `m68k: floppy Normal`
-  or `Turbo` and `m68k: joystick On` or `Off` for what runs.
+  or `Turbo` and `m68k: joystick On` or `Off` for what runs. After each
+  restart `chiptest` must find the chips picked, and a PAL machine.
+- `check-cpu020` runs a shell program that checks that the processor
+  behaves as a 68020, on one and four processors.
+- `check-ssp` runs a shell program that moves its supervisor stack and
+  points its user stack at a table: every interrupt and exception must
+  land on a supervisor stack and none below the user stack pointer. It
+  runs on one and four processors, and once more as a 68000.
 - `check-patch-selftest` boots a kernel that patches itself through the
   x86-64 interface.
 - `theme-check` and `check-theme-extra` cover the

@@ -144,6 +144,20 @@ All eight show.
   DMA on the lines that fetch planes.
 - **Per line.** COLOR16 to COLOR31, BPLCON2's two codes and the window's
   left and right edges count for a line as they are at its first sprite.
+- **Wider and finer.** Under AGA FMODE's SPR32 and SPAGEM make the sprites
+  32 or 64 pixels wide, fetched 32 or 64 bits at a time. BPLCON3's SPRES
+  makes their pixels low, high or super high resolution; left at 0 they
+  are low resolution, and high resolution on a super high resolution
+  line. SPRxCTL's SH1 and SH0 place a sprite to the super high resolution
+  pixel.
+- **Colours.** Under AGA BPLCON4's ESPRM and OSPRM pick the 16 colours of
+  the even and of the odd sprites; an attached pair uses the odd ones.
+  After a reset both are COLOR16 to COLOR31.
+- **In the border.** Under AGA, with BPLCON0's ECSENA and BPLCON3's BRDSPRT
+  set and BRDRBLNK clear, sprites show outside the display window too.
+- **Scan doubling.** Under AGA, with FMODE's SSCAN2, a sprite with the top
+  bit of its HSTART set fetches data on every other line only, and the
+  lines between show the same data again.
 
 ## PAL or NTSC
 
