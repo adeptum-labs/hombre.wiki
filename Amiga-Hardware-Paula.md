@@ -6,7 +6,7 @@ modelled on Paula's four channels, through the PC's HD Audio card.
 
 ![The Paula mixer](images/hardware-paula.svg)
 
-audio.device (`common/libs/audio_device.cpp`) plays through a four-voice
+audio.device (`common/libs/audio_device/audio_device.cpp`) plays through a four-voice
 mixer, `PaulaMixer` in `common/hardware/paula_mixer.hpp`, one voice for
 each of its channels. A program that writes Paula's registers itself plays
 through a mixer of its own; see [the registers](#the-registers).
