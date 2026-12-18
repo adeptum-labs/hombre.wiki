@@ -20,6 +20,7 @@
     - [Console windows](Console-Windows)
 - [System screen](System-Monitor)
     - [Floppies and USB sticks](System-Monitor-Disks)
+    - [Archive volumes](Archive-Volumes)
     - [Themes and volume](System-Monitor-Settings)
     - [Chip set figures](System-Monitor-Chip-Set-Figures)
 - [Networking](Networking)

@@ -25,7 +25,8 @@ anywhere.
   moment on.
 - **Real Amiga disks.** ADF, ADZ and DMS floppy images in DF0: to DF3:, and
   writable Amiga hard disk partitions you can boot from. What you write to
-  an ADF can be saved into it.
+  an ADF can be saved into it. LHA and LZX archives mount as
+  [disks of their own](Archive-Volumes), with nothing unpacked.
 - **A Workbench you already know.** Drawers, icons, menus and the 3.1
   Preferences editors, with shaded windows, soft shadows and antialiased
   text.
@@ -68,7 +69,8 @@ its parts, and the sidebar shows them all.
 6. [HombreShell](HombreShell): commands, scripts and keys, and the
    [console windows](Console-Windows) of other programs.
 7. [System screen](System-Monitor): F12 shows the machine and ends a hung
-   program. It also swaps [floppies](System-Monitor-Disks), sets the
+   program. It also swaps [floppies](System-Monitor-Disks), mounts
+   [LHA and LZX archives](Archive-Volumes), sets the
    [theme and the sound volume](System-Monitor-Settings), picks the
    [processor and the chip set](System-Monitor#hardware) programs find,
    OCS, ECS, AGA or Hombre, and shows the
