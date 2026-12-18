@@ -168,6 +168,15 @@ are `virtio-blk-pci`, or SATA, IDE or NVMe for hard disks
 `ich9-intel-hda` controller, and the network a `virtio-net-pci` card on
 QEMU's user-mode network.
 
+The display is 640x512 by default, so a PAL screen shows at exactly its own
+size, one screen pixel to one host pixel, and an NTSC screen (640x400) gets
+bars above and below. To enlarge it, zoom the QEMU window with its viewer: in
+the GTK window choose View > Zoom In, or press Ctrl+Alt++ (Ctrl+Alt+- zooms
+out and Ctrl+Alt+0 is Best Fit), or tick View > Zoom To Fit and drag the
+window to any size. `make run RES=1280x1024` instead gives a window twice that
+size, where a PAL pixel is two by two host pixels; `RES=<width>x<height>`
+sets any other size.
+
 Sound goes to PulseAudio or PipeWire. `make run AUDIODEV=alsa` (or `sdl`,
 or `none` for silence) picks another QEMU backend. `-pdpe1gb` hides 1 GiB
 pages from the guest: with them exposed, KVM fails with an internal error
