@@ -151,6 +151,15 @@ These boot a real Workbench disk given with `DISK=`:
 - `check-nofastmem` runs NoFastMem, whose patches must reach Hombre's own
   calls: the title bar shows no other memory, and the shell's own
   [`Avail`](HombreShell#avail) prints a `fast` row of zeros.
+- `check-archives` mounts an LHA and an LZX
+  [archive](Archive-Volumes) from the `ARCHIVES` folder and uses them
+  with the disk's own `List`, `Copy` and `Delete`: a listing, a copy out,
+  a file made in an archive and one deleted in it.
+- `check-archives-real`, with an archive of yours as `LZ0=`, compares the
+  listing and the files read with what `lsar` and `unar` give, then
+  unmounts the volume on the Disks tab. The archive must hold
+  `xad/Libs/xadmaster.library`, `xad/Install` and
+  `xad/xadmaster060.readme`.
 
 These need no disk of yours:
 
@@ -158,6 +167,13 @@ These need no disk of yours:
   and `check-warm` the monitor's Reboot.
 - `check-usb-storage`, `check-usb-ehci`, `check-usb-browse` and
   `check-usb-hotplug` cover USB sticks.
+- `check-archives-monitor` mounts an archive a second time from the
+  browser of the [Disks tab](System-Monitor-Disks#archives) and unmounts
+  it. Then a shell sits in `LH0:`, so the unmount has to wait until the
+  shell leaves.
+- `check-nexus7`, with an archive that holds a `Nexus7` program as
+  `LH0=`, picks AGA and the 68020 and starts the demo from `LH0:`. Its
+  screenshots land in `build/nexus7-shots`.
 - `check-copper`, `check-sprites`, `check-smc` and `check-audio` cover the
   chip model, Paula's audio interrupts and a program that writes its own
   code. `make check` runs `check-audio` too.

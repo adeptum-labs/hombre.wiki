@@ -22,13 +22,15 @@ was missing.
   chrome.
 - `common/hardware/`: the model of the [Amiga hardware](Amiga-Hardware).
 - `common/image/`: picture decoding for the datatypes, through Wuffs.
+- `common/archive/`: the [archive volumes](Archive-Volumes): the LHA and
+  LZX header readers, the LZX unpacker and the cache of unpacked data.
 - `sdk/`: headers and the FD file for programs that call Hombre's own
   functions, such as [private memory](Private-Memory). They are under the
   MIT licence.
 - `themes/`, `skins/`: the [themes and skins](Theme-Engine).
 - `third_party/`: code from others, under their own licences: lwIP and
-  the OpenBSD wireless code for the [network](Networking), Monocypher and
-  Wuffs.
+  the OpenBSD wireless code for the [network](Networking), Monocypher,
+  Wuffs and the LHA decoders of lhasa.
 - `firmware/`: the firmware files the Intel WiFi cards load.
 - `tests/`: the host unit tests, one program per `test_*.cpp`.
 - `tools/`: build and check scripts, the test disk's 68000 programs, and
@@ -111,6 +113,17 @@ FS-UAE, and the tests do not.
 `test-dms` unpacks every DMS archive below the directory with both `xdms`
 and Hombre's own unpacker, and compares the results. It needs `xdms` and
 `unadf`.
+
+```sh
+make test-archives ARCHIVE_DIR=<directory>
+```
+
+`test-archives` reads every LHA archive below the directory as an
+[archive volume](Archive-Volumes) does and compares the result with
+`lsar` and `unar`, which it needs. `ARCHIVE_MATCH='*.lzx'` picks other
+files than `*.lha`, `ARCHIVE_SAMPLE=<n>` takes a sample of n archives and
+`ARCHIVE_BYTES=1` compares the unpacked bytes too. It is no part of
+`make test`.
 
 ## The probe script
 
