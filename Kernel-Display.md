@@ -85,7 +85,11 @@ The pointer works like a sprite. The kernel keeps a copy of the picture
 without the pointer; to move it, it puts back the old rectangle from the
 copy and draws the new one, so only two small rectangles are written to
 video memory and nothing is read back. Each screen update writes the copy
-too.
+too. While a program shows the chip set's display the copy is not needed,
+and its memory holds the chip set's picture: rows are rendered into it and
+the finished frame is copied to the framebuffer in one go (see
+[the chip set's display](Amiga-Hardware-Display#drawing)). When the front
+screen comes back it is redrawn whole, which rewrites the copy.
 
 Mouse reports reach the screen two ways:
 

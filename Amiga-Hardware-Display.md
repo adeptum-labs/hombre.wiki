@@ -26,9 +26,10 @@ the same.
 
 ## Drawing
 
-Core 0's tick draws the frame as the beam leaves its lines. A row shows
-about a millisecond after the beam passed it, and only the lines that
-changed since the last frame are drawn.
+Core 0's tick renders the frame as the beam leaves its lines, into a
+back buffer in memory, and shows it whole once it is complete. Only the
+lines that changed since the last frame are rendered. Whole-frame drawing
+is always on; there is no setting for it.
 
 - A tick draws for 300 µs, which keeps short what a program on that core
   loses to it, and goes on to 750 µs while it is behind the beam. The time
@@ -37,6 +38,28 @@ changed since the last frame are drawn.
   once the copper ends it, from the row it stopped at. The drawing follows
   the beam again only after its last row, so a slow framebuffer still has
   every row drawn in turn.
+- **Showing the frame.** The tick that sees the beam pass line 0 renders
+  the rest of the finished frame at once, then copies the rows that
+  changed since the last present from the back buffer to the framebuffer in
+  one go, before it starts following the next frame. A frame the drawing
+  fell behind on is presented when its last row is done. A frame that the
+  next one replaces first is never shown. The copy takes 0.1 to 0.5 ms on
+  average (QEMU, 1280x1024), and the longest tick grows by up to 1.9 ms.
+  Copper colour splits are not affected: the colours and planes of every
+  line are recorded before the copy.
+- **Latency.** A row appears at the end of its frame plus at most one tick,
+  up to 20 ms later than when it was drawn row by row, 10 ms on average.
+  The beam and the program's timing do not change.
+- **The back buffer** is the memory the mouse pointer's copy uses on the
+  front screen ([Kernel display](Kernel-Display#the-mouse-pointer)), which
+  is free while the chip set's display is shown: the box's size in host
+  pixels, 4.9 MB for 1280x953, and one dirty byte per framebuffer row. If
+  there is none, rows go straight to the framebuffer and the log says
+  `display: no back buffer, rows drawn as they come`.
+- **What still tears.** The framebuffer has no flip, so a scanout that
+  crosses the copy still shows a split: about 1 to 3% of the frames on
+  QEMU, more where the copy is slow. TODO: flip between two buffers
+  (Bochs VBE `VIRT_HEIGHT`/`Y_OFFSET`, the G80's scanout base).
 - A frame that turns out to need the overscan window is drawn whole again.
 - With more than one core, the program's task runs on
   [another core](Multiple-Cores-Wait-Loops#a-program-that-holds-the-display)

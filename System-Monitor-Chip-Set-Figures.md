@@ -21,10 +21,13 @@ opened. The serial log gets a `chipset:` line every second.
 | `repl` | `replaced` | Frames replaced by the next one before that. |
 | `rows` | `rows` | Rows stored. |
 | `px` | `px` | Screen pixels stored. |
-| `draw` | `draw` | Microseconds spent drawing. |
+| `draw` | `draw` | Microseconds spent drawing, the present included. |
+| `pres` | `pres` | Microseconds copying the finished frame to the framebuffer. |
+| `presmax` (`pmax` in a narrow border) | `presmax` | Longest single copy, in microseconds. |
 | `cop` | `copper` | Microseconds in the copper and the bitplane fetches. |
 | `tick` | `tick` | Longest single run of the display's timer work, in microseconds. |
 | `irq%` | `irq` | Share of core 0 spent in its timer interrupt. |
+| `halt%` (`hlt%`) | `halt` | Share of the program's core spent halted in its wait loops, up to the interrupt that ended each halt and including that interrupt's work. |
 | `blt` | `blit`, `w` | Words blitted. |
 | `bltt` | `blit`, `us` | Microseconds blitting. |
 | `vpos` | `vpos` | Reads of `VPOSR` and `VHPOSR`. |

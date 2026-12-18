@@ -28,6 +28,11 @@ core uses no time, and the
 
 Which loops count:
 
+- **The operands a wait may read:** an absolute address, `(An)`, `(d16,An)`
+  and `(d16,PC)`, such as `cmp.b count(pc),d0` or `move.l hook(pc),d0`. A
+  PC-relative address counts from the word that holds the displacement. An
+  indexed `(d8,PC,Xn)` is not a wait.
+
 - **A short loop:** up to 32 instructions from the first to a branch back
   to it, all of whose other branches leave it, such as a menu that waits for
   one of two flags. It may load registers from memory and work on them, but
@@ -82,8 +87,13 @@ one of those. It moves at its next block of translated code.
 - Other tasks, the program's own included, still run on core 0.
 - A task that holds `Forbid` or `Disable` stays where it is until it lets
   go.
-- With **One core**, or on a PC with a single core, it stays on core 0, and
-  its wait loops spin there, as the tick has to run the copper.
+- With **One core**, or on a PC with a single core, it stays on core 0.
+- On core 0 its wait loops halt only until the next tick, never until a
+  timer set for them: the tick runs the copper and draws, and a one-shot
+  timer on that core came late. A wait for a beam line that ends before
+  the tick after the next one spins, as before. The core then shows 40 to
+  50% of a host thread on a program such as the Nexus 7 demo, which was 100%.
+  The `halt` figure of the chip set shows the share halted.
 - When the program gives the display back, its task runs on any core again.
 
 The `core` figure of the

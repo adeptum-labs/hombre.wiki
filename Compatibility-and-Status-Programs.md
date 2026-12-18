@@ -85,3 +85,9 @@ variables, scripts, history, scrollback and several windows.
 Games, demos and other programs that drive the Amiga's chips themselves,
 such as SysInfo and cracktros, and disks with their own boot block, are on
 [Programs on the Amiga hardware](Compatibility-and-Status-Amiga-Hardware).
+
+The Nexus 7 demo halts its core in its waits, also on core 0 where it runs
+because it calls `Forbid` before it takes the display; see
+[wait loops](Multiple-Cores-Wait-Loops#a-program-that-holds-the-display).
+Its scroller shows no torn frames, as the finished frame is
+[shown whole](Amiga-Hardware-Display#drawing).
