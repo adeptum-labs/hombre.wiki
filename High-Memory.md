@@ -6,6 +6,7 @@ to use:
 
 - **The Ram Disk** keeps its files there.
 - **Each hard disk** gets a much larger cache.
+- **[Archive volumes](#archive-volumes)** keep their unpacked data there.
 - **Programs written for it** get
   [private memory](Private-Memory).
 
@@ -23,7 +24,7 @@ pool only if that gives it at least 64 MB. The serial log says which:
     memory: high pool <size> MiB in <n> ranges
     memory: no high pool, <size> MiB past the guest
 
-The three uses share the pool. What one of them holds, the others cannot
+These uses share the pool. What one of them holds, the others cannot
 have.
 
 ## How much is free
@@ -77,3 +78,24 @@ eighth of it, at most 512 MB each. A PC with 3 GB and one disk gets about
 - Writes still go to the disk at once, so the cache holds nothing that a
   power cut could lose.
 - The log shows `hd<n>: cache <size> MiB in high memory`.
+
+## Archive volumes
+
+An [archive volume](Archive-Volumes) reads its `.lha` or `.lzx` file in
+place and takes memory for three things. With a pool, all three lie in
+it:
+
+- **The cache of unpacked data,** in blocks of 2 MB. It grows to about an
+  eighth of the pool's free memory. When the Ram Disk or a write to an
+  archive volume finds the pool full, the cache gives blocks back first.
+- **What programs write to the volume.** It is kept as the Ram Disk keeps
+  its files, and `Avail` counts it as `Ram Disk`.
+- **An archive sent over the [development link](Development-Link),**
+  which is held whole until it is unmounted.
+
+The cache and a sent archive are part of the `high` row's memory in use,
+but of none of the three figures under `High memory in use`.
+
+Without a pool, archive volumes work the same. What programs write takes
+fast memory, and the cache and a sent archive take the kernel's own free
+memory.
