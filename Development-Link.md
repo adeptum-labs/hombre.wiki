@@ -52,6 +52,8 @@ To remove a PC, select it with Up and Down and press `r`.
     devlink.py insert game.adf           # put a disk in DF0:
     devlink.py insert extras.adz DF1:
     devlink.py eject DF1:
+    devlink.py insert tools.lha          # mount an archive as LH0:
+    devlink.py eject LH0:                # unmount it
     devlink.py log -f                    # follow the log, Ctrl+C ends
     devlink.py boot build/KERNEL.ELF     # try a kernel once
     devlink.py install build/KERNEL.ELF  # keep it on the boot stick
@@ -71,6 +73,25 @@ to `RAM:<name>` unless you give another place.
 **Floppy images.** `insert` takes ADF images and ADZ and DMS archives, for
 DF0: to DF3: (`0` to `3` work too). It replaces the disk in the drive. The
 image stays in memory only.
+
+**Archives.** `insert` of an LHA or LZX file mounts it as an
+[archive volume](Archive-Volumes) and says which: `Mounted tools as
+LH0:.` The tool knows an archive by its first bytes, not by its name.
+
+- The archive takes the lowest free `LH<n>:` or `LZ<n>:`. Naming a drive
+  with it is an error.
+- The volume is named after the file. A byte of the name outside
+  printable ASCII becomes `_`, so `Café.lha` in UTF-8 mounts as `Caf__`.
+- The whole file is sent and kept in memory until the archive is
+  unmounted.
+- `eject LH0:` or `eject LH0` unmounts it: `Ejected LH0:.` While files or
+  locks are open on the volume, the tool waits 30 seconds, or as long as
+  `--timeout` says if that is more. Then it gives up with `LH0: eject
+  waiting, files or locks open.` and exit code 5. In Hombre the unmount
+  still waits: it goes through once the volume is free, or press `E` on
+  its row of the [Disks tab](System-Monitor-Disks#unmount) to give it up.
+- A file that is neither a floppy image nor an archive ends with exit
+  code 4.
 
 **Kernels.** Hombre checks a kernel as the boot loader would and refuses
 one that fails. `boot` restarts into it and writes nothing, so the next
@@ -108,7 +129,7 @@ pairing from one boot to the next.
 
 - One connection at a time, and up to four paired PCs.
 - `put`, `run` and kernels take files up to 12 MiB, floppy images up to
-  4 MiB.
+  4 MiB. An archive may be as large as the free memory holds.
 - Paths are at most 255 printable ASCII characters, arguments 511.
 - The traffic is encrypted, but anyone who holds a paired PC's key file can
   run programs and kernels on the machine. The boot stick holds Hombre's own
