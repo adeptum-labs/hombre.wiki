@@ -4,7 +4,8 @@ A program has taken `Forbid` and loops forever. On an Amiga that is the
 end of the session. On Hombre, press **F12**: the System screen opens
 over it. Its **System Monitor** tab shows which task it is, and ends it.
 The other tabs are [Settings](System-Monitor-Settings),
-[Network](Networking) and [Hardware](#hardware).
+[Network](Networking), [Hardware](#hardware) and
+[Disks](System-Monitor-Disks#archives).
 
 ![The system monitor with Workbench selected](images/system-monitor.png)
 
@@ -122,7 +123,8 @@ The rest of what the monitor does is on pages of its own:
 - [Floppy disks and USB sticks](System-Monitor-Disks): put an `.adf`,
   `.adz` or `.dms` image into DF0: to DF3: from the boot medium, a USB
   stick or a hard disk partition, eject it, and start a disk that has no
-  file system.
+  file system. The **Disks** tab lists the drives and mounts `.lha` and
+  `.lzx` files as [archive volumes](Archive-Volumes).
 - [Themes and sound volume](System-Monitor-Settings): the **Settings** tab
   with the four themes, and the volume slider on the bottom line.
 - [Chip set figures](System-Monitor-Chip-Set-Figures): what **F11** shows
@@ -179,7 +181,10 @@ double-click does what `Enter` does. The wheel scrolls the list.
 - `S` suspends or resumes, `K` ends, `R` reboots, `E` ejects.
 - `C` puts the tasks on one core, or on all.
 - `+`, `-` and `M` set and mute the sound volume.
-- `1` to `4` pick the tab; `T` and `Shift`+`T` pick the theme.
+- `1` to `5` pick the tab; `T` and `Shift`+`T` pick the theme.
+- On the Disks tab, Up, Down, `PgUp`, `PgDn`, `Home` and `End` select a
+  drive or an archive, `Enter` or `Insert` opens the browser for it, and
+  `E` ejects the disk or unmounts the archive.
 - On the Hardware tab, `p` and `Shift`+`p` or Right and Left step the
   processor, `c` and `Shift`+`c` or Down and Up the chip set, `f` or `F`
   flips the floppy speed, and `j` or `J` the keyboard joystick.
