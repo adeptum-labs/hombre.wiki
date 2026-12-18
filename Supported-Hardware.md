@@ -129,6 +129,9 @@ Some parts have so far run only in QEMU, not on a real PC:
   devices in QEMU. Writes to an ADF are
   [saved](System-Monitor-Disks#writing-to-floppies) where that is safe.
   Real floppy drives are not supported.
+- **LHA and LZX archives** on the boot medium, a hard disk partition or a
+  USB stick mount as [archive volumes](Archive-Volumes). The disk or stick
+  stays connected while one of its archives is mounted.
 
 ### USB storage
 

@@ -28,6 +28,10 @@ screens, windows, the keyboard and the mouse.
 - **Clock:** time and date from the PC's real-time clock.
 - **Disk images:** ADF and DMS floppies (uncompressed, SIMPLE and HEAVY2
   tracks), and hard disk images with an RDB or a bare DOS volume.
+- **Archives:** LHA and LZX files mount as the volumes `LH0:` and `LZ0:`
+  and on, read in place and written to in memory. The LHA methods `-lh2-`,
+  `-lh3-` and `-lhx-` are not unpacked. See
+  [Archive volumes](Archive-Volumes).
 - **File systems:** OFS and FFS, read and written on hard disk partitions
   with 512 byte blocks and on
   [floppy images that can be saved](System-Monitor-Disks#writing-to-floppies),

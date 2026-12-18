@@ -157,6 +157,9 @@ another window. See [HombreShell](HombreShell).
 - **Hard disks.** Every partition of a Rigid Disk Block (RDB) becomes a
   drive, DH0: and on, with its own icon. OFS and FFS partitions can be
   written, and Hombre boots from one when DF0: is empty.
+- **Archives.** An `.lha` or `.lzx` file mounts as a disk, `LH0:` or
+  `LZ0:`, with its own icon. Programs start straight from it, and nothing
+  is unpacked first. See [Archive volumes](Archive-Volumes).
 - **The Ram Disk.** `RAM:` is always there and writable.
 - **Names.** `DF0:`, `DH0:`, `SYS:`, `C:`, `LIBS:`, `S:`, volume names such
   as `Workbench3.1:` and your own assigns all work.

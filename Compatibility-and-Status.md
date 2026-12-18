@@ -17,6 +17,7 @@ game from its own boot block.
 - **Disks:** ADF, DMS and HDF images, and real SATA, IDE, NVMe and USB disks.
   OFS and FFS, read and written on hard disk partitions and on
   [floppy images that can be saved](System-Monitor-Disks#writing-to-floppies).
+  LHA and LZX archives mount as [volumes of their own](Archive-Volumes).
 - **Screens:** every standard PAL and NTSC mode up to 256 colours, and PC
   and widescreen modes up to 3840x2160 in 24-bit.
 - **Amiga hardware:** a model of the OCS, ECS and AGA chip sets on a PAL

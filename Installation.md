@@ -68,6 +68,11 @@ write-protected.
   characters. Two names that end up equal get `~1`, `~2` before the
   extension. A file that does not fit is skipped, and the loader logs why
   on the screen (BIOS) or the serial port (UEFI).
+- **Archives:** an `.lha` or `.lzx` file in a folder such as
+  `ARCHIVES/LH0/` or `ARCHIVES/LZ0/` of the stick is mounted as that
+  volume at every boot. The limits above do not hold for it: the file is
+  read where it lies. See
+  [The ARCHIVES folder](Archive-Volumes#the-archives-folder).
 
 Once Hombre runs it also reads USB sticks itself: a FAT stick you plug in
 later shows up in the monitor as
