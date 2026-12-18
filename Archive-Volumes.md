@@ -106,10 +106,9 @@ as on the Ram Disk:
 - New files and drawers are kept in memory.
 - A file of the archive that is written to is copied to memory first.
   Opening it does not copy it.
-- Deleting a file hides it. Rename, `Protect`, `Filenote` and `SetDate`
-  work.
+- Deleting a file hides it, and `Rename` works as on the Ram Disk.
 - `Relabel` renames the volume until it is unmounted.
-- `Format` fails with `volume is read-only`.
+- An archive volume cannot be formatted.
 
 All of it is gone when the archive is unmounted, and after a restart.
 Copy what you want to keep to a hard disk partition.
