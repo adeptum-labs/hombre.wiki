@@ -63,7 +63,7 @@ It is empty after a restart, as before.
 
 **A failed large write keeps its memory.** When a file that already has
 some contents cannot grow because the pool is full, the write fails with
-`disk is full`. The memory the file got on the way stays with it until you
+`no space left on the volume`. The memory the file got on the way stays with it until you
 delete the file, or write it anew.
 
 ## Disk caches
