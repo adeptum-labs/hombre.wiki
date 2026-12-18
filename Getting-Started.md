@@ -130,6 +130,29 @@ monitor can insert later.
 - `build/tools/adftool ls dh0.hdf` and `adftool cat dh0.hdf <file>` read
   the first partition from the host.
 
+## Archives
+
+An `.lha` or `.lzx` file starts as a volume of its own, with nothing
+unpacked:
+
+```sh
+make run DISK="Workbench.dms" LH0="Nexus 7 (The Party 1994).lha" LZ0=tools.lzx
+```
+
+- `LH0=`, `LH1=` and on are LHA archives and mount as **LH0:**, **LH1:**
+  and on. `LZ0=` and on are LZX archives and mount as **LZ0:** and on.
+  Any number works; there is no highest one.
+- A path may contain spaces. The file name itself may not hold any of
+  `" * : < > ? \ |`. With an accented letter in it, or more than 63
+  characters, the archive is skipped at boot and the terminal says so.
+- The volume is named after the file: `tools.lzx` is `tools:`.
+- `make run` copies the files into a boot image of its own,
+  `build/hombre-archives.img`, under `ARCHIVES/LH0/` and so on. Your files
+  are never changed, and what you write to the volume stays in memory.
+
+[Archive volumes](Archive-Volumes) has the formats that are read and what
+the volumes can do.
+
 ## First steps
 
 In the shell, type a command and press Enter:
