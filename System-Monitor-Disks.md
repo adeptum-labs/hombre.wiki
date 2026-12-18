@@ -3,7 +3,8 @@
 The [system monitor](System-Monitor) changes the disks in DF0: to DF3:
 while Hombre runs. It takes the images from the
 [boot medium](Installation#amiga-disks-on-the-medium) (`BOOT:`), from a
-[USB stick](#usb-sticks) (`USB0:`) or from a hard disk partition.
+[USB stick](#usb-sticks) (`USB0:`) or from a hard disk partition. Its
+**Disks** tab also mounts [LHA and LZX archives](#archives) as volumes.
 
 ## Insert and eject
 
@@ -86,6 +87,80 @@ The status line says what went wrong:
 - `disk request waiting: DOS list locked`: a task holds the DOS list. The
   change happens once it lets go.
 
+## Archives
+
+The **Disks** tab (`5`) lists the four floppy drives and, under them, the
+[archive volumes](Archive-Volumes) that are mounted: LHA archives as
+`LH0:`, `LH1:` and on, LZX archives as `LZ0:` and on.
+
+![The Disks tab with three archives mounted](images/system-monitor-archives.png)
+
+A row shows the device, the volume name, the state, the number of files
+and where the archive file lies. The state is `ok`, or one of these in
+the warning colour:
+
+- `damaged`: the archive is cut short or broken. The files before the
+  damage are there.
+- `gone`: the archive file is no longer there, as after its stick was
+  pulled. Reading from the volume fails; unmount it.
+- `waiting`: the volume waits to be unmounted.
+
+Up, Down, `PgUp`, `PgDn`, `Home` and `End` move through the drives and
+the archives, and a click selects a row. `Escape` goes back to the System
+Monitor tab. On a drive, `Enter` opens the browser for a floppy image and
+`E` ejects the disk, as described above.
+
+### Mount
+
+1. Select `<mount an archive>`, the last row: `End` goes there.
+2. Press `Enter` or `Insert`, or double-click the row.
+3. Pick `BOOT:`, a `USB` volume or a partition, and open drawers down to
+   the archive.
+4. Open the `.lha`, `.lzh` or `.lzx` file.
+
+This browser lists drawers and the files with those three endings, of any
+size. Under `BOOT:` it shows every folder of the boot volume, not only
+the floppy images in its top folder.
+
+The archive takes the lowest free number of its kind, and the status line
+names it: `mount: LH1: xad_bzip2_mos, 6 files`. Close the monitor and the
+volume is on the Workbench.
+
+The archive file is read as programs use the volume, so a stick has to
+stay in while an archive on it is mounted
+([Where the archive lies](Archive-Volumes#where-the-archive-lies)).
+
+### Unmount
+
+Select the archive and press `E`. The status line says
+`eject LH1: unmounted`, and the volume leaves the Workbench.
+
+While a program has a file open or a lock on the volume, the unmount
+waits instead, as with a shell whose current directory is there:
+
+    eject LH0: waiting, 0 files and 1 lock open
+
+The row reads `waiting`. Once the files and locks are closed, the archive
+is unmounted by itself. `E` on the waiting row gives the wait up, with
+`eject LH0: cancelled`.
+
+### When a mount fails
+
+- `mount: not an LHA or LZX archive`: the file does not start as either
+  kind does, whatever its name.
+- `mount: archive damaged`: not one file of it can be read.
+- `mount: LH0: damaged after 3 entries`: the archive is mounted with the
+  3 entries before the damage; the rest is cut off or broken.
+- `mount: no memory`: no room for the list of its files.
+- `mount: no such file`, `mount: no such partition` or
+  `mount: the volume cannot be read`: the file or its disk went away
+  after it was listed.
+- `mount: DOS is not running`: there is no AmigaDOS to mount it in, as at
+  the [sad disk](Getting-Started#when-nothing-can-start) or while a boot
+  block program has the machine.
+
+The two `disk request waiting` lines above hold for archives too.
+
 ## USB sticks
 
 A stick with a FAT16 or FAT32 file system (MBR, GPT or no partition table)
@@ -95,7 +170,8 @@ within a second or two and goes when you pull it.
 
 Drawers work as on a hard disk, and only `.adf`, `.adz` and `.dms` files of
 1 byte to 4 MiB are listed. Hombre copies the image into memory, so the stick can
-come out once the disk is in the drive. An insert that is still reading
+come out once the disk is in the drive. An [archive](#archives) is not
+copied: its stick stays in. An insert that is still reading
 when the stick is pulled stops with an error, and an image already in the
 drive stays.
 
