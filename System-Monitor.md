@@ -43,7 +43,10 @@ A task is `run` (has a core), `ready` (waits for its turn), `wait` (waits
 for a signal, a message or a timer) or `susp` (suspended from the
 monitor). **F** marks a task that holds `Forbid`, **D** one that holds
 `Disable`, and the row is drawn in the warning colour. While such a task
-runs, the tasks it holds still read `run` at 0.0.
+runs, the tasks it holds still read `run` at 0.0. **H** marks a program
+that has taken the machine over, with its own interrupts and display. It
+holds `Forbid` as such programs do, and its row is not drawn in the
+warning colour.
 
 ## Tasks
 
