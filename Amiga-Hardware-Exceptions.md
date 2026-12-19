@@ -18,6 +18,7 @@ handlers, the vertical blank servers and software interrupts.
 | 6 | `CHK` out of bounds, and a 68020's `CHK2` | the next instruction |
 | 7 | `TRAPV` with V set, and a 68020's `TRAPcc` | the next instruction |
 | 8 | A privileged instruction in user mode, `RTE` included | the instruction |
+| 9 | The trace exception, with T set (see [Trace](#trace)) | the next instruction |
 | 11 | A line F opcode | the instruction |
 | 14 | A 68020's `RTE` from a frame of a format other than 0 and 2 | the instruction |
 | 32 to 47 | `TRAP #0` to `TRAP #15` | the next instruction |
@@ -25,6 +26,19 @@ handlers, the vertical blank servers and software interrupts.
 Bus errors and address errors never reach the handler: they stop the
 program. Nor do line A opcodes, which are how 68000 code calls Hombre's
 libraries.
+
+## Trace
+
+While the T bit of SR is set (T1 and T0 on a 68020, T0 only for an
+instruction that changed the flow), Hombre runs the program one
+instruction at a time and takes vector 9 after each one: the frame holds
+SR as it is after the instruction and the pc of the next one, and the
+handler runs with T clear. The instruction that sets T is not traced, the
+one that clears it is. A `TRAP`, `CHK` or division by zero takes its own
+exception first and is traced after, so the trace handler stacks the first
+instruction of the trap handler. A pending interrupt is taken after the
+trace exception. Tracing is slow, as on the processor, and protection
+schemes that decode their code under trace work.
 
 ## Delivery
 
@@ -112,6 +126,25 @@ point its user stack pointer at its own data and read it through A7. A
 vector that is missing or odd ends the program as the exception would have.
 On such a machine every other task keeps `tc_TrapCode`, even when the table
 holds vectors.
+
+## STOP, RESET and the prefetch
+
+- **STOP** loads SR from its immediate, continues at the next instruction
+  and waits, without using the processor, until an interrupt the new mask
+  lets in enters its handler. The handler returns to the instruction after
+  the `STOP`. A trace exception ends it too. In user mode it is a
+  privilege violation.
+- **RESET** in a boot block program reboots the machine, as the reset line
+  of the chips would: the monitor logs `disk: the program reset the machine`
+  and restarts, keeping the disks. In user mode it is a privilege
+  violation.
+- **The 68000's prefetch.** On the 68000 model, a store to the one word
+  that is the next instruction's opcode does not change what runs next, as
+  the processor has fetched it already. A store further ahead is seen. The
+  68020 model sees both. The CIA interrupts and the 68000 timings are not
+  counted in processor cycles, so a program whose result depends on the
+  exact instruction an interrupt arrives at, such as one decrypting its
+  code from the registers of its interrupt handlers, does not run.
 
 ## Supervisor
 
