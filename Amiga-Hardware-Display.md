@@ -21,7 +21,11 @@ the same.
   window instead, until the program gives the display back: PAL lines
   `$1A` to `$137` or NTSC `$15` to `$105`, 384 pixels from position `$58`.
 - The window is fitted to the framebuffer with square pixels and black
-  beside it.
+  beside it. A normal display lies 41 pixels from the left of the overscan
+  window but 23 from its right, so the window is fitted in a frame centred
+  on the normal window: a normal display has the same border on both sides
+  and above and below, and the frame is black where the overscan window
+  ends sooner.
 - The system's pointer is hidden; a program's own sprites show.
 
 ## Drawing
