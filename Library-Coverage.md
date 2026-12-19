@@ -47,7 +47,7 @@ apart, so the figures above stay as they are.
 
 The eleven libraries with the MorphOS functions added have 567 of 822
 functions, **69%**. With the two math libraries it is 579 of 846, **68%**.
-Hombre has none of the MorphOS functions yet. Most of them are 64-bit file
+Hombre has none of the MorphOS functions yet. Many of them are 64-bit file
 calls, task and pool calls, and the monitor and Unicode calls.
 [Missing library functions](Library-Coverage-Missing#morphos-functions)
 names them.
