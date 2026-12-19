@@ -32,21 +32,23 @@ disk starts as if it had been in the drive at power-on.
   taken, and the room for translated `code`.
   On a PC with [memory above 2 GB](High-Memory), the pool counts as taken
   there, however little of it is in use.
-- **Tasks** lists every task with its state, priority, core and share of
-  processor time. The share is of one core, so two busy tasks on two cores
-  both read 100.
+- **Tasks** lists every task with its flags, state, priority, core and
+  share of processor time. The share is of one core, so two busy tasks
+  on two cores both read 100.
 - **The bottom lines** show DF0: to DF3: with the volume in each drive,
   the last disk change, the sound volume and the time since Hombre
   started.
 
 A task is `run` (has a core), `ready` (waits for its turn), `wait` (waits
 for a signal, a message or a timer) or `susp` (suspended from the
-monitor). **F** marks a task that holds `Forbid`, **D** one that holds
-`Disable`, and the row is drawn in the warning colour. While such a task
+monitor). The **flags** column stands before the state and holds the
+marks, left-aligned and blank for a task that has none. **F** marks a task
+that holds `Forbid`, **D** one that holds `Disable`, and the row is drawn
+in the warning colour. While such a task
 runs, the tasks it holds still read `run` at 0.0. **H** marks a program
 that has taken the machine over, with its own interrupts and display. It
-holds `Forbid` as such programs do, and its row is not drawn in the
-warning colour.
+holds `Forbid` as such programs do, so its flags read `FH`, and its row is
+not drawn in the warning colour.
 
 ## Tasks
 
