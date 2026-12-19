@@ -36,8 +36,20 @@ Which loops count:
 - **A short loop:** up to 32 instructions from the first to a branch back
   to it, all of whose other branches leave it, such as a menu that waits for
   one of two flags. It may load registers from memory and work on them, but
-  not keep a count from one turn to the next or store to memory. It may
-  read one hardware register, at one address and size.
+  not keep a count from one turn to the next, except as the next bullet
+  says, or store to memory. It may read one hardware register, at one
+  address and size.
+- **A counted wait:** a short loop that also counts one data register
+  down, a `subq` or `subi` of an immediate, second to last, with a closing
+  `bne` that tests it, such as a loader's `btst #1,$1f(a6); bne.s done;
+  subq.l #1,d2; bne.s back` with `d2` as its timeout. Nothing else may
+  read or write that register. The loop must read memory or hardware: a
+  delay that reads nothing keeps running. The counter runs down at the
+  emulated processor's speed, 68000 clock cycles a turn on the processor's
+  clock, while the core halts: a halt ends no later than the turn on which
+  the counter would reach zero, and the turns that passed come off it. So a
+  timeout lasts as long as on a real machine, and the loader finds the disk
+  read done within it.
 - **A loop that calls a routine:** at most 16 instructions with the call as
   its first branch. Hombre works a turn out on the side and halts only when
   it ends with every register and the condition codes as they began. A turn
