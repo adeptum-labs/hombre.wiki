@@ -59,3 +59,49 @@ ObtainConfigBinding and ReleaseConfigBinding.
 fixed value, or do nothing where AmigaOS does something.
 [Library coverage](Library-Coverage#how-the-figures-were-measured) says how
 the functions were counted.
+
+## MorphOS functions
+
+The functions MorphOS adds to the 3.9 libraries. Hombre has none of them.
+
+**exec.library:** RawIOInit, RawMayGetChar, RawPutChar, NewGetTaskAttrsA,
+NewSetTaskAttrsA, ChildStatus, ChildWait, NewSetFunction,
+NewCreateLibrary, NewPPCStackSwap, TaggedOpenLibrary, ReadGayle,
+VNewRawDoFmt, CacheFlushDataArea, CacheInvalidInstArea,
+CacheInvalidDataArea, CacheFlushDataInstArea, CacheTrashCacheArea,
+AllocTaskPooled, FreeTaskPooled, AllocVecTaskPooled, FreeVecTaskPooled,
+FlushPool, FlushTaskPool, AllocVecPooled, FreeVecPooled,
+NewGetSystemAttrsA, NewSetSystemAttrsA, NewCreateTaskA, NewRawDoFmt,
+AllocateAligned, AllocMemAligned, AllocVecAligned, AddExecNotify,
+RemExecNotify, FindExecNode, AddExecNodeA, AllocVecDMA, FreeVecDMA,
+AllocPooledAligned, AddResident, FindTaskByPID, DumpTaskState,
+AddExecNotifyType, ShutdownA, AvailPool, PutMsgHead,
+NewGetTaskPIDAttrsA, NewSetTaskPIDAttrsA, TLSAllocA, TLSFree,
+TLSGetValue, TLSSetValue, TLSCallDestructors.
+
+**dos.library:** AddSegmentTagList, FindSegmentTagList, Seek64,
+SetFileSize64, LockRecord64, LockRecords64, UnLockRecord64,
+UnLockRecords64, NewReadLink, GetFileSysAttr, GetSegListAttr,
+SetDosObjectAttr, GetDosObjectAttr, Examine64, ExNext64, ExamineFH64,
+ReleaseCLINumber, QueryCLIDataTagList, FreeCLIData,
+GetSegListAttrTagList, SetFilePosixDateTagList, PosixDateStamp,
+PosixDateStampToDateStamp, DateStampToPosixDateStamp.
+
+**intuition.library:** GetSkinInfoAttrA, GetDrawInfoAttr, WindowAction,
+TransparencyControl, ScrollWindowRasterNoFill, GetMonitorList,
+FreeMonitorList, ScreenbarControlA, GetMonitorModesList,
+FreeMonitorModesList, GetMonitorMode.
+
+**layers.library:** CreateBehindLayerTagList, CreateUpfrontLayerTagList,
+IsLayerHitable, IsLayerVisible, IsVisibleInLayer, LockLayerUpdates,
+RenderLayerInfoTagList, UnlockLayerUpdates, WhichLayerBehindLayer.
+
+**keymap.library:** MapRawKeyUCS4, MapUCS4, ToANSI, ToUCS4,
+GetKeyMapCodepage.
+
+**workbench.library:** AppWindowObtain, AppWindowRelease,
+ManageDesktopObjectA, CreateDrawerA, CreateIconA.
+
+**graphics.library:** OpenFontTagList.
+
+gadtools, icon, utility and expansion have no MorphOS additions.

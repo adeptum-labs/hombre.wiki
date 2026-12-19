@@ -25,6 +25,33 @@ which Hombre has in full, and mathffp.library, which has no native version
 yet. With them Hombre has 579 of the 737 functions of the ROM libraries,
 **79%**.
 
+## MorphOS functions
+
+MorphOS has functions of its own on top of those of 3.9. They are counted
+apart, so the figures above stay as they are.
+
+| Library | Implemented | MorphOS functions beyond 3.9 | Coverage |
+|---|---:|---:|---:|
+| exec.library | 0 | 54 | 0% |
+| dos.library | 0 | 24 | 0% |
+| intuition.library | 0 | 11 | 0% |
+| layers.library | 0 | 9 | 0% |
+| keymap.library | 0 | 5 | 0% |
+| workbench.library | 0 | 5 | 0% |
+| graphics.library | 0 | 1 | 0% |
+| gadtools.library | 0 | 0 | |
+| icon.library | 0 | 0 | |
+| utility.library | 0 | 0 | |
+| expansion.library | 0 | 0 | |
+| **All eleven** | **0** | **109** | **0%** |
+
+The eleven libraries with the MorphOS functions added have 567 of 822
+functions, **69%**. With the two math libraries it is 579 of 846, **68%**.
+Hombre has none of the MorphOS functions yet. Most of them are 64-bit file
+calls, task and pool calls, and the monitor and Unicode calls.
+[Missing library functions](Library-Coverage-Missing#morphos-functions)
+names them.
+
 A call to a function Hombre does not have stops the program and names the
 call in the log
 ([Other programs](Compatibility-and-Status-Programs#other-programs)).
@@ -58,9 +85,11 @@ call in the log
   replaces it.
 - **Additions.** version.library, cybergraphics.library,
   [bsdsocket.library](Networking#amiga-programs) and functions from
-  later AmigaOS versions, from MorphOS or of Hombre's own. Among Hombre's
-  own are the seven [private memory](Private-Memory) functions of exec
-  60.1.
+  later AmigaOS versions or of Hombre's own. Among Hombre's own are the
+  seven [private memory](Private-Memory) functions of exec 60.1. The
+  functions MorphOS adds to the eleven libraries are counted in their own
+  [table](#morphos-functions). Those of other MorphOS libraries and
+  devices, and of cybergraphics.library, are not counted.
 
 ## What is missing
 
@@ -88,7 +117,12 @@ program asks for.
 - **The functions of 3.9** come from the SFD files of the Native Developer
   Kit. A function counts once, under its own name. Vectors the kit marks
   private are left out, also where Hombre implements them.
-- **Implemented** means the function does the work AmigaOS does. One that
+- **The MorphOS functions** come from the function lists of the MorphOS
+  SDK. A function counts once, under its own name, and only if it is not
+  one of the 3.9 functions. Private vectors are left out. The SDK was
+  only looked at to read names, nothing was taken from it.
+- **Implemented** means the function does the work AmigaOS does, or
+  MorphOS for its own functions. One that
   only returns a fixed value, or does nothing where AmigaOS does
   something, does not count.
 - **Nothing to do** counts where the code states why, as for `WaitBlit`,
