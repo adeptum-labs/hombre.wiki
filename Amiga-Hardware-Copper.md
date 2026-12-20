@@ -74,6 +74,12 @@ place of the Intuition screen.
   MOVE needs CDANG, as on an ECS Agnus. Under the OCS chip set CDANG opens
   only `$040` and up, and a MOVE below that stops the copper as one
   without CDANG does.
+- **Colours on a line.** A line takes its bitplane colours when its fetch
+  starts. A MOVE to COLOR01 to COLOR31 after that and before the line's first
+  plane pixel counts for the whole line: the line takes them again, as the
+  chip applies a colour when a pixel is output. Once a plane pixel is out
+  the line keeps its colours. COLOR00 changes the background from the
+  place of the MOVE on.
 - **Blits.** With CDANG the copper can write the
   [blitter's](Amiga-Hardware-Blitter) registers. Its write of BLTSIZE, or
   from ECS on of BLTSIZH, starts a blit that runs on at most 4 096 words a tick, which keeps the
