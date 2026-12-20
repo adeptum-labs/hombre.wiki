@@ -51,7 +51,18 @@ place of the Intuition screen.
   would otherwise show wrong frames.
 - **Timing.** Each instruction moves the beam on by 4 colour clocks, a WAIT
   to its place, compared as the chip does: the low 8 bits of the line, bit
-  7 always, the masks of the others.
+  7 always, the masks of the others. Each of its two fetches waits for a
+  memory cycle the bitplane fetch leaves free: the planes' slots, which the
+  chip gives the bitplane DMA before the copper, hold it off the bus. Five or
+  more low resolution planes, three or more high resolution ones and two
+  super high resolution ones take slots on even colour clocks, so under them
+  the copper runs slower than 4 colour clocks an instruction, and with four
+  high resolution planes or two super high resolution ones it waits out the
+  whole fetch. A MOVE to a plane pointer just after a line's fetch
+  therefore lands after the fetch's last slot, and the pointer it writes does
+  not get that fetch's modulo. The fixed slots of refresh, disk, audio
+  and the sprites fall on odd colour clocks, which the copper never uses, so
+  they cost it nothing.
 - **A late interrupt request.** A MOVE that sets bits in INTREQ is dropped
   when the beam left its place more than half a frame ago, which happens
   only when core 0 was held up. Run then, it would come right before the
