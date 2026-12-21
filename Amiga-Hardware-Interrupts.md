@@ -45,6 +45,10 @@ INTENA. Hombre delivers levels 1 to 6 to the task that last wrote INTENA:
   most 1.25 ms. So a handler that rewrites the list or its bitplane
   pointers acts after the copper read them. Lower levels wait with it; a
   higher level still comes in.
+  A request the copper itself raises with a MOVE to INTREQ, such as a
+  line's RBF, holds the copper too until the program's handler for it has
+  returned, so the handler's edits to the rest of the list come before the
+  copper reads them, as on the chips.
 - **Entry.** exec checks the handler at the autovector (non-zero, even, in
   memory) and the stack, pushes the processor's frame, the pc as a long
   and then SR on a 68000 and two bytes more on a 68020, sets S, clears T,

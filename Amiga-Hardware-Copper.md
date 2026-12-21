@@ -67,6 +67,21 @@ place of the Intuition screen.
   when the beam left its place more than half a frame ago, which happens
   only when core 0 was held up. Run then, it would come right before the
   next frame's request.
+- **A request the copper raises.** A MOVE that sets an INTREQ bit whose
+  handler runs on the processor makes the copper wait right after it. On
+  the chips the processor takes the interrupt at once, so a handler that
+  edits the list, a WAIT's line or the colour of the next MOVE, is done
+  before the copper reads those words again; here the handler may come a
+  millisecond or more later. The copper waits for handlers exec calls and
+  for the program's own, one it wrote at the level's autovector while it
+  owns INTENA with the master bit and the line enabled. It waits there until
+  the handler has returned (its `RTE` has run), not only until it was
+  entered. A handler that has not returned in three quarters of a frame is
+  not waited for any longer. The vertical blank is held at the start of the
+  frame instead and let go when its handler is entered. `check-copperirq`
+  runs a list that raises a request every line, with a handler of its own
+  that prepares the next line's pass, and checks that every line gets its
+  colours.
 - **The end.** `$FFFF,$FFFE` ends the list; a list that loops ends with the
   frame or after 16 384 instructions.
 - **Registers.** The copper's MOVEs write the registers the processor
