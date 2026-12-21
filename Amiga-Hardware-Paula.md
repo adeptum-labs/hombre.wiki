@@ -70,6 +70,19 @@ and the audio bits of DMACON, as a tracker replayer drives them:
 - **Under Forbid** the sound plays on: the card is filled at the end of
   each of the program's time slices, as Paula's DMA and audio.device's
   interrupts go on under Forbid on an Amiga.
+- **How the card is fed.** The card plays from a ring that holds 43 ms, so
+  it has to be refilled every few milliseconds. Normally the first core
+  does it when it polls the devices, and a task under Forbid does it at the
+  end of its slices. Both need the system's lock, which a Forbid on another
+  core can keep from the first core, and a task that waits in the idle
+  loop reaches the end of no slice. So the timer tick of every core looks at
+  the time of the last refill; when it is more than 16 ms ago, the tick
+  refills the ring from Paula alone, which has a lock of its own and needs
+  nothing of the system. The sound of audio.device in that stretch is
+  silence, as its state belongs to the system's lock; Paula's channels play
+  on. One refill runs at a time: a call that finds another under way does
+  nothing. A ring that nobody refills for 43 ms is stopped, so that its
+  last sound does not repeat, and starts again from silence.
 - **At the end.** A program that ends, or is ended from the system
   monitor, with channels on has their DMA turned off.
 
