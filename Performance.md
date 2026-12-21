@@ -1,7 +1,9 @@
 # Performance
 
-On Hombre, SysInfo reports a machine that runs its Dhrystone test hundreds
-of times faster than an A600, and about twelve times faster than an A4000.
+On Hombre with Maximum speed ticked, SysInfo reports a machine that runs
+its Dhrystone test hundreds of times faster than an A600, and about twelve
+times faster than an A4000. Unticked, SysInfo runs at the speed of the
+processor it finds ([below](#sysinfo-and-the-processor-speed)).
 
 Hombre does not interpret 68k code. The translator turns each block of 68k
 instructions into x86-64 code the first time it runs, and runs the
@@ -15,7 +17,8 @@ that runs from chip RAM waits for
 
 ## SysInfo's speed screen
 
-SysInfo 4.4 on a PAL machine, after pressing SPEED. Its test runs a
+SysInfo 4.4 on a PAL machine with Maximum speed ticked, after pressing
+SPEED. Its test runs a
 Dhrystone loop and a memory loop and compares the result with the figures
 of real Amigas.
 
@@ -41,13 +44,24 @@ the translated code on a modern host.
   [Hardware tab](System-Monitor#hardware). The translated code of a
   program that uses the system runs at the speed of the host, not at that
   processor's speed; code that runs from chip RAM waits for
-  [the chip bus](Processor-Speed#the-chip-bus). SysInfo leaves the
-  machine to the system, so the maximum speed tick does not change its
-  figures.
+  [the chip bus](Processor-Speed#the-chip-bus). SysInfo's test writes
+  DMACON, so Hombre takes it for a program that has taken the machine over:
+  with Maximum speed unticked it runs at the speed of the real processor
+  ([processor speed](Processor-Speed)) while it runs, and the Dhrystone
+  figure is about that of an A500 or A1200 (an A600 ratio near 1.4 on a
+  68000, near 6 on a 68020). The figures on this page are with the tick on.
 - **SysInfo times itself with the vertical blank.** It counts frames with a
   vertical blank server and repeats the loop with more work when it ended
   too soon to measure. The frames come from the machine's own clock, and
   the result is a rate.
+- **SysInfo's MHz figure cannot measure a machine this fast.** It times a
+  fixed loop in vertical blank frames, and when the loop ends within one
+  frame it prints 7.09 MHz (7.16 on NTSC) on purpose, the PAL and NTSC
+  figures of a 68000. So SPEED shows 7.09 MHz with the tick on whatever the
+  real speed is. Its Dhrystone ratio is the honest figure. Hombre measures
+  the speed itself: the [System Monitor](System-Monitor#hardware) shows how
+  fast the 68k code really ran, about 7.1 or 14.2 MHz while paced and
+  hundreds of MHz as a 68000 or 68020 unpaced.
 - **Libraries are native.** exec, graphics and the other Kickstart
   libraries are x86-64 code, so a program that spends its time inside them
   runs faster still. Programs and libraries loaded from disk run as
@@ -57,6 +71,13 @@ the translated code on a modern host.
   compare between machines.
 - **Chip speed is a ratio against a real A600**, whose chip memory is
   shared with the custom chips. Hombre's chip memory is ordinary memory.
+
+## SysInfo and the processor speed
+
+Unticked, SysInfo runs paced while its speed test runs, and is given the
+machine back when it ends: a program that quits to the shell leaves the
+shell at full speed. Ticked, it runs unpaced, and its MHz line reads 7.09
+as above.
 
 ## What is not measured
 

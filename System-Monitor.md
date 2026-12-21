@@ -173,7 +173,13 @@ drives, and whether keys work as a joystick.
   6 times faster than a real drive, so a loader finishes sooner. Normal is
   the real drive speed, for the loaders and copy protections that rely on
   real timing. See [floppy speed](Amiga-Hardware-Custom-Chips#floppy-speed).
-
+- **Running now:** under the floppy group, once a session runs: the
+  processor, chip set and floppy speed it started with, and a line
+  `Processor speed: about 7.1 MHz as a 68000`, the speed the 68k code really
+  ran at over the last seconds. A paced program shows about 7.1 (68000) or
+  14.2 MHz (68020); one that runs unpaced shows what the PC gives it, some
+  hundreds of MHz. It reads `idle` while nothing runs. See
+  [the speed shown](Processor-Speed#the-speed-shown).
 - **Keyboard joystick:** On or Off, On by default. When on, the cursor
   keys, Space and Right Ctrl are the joystick in port 2 for a
   [program that has taken the machine](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over).

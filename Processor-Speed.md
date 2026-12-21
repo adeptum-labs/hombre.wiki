@@ -23,8 +23,10 @@ They are the programs that have
 [taken the machine over](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over).
 The Workbench, the shell, programs that use the system
 as it is, and the native parts of the operating system always run at full
-speed. SysInfo is such a program, so the speed figures of its test do not
-change.
+speed. SysInfo's test writes DMACON, which counts as taking the machine
+over, so it runs at the speed of the processor while it runs, and its
+figures are those of an A500 or A1200. When a program that took the machine
+over ends, the shell it ran in is at full speed again.
 
 Two tasks of one program each have their own clock: they do not share one
 processor's time between them. A boot block program usually runs as one
@@ -137,6 +139,38 @@ from the whole frame, one frame late after a display change.
   only the instructions the handler runs.
 - **A branch that falls through:** a block is timed with its last branch
   taken, a few cycles out for one that falls through or ends a `DBcc`.
+
+## The speed shown
+
+The Hardware tab of the [System Monitor](System-Monitor#hardware) shows
+the speed the processor really ran at, under `Running now`:
+`Processor speed: about 7.1 MHz as a 68000`. Hombre adds up the cycles of
+every block of translated code it runs, paced or not, and the monitor
+divides the cycles of a second or more by the time, once a second.
+
+- **Paced:** the figure is the processor's clock, about 7.1 MHz for a 68000
+  and 14.2 MHz for a 68020, which also shows that the pacing holds.
+- **Unpaced:** the figure is the cycles per second of the time the
+  processor was busy, so a program that has the processor to itself reads
+  the speed it really ran at: some hundreds of MHz as a 68000 and more as
+  a 68020 on a PC.
+- With several processors the figure is that of the fastest one. It reads
+  `idle` while no processor is busy (under 5 % of its time, or a paced
+  program doing almost nothing), and the first figure comes a second after
+  the monitor opens.
+- The time a program spends in the native libraries of the system counts no
+  cycles, so a program that lives in exec or graphics reads low. The cycle
+  tables are the same approximations the pacing uses, so the figure is
+  rough: a block counts in full when it is entered.
+- The figure counts the cycles of the code, not the time it waits for the
+  chip bus, so a program in chip memory under a heavy display reads lower
+  than the processor's clock.
+- The figure is for the 68000 or 68020 timing of the running session. It is
+  not what SysInfo's MHz line says: see
+  [Performance](Performance#how-to-read-the-figures).
+
+The serial log gives the last figure when the monitor closes:
+`monitor: closed by F12, processor speed 7.1 MHz`.
 
 ## Choosing maximum speed
 
