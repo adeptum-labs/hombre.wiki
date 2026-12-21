@@ -1,10 +1,11 @@
 # Processor speed
 
 Hombre translates 68k code to x86-64 and runs it as fast as the PC lets
-it. A demo or a game may count on the speed of the processor it was
-written for, though: it times its pictures by the work its code does. For
-a program that has taken the machine over, Hombre can run the processor
-at the speed of the real one.
+it; code in chip RAM waits for the chip bus
+([The chip bus](#the-chip-bus)). A demo or a game may count on the speed
+of the processor it was written for, though: it times its pictures by the
+work its code does. For a program that has taken the machine over,
+Hombre can run the processor at the speed of the real one.
 
 ## Which programs run at the real speed
 
@@ -39,14 +40,18 @@ The speed follows the video standard the program picked: a program that
 makes the machine NTSC runs at the NTSC speed
 ([video standard and beam](Amiga-Hardware-Video)).
 
-Ticked, that processor runs as fast as the PC lets it, as before. With
-Auto the tick applies to the processor Auto picks.
+Ticked, the processor's clock no longer limits it: its own work costs no
+time. Its accesses to chip RAM still wait for the chip bus (see below),
+as they would on any Amiga, however fast its processor. With Auto the
+tick applies to the processor Auto picks.
 
 Lost World (Balance, The Party 1992) on a 68000 with
 [normal floppy speed](Amiga-Hardware-Custom-Chips#floppy-speed) reaches
 its checker part about 30 seconds after the boot block starts, and the
-whole demo follows the times of a real A500 within a few percent. At
-full speed it took 9 seconds.
+whole demo follows the times of a real A500 within a few percent. With
+Maximum speed ticked, the checker part, which runs from chip RAM, still
+takes about 21 seconds, a little less than on the A500's clock: the chip
+bus is what limits it.
 
 ## How it is timed
 
@@ -67,20 +72,55 @@ clock, to the microsecond. A program that polls the beam, or does one
 step per frame, sees the beam where the real machine would have it.
 
 A delay loop of a 68000 that counts down, a `DBF` or a `SUBQ` and `BNE`,
-halts the core for the turns it counts, so it takes the time it takes on
-the real machine while the PC sleeps. Only a 68000 at the real speed does
-this: a 68020 and a program at maximum speed run such a loop as before.
-A loop that reads no hardware and is not a plain delay is timed by its
-instructions.
+halts the core for the turns it counts while the PC sleeps. With the
+tick off, it takes the real speed plus its share of the chip bus; with
+the tick on, it halts for the time its chip RAM accesses take. In fast
+RAM, and on a 68020, it runs as before. Decaying Paradise's text pages,
+which wait with 31 x 61441 `DBF` turns under a high-resolution 4-plane
+screen, last about 7 seconds each as on an A500 (before, about 2.5
+seconds). A loop that reads no hardware and is not a plain delay is timed
+by its instructions.
+
+## The chip bus
+
+The chip RAM bus belongs to the chips: the display, the copper and the
+blitter take their slots first, and the processor gets the ones they
+leave. Hombre counts, for every frame, the slots the bitplanes and the
+copper take, and a processor that runs code from chip RAM waits for the
+rest, with or without the Maximum speed tick. Hombre takes the share
+from the whole frame, one frame late after a display change.
+
+- **A 68000 under a high-resolution screen of 4 bitplanes:** it gets
+  less than half the slots, 0.43 of the even slots.
+- **A 68000 under a low-resolution screen of up to 4 bitplanes:** the
+  bitplanes take none of the slots the processor uses and only the
+  copper does, about 1 percent.
+- **A 68020:** it has a cache and a 32-bit chip bus. Its loops run from
+  the cache, and only its accesses to chip RAM data wait (a slot is 8
+  clock cycles at 14.19 MHz). A cached loop that touches no chip data is
+  not slowed in either mode.
+- **Code in fast RAM:** it does not wait for the chip bus and is not
+  limited. AmigaDOS loads programs there.
+- **Maximum speed:** the tick removes only the processor's own clock
+  limit, so its own work costs no time; its accesses to chip RAM still
+  wait for the chip bus, as on any Amiga however fast its processor. A
+  68000 boot block at maximum speed runs only a little faster than on an
+  A500: its code is in chip RAM and it has no cache. Lost World's checker
+  part takes 20.7 seconds at maximum speed and 21.5 seconds at the A500's
+  clock.
+- **Delay loops:** a 68000 delay loop in chip RAM waits for the bus too;
+  see [Delay loops and the beam](#delay-loops-and-the-beam).
+- **Slow RAM:** at `$C00000` of an A500 it would be on the chip bus;
+  Hombre maps none there, so nothing changes.
 
 ## What is not modelled
 
-- **The chip RAM bus share:** a 68000 running from chip RAM does not wait
-  for the slots the bitplane DMA takes. A screen with many bitplanes
-  still lets code run faster than on the real machine, most in high
-  resolution. A 68020 does not wait for the chip bus either, so code that
-  moves much data runs faster than on a stock A1200, which has no fast
-  RAM.
+- **Where in the line an access falls:** the share is the frame's
+  average, not the slot the access falls on.
+- **Two processors:** each gets the whole free share.
+- **Chip data from fast-RAM code, and the 68020's cache misses:** they
+  are not charged the wait for the chip bus.
+- **The CIAs' E clock:** accesses to the CIAs do not wait for it.
 - **Wait states and memory speed:** memory is as fast as the PC's, not
   the Amiga's.
 - **The 68020's cache and pipeline:** they are a fixed approximation, not
@@ -103,10 +143,12 @@ instructions.
 The **Maximum speed** tick box is on the
 [Hardware tab](System-Monitor#hardware), under the processor buttons. The
 caption beside it says what it does: `Off: programs that take over the
-machine run at A500 (68000) or A1200 (68020) speed. On: no limit.` It
-starts unticked. `s` ticks and unticks it. There is one tick for
-whichever processor runs, so it need not be set again when the processor
-is picked again.
+machine run at A500 (68000) or A1200 (68020) speed. On: no limit.` The
+limit it lifts is the processor's own clock: accesses to chip RAM still
+wait for the chip bus ([The chip bus](#the-chip-bus)). It starts
+unticked. `s` ticks and unticks it. There is one tick for whichever
+processor runs, so it need not be set again when the processor is picked
+again.
 
 Like the processor, the tick applies at the next start: a reboot, or the
 start of a boot block disk. With Auto it applies to the processor Auto

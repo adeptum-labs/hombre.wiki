@@ -154,9 +154,10 @@ drives, and whether keys work as a joystick.
   [speed of the real processor](Processor-Speed): a 68000 at 7.09 MHz as
   in a PAL A500 (7.16 MHz NTSC), a 68020 at 14.19 MHz as in a PAL A1200
   (14.32 MHz NTSC). Demos and games that time their pictures by the work
-  they do show them for as long as on the real machine. Ticked, that
-  processor runs as fast as the PC lets it. The Workbench, the shell and
-  programs that leave the machine to the system always run at full speed.
+  they do show them for as long as on the real machine. Ticked, the
+  processor's clock no longer limits it; code in chip RAM still waits
+  for the chip bus. The Workbench, the shell and programs that leave
+  the machine to the system always run at full speed.
   The one tick holds for whichever processor runs, Auto's pick too. Like
   the processor it applies at the next start.
 - **Chip set:** OCS, ECS, AGA or Hombre. ECS is the default. Each one has

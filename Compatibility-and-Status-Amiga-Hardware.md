@@ -136,8 +136,9 @@ F12 still opens the system monitor.
 
 A program that has taken the machine over runs at the speed of the real
 processor unless Maximum speed is ticked: a 68000 at the speed of
-an A500, a 68020 at that of an A1200. [Processor speed](Processor-Speed)
-has the details.
+an A500, a 68020 at that of an A1200. Ticked, the processor's clock no
+longer limits it, but code in chip RAM still waits for the chip bus.
+[Processor speed](Processor-Speed) has the details.
 
 The program's interrupts and exceptions are taken on a supervisor stack of
 its own, not on its user stack, which a game may point at its data. Exec

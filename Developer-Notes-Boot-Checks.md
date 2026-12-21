@@ -180,6 +180,10 @@ These need no disk of yours:
 - `check-pacing` runs `pacetest` on one and four processors: delay loops
   and a frame-paced step must take the time of an A1200 (Auto's 68020), of
   an A500 (a 68000 picked on the tab) and, with the tick on, almost none.
+  It also runs it from chip RAM under a 4-plane screen, as `a500 chip
+  hires4`, `max chip hires4`, `a500 chip lores4` and `a1200 chip
+  hires4`: the delay loops take 6.3 seconds paced, 5 seconds at maximum
+  speed and 2.7 seconds under a low-resolution screen.
 - `check-copper`, `check-sprites`, `check-smc` and `check-audio` cover the
   chip model, Paula's audio interrupts and a program that writes its own
   code. `make check` runs `check-audio` too.
