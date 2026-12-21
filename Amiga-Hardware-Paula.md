@@ -61,8 +61,11 @@ and the audio bits of DMACON, as a tracker replayer drives them:
   length of 0 is 65 536 words.
 - **DMA off.** Clearing the channel's bit, or DMAEN, stops its fetching.
   It holds the level of the last sample it played, as Paula's output does,
-  for up to a tenth of a second, and then stops. So a program that turns
-  DMA off and on again to start a note makes no click.
+  for up to a tenth of a second, and then ramps that level to zero over
+  192 frames (4 ms) instead of stepping to it. So a program that turns
+  DMA off and on again to start a note makes no click, and one that leaves
+  DMA off does not click when the hold ends. A voice that starts again
+  during the ramp ends it.
 - **Period and volume** need no new block; a volume above 64 plays as 64.
 - **Timing.** Each change is kept with the time the program made it, and
   played at that time, so the short DMA off that restarts a note stays
@@ -172,6 +175,20 @@ audio.device's does not.
 - **The LED filter:** 12 dB an octave from about 3.3 kHz. It is in while
   bit 1 of CIA-A's port A, `$BFE001`, is low, which on an Amiga lights the
   power light brightly. It is in from boot until a program sets the bit.
+- **The coupling:** a high-pass at about 5 Hz, as the capacitor that
+  couples an A500's audio output has, also always on. A level that holds,
+  such as a voice left on a non-zero sample, decays with a time constant of
+  31.8 ms instead of staying as a step: after 100 ms 4 percent of it is
+  left, after a third of a second 3 in 100 000. It lowers 20 Hz by 3
+  percent and 100 Hz by 0.1 percent. The filter works in 64-bit integers: the low-pass keeps 16 bits
+  below a sample's, the high-pass 24, because it loses only 6.5 in 10 000
+  of its level a frame, which 16 bits would round away. The sum of four voices at full
+  volume and amplitude, 32 512 on a side, may swing past full scale in the
+  high-pass and is then clamped, never wrapped.
+- **The tail.** When no channel plays, the sound path goes on rendering
+  until no voice is held or ramping and the filters' state is below half a
+  sample, about a third of a second after a full-scale level, and only then
+  stops, so the decay is never cut. The card's stream is kept going meanwhile.
 
 ADKCON's modulation is not modelled. The periods count the colour clock of
 the [video standard](Amiga-Hardware-Video).

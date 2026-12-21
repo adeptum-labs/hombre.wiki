@@ -60,7 +60,7 @@ log gets an `audio:` line for each second in which any of them counted.
 | `stall` | `stall` | Times the stream's position stood still for over 10 ms. |
 | `fifoe` | `fifoe` | FIFO errors the stream reported. |
 | `fwd` | `restart` | Voices restarted because a new block began more than half a block away from where the voice was. |
-| `hold` | `hold` | Voices whose held level ended after a tenth of a second. |
+| `hold` | `hold` | Voices whose held level ended after a tenth of a second and ramped to zero over 4 ms. |
 | `sync` | `resync` | Times Paula's clock jumped to meet the real one: more than 50 ms off, or the card's refill started over. |
 | `drop` | `drop` | Changes lost from the queue of 512. |
 
