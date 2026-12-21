@@ -11,7 +11,9 @@ game from its own boot block.
   disks listed on [Programs that run](Compatibility-and-Status-Programs),
   and the `C:` commands. Others may well run.
 - **Processor:** 68000 and 68020 programs, translated to x86-64, on up to
-  32 cores. A disk with its own boot block gets a plain 68000.
+  32 cores. A disk with its own boot block gets a plain 68000. A program
+  that takes the machine over runs at the real processor's speed by
+  default ([processor speed](Processor-Speed)).
 - **Libraries:** most Kickstart ROM libraries are native. A 68000 library
   in `LIBS:` runs like a program. See [Library coverage](Library-Coverage).
 - **Disks:** ADF, DMS and HDF images, and real SATA, IDE, NVMe and USB disks.

@@ -44,12 +44,19 @@ Which loops count:
   `bne` that tests it, such as a loader's `btst #1,$1f(a6); bne.s done;
   subq.l #1,d2; bne.s back` with `d2` as its timeout. Nothing else may
   read or write that register. The loop must read memory or hardware: a
-  delay that reads nothing keeps running. The counter runs down at the
+  delay that reads nothing keeps running, except on a 68000 at the real
+  speed (see the next bullet). The counter runs down at the
   emulated processor's speed, 68000 clock cycles a turn on the processor's
   clock, while the core halts: a halt ends no later than the turn on which
   the counter would reach zero, and the turns that passed come off it. So a
   timeout lasts as long as on a real machine, and the loader finds the disk
   read done within it.
+- **A delay on a 68000 at the real speed:** a plain delay loop, one that
+  reads nothing, such as `dbf d7,*` or a `subq` and `bne` counting down,
+  halts the core for the turns it counts while the program runs at an
+  A500's speed ([processor speed](Processor-Speed)). Only a 68000 at the
+  real speed does this: a 68020 and a program at maximum speed run such a
+  loop as before.
 - **A loop that calls a routine:** at most 16 instructions with the call as
   its first branch. Hombre works a turn out on the side and halts only when
   it ends with every register and the condition codes as they began. A turn

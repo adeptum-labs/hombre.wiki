@@ -63,10 +63,13 @@ either for both.
 ## How fast it is
 
 Hombre does not interpret 68k code, so a program that spends its time in
-its own code runs at the speed of the host, not of a 68000. SysInfo 4.4's
-speed test reports about 200 000 to 240 000 Dhrystones: hundreds of times
-an A600, and about twelve times a 68040 A4000. Libraries are native, so a
-program that spends its time inside them runs faster still.
+its own code runs at the speed of the host, not of a 68000, unless it has
+taken the machine over and the processor is not ticked for maximum speed;
+then it runs at the speed of the real processor
+([processor speed](Processor-Speed)). SysInfo 4.4's speed test reports
+about 200 000 to 240 000 Dhrystones: hundreds of times an A600, and about
+twelve times a 68040 A4000. Libraries are native, so a program that
+spends its time inside them runs faster still.
 [Performance](Performance) shows the figures and how to read them.
 
 ## Multitasking

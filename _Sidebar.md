@@ -39,6 +39,7 @@
 
 - [How it works](How-It-Works)
     - [Performance](Performance)
+    - [Processor speed](Processor-Speed)
 - [The kernel](Kernel)
     - [Processor and tasks](Kernel-Processor)
     - [Devices](Kernel-Devices)

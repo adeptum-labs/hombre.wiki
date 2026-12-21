@@ -93,8 +93,8 @@ its parts, and the sidebar shows them all.
 
 **How it works inside**
 
-10. [How it works](How-It-Works): the design in three diagrams, and
-    [how fast it is](Performance).
+10. [How it works](How-It-Works): the design in three diagrams,
+    [how fast it is](Performance) and [processor speed](Processor-Speed).
 11. [The kernel](Kernel): the hand-off, memory and faults, with pages for
     the [processor and tasks](Kernel-Processor), the
     [devices](Kernel-Devices) and the [display](Kernel-Display).

@@ -134,6 +134,11 @@ vector, the PC's input goes to the chips instead of to intuition:
 
 F12 still opens the system monitor.
 
+A program that has taken the machine over runs at the speed of the real
+processor unless Maximum speed is ticked for it: a 68000 at the speed of
+an A500, a 68020 at that of an A1200. [Processor speed](Processor-Speed)
+has the details.
+
 The program's interrupts and exceptions are taken on a supervisor stack of
 its own, not on its user stack, which a game may point at its data. Exec
 gives a task that stack the first time it enters supervisor mode, as

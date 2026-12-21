@@ -47,10 +47,11 @@ one of your own: a folder with a `theme.json`, and no code.
 The theme, the volume and the [hardware choices](System-Monitor#hardware)
 are saved in `HOMBRE.CFG` on the boot volume, the file that also holds the
 [network settings](Networking). They are its entries `monitor.theme`,
-`monitor.volume` and `monitor.hardware`. So they stay whichever disk
-starts, and a pick made at the sad disk or during a boot block game is
-saved too. The theme and hardware choices are saved at once, the volume
-about a second after its last change.
+`monitor.volume` and `monitor.hardware`. The hardware entry reads like
+`cpu=auto chipset=ecs floppy=turbo joystick=on max68000=off max68020=off`.
+So they stay whichever disk starts, and a pick made at the sad disk or
+during a boot block game is saved too. The theme and hardware choices are
+saved at once, the volume about a second after its last change.
 
 The Settings and Hardware tabs say how this stands:
 
