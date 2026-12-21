@@ -33,6 +33,9 @@ through a mixer of its own; see [the registers](#the-registers).
   16 bits.
 - **Events.** A buffer that starts, ends a cycle or finishes gives an
   event, which audio.device turns into replies to the waiting requests.
+  The replies are queued in order and sent with the system's lock held: at
+  once when a task's own poll rendered the sound, and at the next poll, or
+  the next BeginIO or AbortIO, when a timer tick did.
   `CMD_STOP` pauses voices, `CMD_START` resumes them, and `ADCMD_FINISH`
   ends a buffer at once or at the end of its cycle.
 - **Output.** 48 000 stereo frames a second, rendered 32 frames at a time
@@ -71,18 +74,23 @@ and the audio bits of DMACON, as a tracker replayer drives them:
   each of the program's time slices, as Paula's DMA and audio.device's
   interrupts go on under Forbid on an Amiga.
 - **How the card is fed.** The card plays from a ring that holds 43 ms, so
-  it has to be refilled every few milliseconds. Normally the first core
-  does it when it polls the devices, and a task under Forbid does it at the
-  end of its slices. Both need the system's lock, which a Forbid on another
-  core can keep from the first core, and a task that waits in the idle
-  loop reaches the end of no slice. So the timer tick of every core looks at
-  the time of the last refill; when it is more than 16 ms ago, the tick
-  refills the ring from Paula alone, which has a lock of its own and needs
-  nothing of the system. The sound of audio.device in that stretch is
-  silence, as its state belongs to the system's lock; Paula's channels play
-  on. One refill runs at a time: a call that finds another under way does
-  nothing. A ring that nobody refills for 43 ms is stopped, so that its
-  last sound does not repeat, and starts again from silence.
+  it has to be refilled every few milliseconds. Sound goes first: the first
+  core refills it before anything else it does when it polls the devices,
+  at the latest at the end of each 4 ms time slice, and a task under Forbid
+  does it at the end of its slices. Both need the system's lock, which a
+  Forbid on another core can keep from the first core, and a task that
+  waits in the idle loop reaches the end of no slice. So the 1 ms timer tick
+  of every core looks at the time of the last refill; when it is more than
+  6 ms ago, the tick refills the ring itself, with everything: Paula's
+  channels and audio.device's sound. Neither needs the system's lock: each
+  has a short lock of its own, held with interrupts off. This holds on a
+  machine with one processor too. One refill runs at a time: a call that
+  finds another under way does nothing. Every core's tick also watches the
+  stream: a ring that nobody refills for 43 ms is stopped, so that its last
+  sound does not repeat, and starts again from silence. The 43 ms count from
+  when a refill read the play position, so that a refill the card kept
+  waiting does not stop the stream the moment it ends. A refill under way is
+  left to finish, unless the watch has seen it going for 43 ms.
 - **A late refill.** The frames just past the play position may already be
   in the controller, so the refill never writes them: a guard of twice the
   stream's FIFO, 64 to 128 frames (1.3 to 2.7 ms). A refill up to about
