@@ -68,6 +68,20 @@ and the audio bits of DMACON, as a tracker replayer drives them:
   played at that time, so the short DMA off that restarts a note stays
   short. The mixer runs about 2 ms behind the clock, before the card's own
   buffer. It keeps up to 512 changes; past that the oldest are lost.
+- **Following the clock.** The frames follow the clock slowly, at most four
+  frames (83 us) a call, so a late refill does not bend the pitch. When the
+  card's refill starts over past the play position, or its stream starts
+  again, the driver tells Paula and the frames jump to the clock at once;
+  so they do when more than 50 ms off. The output filter keeps its state
+  across the jump, so there is no second step.
+- **Looping blocks.** A block that plays over and over is told to the
+  mixer again every 20 ms, marked as the same block. A voice that already
+  plays it is left alone, wherever it is in the cycle, so a late refill
+  does not restart a looping instrument at byte 0 and click. A new block
+  found when the voice is not at the edge of its cycle is followed: a
+  voice behind the clock goes on in the new block from the same place, one
+  ahead plays out its cycle first; only a voice more than half the new
+  block off starts it at once, and that is counted as a restart.
 - **Output.** The registers' sound is [filtered](#filters), then added to
   audio.device's, clamped to 16 bits. Its samples come from chip memory.
 - **Under Forbid** the sound plays on: the card is filled at the end of
@@ -108,7 +122,7 @@ and the audio bits of DMACON, as a tracker replayer drives them:
   controller's position (the clock moved over 10 ms and the position did
   not, the host's sound thread stopped); FIFO errors of the stream, which
   the driver reads and clears; voices the mixer had to restart because a
-  block began away from the edge of the one before; voices whose held level
+  new block began more than half a block away from where the voice was; voices whose held level
   ended; times Paula's clock moved by over 50 ms to meet the real one; and
   changes lost because more than 512 were waiting. A second in which any of
   them counted gives an `audio:` line on the serial log, and the figures
