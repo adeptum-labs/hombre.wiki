@@ -145,8 +145,9 @@ drives, and whether keys work as a joystick.
 
 - **Processor:** 68000, 68020 or Auto. Auto gives a boot block disk a
   68000 and AmigaDOS a 68020.
-- **Maximum speed:** a tick under the processor buttons, off by default,
-  with the caption `Off: programs that take over the machine run at A500
+- **Maximum speed:** a tick beside the processor buttons, off by default,
+  with the caption under them
+  `Off: programs that take over the machine run at A500
   (68000) or A1200 (68020) speed. On: no limit.` Off, a program that has
   [taken the machine over](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over)
   (a boot block disk, or a program started from AmigaDOS that runs its own

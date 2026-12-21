@@ -141,8 +141,8 @@ from the whole frame, one frame late after a display change.
 ## Choosing maximum speed
 
 The **Maximum speed** tick box is on the
-[Hardware tab](System-Monitor#hardware), under the processor buttons. The
-caption beside it says what it does: `Off: programs that take over the
+[Hardware tab](System-Monitor#hardware), beside the processor buttons. The
+caption under them says what it does: `Off: programs that take over the
 machine run at A500 (68000) or A1200 (68020) speed. On: no limit.` The
 limit it lifts is the processor's own clock: accesses to chip RAM still
 wait for the chip bus ([The chip bus](#the-chip-bus)). It starts
