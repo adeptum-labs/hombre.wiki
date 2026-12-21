@@ -83,6 +83,31 @@ and the audio bits of DMACON, as a tracker replayer drives them:
   on. One refill runs at a time: a call that finds another under way does
   nothing. A ring that nobody refills for 43 ms is stopped, so that its
   last sound does not repeat, and starts again from silence.
+- **A late refill.** The frames just past the play position may already be
+  in the controller, so the refill never writes them: a guard of twice the
+  stream's FIFO, 64 to 128 frames (1.3 to 2.7 ms). A refill up to about
+  40 ms late goes on writing from where the last one ended. A later one,
+  or one that finds the play position past what was written, starts the
+  guard past the play position and fades in over 2 ms. Everything behind
+  the play position is cleared at each refill, so frames that are not
+  rewritten play as silence and never as sound from a lap before. After
+  each refill the 2 ms after the last frame fade to silence; the next
+  refill overwrites that tail, so it plays only when the next one is late.
+- **Sound figures.** Once a second the driver and Paula's mixer report
+  what went wrong in it: the longest gap between two refills and how many
+  were later than 16, 21.3 and 42.7 ms; refills that had to start over past
+  the play position; stops and restarts by the stall watch; stalls of the
+  controller's position (the clock moved over 10 ms and the position did
+  not, the host's sound thread stopped); FIFO errors of the stream, which
+  the driver reads and clears; voices the mixer had to restart because a
+  block began away from the edge of the one before; voices whose held level
+  ended; times Paula's clock moved by over 50 ms to meet the real one; and
+  changes lost because more than 512 were waiting. A second in which any of
+  them counted gives an `audio:` line on the serial log, and the figures
+  show under those of the
+  [chip set](System-Monitor-Chip-Set-Figures#sound-figures) on F11. A
+  crackle heard while all of them stay 0 comes from the host's sound
+  backend, not from the guest.
 - **At the end.** A program that ends, or is ended from the system
   monitor, with channels on has their DMA turned off.
 

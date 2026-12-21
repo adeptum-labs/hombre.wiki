@@ -43,6 +43,29 @@ in microseconds.
 A border too narrow for a name and its value on one line puts the value
 under the name, and shortens large ones with `k` or `M`.
 
+## Sound figures
+
+F11 also draws the counts of the sound card's feed, in the column below
+the chip set's or, under the picture, as a line of their own
+(`snd gap 31ms >16:2 ...`). They count a second as well, and the serial
+log gets an `audio:` line for each second in which any of them counted.
+[Paula](Amiga-Hardware-Paula) tells what a late refill does.
+
+| On screen | Serial log | Meaning, per second |
+|---|---|---|
+| `gap` | `gap` | Longest time between two refills of the card, in milliseconds on screen. |
+| `>16`, `>21`, `>42` | `late16`, `late21`, `late42` | Refills later than 16, 21.3 and 42.7 ms. |
+| `reset` | `reset` | Refills that started over past the play position. |
+| `stop`, `go` | `stop`, `go` | Times the stall watch stopped the stream, and started it again. |
+| `stall` | `stall` | Times the stream's position stood still for over 10 ms. |
+| `fifoe` | `fifoe` | FIFO errors the stream reported. |
+| `fwd` | `restart` | Voices restarted because a block began away from the edge of the one before. |
+| `hold` | `hold` | Voices whose held level ended after a tenth of a second. |
+| `sync` | `resync` | Times Paula's clock jumped to meet the real one. |
+| `drop` | `drop` | Changes lost from the queue of 512. |
+
+A crackle while all of these stay at 0 is the host's sound backend.
+
 The frames that changed are told from the rows the drawing looked at, so
 a high `repl` can make `new` low. `draw` and `tick` are time on core 0.
 `copper` and `blit` include work on the program's own core.
