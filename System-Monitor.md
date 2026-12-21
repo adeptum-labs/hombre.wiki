@@ -138,16 +138,16 @@ The rest of what the monitor does is on pages of its own:
 ## Hardware
 
 The **Hardware** tab picks the processor and chip set programs find,
-whether each processor runs at maximum speed, the speed of the floppy
+whether programs run at maximum speed, the speed of the floppy
 drives, and whether keys work as a joystick.
 
 ![The Hardware tab](images/system-hardware-tab.png)
 
 - **Processor:** 68000, 68020 or Auto. Auto gives a boot block disk a
   68000 and AmigaDOS a 68020.
-- **Maximum speed:** a tick under the 68000 button and one under the 68020
-  button, both off by default, beside the line `Unticked: games at
-  A500/A1200 speed`. Off, a program that has
+- **Maximum speed:** a tick under the processor buttons, off by default,
+  with the caption `Off: programs that take over the machine run at A500
+  (68000) or A1200 (68020) speed. On: no limit.` Off, a program that has
   [taken the machine over](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over)
   (a boot block disk, or a program started from AmigaDOS that runs its own
   copper list or has taken the interrupts) runs at the
@@ -157,8 +157,8 @@ drives, and whether keys work as a joystick.
   they do show them for as long as on the real machine. Ticked, that
   processor runs as fast as the PC lets it. The Workbench, the shell and
   programs that leave the machine to the system always run at full speed.
-  With Auto the tick of the processor Auto picks applies. Like the
-  processor it applies at the next start.
+  The one tick holds for whichever processor runs, Auto's pick too. Like
+  the processor it applies at the next start.
 - **Chip set:** OCS, ECS, AGA or Hombre. ECS is the default. Each one has
   all that the one before it has. A program that writes the chip
   registers finds the chips picked here: with AGA the palette of 256
@@ -180,16 +180,17 @@ drives, and whether keys work as a joystick.
   2 is idle.
 
 Each group is tagged with when its choice applies. Processor and its
-maximum speed ticks, chip set and floppy speed say **At the next start**:
+maximum speed tick, chip set and floppy speed say **At the next start**:
 reboot, or start a boot block disk. The keyboard joystick says
 **At once**.
 
 The choices are kept over a restart. They are saved in `HOMBRE.CFG` on the
 boot volume as the entry `monitor.hardware`, such as
-`cpu=auto chipset=ecs floppy=turbo joystick=on max68000=off max68020=off`
+`cpu=auto chipset=ecs floppy=turbo joystick=on maxspeed=off`
 ([where the choices are kept](System-Monitor-Settings#where-the-choices-are-kept)).
 A value without `floppy=` means Turbo, one without `joystick=` means On,
-and one without `max68000=` or `max68020=` means off.
+one without `maxspeed=` means off, and the old words `max68000=` and
+`max68020=` of older files are still read: either one `on` means on.
 
 ## Keys
 
@@ -207,9 +208,9 @@ double-click does what `Enter` does. The wheel scrolls the list.
   drive or an archive, `Enter` or `Insert` opens the browser for it, and
   `E` ejects the disk or unmounts the archive.
 - On the Hardware tab, `p` and `Shift`+`p` or Right and Left step the
-  processor, `s` and `Shift`+`s` tick and untick Maximum speed under
-  68000 and 68020, `c` and `Shift`+`c` or Down and Up the chip set, `f` or
-  `F` flips the floppy speed, and `j` or `J` the keyboard joystick.
+  processor, `s` ticks and unticks Maximum speed, `c` and `Shift`+`c` or
+  Down and Up the chip set, `f` or `F` flips the floppy speed, and `j` or
+  `J` the keyboard joystick.
 - `Backspace` goes to the parent drawer. `Escape` goes back, and from the
   task list closes the monitor.
 

@@ -8,7 +8,7 @@ instructions into x86-64 code the first time it runs, and runs the
 translated block from then on. A program that spends its time in its own
 code therefore runs at the speed of the host, not of a 68000, unless it
 has [taken the machine over](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over)
-and the processor is not ticked for maximum speed; then it runs at the
+and Maximum speed is not ticked; then it runs at the
 speed of the real processor ([processor speed](Processor-Speed)).
 
 ## SysInfo's speed screen
@@ -39,7 +39,7 @@ the translated code on a modern host.
   [Hardware tab](System-Monitor#hardware). The translated code of a
   program that uses the system runs at the speed of the host, not at that
   processor's speed. SysInfo leaves the machine to the system, so the
-  maximum speed ticks do not change its figures.
+  maximum speed tick does not change its figures.
 - **SysInfo times itself with the vertical blank.** It counts frames with a
   vertical blank server and repeats the loop with more work when it ended
   too soon to measure. The frames come from the machine's own clock, and

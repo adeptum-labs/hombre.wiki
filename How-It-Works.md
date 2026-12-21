@@ -64,7 +64,7 @@ either for both.
 
 Hombre does not interpret 68k code, so a program that spends its time in
 its own code runs at the speed of the host, not of a 68000, unless it has
-taken the machine over and the processor is not ticked for maximum speed;
+taken the machine over and Maximum speed is not ticked;
 then it runs at the speed of the real processor
 ([processor speed](Processor-Speed)). SysInfo 4.4's speed test reports
 about 200 000 to 240 000 Dhrystones: hundreds of times an A600, and about

@@ -8,7 +8,7 @@ at the speed of the real one.
 
 ## Which programs run at the real speed
 
-With the **Maximum speed** ticks unticked on the
+With **Maximum speed** unticked on the
 [Hardware tab](System-Monitor#hardware), these programs run at the speed
 of the real processor:
 
@@ -40,7 +40,7 @@ makes the machine NTSC runs at the NTSC speed
 ([video standard and beam](Amiga-Hardware-Video)).
 
 Ticked, that processor runs as fast as the PC lets it, as before. With
-Auto the tick of the processor Auto picks applies.
+Auto the tick applies to the processor Auto picks.
 
 Lost World (Balance, The Party 1992) on a 68000 with
 [normal floppy speed](Amiga-Hardware-Custom-Chips#floppy-speed) reaches
@@ -100,23 +100,25 @@ instructions.
 
 ## Choosing maximum speed
 
-The **Maximum speed** tick boxes are on the
-[Hardware tab](System-Monitor#hardware), one under the 68000 button and
-one under the 68020 button, beside the line
-`Unticked: games at A500/A1200 speed`. Both start unticked. `s` ticks and
-unticks the 68000's tick, and `Shift`+`s` the 68020's. Either tick can
-be set, and each is kept for when its processor is picked again.
+The **Maximum speed** tick box is on the
+[Hardware tab](System-Monitor#hardware), under the processor buttons. The
+caption beside it says what it does: `Off: programs that take over the
+machine run at A500 (68000) or A1200 (68020) speed. On: no limit.` It
+starts unticked. `s` ticks and unticks it. There is one tick for
+whichever processor runs, so it need not be set again when the processor
+is picked again.
 
-Like the processor, the ticks apply at the next start: a reboot, or the
-start of a boot block disk. With Auto the tick of the processor Auto
-picks applies: 68000 for a boot block disk, 68020 for AmigaDOS.
+Like the processor, the tick applies at the next start: a reboot, or the
+start of a boot block disk. With Auto it applies to the processor Auto
+picks: 68000 for a boot block disk, 68020 for AmigaDOS.
 
-The ticks are saved with the other hardware choices in `monitor.hardware`
-in `HOMBRE.CFG`, as `max68000=on` or `off` and `max68020=on` or `off`,
-such as
-`cpu=auto chipset=ecs floppy=turbo joystick=on max68000=off max68020=off`.
-A value without them means off; an unknown word keeps the default of its
-choice, and the others still count.
+The tick is saved with the other hardware choices in `monitor.hardware`
+in `HOMBRE.CFG`, as `maxspeed=on` or `off`, such as
+`cpu=auto chipset=ecs floppy=turbo joystick=on maxspeed=off`. A value
+without it means off; an unknown word keeps the default of its choice,
+and the others still count. Files saved before the tick was one for both
+processors hold `max68000=` and `max68020=` instead. They are still read,
+and either one `on` ticks Maximum speed; only `maxspeed=` is written.
 
 The serial log says the speed a session runs at:
 `m68k: speed of an A500`, `m68k: speed of an A1200` or
