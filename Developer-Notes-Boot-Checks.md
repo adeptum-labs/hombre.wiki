@@ -173,7 +173,13 @@ These need no disk of yours:
   shell leaves.
 - `check-nexus7`, with an archive that holds a `Nexus7` program as
   `LH0=`, picks AGA and the 68020 and starts the demo from `LH0:`. Its
-  screenshots land in `build/nexus7-shots`.
+  screenshots land in `build/nexus7-shots`. The demo runs at an A1200's
+  speed; `MAX_SPEED=1` ticks both
+  [maximum speed](Processor-Speed#choosing-maximum-speed) boxes first. The
+  same variable makes `check-toki` run Toki at maximum speed.
+- `check-pacing` runs `pacetest` on one and four processors: delay loops
+  and a frame-paced step must take the time of an A1200 (Auto's 68020), of
+  an A500 (a 68000 picked on the tab) and, with the tick on, almost none.
 - `check-copper`, `check-sprites`, `check-smc` and `check-audio` cover the
   chip model, Paula's audio interrupts and a program that writes its own
   code. `make check` runs `check-audio` too.
@@ -203,7 +209,8 @@ These need no disk of yours:
   resident list. On a 2 GiB one it expects the plain table alone.
   `make check` runs it too.
 - `check-hardware` picks each processor, chip set and floppy speed, and the
-  keyboard joystick off, on the Hardware tab and restarts. The serial log
+  keyboard joystick off, and ticks both maximum speed boxes, on the
+  Hardware tab and restarts. The serial log
   shows `hardware: Auto, ECS, Turbo, On, ...` with the choice and where it
   came from, and `m68k: processor`, `m68k: chip set`, `m68k: floppy Normal`
   or `Turbo` and `m68k: joystick On` or `Off` for what runs. After each
