@@ -81,7 +81,10 @@ driver, and both feed the same queues.
 
 - Every wait is bounded, so a PC with no 8042 logs `ps2: no controller`
   and the boot goes on.
-- Core 0 polls the controller on its timer tick, 16 bytes at most.
+- Core 0 polls the controller from its timer tick, 16 bytes at most: every
+  8 ms while it is quiet, and on every tick for a second after a byte came in.
+  Under a hypervisor each look at port `0x64` is a costly exit, and a key or
+  the mouse waits about 10 ms at most.
 - The keyboard sends scancode set 1, which becomes the USB report the rest
   of the system already knows. As on USB, a held key types once and the
   LEDs are not set.

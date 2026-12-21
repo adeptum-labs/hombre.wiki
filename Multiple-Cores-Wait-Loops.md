@@ -39,6 +39,10 @@ Which loops count:
   not keep a count from one turn to the next, except as the next bullet
   says, or store to memory. It may read one hardware register, at one
   address and size.
+- **Shifts and rotates:** a short loop may shift or rotate a data register
+  by an immediate count, or swap its halves, as demos do to get at the beam's
+  line: `move.l 4(a6),d0; ror.l #8,d0; cmpi.w #240,d0; bne.s`. A shift by a
+  register count, a shift of memory, `ROXL` and `ROXR` make the loop spin.
 - **A counted wait:** a short loop that also counts one data register
   down, a `subq` or `subi` of an immediate, second to last, with a closing
   `bne` that tests it, such as a loader's `btst #1,$1f(a6); bne.s done;
