@@ -180,10 +180,13 @@ audio.device's does not.
   such as a voice left on a non-zero sample, decays with a time constant of
   31.8 ms instead of staying as a step: after 100 ms 4 percent of it is
   left, after a third of a second 3 in 100 000. It lowers 20 Hz by 3
-  percent and 100 Hz by 0.1 percent. The filter works in 64-bit integers: the low-pass keeps 16 bits
-  below a sample's, the high-pass 24, because it loses only 6.5 in 10 000
-  of its level a frame, which 16 bits would round away. The sum of four voices at full
-  volume and amplitude, 32 512 on a side, may swing past full scale in the
+  percent and 100 Hz by 0.1 percent. Samples that are not centred on zero
+  lose their offset: Toki's cracktro had a mean of -140 to -420 before and
+  has 0 now, and its music keeps its level within a few percent. The
+  filter works in 64-bit integers: the low-pass keeps 16 bits below a
+  sample's, the high-pass 24, because it loses only 6.5 in 10 000 of its
+  level a frame, which 16 bits would round away. The sum of four voices at
+  full volume and amplitude, 32 512 on a side, may swing past full scale in the
   high-pass and is then clamped, never wrapped.
 - **The tail.** When no channel plays, the sound path goes on rendering
   until no voice is held or ramping and the filters' state is below half a
