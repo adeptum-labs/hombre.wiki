@@ -73,13 +73,17 @@ A program's accesses to the chip registers wait for the processor's
 clock, to the microsecond. A program that polls the beam, or does one
 step per frame, sees the beam where the real machine would have it.
 
-A delay loop of a 68000 that counts down, a `DBF` or a `SUBQ` and `BNE`,
-halts the core for the turns it counts while the PC sleeps. With the
-tick off, it takes the real speed plus its share of the chip bus; with
-the tick on, it halts for the time its chip RAM accesses take. In fast
-RAM, and on a 68020, it runs as before. Decaying Paradise's text pages,
-which wait with 31 x 61441 `DBF` turns under a high-resolution 4-plane
-screen, last about 7 seconds each as on an A500 (before, about 2.5
+A delay loop that counts down, a `DBF` or a `SUBQ` and `BNE`, halts the
+core for the turns it counts while the PC sleeps, on a 68000 and on a
+68020 alike: each turn takes the cycles of the processor's own table on
+its own clock. With the tick off, it takes the real speed plus its share
+of the chip bus; with the tick on, it halts for the time its chip RAM
+accesses take. A 68000 loop in chip RAM fetches its code over the chip
+bus, but a 68020 loop runs from its cache and only its data accesses to
+chip RAM count. So a delay loop in fast RAM, or a 68020 one that makes no
+chip data access, runs as before with the tick on. Decaying Paradise's
+text pages, which wait with 31 x 61441 `DBF` turns under a high-resolution
+4-plane screen, last about 7 seconds each as on an A500 (before, about 2.5
 seconds). A loop that reads no hardware and is not a plain delay is timed
 by its instructions.
 

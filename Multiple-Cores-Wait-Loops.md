@@ -48,19 +48,22 @@ Which loops count:
   `bne` that tests it, such as a loader's `btst #1,$1f(a6); bne.s done;
   subq.l #1,d2; bne.s back` with `d2` as its timeout. Nothing else may
   read or write that register. The loop must read memory or hardware: a
-  delay that reads nothing keeps running, except on a 68000 in chip RAM
-  or at the real speed (see the next bullet). The counter runs down at the
-  emulated processor's speed, 68000 clock cycles a turn on the processor's
-  clock, while the core halts: a halt ends no later than the turn on which
+  delay that reads nothing is the next bullet's. The counter runs down at
+  the emulated processor's speed, the cycles a turn takes in the
+  processor's own table (a 68000's or a 68020's) on its clock, while the
+  core halts: a halt ends no later than the turn on which
   the counter would reach zero, and the turns that passed come off it. So a
   timeout lasts as long as on a real machine, and the loader finds the disk
   read done within it.
-- **A delay on a 68000:** a plain delay loop, one that reads nothing,
-  such as `dbf d7,*` or a `subq` and `bne` counting down, halts the core
-  for the turns it counts. In chip RAM, at the real speed it takes an
-  A500's time plus its share of the chip bus, and at maximum speed it
-  halts for the time its chip RAM accesses take. In fast RAM, and on a
-  68020, it runs as before ([processor speed](Processor-Speed)).
+- **A delay:** a plain delay loop, one that reads nothing, such as
+  `dbf d7,*` or a `subq` and `bne` counting down, halts the core for the
+  turns it counts, on a 68000 and on a 68020 alike. At the real speed it
+  takes the processor's own time (cycles of its table on its clock) plus
+  its share of the chip bus, and at maximum speed it halts only for the
+  time its chip RAM accesses take: a 68000 loop in chip RAM has those for
+  its code, a 68020 one only for the data it touches. A loop with none
+  runs as before, as does one in fast RAM at maximum speed
+  ([processor speed](Processor-Speed)).
 - **A loop that calls a routine:** at most 16 instructions with the call as
   its first branch. Hombre works a turn out on the side and halts only when
   it ends with every register and the condition codes as they began. A turn
