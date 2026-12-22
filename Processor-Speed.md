@@ -176,17 +176,25 @@ The serial log gives the last figure when the monitor closes:
 
 The **Maximum speed** tick box is on the
 [Hardware tab](System-Monitor#hardware), beside the processor buttons. The
-caption under them says what it does: `Off: programs that take over the
-machine run at A500 (68000) or A1200 (68020) speed. On: no limit.` The
+caption under them says what it does: `Off: A500 (68000) or A1200
+(68020) speed for programs that take over the machine. On: no limit. Takes
+effect at once.` The
 limit it lifts is the processor's own clock: accesses to chip RAM still
 wait for the chip bus ([The chip bus](#the-chip-bus)). It starts
 unticked. `s` ticks and unticks it. There is one tick for whichever
 processor runs, so it need not be set again when the processor is picked
 again.
 
-Like the processor, the tick applies at the next start: a reboot, or the
-start of a boot block disk. With Auto it applies to the processor Auto
-picks: 68000 for a boot block disk, 68020 for AmigaDOS.
+Unlike the processor, the tick applies at once, while a program runs, in
+both directions. Ticking it frees the running program from the processor's
+clock on every processor core: the program goes on from where it is, at
+the speed the PC gives it, with the waits for the chip bus kept. Unticking
+it paces the program again from that moment, at the speed of the real
+processor; it does not make up for the time it ran fast. Nothing restarts.
+Programs that were never paced, the Workbench and the shell, are not
+affected. With Auto the tick applies to the processor Auto picks: 68000 for
+a boot block disk, 68020 for AmigaDOS. The processor, chip set and floppy
+speed still apply at the next start.
 
 The tick is saved with the other hardware choices in `monitor.hardware`
 in `HOMBRE.CFG`, as `maxspeed=on` or `off`, such as
@@ -198,4 +206,6 @@ and either one `on` ticks Maximum speed; only `maxspeed=` is written.
 
 The serial log says the speed a session runs at:
 `m68k: speed of an A500`, `m68k: speed of an A1200` or
-`m68k: speed maximum`.
+`m68k: speed maximum`. It says it again when the tick changes while the
+session runs, and a program paced again logs `m68k: paced <name>` once
+more.

@@ -184,6 +184,13 @@ These need no disk of yours:
   hires4`, `max chip hires4`, `a500 chip lores4` and `a1200 chip
   hires4`: the delay loops take 6.3 seconds paced, 5 seconds at maximum
   speed and 2.7 seconds under a low-resolution screen.
+- `check-livespeed` types `copperbars`, which is paced, and flips the
+  maximum speed tick on the Hardware tab while it runs, on one and four
+  processors. Ticked, the monitor reports a large speed when it closes and
+  the log says `m68k: speed maximum`; unticked again it reports 14 MHz (a
+  68020) or 7 MHz (a 68000 picked on the tab) and the log says `m68k: speed
+  of an A1200` or `of an A500`. A fourth run starts at maximum speed and
+  unticks it. No run may panic.
 - `check-copper`, `check-sprites`, `check-smc` and `check-audio` cover the
   chip model, Paula's audio interrupts and a program that writes its own
   code. `make check` runs `check-audio` too.

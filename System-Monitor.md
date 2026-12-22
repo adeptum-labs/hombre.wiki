@@ -147,8 +147,8 @@ drives, and whether keys work as a joystick.
   68000 and AmigaDOS a 68020.
 - **Maximum speed:** a tick beside the processor buttons, off by default,
   with the caption under them
-  `Off: programs that take over the machine run at A500
-  (68000) or A1200 (68020) speed. On: no limit.` Off, a program that has
+  `Off: A500 (68000) or A1200 (68020) speed for programs that take
+  over the machine. On: no limit. Takes effect at once.` Off, a program that has
   [taken the machine over](Compatibility-and-Status-Amiga-Hardware#programs-that-take-the-machine-over)
   (a boot block disk, or a program started from AmigaDOS that runs its own
   copper list or has taken the interrupts) runs at the
@@ -159,8 +159,11 @@ drives, and whether keys work as a joystick.
   processor's clock no longer limits it; code in chip RAM still waits
   for the chip bus. The Workbench, the shell and programs that leave
   the machine to the system always run at full speed.
-  The one tick holds for whichever processor runs, Auto's pick too. Like
-  the processor it applies at the next start.
+  The one tick holds for whichever processor runs, Auto's pick too. It
+  applies at once, in both directions, while a program runs: ticking it
+  releases the program from the processor's clock on the spot, and
+  unticking it paces the program again from then on, with no restart. The
+  processor, chip set and floppy speed still apply at the next start.
 - **Chip set:** OCS, ECS, AGA or Hombre. ECS is the default. Each one has
   all that the one before it has. A program that writes the chip
   registers finds the chips picked here: with AGA the palette of 256
@@ -178,7 +181,11 @@ drives, and whether keys work as a joystick.
   `Processor speed: about 7.1 MHz as a 68000`, the speed the 68k code really
   ran at over the last seconds. A paced program shows about 7.1 (68000) or
   14.2 MHz (68020); one that runs unpaced shows what the PC gives it, some
-  hundreds of MHz. It reads `idle` while nothing runs. See
+  hundreds of MHz. It reads `idle` while nothing runs. Both lines follow the
+  Maximum speed tick as soon as it changes: the first line ends in
+  `, maximum speed`, `, A500 speed` or `, A1200 speed` as the tick
+  stands, and the figure starts afresh and shows again after about a
+  second. See
   [the speed shown](Processor-Speed#the-speed-shown).
 - **Keyboard joystick:** On or Off, On by default. When on, the cursor
   keys, Space and Right Ctrl are the joystick in port 2 for a
@@ -187,10 +194,19 @@ drives, and whether keys work as a joystick.
   sent to it as keys. When off, they are only keys of the keyboard and port
   2 is idle.
 
-Each group is tagged with when its choice applies. Processor and its
-maximum speed tick, chip set and floppy speed say **At the next start**:
-reboot, or start a boot block disk. The keyboard joystick says
-**At once**.
+Each group is tagged with when its choice applies. Chip set and floppy
+speed say **At the next start**: reboot, or start a boot block disk. The
+Processor group says **CPU: next start. Max speed: at once** while a
+session runs: the processor buttons apply at the next start, only the
+Maximum speed tick applies at once; before a session starts it says **At
+the next start**. The keyboard joystick says **At once**. Under the groups,
+a line says `Maximum speed: at once. Rest after a reboot: R on the System
+Monitor tab.`
+
+Changing the tick while a session runs writes the same line the start
+writes, `m68k: speed maximum`, `m68k: speed of an A500` or `m68k: speed of an
+A1200`, to the serial log, after `monitor: hardware ... maxspeed=on` or
+`off`.
 
 The choices are kept over a restart. They are saved in `HOMBRE.CFG` on the
 boot volume as the entry `monitor.hardware`, such as
