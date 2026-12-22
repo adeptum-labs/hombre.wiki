@@ -63,6 +63,20 @@ place of the Intuition screen.
   not get that fetch's modulo. The fixed slots of refresh, disk, audio
   and the sprites fall on odd colour clocks, which the copper never uses, so
   they cost it nothing.
+- **Wide fetches.** Under AGA a 32 or 64-bit fetch (FMODE) packs the planes
+  into fewer blocks. A low resolution line takes the first 8 colour clocks
+  of every 16 at 2x and of every 32 at 4x, in the order of eight 16-bit
+  planes, and leaves the rest to the copper; a high resolution line takes
+  all 8 of every 8 at 2x and the first 8 of every 16 at 4x; a super high
+  resolution one goes from blocks of 2 to blocks of 4 and 8. So eight 2x
+  low resolution planes leave the copper half the fetch, where eight 16-bit
+  ones leave it none. `make check-fetch-slots` boots a boot block disk,
+  `tools/m68k/fetchslots.s`, whose list makes 12 MOVEs to COLOR00 from four
+  places around the fetch start in each of 23 display modes, from no planes
+  to eight super high resolution ones at 4x, and compares where the colour
+  changes land with what an A1200 in FS-UAE showed for the same disk,
+  `tests/fixtures/fetch_slots.txt`. `test_copper` checks the same lists on
+  the host, and `tools/fetch_slots.py capture` takes the fixture again.
 - **A late interrupt request.** A MOVE that sets bits in INTREQ is dropped
   when the beam left its place more than half a frame ago, which happens
   only when core 0 was held up. Run then, it would come right before the
