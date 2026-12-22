@@ -61,6 +61,11 @@ To remove a PC, select it with Up and Down and press `r`.
     devlink.py save --clear              # back to KERNEL.ELF
     devlink.py reboot                    # restart Hombre
     devlink.py reboot --reset            # reset the whole machine
+    devlink.py key f12                   # press keys on Hombre's keyboard
+    devlink.py type --enter 'dir sys:'   # type text
+    devlink.py mouse --abs 320 200 left  # move and click the mouse
+    devlink.py joy 2 up+fire             # work a joystick
+    devlink.py script demo.txt           # a timed sequence of these
 
 `devlink.py <command> --help` says more about each.
 
@@ -100,6 +105,11 @@ reset brings back the kernel on the stick. `install` writes it to
 `KERNEL.ELF` is never touched: hold Shift, or press a key when the loader
 offers it, to start it.
 
+**Input.** `key`, `type`, `mouse`, `joy` and `script` press keys, move the
+mouse and work the joysticks as if the machine's own devices did, which
+helps with a machine you cannot sit at. See
+[Typing and pointing over the link](Development-Link-Input).
+
 At the [sad disk](Getting-Started#when-nothing-can-start), `insert` of a
 bootable disk in DF0: boots it, and `run` starts the system without a
 disk. Close the System screen first if it is open.
@@ -130,6 +140,8 @@ pairing from one boot to the next.
 - One connection at a time, and up to four paired PCs.
 - `put`, `run` and kernels take files up to 12 MiB, floppy images up to
   4 MiB. An archive may be as large as the free memory holds.
+- Input is played one list of events at a time, at most 2047 events in a
+  list, and never more than six keys are down at once.
 - Paths are at most 255 printable ASCII characters, arguments 511.
 - The traffic is encrypted, but anyone who holds a paired PC's key file can
   run programs and kernels on the machine. The boot stick holds Hombre's own

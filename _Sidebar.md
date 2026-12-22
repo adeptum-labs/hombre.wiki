@@ -25,6 +25,7 @@
     - [Chip set figures](System-Monitor-Chip-Set-Figures)
 - [Networking](Networking)
     - [Development link](Development-Link)
+        - [Typing and pointing](Development-Link-Input)
 
 ### What runs
 

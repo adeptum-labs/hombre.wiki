@@ -77,7 +77,7 @@ its parts, and the sidebar shows them all.
    [chip set figures](System-Monitor-Chip-Set-Figures). Its network
    settings are under [Networking](Networking). With the
    [development link](Development-Link), a PC drives Hombre over the
-   network. On a PC with much memory, see what Hombre does with the
+   network, and can type, move the mouse and work the joysticks for it. On a PC with much memory, see what Hombre does with the
    [memory above 2 GB](High-Memory), and how a program gets
    [private memory](Private-Memory) there.
 
