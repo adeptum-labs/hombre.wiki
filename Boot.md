@@ -46,7 +46,9 @@ The kernel's own lines follow, `ps2:` and `usb:` among them.
 The kernel's log comes up on screen, with a report of the PCI devices,
 memory, screen mode and sound codecs. The boot waits there for one more
 key, so the screen can be photographed. A processor exception, a panic or
-a halt shows the log by itself.
+a halt shows the log by itself. With the [development link](Development-Link)
+on, a paired PC can save the screen with `devlink.py shot` instead of a
+photo, even after a failure.
 
 **BIOS stage 1** prints letters on screen and COM1, `HEPFL` when all is
 well: `H` when it starts, `E` when the disk extensions are there, `P` for

@@ -54,6 +54,35 @@ your choice shows; a `screendump <file>.ppm` among them saves the screen at
 that moment. `--smp <n>` sets the number of cores and `--no-ps2` leaves out
 the PS/2 controller. The head of the script describes every option.
 
+## Development link
+
+```sh
+make check-devlink-tool
+make check-devlink
+make check-devlink-shot
+```
+
+`check-devlink-tool` runs the PC tool's own tests against the published
+protocol vectors. `check-devlink` pairs a PC over QEMU's user networking
+and drives the link: programs, floppy images, archives, the log, kernels,
+and a machine stopped by a failure.
+
+`check-devlink-shot` takes `devlink.py shot` of the sad disk, the F12
+monitor, a running chip set program on one and four cores, a stopped
+machine and a 1440x900 Workbench, each against QEMU's own screendump of
+the same moment. At the sad disk it also checks that the shot does not
+start the system. Three tools make that possible:
+
+- `boot_check.sh --qmp` opens a QMP socket, which the `--run-after`
+  commands reach as `$BOOT_CHECK_QMP`. The HMP socket allows one client and
+  `boot_check.sh` holds it.
+- `tools/qmp_screendump.py FILE.ppm` asks QEMU through that socket for a
+  screendump.
+- `tools/shot_compare.py SHOT.png DUMP.ppm` compares the PNG with the dump
+  pixel by pixel. `--max-differ` sets the fraction that may differ, for
+  pictures that move between the two, and `--has RRGGBB` a colour that must
+  occur.
+
 ## Several cores
 
 ```sh
