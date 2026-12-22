@@ -262,7 +262,9 @@ A script runs timed input commands over one connection. Each line holds
 `wait SECONDS`, or `release`, which lets go of every key, button and
 switch the link holds. `;` separates commands on a line, `#` starts a
 comment and quotes work as in a shell. `-e` takes the script as text and
-`-` reads it from standard input.
+`-` reads it from standard input. A `#` starts a comment even inside a
+word, and the shell-style quoting eats backslashes: put a text with `#` or
+with `\n` in single quotes, `type 'echo a#b\n'`.
 
     # Open the System screen, choose AGA and restart
     key f12
