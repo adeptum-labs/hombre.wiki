@@ -114,6 +114,21 @@ At the [sad disk](Getting-Started#when-nothing-can-start), `insert` of a
 bootable disk in DF0: boots it, and `run` starts the system without a
 disk. Close the System screen first if it is open.
 
+What starts the system at the sad disk, and what never does:
+
+- Starts it: `run`, `put`, and `insert` or `eject` of an archive, because
+  they need dos. The tool asks again every second while Hombre answers
+  `not ready`, and the sad disk starts the system for as long as the PC
+  keeps asking. The log says `asked for dos: the sad disk starts the
+  system`.
+- Does not start it: a request the PC gave up on, or one that came while
+  the System screen was open. The screen holds the request back and keeps
+  nothing, so closing it minutes later leaves the sad disk as it was. The
+  PC says `not ready: close the monitor`.
+- Never starts it: `ping`, `log`, `shot`, `input` and the other input
+  commands, `insert` of a disk image, `eject DF0:` to `DF3:`, `save`, `boot`,
+  `install` and `reboot`. Any number of them leaves the sad disk alone.
+
 ## After a crash
 
 When the kernel fails, every task stops, but the link stays up if it was on.
