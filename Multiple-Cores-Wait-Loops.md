@@ -25,6 +25,16 @@ core uses no time, and the
   code written over, the mouse, a button, a key, the joystick, a write to
   `INTENA`, `INTREQ` or a CIA, the end of the copper's blit, or another
   video standard.
+- **A cache clear does not end it:** a program on a 68020 clears the
+  instruction cache after it loads code (`MOVEC` to `CACR` with the clear
+  bit, `CacheClearU`, `CacheClearE`, `CacheControl` with `ClearI`). Hombre
+  then compares the source bytes of every translated block with the copy
+  it kept when it translated the block, and drops only the blocks whose
+  code really changed. A wait loop whose code is as it was stays
+  recognised and halted; one whose code was written over ends its halt and
+  runs the new code. A demo that clears the cache after each track it
+  reads, such as Sanity's Arte, no longer has to find its wait loops
+  again each time.
 
 Which loops count:
 

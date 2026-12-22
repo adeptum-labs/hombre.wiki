@@ -105,6 +105,13 @@ from the whole frame, one frame late after a display change.
   the cache, and only its accesses to chip RAM data wait (a slot is 8
   clock cycles at 14.19 MHz). A cached loop that touches no chip data is
   not slowed in either mode.
+- **A 68020's cache clears:** a program clears the instruction cache
+  after it loads code, as Arte does after each track and file it reads.
+  Hombre keeps a copy of the bytes each translated block came from and, at
+  a clear, drops only the blocks whose bytes changed; the rest, and the
+  wait loops [found among them](Multiple-Cores-Wait-Loops), stay. Without
+  this a demo that clears often showed a much higher processor load on a
+  68020 than on a 68000, since it translated its code again each time.
 - **Code in fast RAM:** it does not wait for the chip bus and is not
   limited. AmigaDOS loads programs there.
 - **Maximum speed:** the tick removes only the processor's own clock
