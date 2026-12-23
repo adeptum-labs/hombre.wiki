@@ -212,7 +212,10 @@ These need no disk of yours:
   It also runs it from chip RAM under a 4-plane screen, as `a500 chip
   hires4`, `max chip hires4`, `a500 chip lores4` and `a1200 chip
   hires4`: the delay loops take 6.3 seconds paced, 5 seconds at maximum
-  speed and 2.7 seconds under a low-resolution screen.
+  speed and 2.7 seconds under a low-resolution screen. The frame-paced
+  step has to see the beam on one 64 µs line in each frame, which a busy PC
+  can spoil, so a step whose counts are out of range boots again. It fails
+  when all three boots are out of range, and each one is reported.
 - `check-livespeed` types `copperbars`, which is paced, and flips the
   maximum speed tick on the Hardware tab while it runs, on one and four
   processors. Ticked, the monitor reports a large speed when it closes and

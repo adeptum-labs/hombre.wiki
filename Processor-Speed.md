@@ -69,9 +69,14 @@ up. The PC sleeps while it halts.
 
 ## Delay loops and the beam
 
-A program's accesses to the chip registers wait for the processor's
-clock, to the microsecond. A program that polls the beam, or does one
-step per frame, sees the beam where the real machine would have it.
+A program's writes to the chip registers, and its reads of the beam, the
+collisions and the CIA timers and clocks, wait for the processor's clock
+to within a few microseconds. A program that polls the beam, or does one
+step per frame, sees the beam where the real machine would have it. A
+read of a port or a flag, such as the blitter's busy bit, may come up to
+20 µs early, as what it reads stays until the program deals with it. When
+it is further ahead than that, the core halts instead of spinning. Core 0
+showing the chip set's display spins there, as it halts only to its tick.
 
 A delay loop that counts down, a `DBF` or a `SUBQ` and `BNE`, halts the
 core for the turns it counts while the PC sleeps, on a 68000 and on a
