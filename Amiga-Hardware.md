@@ -150,7 +150,7 @@ The model is in `common/hardware/`, one file a chip: `custom_chips.cpp`,
 `paula_mixer.hpp` and `paula_filter.hpp`, with the address decoding
 in `amiga_hardware.cpp`, the video timing in `video_timing.cpp` and the
 chip sets and their identities in `chipset.hpp`.
-`common/m68k_jit.cpp` holds the access routines and the exception exits,
+`common/m68k/jit.cpp` holds the access routines and the exception exits,
 `common/libs/exec/` the delivery to `tc_TrapCode` (`exec_tasks.cpp`) and
 the vertical blank servers (`exec_interrupts.cpp`), and
 `kernel/m68k_run.cpp` connects the model to the translator
