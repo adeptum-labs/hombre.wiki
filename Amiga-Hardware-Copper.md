@@ -159,6 +159,12 @@ list, which the system's list then jumps to.
 - **A screen's ViewPort** needs no list. `MakeVPort`, `MakeScreen` and
   `RemakeDisplay` show the bitmap its RasInfo has, so a program can flip
   between two bitmaps of its own.
+- **Its screens:** from its first View until it ends, a program's own
+  Intuition screens have the size and the place of the View, so one that goes
+  back and forth between the two does not jump. The lines below a short screen
+  show the screen's colour 0. This holds for the chip set's usual sizes, 320,
+  640 or 1280 by 200, 256, 400 or 512. The Workbench and the screens of other
+  programs look as before.
 - **Nothing to show:** a View whose ViewPorts all hide, or have left the
   display, is blank.
 
