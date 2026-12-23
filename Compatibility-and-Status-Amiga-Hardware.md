@@ -29,6 +29,9 @@ those chips shows it.
   Alcatraz's Odyssey demo and Sanity's Arte demo, with some glitches.
 - From the shell, as [far as a race](#programs-that-take-the-machine-over):
   Lotus Esprit Turbo Challenge and Lotus Turbo Challenge 2.
+- With a [View of their own](Amiga-Hardware-Copper#a-programs-own-view),
+  made by graphics.library: the Bar Games hard disk installer, and
+  Southampton's title picture with its scrolling text.
 - With the AGA chip set picked on the
   [Hardware tab](System-Monitor#hardware): Andromeda's Nexus 7 demo.
 

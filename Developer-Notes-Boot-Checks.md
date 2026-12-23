@@ -223,9 +223,10 @@ These need no disk of yours:
   68020) or 7 MHz (a 68000 picked on the tab) and the log says `m68k: speed
   of an A1200` or `of an A500`. A fourth run starts at maximum speed and
   unticks it. No run may panic.
-- `check-copper`, `check-sprites`, `check-smc` and `check-audio` cover the
-  chip model, Paula's audio interrupts and a program that writes its own
-  code. `make check` runs `check-audio` too.
+- `check-copper`, `check-view`, `check-sprites`, `check-smc` and
+  `check-audio` cover the chip model, a program's own View, Paula's audio
+  interrupts and a program that writes its own code. `make check` runs
+  `check-audio` too.
 - `check-floppy-write` writes floppies from the shell, on a drive of their
   own, a partition, a USB stick and the boot stick, and reads the images
   back on the host. `make check` runs it too.

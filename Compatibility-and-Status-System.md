@@ -65,9 +65,10 @@ screens, windows, the keyboard and the mouse.
 - **HOMBRE modes:** PC and widescreen sizes in 8, 16 and 24-bit with
   square pixels ([Preferences](Preferences#screen-modes)).
 - **Screens:** the depth gadget sends the front screen to the back. A
-  quiet screen has no title bar. What a program writes straight into the
-  front screen's bitplanes shows too. A screen's title bar shows in front
-  of its backdrop windows until the program hides it with `ShowTitle`.
+  quiet screen has no title bar. A program can open a screen over a bitmap
+  of its own. What a program writes straight into the front screen's
+  bitplanes shows too. A screen's title bar shows in front of its backdrop
+  windows until the program hides it with `ShowTitle`.
   `DisplayAlert` shows an alert alone on a black display, amber when the
   system can recover and red for a dead end. The first press of the left
   or right button ends it and the alert takes all other input meanwhile.
@@ -98,6 +99,7 @@ screens, windows, the keyboard and the mouse.
   menu items.
 - **Input:** USB or PS/2 keyboard and mouse with wheel. Programs get raw
   and vanilla key events and the built-in American keymap. Typed
-  characters follow the Swedish layout. Key repeat is not made yet.
+  characters follow the Swedish layout. A key held down
+  repeats, after the delay and at the rate the Input preferences set.
 - **Input handlers:** programs and commodities see, change and swallow
   key and mouse events through input.device, so commodity hotkeys work.

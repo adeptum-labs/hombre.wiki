@@ -13,7 +13,7 @@ RemSegment, CliInitNewcli, CliInitRun. Present but not counted: SetVBuf
 and FindSegment.
 
 **intuition.library:** OpenIntuition, Intuition, ClearDMRequest,
-SetDMRequest, ViewAddress, BuildSysRequest, MoveWindowInFrontOf,
+SetDMRequest, BuildSysRequest, MoveWindowInFrontOf,
 SetEditHook, SetMouseQueue, NextPubScreen, SetPubScreenModes,
 PointInImage, LendMenus, TimedDisplayAlert, HelpControl. Present but not
 counted: DisplayBeep, SetWindowPointerA and SetPrefs.
@@ -24,14 +24,13 @@ ObtainQuickVector and the ten AVL tree functions of version 45
 
 **graphics.library:** AddBob, AddVSprite, DoCollision, DrawGList,
 InitGels, InitMasks, RemIBob, RemVSprite, SetCollision, SortGList,
-AddAnimOb, Animate, GetGBuffers, InitGMasks, InitVPort, MrgCop, MakeVPort,
-QBlit, QBSBlit, BltPattern, InitView, CBump, CMove, CWait, GetSprite,
-FreeSprite, ChangeSprite, MoveSprite, FreeVPortCopLists, FreeCopList,
-FreeCprList, ScrollVPort, UCopperListInit, FreeGBuffers, XorRegionRegion,
+AddAnimOb, Animate, GetGBuffers, InitGMasks, QBlit, QBSBlit, BltPattern,
+CBump, CMove, CWait, GetSprite, FreeSprite, ChangeSprite, MoveSprite,
+FreeCopList, ScrollVPort, UCopperListInit, FreeGBuffers, XorRegionRegion,
 GfxNew, GfxFree, GfxAssociate, BitMapScale, ScalerDiv, GfxLookUp, FontExtent,
 CalcIVG, AttachPalExtra, GetExtSpriteA, CoerceMode,
 AllocSpriteDataA, ChangeExtSpriteA,
-FreeSpriteData. Most of them are the GELs, sprites, the copper, views and
+FreeSpriteData. Most of them are the GELs, sprites, user copper lists and
 the blitter queue.
 
 **icon.library:** none. Present but not counted: AddFreeList,

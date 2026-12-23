@@ -129,11 +129,42 @@ When the program points COP1LC back at `gb_copinit` and COP2LC at the
 view's list, or turns copper DMA off, the front screen is drawn whole
 again. GfxBase's `gb_LOFlist` holds the view's list, so a program that
 writes it to COP2LC gives the display back, as on an Amiga. `LoadView`
-points COP2LC at the view's list too, so a program that restores the
-display with `LoadView` and COP1LC and runs on gives it back. A program
-that ends without doing so, or is ended from the system monitor, gets both
-pointed back. With the front screen back, no sprite is left armed and all
-eight point at the blank one.
+of no view or of the screens' View points COP2LC there too, so a program
+that restores the display with `LoadView` and COP1LC and runs on gives it
+back. A program that ends without doing so, or is ended from the system
+monitor, gets both pointed back. With the front screen back, no sprite is
+left armed and all eight point at the blank one.
+
+## A program's own View
+
+A program can also leave the chips to graphics.library and build a View.
+`MakeVPort` writes the copper instructions of one ViewPort, `MrgCop` puts
+those of all the ViewPorts together, and `LoadView` points COP2LC at the
+list, which the system's list then jumps to.
+
+- **What a ViewPort can have:** low, high and, under AGA, super high
+  resolution, hold-and-modify and extra half bright, as many planes as the
+  chips fetch, a palette of up to 256 colours, a place on the display, and a
+  bitmap larger than itself to scroll over with its RasInfo.
+- **Several ViewPorts** stand one below the other. The registers of the lower
+  one load in the lines above it. With fewer lines between them than that
+  takes, the upper one ends early.
+- **Colours:** `SetRGB4`, `LoadRGB4`, `SetRGB32` and `LoadRGB32` change the
+  list shown as well as the ColorMap, so a fade needs no new `MakeVPort`.
+- **Speed:** a program that only shows a View runs at full speed. One that
+  writes the copper's registers itself runs at the speed of its Amiga.
+- **The way back:** the View stays in front until the program loads the old
+  one, or calls `RethinkDisplay` or `RemakeDisplay`. When the program ends
+  the screens come back by themselves.
+- **A screen's ViewPort** needs no list. `MakeVPort`, `MakeScreen` and
+  `RemakeDisplay` show the bitmap its RasInfo has, so a program can flip
+  between two bitmaps of its own.
+- **Nothing to show:** a View whose ViewPorts all hide, or have left the
+  display, is blank.
+
+Not made yet: the second field of a laced View, whose even rows show alone;
+the second playfield of a dual playfield ViewPort; user copper lists,
+sprites and GELs. `make check-view` shows a View of two ViewPorts.
 
 A [boot block program](Compatibility-and-Status-Amiga-Hardware#disks-with-their-own-boot-block)
 owns the machine: its chip set picture stays, with the registers as they

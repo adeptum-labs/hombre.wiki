@@ -12,18 +12,18 @@ decide.
 | dos.library | 140 | 154 | 91% |
 | utility.library | 34 | 38 | 89% |
 | exec.library | 111 | 125 | 89% |
-| intuition.library | 105 | 123 | 85% |
+| intuition.library | 106 | 123 | 86% |
 | icon.library | 17 | 21 | 81% |
-| graphics.library | 113 | 162 | 70% |
+| graphics.library | 119 | 162 | 73% |
 | workbench.library | 6 | 14 | 43% |
 | layers.library | 13 | 32 | 41% |
 | expansion.library | 5 | 21 | 24% |
-| **All eleven** | **567** | **713** | **80%** |
+| **All eleven** | **574** | **713** | **81%** |
 
 Two more ROM libraries have 12 functions each: mathieeesingbas.library,
 which Hombre has in full, and mathffp.library, which has no native version
-yet. With them Hombre has 579 of the 737 functions of the ROM libraries,
-**79%**.
+yet. With them Hombre has 586 of the 737 functions of the ROM libraries,
+**80%**.
 
 ## MorphOS functions
 
@@ -45,8 +45,8 @@ apart, so the figures above stay as they are.
 | expansion.library | 0 | 0 | |
 | **All eleven** | **0** | **109** | **0%** |
 
-The eleven libraries with the MorphOS functions added have 567 of 822
-functions, **69%**. With the two math libraries it is 579 of 846, **68%**.
+The eleven libraries with the MorphOS functions added have 574 of 822
+functions, **70%**. With the two math libraries it is 586 of 846, **69%**.
 Hombre has none of the MorphOS functions yet. Many of them are 64-bit file
 calls, task and pool calls, and the monitor and Unicode calls.
 [Missing library functions](Library-Coverage-Missing#morphos-functions)
