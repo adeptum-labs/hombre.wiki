@@ -71,9 +71,10 @@ undefined behaviour sanitizers. They cover the translator, the libraries,
 the file systems, the DMS unpacker, the shell and the pure logic of the
 kernel drivers. First, `check-patching` checks that no code can call
 around a patchable library function unnoticed, and that the register lists
-of those functions match the developer kit's where it is at hand.
-`make test` builds the test disk too, so it
-needs `binutils-m68k-linux-gnu`.
+of those functions match the developer kit's where it is at hand. Then
+`check-layers` checks that no source folders include each other in a ring,
+and lists the includes that close one. `make test` builds the test disk
+too, so it needs `binutils-m68k-linux-gnu`.
 
 ## Boot checks
 

@@ -12,7 +12,7 @@ task switch.
 ![The hardware in the address space](images/hardware-memory-map.svg)
 
 The 6 MiB from `$A00000` to `$FFFFFF` are the hardware's (`kHardwareStart`
-and `kHardwareEnd` in `common/hardware/address_map.hpp`):
+and `kHardwareEnd` in `common/address_map.hpp`):
 
 - `$A00000`–`$BFFFFF`: the two CIAs,
   [decoded](Amiga-Hardware-CIA#address-decoding) from bits 13, 12, 11 to 8

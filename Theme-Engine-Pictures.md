@@ -50,7 +50,7 @@ screen bar and menu of a screen with nothing to follow take them.
 
 Shapes that are easier to draw than to program are small indexed PNGs,
 drawn as nine-slice pictures: the corners keep their size and the middle
-stretches (`common/libs/nine_slice.hpp`). A picture has a `slice` (the
+stretches (`common/libs/chrome/nine_slice.hpp`). A picture has a `slice` (the
 left, top, right and bottom borders that do not stretch), a `min` (the
 smallest width and height it suits) and a `small` (what to draw below
 that size: another picture's name, or `outline:<pen name>`).

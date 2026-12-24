@@ -66,9 +66,9 @@ from a disk, and then saves that theme as the entry.
 ## The monitor
 
 The monitor draws itself in the theme with the painter of its skin
-(`common/monitor_paint.hpp`, `common/monitor_theme.hpp`). The previews on
-the Settings tab are drawn by the same painters at small size, each with
-the colours and pictures of its own theme.
+(`common/monitor/monitor_paint.hpp`, `common/monitor/monitor_theme.hpp`).
+The previews on the Settings tab are drawn by the same painters at small
+size, each with the colours and pictures of its own theme.
 
 Each page holds four previews. A preview has 16 pens of its own from pen
 156 up, `156 + 16 * slot` for the slot on the page, which ends at pen 219,
@@ -118,8 +118,8 @@ chrome::paint_nine_slice(surface, face, box, look, paper_pen);
   a theme can override it.
 - The pictures are generated from `skin.json`, so naming one the skin does
   not have fails to compile.
-- Shared shapes are in `common/libs/chrome_skins.hpp` and
-  `common/libs/chrome_paint.hpp`.
+- Shared shapes are in `common/libs/chrome/chrome_skins.hpp` and
+  `common/libs/chrome/chrome_paint.hpp`.
 - Keep the size of a gadget the same in all skins.
 
 ## Adding a skin
@@ -147,19 +147,19 @@ draw, is a new skin and needs code.
    - `chrome_theme.hpp`: the `Skin` enum and what each skin has.
    - `chrome_palette.cpp`: the colour rule of the skin, in `rules_of_skin`
      and the monitor palette. A skin with no rule of its own gets Hombre's.
-   - `chrome.cpp`, `chrome.hpp`: gadget and frame painting.
-   - `chrome_paint.cpp`: the window frame, title bar and knobs.
-   - `chrome_skins.cpp`: the shared shapes of OS4 and Elementary.
+   - `chrome/chrome.cpp`, `chrome/chrome.hpp`: gadget and frame painting.
+   - `chrome/chrome_paint.cpp`: the window frame, title bar and knobs.
+   - `chrome/chrome_skins.cpp`: the shared shapes of OS4 and Elementary.
    - `gadtools/gadtools_render.cpp`, `clicktab/clicktab.cpp`,
-     `sysimage.cpp`: gadtools gadgets, tabs and system images.
+     `chrome/sysimage.cpp`: gadtools gadgets, tabs and system images.
    - `intuition/`: windows, their gadgets, images, menus and requesters, in
      `intuition_theme.cpp`, `intuition_compose.cpp`, `intuition_windows.cpp`,
      `intuition_boopsi.cpp`, `intuition_images.cpp`, `intuition_menus.cpp`
      and `intuition_requesters.cpp`.
    - `workbench/workbench.hpp`: the Workbench drawing.
-   - `common/bitmap_surface.hpp`: the monitor's pens, with the extended pens
+   - `common/monitor/bitmap_surface.hpp`: the monitor's pens, with the extended pens
      and the ramps of smoothed text.
-   - `common/monitor_paint.hpp`: the painter of the monitor and its previews,
+   - `common/monitor/monitor_paint.hpp`: the painter of the monitor and its previews,
      and the tab inks.
 
    All but the last two are in `common/libs/`.
