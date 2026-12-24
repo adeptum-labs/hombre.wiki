@@ -79,7 +79,7 @@ access routine, one for each size. These check, in order:
    the cost of two compares.
 
 The hardware routine calls the hook the kernel registered in
-`kernel/m68k_run.cpp` with the address and 1, 2 or 4 bytes. A write passes
+`kernel/amiga/chipset.cpp` with the address and 1, 2 or 4 bytes. A write passes
 only the bytes written: a byte write is masked to 8 bits, a word write to
 16. The value comes back in a register and the block goes on; translated
 code does not leave its chain of blocks, and no task switch happens.

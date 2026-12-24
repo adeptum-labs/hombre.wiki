@@ -153,7 +153,7 @@ chip sets and their identities in `chipset.hpp`.
 `common/m68k/jit.cpp` holds the access routines and the exception exits,
 `common/libs/exec/` the delivery to `tc_TrapCode` (`exec_tasks.cpp`) and
 the vertical blank servers (`exec_interrupts.cpp`), and
-`kernel/m68k_run.cpp` connects the model to the translator
+`kernel/amiga/chipset.cpp` connects the model to the translator
 and the clock. The tests are the `tests/test_*.cpp` files named after the
 chips.
 
