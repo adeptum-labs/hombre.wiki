@@ -12,6 +12,23 @@ Boots the image headless and verifies the messages on the serial port:
 each boot must show every expected marker. `make check` needs `socat` for
 the boots that type on the USB keyboard.
 
+It runs the groups below, one after another, and then `check-audio`,
+`check-failsafe` and other checks of one area each. Every one of them is a
+target of its own, so after a failure `make check-disks`, for example, runs
+that group alone. Two of them cannot run at once in the same tree, as every
+boot writes `build/serial.log`.
+
+| Target | What it boots |
+|---|---|
+| `check-boot` | good, damaged and missing disks, and restarts |
+| `check-disks` | hard disks on each bus, and disk images picked from one |
+| `check-shell` | the shell's line editor, commands and scrollback |
+| `check-monitor` | the system monitor on running, waiting and crashed programs |
+| `check-tasks` | tasks, timers and background programs |
+| `check-input` | the mouse, windows moved by it and input.device |
+| `check-chips` | chip interrupts, copper lists and direct drawing |
+| `check-loadwb` | Workbench started from the shell, and what it starts |
+
 The main boot attaches the generated [test disk](#the-test-disk), with
 neither a USB nor a PS/2 controller. It verifies the volume, the root
 directory and the startup sequence read from it, and that the shell runs
